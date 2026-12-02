@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import tournamentsData from '../../generated/tournaments.json';
+import { COPY } from '../../lib/i18n';
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays } from '../../lib/filter';
 import {
@@ -62,10 +63,37 @@ const waText = encodeURIComponent(`${t.title} (${dateDisplay}, ${t.town})\n${sha
 const waHref = `https://wa.me/?text=${waText}`;
 const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
 
+function renderFieldStatsHtml(fs: Tournament['field_stats'], lang: 'eu' | 'es'): string {
+  if (!fs) return '';
+  const c = COPY[lang];
+  const parts: string[] = [`<strong>${c.playersRegistered(fs.participants_count)}</strong>`];
+  if (fs.fide_federated_pct !== null) {
+    const pct = Math.round(fs.fide_federated_pct);
+    parts.push(
+      `<span>${c.fideFederatedPct(pct)} <span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, pct)}%"></span></span></span>`,
+    );
+  }
+  if (fs.fide_elo_pct !== null) {
+    const pct = Math.round(fs.fide_elo_pct);
+    parts.push(
+      `<span>${c.fideRatedPct(pct)} <span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, pct)}%"></span></span></span>`,
+    );
+  }
+  if (fs.elo_min !== null && fs.elo_max !== null) {
+    const avg = fs.elo_avg !== null ? ` (${c.eloAvg(fs.elo_avg)})` : '';
+    parts.push(`<span>${c.eloRange(fs.elo_min, fs.elo_max)}${avg}</span>`);
+  }
+  return parts.join('');
+}
+
+const fieldStatsHtmlEu = renderFieldStatsHtml(t.field_stats, 'eu');
+const fieldStatsHtmlEs = renderFieldStatsHtml(t.field_stats, 'es');
+
 const detailI18nPayload = {
   eu: {
     summaryHtml: summaryHtmlEu,
     regHtml: regHtmlEu,
+    fieldStatsHtml: fieldStatsHtmlEu,
     tc: tcEu,
     format: formatEu,
     elo: eloEu,
@@ -74,6 +102,7 @@ const detailI18nPayload = {
   es: {
     summaryHtml: summaryHtmlEs,
     regHtml: regHtmlEs,
+    fieldStatsHtml: fieldStatsHtmlEs,
     tc: tcEs,
     format: formatEs,
     elo: eloEs,
@@ -191,18 +220,7 @@ const detailI18nPayload = {
             <>
               <dt data-i18n="detailFieldStats">Parte-hartzaileak (Chess-Results)</dt>
               <dd>
-                <div class="field-stats">
-                  <strong>{t.field_stats.participants_count}</strong>
-                  {t.field_stats.fide_elo_pct !== null && (
-                    <span>{Math.round(t.field_stats.fide_elo_pct)}% FIDE</span>
-                  )}
-                  {t.field_stats.elo_min !== null && t.field_stats.elo_max !== null && (
-                    <span>
-                      ELO {t.field_stats.elo_min}–{t.field_stats.elo_max}
-                      {t.field_stats.elo_avg ? ` (avg ${t.field_stats.elo_avg})` : ''}
-                    </span>
-                  )}
-                </div>
+                <div class="field-stats" id="detail-field-stats" set:html={fieldStatsHtmlEu} />
               </dd>
             </>
           )}
@@ -260,6 +278,8 @@ const detailI18nPayload = {
       if (summaryEl && d.summaryHtml) summaryEl.innerHTML = d.summaryHtml;
       const regEl = document.getElementById('detail-registration');
       if (regEl && d.regHtml) regEl.innerHTML = d.regHtml;
+      const fsEl = document.getElementById('detail-field-stats');
+      if (fsEl && d.fieldStatsHtml) fsEl.innerHTML = d.fieldStatsHtml;
       const fmtEl = document.getElementById('detail-format');
       if (fmtEl && d.format) fmtEl.textContent = d.format;
       const eloEl = document.getElementById('detail-elo');

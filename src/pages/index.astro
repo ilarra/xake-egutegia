@@ -412,11 +412,17 @@ const townsByProvince = Array.from(
       let statsHtml = '';
       if (t.field_stats) {
         const fs = t.field_stats;
-        const pct = fs.fide_elo_pct !== null ? Math.round(fs.fide_elo_pct) : null;
+        const fedPct = fs.fide_federated_pct !== null ? Math.round(fs.fide_federated_pct) : null;
+        const eloPct = fs.fide_elo_pct !== null ? Math.round(fs.fide_elo_pct) : null;
         const parts: string[] = [`<strong>${escapeHtml(c.playersRegistered(fs.participants_count))}</strong>`];
-        if (pct !== null) {
+        if (fedPct !== null) {
           parts.push(
-            `<span>${escapeHtml(c.fideRatedPct(pct))} <span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, pct)}%"></span></span></span>`,
+            `<span>${escapeHtml(c.fideFederatedPct(fedPct))} <span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, fedPct)}%"></span></span></span>`,
+          );
+        }
+        if (eloPct !== null) {
+          parts.push(
+            `<span>${escapeHtml(c.fideRatedPct(eloPct))} <span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, eloPct)}%"></span></span></span>`,
           );
         }
         if (fs.elo_min !== null && fs.elo_max !== null) {
