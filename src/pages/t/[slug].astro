@@ -3,6 +3,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import tournamentsData from '../../generated/tournaments.json';
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays } from '../../lib/filter';
+import {
+  linkifyToHtml,
+  localizedEloText,
+  localizedRegistration,
+  localizedSummary,
+  localizedTimeControl,
+} from '../../lib/text';
 import type { Tournament } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -21,19 +28,58 @@ const { tournament: t } = Astro.props;
 const durationDays = computeDurationDays(t.date_start, t.date_end);
 const dateDisplay = t.date_end !== t.date_start ? `${t.date_start} — ${t.date_end}` : t.date_start;
 const timeDisplay = t.time_start ? (t.time_end ? `${t.time_start}–${t.time_end}` : t.time_start) : null;
+
+const summaryEu = localizedSummary(t, 'eu');
+const summaryEs = localizedSummary(t, 'es');
+const regEu = localizedRegistration(t, 'eu');
+const regEs = localizedRegistration(t, 'es');
+
+const summaryHtmlEu = summaryEu ? linkifyToHtml(summaryEu) : '';
+const summaryHtmlEs = summaryEs ? linkifyToHtml(summaryEs) : '';
+const regHtmlEu = regEu ? linkifyToHtml(regEu) : '';
+const regHtmlEs = regEs ? linkifyToHtml(regEs) : '';
+
+const tcEu = localizedTimeControl(t.time_control, 'eu');
+const tcEs = localizedTimeControl(t.time_control, 'es');
+const formatEu = [tcEu, t.format].filter(Boolean).join(' — ');
+const formatEs = [tcEs, t.format].filter(Boolean).join(' — ');
+const eloEu = localizedEloText(t, 'eu');
+const eloEs = localizedEloText(t, 'es');
+const durEu = durationDays > 1 ? `${durationDays} egun` : 'Egun 1';
+const durEs = durationDays > 1 ? `${durationDays} días` : '1 día';
+
 const ogDescriptionParts = [
   dateDisplay,
   `${t.town} (${t.province})`,
   t.elo_rated === true ? `ELO: ${t.elo_detail || 'FIDE'}` : null,
   t.categories_raw.length > 0 ? t.categories_raw.join(', ') : null,
 ].filter(Boolean);
-const ogDescription = t.public_summary || ogDescriptionParts.join(' · ');
+const ogDescription = summaryEu || ogDescriptionParts.join(' · ');
 
 const siteUrl = (Astro.site?.toString() || SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
 const shareUrl = `${siteUrl}/t/${t.slug}`;
 const waText = encodeURIComponent(`${t.title} (${dateDisplay}, ${t.town})\n${shareUrl}`);
 const waHref = `https://wa.me/?text=${waText}`;
 const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
+
+const detailI18nPayload = {
+  eu: {
+    summaryHtml: summaryHtmlEu,
+    regHtml: regHtmlEu,
+    tc: tcEu,
+    format: formatEu,
+    elo: eloEu,
+    duration: durEu,
+  },
+  es: {
+    summaryHtml: summaryHtmlEs,
+    regHtml: regHtmlEs,
+    tc: tcEs,
+    format: formatEs,
+    elo: eloEs,
+    duration: durEs,
+  },
+};
 ---
 
 <BaseLayout
@@ -57,8 +103,8 @@ const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
           {t.elo_rated === null && (
             <span class="badge badge-warn" data-i18n="badgeCheckBases">Ikusi oinarriak</span>
           )}
-          <span class="badge">{durationDays > 1 ? `${durationDays} egun / días` : '1 egun / día'}</span>
-          {t.time_control && <span class="badge">{t.time_control}</span>}
+          <span class="badge" id="detail-duration-badge">{durEu}</span>
+          {t.time_control && <span class="badge" id="detail-tc-badge">{tcEu}</span>}
           {t.reg_deadline && (
             <span class="badge badge-warn">
               <span data-i18n="badgeRegDeadline">Izen-ematea</span>: {t.reg_deadline}
@@ -67,7 +113,9 @@ const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
         </div>
 
         <h1 class="page-title" style="font-size:clamp(1.45rem,2.6vw,2rem)">{t.title}</h1>
-        {t.public_summary && <p class="page-subtitle" style="margin-top:10px">{t.public_summary}</p>}
+        {summaryHtmlEu && (
+          <p class="page-subtitle" id="detail-summary" style="margin-top:10px" set:html={summaryHtmlEu} />
+        )}
 
         <div class="modal-actions" style="margin-top:16px">
           <a class="btn btn-primary btn-sm" href={waHref} target="_blank" rel="noopener" data-i18n="shareWhatsApp">
@@ -111,12 +159,12 @@ const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
           {(t.format || t.time_control) && (
             <>
               <dt data-i18n="detailFormat">Sistema eta erritmoa</dt>
-              <dd>{[t.time_control, t.format].filter(Boolean).join(' — ')}</dd>
+              <dd id="detail-format">{formatEu}</dd>
             </>
           )}
 
           <dt data-i18n="detailElo">ELO puntuagarria</dt>
-          <dd>{t.elo_detail || (t.elo_rated === true ? 'FIDE' : t.elo_rated === false ? 'No' : '—')}</dd>
+          <dd id="detail-elo">{eloEu}</dd>
 
           {t.fee && (
             <>
@@ -132,10 +180,10 @@ const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
             </>
           )}
 
-          {t.registration_info && (
+          {regHtmlEu && (
             <>
               <dt data-i18n="detailRegistration">Izen-ematea</dt>
-              <dd>{t.registration_info}</dd>
+              <dd id="detail-registration" set:html={regHtmlEu} />
             </>
           )}
 
@@ -196,9 +244,39 @@ const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
     </div>
   </section>
 
+  <script id="detail-i18n-payload" type="application/json" set:html={JSON.stringify(detailI18nPayload)} />
+
   <script>
     import { COPY } from '../../lib/i18n';
     import type { Lang } from '../../lib/types';
+
+    const payloadEl = document.getElementById('detail-i18n-payload');
+    const detailData = payloadEl ? JSON.parse(payloadEl.textContent || '{}') : {};
+
+    function applyDetailLang(lang: Lang) {
+      const d = detailData[lang] || detailData.eu;
+      if (!d) return;
+      const summaryEl = document.getElementById('detail-summary');
+      if (summaryEl && d.summaryHtml) summaryEl.innerHTML = d.summaryHtml;
+      const regEl = document.getElementById('detail-registration');
+      if (regEl && d.regHtml) regEl.innerHTML = d.regHtml;
+      const fmtEl = document.getElementById('detail-format');
+      if (fmtEl && d.format) fmtEl.textContent = d.format;
+      const eloEl = document.getElementById('detail-elo');
+      if (eloEl && d.elo) eloEl.textContent = d.elo;
+      const durEl = document.getElementById('detail-duration-badge');
+      if (durEl && d.duration) durEl.textContent = d.duration;
+      const tcEl = document.getElementById('detail-tc-badge');
+      if (tcEl && d.tc) tcEl.textContent = d.tc;
+    }
+
+    const initialLang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
+    applyDetailLang(initialLang);
+
+    window.addEventListener('xake:langchange', (ev) => {
+      const detail = (ev as CustomEvent<{ lang: Lang }>).detail;
+      if (detail?.lang) applyDetailLang(detail.lang);
+    });
 
     const btn = document.getElementById('copy-page-link');
     btn?.addEventListener('click', async () => {

@@ -52,7 +52,9 @@ export interface Tournament {
   capacity: number | null;
   organizer: string | null;
   public_summary: string | null;
+  public_summary_eu: string | null;
   registration_info: string | null;
+  registration_info_eu: string | null;
   source_url: string | null;
   bases_url: string | null;
   chess_results_url: string | null;

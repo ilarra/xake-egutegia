@@ -9,6 +9,7 @@ import {
 import { onRequestGet } from '../functions/calendar.ics';
 import worker from '../src/worker';
 import { generateIcs } from '../src/lib/ics';
+import { linkifyToHtml, localizedRegistration, localizedSummary } from '../src/lib/text';
 import type { Tournament } from '../src/lib/types';
 
 const TOURNAMENTS = tournamentsData as Tournament[];
@@ -162,5 +163,35 @@ describe('xake-egutegia ICS generator', () => {
       { ASSETS: mockAssets },
     );
     expect(await assetRes.text()).toBe('asset-ok');
+  });
+});
+
+describe('text linkification and localization', () => {
+  it('turns URLs, bare domains, and emails into clickable links while escaping HTML', () => {
+    const input =
+      'Izen-ematea online (https://forms.gle/kBidekkc4gaUcyYX9), Turismo Bulegoan (www.deba.eus), fnajedrez.com edo info@fnajedrez.com <script>alert(1)</script>.';
+    const html = linkifyToHtml(input);
+
+    expect(html).toContain(
+      '(<a class="inline-link" href="https://forms.gle/kBidekkc4gaUcyYX9" target="_blank" rel="noopener">https://forms.gle/kBidekkc4gaUcyYX9</a>)',
+    );
+    expect(html).toContain(
+      '(<a class="inline-link" href="https://www.deba.eus" target="_blank" rel="noopener">www.deba.eus</a>)',
+    );
+    expect(html).toContain(
+      '<a class="inline-link" href="https://fnajedrez.com" target="_blank" rel="noopener">fnajedrez.com</a>',
+    );
+    expect(html).toContain('<a class="inline-link" href="mailto:info@fnajedrez.com">info@fnajedrez.com</a>');
+    expect(html).not.toContain('<script>');
+    expect(html).toContain('&lt;script&gt;');
+  });
+
+  it('returns Basque copy in EU mode and Spanish copy in ES mode for all tournaments', () => {
+    const deba = TOURNAMENTS.find((t) => t.slug === '2026-12-29-gabonetako-xake-festa-deba-2026');
+    expect(deba).toBeTruthy();
+    expect(localizedSummary(deba!, 'eu')).toContain('16 urtetik beherakoentzat');
+    expect(localizedSummary(deba!, 'es')).toContain('menores de 16 años');
+    expect(localizedRegistration(deba!, 'eu')).toContain('Debako Turismo Bulegoan');
+    expect(localizedRegistration(deba!, 'es')).toContain('Oficina de Turismo de Deba');
   });
 });

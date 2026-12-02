@@ -78,6 +78,17 @@ a {
   color: inherit;
 }
 
+.inline-link {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+.inline-link:hover {
+  color: var(--accent);
+}
+
 button,
 input,
 select {

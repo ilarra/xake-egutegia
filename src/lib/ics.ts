@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from './config';
+import { localizedRegistration, localizedSummary } from './text';
 import type { EnrichedTournament, Lang } from './types';
 
 function escapeIcsText(value: string): string {
@@ -97,11 +98,13 @@ export function generateIcs(
     if (t.fee) {
       descLines.push(`${lang === 'eu' ? 'Kuota' : 'Cuota'}: ${t.fee}`);
     }
-    if (t.public_summary) {
-      descLines.push('', t.public_summary);
+    const summaryText = localizedSummary(t, lang);
+    const regText = localizedRegistration(t, lang);
+    if (summaryText) {
+      descLines.push('', summaryText);
     }
-    if (t.registration_info) {
-      descLines.push('', t.registration_info);
+    if (regText) {
+      descLines.push('', regText);
     }
     descLines.push('', `${lang === 'eu' ? 'Fitxa osoa' : 'Ficha completa'}: ${detailUrl}`);
     if (t.chess_results_url) {
@@ -142,7 +145,7 @@ export function generateIcs(
       lines.push(`URL:${detailUrl}`);
       lines.push(
         `DESCRIPTION:${escapeIcsText(
-          `${t.title} (${t.date_start}, ${t.town})\n${t.registration_info || ''}\n${detailUrl}`.trim(),
+          `${t.title} (${t.date_start}, ${t.town})\n${regText || ''}\n${detailUrl}`.trim(),
         )}`,
       );
       lines.push('BEGIN:VALARM');

@@ -239,6 +239,7 @@ const townsByProvince = Array.from(
       parseFilterSearchParams,
       serializeFilterSearchParams,
     } from '../lib/filter';
+    import { escapeHtml, linkifyToHtml, localizedSummary, localizedTimeControl } from '../lib/text';
     import type {
       DurationFilter,
       EligibleCategory,
@@ -280,15 +281,6 @@ const townsByProvince = Array.from(
       lightboxImg: document.getElementById('lightbox-img') as HTMLImageElement,
       lightboxTitle: document.getElementById('lightbox-title') as HTMLElement,
     };
-
-    function escapeHtml(str: string): string {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
 
     function formatMonthHeading(ym: string): string {
       const [y, m] = ym.split('-').map(Number);
@@ -395,8 +387,7 @@ const townsByProvince = Array.from(
       );
 
       if (t.time_control) {
-        const tcMap = { classical: 'Classical', rapid: 'Rapid', blitz: 'Blitz' };
-        badges.push(`<span class="badge">${tcMap[t.time_control]}</span>`);
+        badges.push(`<span class="badge">${escapeHtml(localizedTimeControl(t.time_control, lang))}</span>`);
       }
 
       if (t.audience === 'youth') {
@@ -457,6 +448,8 @@ const townsByProvince = Array.from(
         ? `${escapeHtml(t.town)} (${escapeHtml(t.province)}) — ${escapeHtml(t.location)}`
         : `${escapeHtml(t.town)} (${escapeHtml(t.province)})`;
 
+      const summaryText = localizedSummary(t, lang);
+
       return `
         <article class="fixture-card ${t.poster_path ? '' : 'no-poster'}">
           <div class="date-block">
@@ -472,7 +465,7 @@ const townsByProvince = Array.from(
             </div>
             <div class="fixture-loc">${locLine}</div>
             ${catTags}
-            ${t.public_summary ? `<p class="fixture-summary">${escapeHtml(t.public_summary)}</p>` : ''}
+            ${summaryText ? `<p class="fixture-summary">${linkifyToHtml(summaryText)}</p>` : ''}
             <div class="badge-row">${badges.join('')}</div>
             ${statsHtml}
             <div class="fixture-links">${links.join('')}</div>

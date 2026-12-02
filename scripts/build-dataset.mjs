@@ -43,7 +43,9 @@ const ALLOWED_KEYS = new Set([
   'capacity',
   'organizer',
   'public_summary',
+  'public_summary_eu',
   'registration_info',
+  'registration_info_eu',
   'source_url',
   'bases_url',
   'chess_results_url',
@@ -152,7 +154,9 @@ function validateRecord(rec, filename) {
   assert(isNullableInt(rec.capacity), `${prefix} capacity must be integer|null`, errors);
   assert(isNullableString(rec.organizer), `${prefix} organizer must be string|null`, errors);
   assert(isNullableString(rec.public_summary), `${prefix} public_summary must be string|null`, errors);
+  assert(isNullableString(rec.public_summary_eu), `${prefix} public_summary_eu must be string|null`, errors);
   assert(isNullableString(rec.registration_info), `${prefix} registration_info must be string|null`, errors);
+  assert(isNullableString(rec.registration_info_eu), `${prefix} registration_info_eu must be string|null`, errors);
 
   for (const urlField of ['source_url', 'bases_url', 'chess_results_url']) {
     const val = rec[urlField];

@@ -228,6 +228,7 @@ export function filterTournaments(
           t.organizer || '',
           t.location || '',
           t.public_summary || '',
+          t.public_summary_eu || '',
           ...t.categories_raw,
         ]
           .join(' ')
