@@ -7,6 +7,7 @@ import {
   serializeFilterSearchParams,
 } from '../src/lib/filter';
 import { onRequestGet } from '../functions/calendar.ics';
+import worker from '../src/worker';
 import { generateIcs } from '../src/lib/ics';
 import type { Tournament } from '../src/lib/types';
 
@@ -142,5 +143,24 @@ describe('xake-egutegia ICS generator', () => {
     expect(body).toContain('X-WR-CALNAME:Xake Egutegia · 2016 · <= 45km Oñati');
     expect(body).toContain('2026-12-20-abadino-2026-s-16-xake-txapelketa@xake-egutegia');
     expect(body).not.toContain('2027-02-06-ii-torneo-internacional-ciudad-de-pamplona-pepe@xake-egutegia');
+  });
+
+  it('routes /calendar.ics in Cloudflare Worker and delegates other paths to ASSETS', async () => {
+    const mockAssets = {
+      fetch: async () => new Response('asset-ok', { status: 200 }),
+    };
+
+    const icsRes = await worker.fetch(
+      new Request('https://xake-egutegia.workers.dev/calendar.ics?town=onati&km=45'),
+      { ASSETS: mockAssets },
+    );
+    expect(icsRes.status).toBe(200);
+    expect(icsRes.headers.get('Content-Type')).toContain('text/calendar');
+
+    const assetRes = await worker.fetch(
+      new Request('https://xake-egutegia.workers.dev/'),
+      { ASSETS: mockAssets },
+    );
+    expect(await assetRes.text()).toBe('asset-ok');
   });
 });

@@ -22,8 +22,10 @@ npm run dev             # starts Astro dev server
 npm run build           # builds static site into dist/
 ```
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers with Static Assets)
+
+Configured via `wrangler.jsonc` (`main: "src/worker.ts"`, `assets.directory: "./dist"`):
 
 - **Build command:** `npm run build`
-- **Build output directory:** `dist`
-- **Functions directory:** `functions/` (auto-detected by Cloudflare Pages for `/calendar.ics`)
+- **Deploy command:** `npx wrangler deploy`
+- Static HTML/CSS/JS/posters are served directly from Cloudflare's edge; `/calendar.ics` is served dynamically by `src/worker.ts`.

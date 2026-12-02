@@ -1,0 +1,9 @@
+{
+  "name": "xake-egutegia",
+  "main": "src/worker.ts",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  }
+}
