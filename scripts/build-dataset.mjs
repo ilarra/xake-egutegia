@@ -1,0 +1,229 @@
+#!/usr/bin/env node
+/**
+ * Strictly validates all canonical public tournament JSON files under data/tournaments/,
+ * rejects any private/disallowed fields, and emits src/generated/tournaments.json
+ * and public/tournaments.json for Astro and Cloudflare Pages Functions.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const DATA_DIR = path.join(ROOT, 'data', 'tournaments');
+const GENERATED_DIR = path.join(ROOT, 'src', 'generated');
+const PUBLIC_DIR = path.join(ROOT, 'public');
+
+const ALLOWED_KEYS = new Set([
+  'slug',
+  'title',
+  'date_start',
+  'date_end',
+  'time_start',
+  'time_end',
+  'reg_open',
+  'reg_deadline',
+  'location',
+  'town',
+  'province',
+  'lat',
+  'lng',
+  'audience',
+  'categories_raw',
+  'eligible_categories',
+  'min_birth_year',
+  'max_birth_year',
+  'age_data_complete',
+  'time_control',
+  'format',
+  'elo_rated',
+  'elo_types',
+  'elo_detail',
+  'fee',
+  'capacity',
+  'organizer',
+  'public_summary',
+  'registration_info',
+  'source_url',
+  'bases_url',
+  'chess_results_url',
+  'poster_path',
+  'field_stats',
+  'created',
+  'updated',
+]);
+
+const FORBIDDEN_PRIVATE_KEYS = new Set([
+  'status',
+  'drive_url',
+  'distance_km',
+  'drive_min',
+  'calendar_event_id',
+  'reg_calendar_event_id',
+  'notes',
+]);
+
+const VALID_AUDIENCES = new Set(['youth', 'open', 'both']);
+const VALID_CATEGORIES = new Set(['sub-8', 'sub-10', 'sub-12', 'sub-14', 'sub-16', 'sub-18', 'open']);
+const VALID_TIME_CONTROLS = new Set(['classical', 'rapid', 'blitz']);
+const VALID_ELO_TYPES = new Set(['fide-standard', 'fide-rapid', 'fide-blitz', 'feda']);
+const ALLOWED_FIELD_STATS_KEYS = new Set([
+  'participants_count',
+  'fide_federated_pct',
+  'fide_elo_pct',
+  'elo_avg',
+  'elo_min',
+  'elo_max',
+  'checked_at',
+]);
+
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const HHMM_RE = /^\d{2}:\d{2}$/;
+
+function assert(cond, msg, errors) {
+  if (!cond) errors.push(msg);
+}
+
+function isNullableString(v) {
+  return v === null || typeof v === 'string';
+}
+
+function isNullableInt(v) {
+  return v === null || (typeof v === 'number' && Number.isInteger(v));
+}
+
+function validateRecord(rec, filename) {
+  const errors = [];
+  const prefix = `[${filename}]`;
+
+  if (!rec || typeof rec !== 'object' || Array.isArray(rec)) {
+    return [`${prefix} Root value must be a JSON object`];
+  }
+
+  for (const key of Object.keys(rec)) {
+    if (FORBIDDEN_PRIVATE_KEYS.has(key)) {
+      errors.push(`${prefix} Forbidden private key detected: "${key}"`);
+    } else if (!ALLOWED_KEYS.has(key)) {
+      errors.push(`${prefix} Unknown key not in strict allowlist: "${key}"`);
+    }
+  }
+
+  for (const reqKey of ALLOWED_KEYS) {
+    if (!(reqKey in rec)) {
+      errors.push(`${prefix} Missing required key: "${reqKey}"`);
+    }
+  }
+
+  const expectedSlug = filename.replace(/\.json$/, '');
+  assert(rec.slug === expectedSlug, `${prefix} slug "${rec.slug}" must match filename "${expectedSlug}"`, errors);
+  assert(typeof rec.title === 'string' && rec.title.trim().length > 0, `${prefix} title must be non-empty string`, errors);
+  assert(typeof rec.date_start === 'string' && ISO_DATE_RE.test(rec.date_start), `${prefix} invalid date_start`, errors);
+  assert(typeof rec.date_end === 'string' && ISO_DATE_RE.test(rec.date_end), `${prefix} invalid date_end`, errors);
+  assert(rec.time_start === null || (typeof rec.time_start === 'string' && HHMM_RE.test(rec.time_start)), `${prefix} invalid time_start`, errors);
+  assert(rec.time_end === null || (typeof rec.time_end === 'string' && HHMM_RE.test(rec.time_end)), `${prefix} invalid time_end`, errors);
+  assert(rec.reg_open === null || (typeof rec.reg_open === 'string' && ISO_DATE_RE.test(rec.reg_open)), `${prefix} invalid reg_open`, errors);
+  assert(rec.reg_deadline === null || (typeof rec.reg_deadline === 'string' && ISO_DATE_RE.test(rec.reg_deadline)), `${prefix} invalid reg_deadline`, errors);
+  assert(isNullableString(rec.location), `${prefix} location must be string|null`, errors);
+  assert(typeof rec.town === 'string' && rec.town.trim().length > 0, `${prefix} town must be non-empty string`, errors);
+  assert(typeof rec.province === 'string' && rec.province.trim().length > 0, `${prefix} province must be non-empty string`, errors);
+  assert(typeof rec.lat === 'number' && Number.isFinite(rec.lat) && rec.lat >= 35 && rec.lat <= 50, `${prefix} invalid lat`, errors);
+  assert(typeof rec.lng === 'number' && Number.isFinite(rec.lng) && rec.lng >= -10 && rec.lng <= 5, `${prefix} invalid lng`, errors);
+  assert(VALID_AUDIENCES.has(rec.audience), `${prefix} invalid audience "${rec.audience}"`, errors);
+
+  assert(Array.isArray(rec.categories_raw) && rec.categories_raw.every((x) => typeof x === 'string'), `${prefix} categories_raw must be string[]`, errors);
+  assert(
+    Array.isArray(rec.eligible_categories) && rec.eligible_categories.every((x) => VALID_CATEGORIES.has(x)),
+    `${prefix} eligible_categories contains invalid value`,
+    errors,
+  );
+  assert(isNullableInt(rec.min_birth_year), `${prefix} min_birth_year must be integer|null`, errors);
+  assert(isNullableInt(rec.max_birth_year), `${prefix} max_birth_year must be integer|null`, errors);
+  assert(typeof rec.age_data_complete === 'boolean', `${prefix} age_data_complete must be boolean`, errors);
+  assert(rec.time_control === null || VALID_TIME_CONTROLS.has(rec.time_control), `${prefix} invalid time_control`, errors);
+  assert(isNullableString(rec.format), `${prefix} format must be string|null`, errors);
+  assert(rec.elo_rated === null || typeof rec.elo_rated === 'boolean', `${prefix} elo_rated must be boolean|null`, errors);
+  assert(
+    Array.isArray(rec.elo_types) && rec.elo_types.every((x) => VALID_ELO_TYPES.has(x)),
+    `${prefix} elo_types contains invalid value`,
+    errors,
+  );
+  assert(isNullableString(rec.elo_detail), `${prefix} elo_detail must be string|null`, errors);
+  assert(isNullableString(rec.fee), `${prefix} fee must be string|null`, errors);
+  assert(isNullableInt(rec.capacity), `${prefix} capacity must be integer|null`, errors);
+  assert(isNullableString(rec.organizer), `${prefix} organizer must be string|null`, errors);
+  assert(isNullableString(rec.public_summary), `${prefix} public_summary must be string|null`, errors);
+  assert(isNullableString(rec.registration_info), `${prefix} registration_info must be string|null`, errors);
+
+  for (const urlField of ['source_url', 'bases_url', 'chess_results_url']) {
+    const val = rec[urlField];
+    assert(isNullableString(val), `${prefix} ${urlField} must be string|null`, errors);
+    if (typeof val === 'string') {
+      assert(!val.includes('drive.google.com'), `${prefix} ${urlField} must never expose private Google Drive links`, errors);
+    }
+  }
+
+  assert(isNullableString(rec.poster_path), `${prefix} poster_path must be string|null`, errors);
+  if (typeof rec.poster_path === 'string') {
+    assert(rec.poster_path.startsWith('/posters/'), `${prefix} poster_path must start with /posters/`, errors);
+    const fullPoster = path.join(PUBLIC_DIR, rec.poster_path.replace(/^\//, ''));
+    assert(fs.existsSync(fullPoster), `${prefix} referenced poster file does not exist: ${rec.poster_path}`, errors);
+  }
+
+  if (rec.field_stats !== null) {
+    assert(typeof rec.field_stats === 'object' && !Array.isArray(rec.field_stats), `${prefix} field_stats must be object|null`, errors);
+    if (rec.field_stats && typeof rec.field_stats === 'object') {
+      for (const k of Object.keys(rec.field_stats)) {
+        assert(ALLOWED_FIELD_STATS_KEYS.has(k), `${prefix} disallowed key in field_stats: "${k}"`, errors);
+      }
+      assert(typeof rec.field_stats.participants_count === 'number' && Number.isInteger(rec.field_stats.participants_count), `${prefix} field_stats.participants_count must be int`, errors);
+    }
+  }
+
+  assert(typeof rec.created === 'string' && ISO_DATE_RE.test(rec.created), `${prefix} invalid created date`, errors);
+  assert(typeof rec.updated === 'string' && ISO_DATE_RE.test(rec.updated), `${prefix} invalid updated date`, errors);
+
+  return errors;
+}
+
+fs.mkdirSync(DATA_DIR, { recursive: true });
+fs.mkdirSync(GENERATED_DIR, { recursive: true });
+fs.mkdirSync(PUBLIC_DIR, { recursive: true });
+
+const files = fs
+  .readdirSync(DATA_DIR)
+  .filter((f) => f.endsWith('.json'))
+  .sort();
+
+const allErrors = [];
+const records = [];
+
+for (const file of files) {
+  const fullPath = path.join(DATA_DIR, file);
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
+  } catch (err) {
+    allErrors.push(`[${file}] Invalid JSON: ${err.message}`);
+    continue;
+  }
+  const errs = validateRecord(parsed, file);
+  if (errs.length > 0) {
+    allErrors.push(...errs);
+  } else {
+    records.push(parsed);
+  }
+}
+
+if (allErrors.length > 0) {
+  console.error(`Schema validation failed (${allErrors.length} error(s)):`);
+  for (const e of allErrors) console.error('  -', e);
+  process.exit(1);
+}
+
+records.sort((a, b) => a.date_start.localeCompare(b.date_start) || a.slug.localeCompare(b.slug));
+
+const payload = JSON.stringify(records, null, 2) + '\n';
+fs.writeFileSync(path.join(GENERATED_DIR, 'tournaments.json'), payload, 'utf-8');
+fs.writeFileSync(path.join(PUBLIC_DIR, 'tournaments.json'), payload, 'utf-8');
+
+console.log(`Validated ${records.length} tournament file(s) -> src/generated/tournaments.json`);

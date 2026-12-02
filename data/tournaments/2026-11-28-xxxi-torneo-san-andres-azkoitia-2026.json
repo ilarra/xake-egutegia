@@ -1,0 +1,42 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "https://www.anaitasuna-kakute.com/_files/ugd/a957ff_970ee76ce79842b19231bce7752abf3d.pdf",
+  "capacity": 189,
+  "categories_raw": [
+    "Absoluto"
+  ],
+  "chess_results_url": null,
+  "created": "2026-11-20",
+  "date_end": "2026-11-28",
+  "date_start": "2026-11-28",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "Por confirmar (posible FIDE Blitz)",
+  "elo_rated": null,
+  "elo_types": [],
+  "fee": "10 €",
+  "field_stats": null,
+  "format": "Blitz, suizo 9 rondas, 3'+2\"",
+  "lat": 43.17816,
+  "lng": -2.3115,
+  "location": "Zubiaurre Elkargunea / Frontón Gurea, Aita Medinabeitia plaza, 20720 Azkoitia",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Anaitasuna Kakute Xake Taldea",
+  "poster_path": null,
+  "province": "Gipuzkoa",
+  "public_summary": "XXXI edición del torneo de partidas relámpago de San Andrés en Azkoitia.",
+  "reg_deadline": "2026-11-23",
+  "reg_open": null,
+  "registration_info": "Inscripción mediante formulario de la organización y transferencia bancaria (consultar bases o txeluxake@gmail.com).",
+  "slug": "2026-11-28-xxxi-torneo-san-andres-azkoitia-2026",
+  "source_url": "https://www.anaitasuna-kakute.com/sanandresazkoitia",
+  "time_control": "blitz",
+  "time_end": "14:00",
+  "time_start": "10:00",
+  "title": "XXXI Torneo San Andrés Azkoitia 2026",
+  "town": "Azkoitia",
+  "updated": "2026-11-22"
+}

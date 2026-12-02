@@ -1,0 +1,42 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "http://www.fgajedrez.org/wp-content/uploads/2026/11/II_Memorial_Miriam_Sarmiento_Bases_4209.pdf",
+  "capacity": null,
+  "categories_raw": [
+    "Femenino (nacidas <= 2014)"
+  ],
+  "chess_results_url": null,
+  "created": "2026-12-01",
+  "date_end": "2026-12-12",
+  "date_start": "2026-12-12",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "No (solo ranking inicial por ELO FIDE)",
+  "elo_rated": false,
+  "elo_types": [],
+  "fee": "Gratuito",
+  "field_stats": null,
+  "format": "Suizo 6 o 7 rondas, 10'+5\"",
+  "lat": 43.17071,
+  "lng": -2.63349,
+  "location": "Merkatu Berria, Durango",
+  "max_birth_year": 2014,
+  "min_birth_year": null,
+  "organizer": "Larrasoloeta Xake Kluba (Durango)",
+  "poster_path": "/posters/2026-12-12-ii-memorial-miriam-sarmiento.webp",
+  "province": "Bizkaia",
+  "public_summary": "Torneo femenino de partidas rápidas (Emakumeentzako xake txapelketa) organizado por Larrasoloeta Xake Kluba en Merkatu Berria, Durango.",
+  "reg_deadline": null,
+  "reg_open": null,
+  "registration_info": "Inscripción gratuita online (https://forms.gle/XUaPtX9aZZU4fAaE7) o el mismo día antes del comienzo.",
+  "slug": "2026-12-12-ii-memorial-miriam-sarmiento",
+  "source_url": "https://www.fgajedrez.org/ii-memorial-miriam-sarmiento/",
+  "time_control": "rapid",
+  "time_end": null,
+  "time_start": "16:00",
+  "title": "II Memorial Miriam Sarmiento",
+  "town": "Durango",
+  "updated": "2026-12-01"
+}

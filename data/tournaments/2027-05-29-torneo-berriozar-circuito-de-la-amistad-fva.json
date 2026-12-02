@@ -1,0 +1,42 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": null,
+  "capacity": null,
+  "categories_raw": [
+    "Equipos (Circuito de la Amistad FVA)"
+  ],
+  "chess_results_url": null,
+  "created": "2026-11-30",
+  "date_end": "2027-05-29",
+  "date_start": "2027-05-29",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "Por confirmar",
+  "elo_rated": null,
+  "elo_types": [],
+  "fee": null,
+  "field_stats": null,
+  "format": "Rápidas por equipos (Circuito de la Amistad FVA / CVR; detalles por confirmar)",
+  "lat": 42.83565,
+  "lng": -1.67457,
+  "location": "Berriozar, Navarra",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Club de Ajedrez Berriozar / FVA / FNA",
+  "poster_path": null,
+  "province": "Nafarroa",
+  "public_summary": "Torneo de Berriozar incluido en el Circuito de la Amistad / Circuito Vasco de rápidas por equipos (FVA).",
+  "reg_deadline": null,
+  "reg_open": null,
+  "registration_info": "Horario y bases pendientes de publicación en fnajedrez.com / xake.net.",
+  "slug": "2027-05-29-torneo-berriozar-circuito-de-la-amistad-fva",
+  "source_url": "https://fnajedrez.com/agenda/torneo-berriozar-circuito-de-la-amistad-fva/",
+  "time_control": "rapid",
+  "time_end": null,
+  "time_start": null,
+  "title": "Torneo Berriozar – Circuito de la Amistad FVA",
+  "town": "Berriozar",
+  "updated": "2026-11-30"
+}

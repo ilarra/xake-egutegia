@@ -1,0 +1,53 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "https://openciudadirun.com/wp-content/uploads/2026/07/Open-Internacional-Ciudad-de-Irun-2026.pdf",
+  "capacity": 160,
+  "categories_raw": [
+    "Grupo A",
+    "Grupo B"
+  ],
+  "chess_results_url": "https://s4.chess-results.com/tnr1460883.aspx?lan=2",
+  "created": "2026-11-20",
+  "date_end": "2026-12-08",
+  "date_start": "2026-12-04",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Standard",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": null,
+  "field_stats": {
+    "participants_count": 137,
+    "fide_federated_pct": 96.4,
+    "fide_elo_pct": 86.1,
+    "elo_avg": 1874,
+    "elo_min": 1446,
+    "elo_max": 2566,
+    "checked_at": "2026-11-27"
+  },
+  "format": "Clásico, 7 rondas, 90'+30\" (1ª ronda vie 17:30; clausura mar 13:30)",
+  "lat": 43.33832,
+  "lng": -1.78881,
+  "location": "Centro Cultural CBA, Plaza San Juan, 20304 Irun",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Bidasoa Xake Kluba",
+  "poster_path": null,
+  "province": "Gipuzkoa",
+  "public_summary": "Open internacional clásico a 5 días en Irun (Grupo A y Grupo B), valedero para ELO FIDE Standard.",
+  "reg_deadline": null,
+  "reg_open": null,
+  "registration_info": "Inscripción y listados disponibles en fgajedrez.org y Chess-Results.",
+  "slug": "2026-12-04-ii-open-internacional-ciudad-de-irun",
+  "source_url": "https://openciudadirun.com/",
+  "time_control": "classical",
+  "time_end": null,
+  "time_start": null,
+  "title": "II Open Internacional Ciudad de Irun",
+  "town": "Irun",
+  "updated": "2026-11-27"
+}

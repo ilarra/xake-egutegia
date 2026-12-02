@@ -1,0 +1,50 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "https://www.bidasoaxake.com/images/docs/Bases_Torneo_La_Salle_2026.pdf",
+  "capacity": 50,
+  "categories_raw": [
+    "Categoría única (todas las edades)"
+  ],
+  "chess_results_url": "https://s4.chess-results.com/tnr1538788.aspx?lan=2",
+  "created": "2026-11-24",
+  "date_end": "2026-12-06",
+  "date_start": "2026-12-06",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "No",
+  "elo_rated": false,
+  "elo_types": [],
+  "fee": "Gratuito",
+  "field_stats": {
+    "participants_count": 14,
+    "fide_federated_pct": 0.0,
+    "fide_elo_pct": 0.0,
+    "elo_avg": null,
+    "elo_min": null,
+    "elo_max": null,
+    "checked_at": "2026-11-29"
+  },
+  "format": "Suizo 5 rondas, 7'+3\"",
+  "lat": 43.33832,
+  "lng": -1.78881,
+  "location": "Sociedad La Salle San Marcial, C/ San Marcial 4 bajo, 20304 Irun",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Salto Bidasoa Xake Kluba / Sociedad La Salle San Marcial",
+  "poster_path": "/posters/2026-12-06-ii-torneo-aficionados-la-salle-irun.webp",
+  "province": "Gipuzkoa",
+  "public_summary": "Torneo blitz de categoría única para todas las edades en La Salle Irun (50 plazas).",
+  "reg_deadline": "2026-12-04",
+  "reg_open": null,
+  "registration_info": "Inscripción gratuita hasta el 4 de diciembre enviando correo a bxktorneos@gmail.com con nombre, apellidos, localidad/club y año de nacimiento. Control 10:15, inicio 10:30.",
+  "slug": "2026-12-06-ii-torneo-aficionados-la-salle-irun",
+  "source_url": "https://www.bidasoaxake.com/es/noticias/torneo-para-aficionados-as-de-todas-las-edades-3",
+  "time_control": "blitz",
+  "time_end": "13:00",
+  "time_start": "10:30",
+  "title": "II Torneo de Ajedrez para Aficionados La Salle San Marcial 2026",
+  "town": "Irun",
+  "updated": "2026-11-29"
+}

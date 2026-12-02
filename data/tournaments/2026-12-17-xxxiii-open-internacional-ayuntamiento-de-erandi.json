@@ -1,0 +1,44 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": null,
+  "capacity": null,
+  "categories_raw": [
+    "Absoluto"
+  ],
+  "chess_results_url": null,
+  "created": "2026-11-20",
+  "date_end": "2026-12-23",
+  "date_start": "2026-12-17",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Standard",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": null,
+  "field_stats": null,
+  "format": "Clásico, suizo 8 rondas, 60'+30\" (1ª ronda jue 18:00; hasta 3 byes R1-R5)",
+  "lat": 43.30282,
+  "lng": -2.97576,
+  "location": "Antiguo Ambulatorio de Astrabudua (R8: Polideportivo Altzaga), Erandio",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "S.P. Erandio / FVA",
+  "poster_path": null,
+  "province": "Bizkaia",
+  "public_summary": "XXXIII Open Internacional clásico en Erandio (7 días), valedero para ELO FIDE Standard.",
+  "reg_deadline": null,
+  "reg_open": null,
+  "registration_info": "Consultar bases e inscripción en xake.net / web de la organización.",
+  "slug": "2026-12-17-xxxiii-open-internacional-ayuntamiento-de-erandi",
+  "source_url": "https://www.sperandio.info/es/TorneoNavidad",
+  "time_control": "classical",
+  "time_end": null,
+  "time_start": null,
+  "title": "XXXIII Open Internacional Ayuntamiento de Erandio",
+  "town": "Erandio",
+  "updated": "2026-11-21"
+}

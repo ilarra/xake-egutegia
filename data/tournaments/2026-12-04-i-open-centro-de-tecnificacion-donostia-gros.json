@@ -1,0 +1,44 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": null,
+  "capacity": null,
+  "categories_raw": [
+    "Absoluto"
+  ],
+  "chess_results_url": null,
+  "created": "2026-11-20",
+  "date_end": "2026-12-08",
+  "date_start": "2026-12-04",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Standard",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": null,
+  "field_stats": null,
+  "format": "Clásico, 8 rondas, 60'+30\" (1ª ronda 18:00; 2 rondas/día sáb-lun; hasta 2 byes)",
+  "lat": 43.32242,
+  "lng": -1.98389,
+  "location": "Locales del Club de Gros, Donostia-San Sebastián",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Gros Xake Taldea",
+  "poster_path": null,
+  "province": "Gipuzkoa",
+  "public_summary": "Open clásico valedero para ELO FIDE Standard y puntuable para el Challenge Gros 2026.",
+  "reg_deadline": "2026-12-02",
+  "reg_open": null,
+  "registration_info": "Consultar bases oficiales en la web de la Federación Gipuzkoana (fgajedrez.org).",
+  "slug": "2026-12-04-i-open-centro-de-tecnificacion-donostia-gros",
+  "source_url": "https://www.grosxake.com/",
+  "time_control": "classical",
+  "time_end": null,
+  "time_start": null,
+  "title": "I Open Centro de Tecnificación Donostia - Gros",
+  "town": "Donostia-San Sebastián",
+  "updated": "2026-11-21"
+}

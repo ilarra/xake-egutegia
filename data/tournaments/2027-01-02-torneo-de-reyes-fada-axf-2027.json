@@ -1,0 +1,44 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "https://www.fadaajedrez.com/abiertos/2027/BASES-TORNEO-DE-REYES-FADA-AXF-2027.pdf",
+  "capacity": null,
+  "categories_raw": [
+    "ELO FIDE < 2400"
+  ],
+  "chess_results_url": null,
+  "created": "2026-11-20",
+  "date_end": "2027-01-04",
+  "date_start": "2027-01-02",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Standard",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": null,
+  "field_stats": null,
+  "format": "Clásico, suizo 6 rondas, 60'+30\" (R1 sáb 17:30)",
+  "lat": 42.85058,
+  "lng": -2.66145,
+  "location": "Frontones Beti Jai de Mendizorroza (gimnasio), Vitoria-Gasteiz",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
+  "poster_path": null,
+  "province": "Araba",
+  "public_summary": "Torneo de Reyes clásico de la Federación Alavesa en Vitoria-Gasteiz para jugadores con ELO FIDE < 2400.",
+  "reg_deadline": "2026-12-29",
+  "reg_open": null,
+  "registration_info": "Consultar bases e inscripción en la Federación Alavesa (FADA-AXF) / xake.net.",
+  "slug": "2027-01-02-torneo-de-reyes-fada-axf-2027",
+  "source_url": "https://www.fadaajedrez.com/es/competiciones/2027/torneo-reyes-fada-axf-2027/",
+  "time_control": "classical",
+  "time_end": null,
+  "time_start": null,
+  "title": "Torneo de Reyes FADA/AXF 2027",
+  "town": "Vitoria-Gasteiz",
+  "updated": "2026-11-21"
+}

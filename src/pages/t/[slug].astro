@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import tournamentsData from '../../generated/tournaments.json';
+import { SITE_CONFIG } from '../../lib/config';
+import { computeDurationDays } from '../../lib/filter';
+import type { Tournament } from '../../lib/types';
+
+export function getStaticPaths() {
+  const tournaments = tournamentsData as Tournament[];
+  return tournaments.map((tournament) => ({
+    params: { slug: tournament.slug },
+    props: { tournament },
+  }));
+}
+
+interface Props {
+  tournament: Tournament;
+}
+
+const { tournament: t } = Astro.props;
+const durationDays = computeDurationDays(t.date_start, t.date_end);
+const dateDisplay = t.date_end !== t.date_start ? `${t.date_start} — ${t.date_end}` : t.date_start;
+const timeDisplay = t.time_start ? (t.time_end ? `${t.time_start}–${t.time_end}` : t.time_start) : null;
+const ogDescriptionParts = [
+  dateDisplay,
+  `${t.town} (${t.province})`,
+  t.elo_rated === true ? `ELO: ${t.elo_detail || 'FIDE'}` : null,
+  t.categories_raw.length > 0 ? t.categories_raw.join(', ') : null,
+].filter(Boolean);
+const ogDescription = t.public_summary || ogDescriptionParts.join(' · ');
+
+const siteUrl = (Astro.site?.toString() || SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
+const shareUrl = `${siteUrl}/t/${t.slug}`;
+const waText = encodeURIComponent(`${t.title} (${dateDisplay}, ${t.town})\n${shareUrl}`);
+const waHref = `https://wa.me/?text=${waText}`;
+const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
+---
+
+<BaseLayout
+  title={`${t.title} — ${SITE_CONFIG.brandName}`}
+  description={ogDescription}
+  ogImage={t.poster_path}
+  canonicalPath={`/t/${t.slug}`}
+>
+  <section class="detail-shell">
+    <a class="btn btn-sm" href="/" data-i18n="backToCalendar">Egutegira itzuli</a>
+
+    <div class="detail-grid">
+      <div class="detail-card">
+        <div class="badge-row" style="margin-bottom:10px">
+          {t.elo_rated === true && (
+            <span class="badge badge-fide">{t.elo_detail || 'FIDE'}</span>
+          )}
+          {t.elo_rated === false && (
+            <span class="badge" data-i18n="badgeNoElo">ELOrik gabe</span>
+          )}
+          {t.elo_rated === null && (
+            <span class="badge badge-warn" data-i18n="badgeCheckBases">Ikusi oinarriak</span>
+          )}
+          <span class="badge">{durationDays > 1 ? `${durationDays} egun / días` : '1 egun / día'}</span>
+          {t.time_control && <span class="badge">{t.time_control}</span>}
+          {t.reg_deadline && (
+            <span class="badge badge-warn">
+              <span data-i18n="badgeRegDeadline">Izen-ematea</span>: {t.reg_deadline}
+            </span>
+          )}
+        </div>
+
+        <h1 class="page-title" style="font-size:clamp(1.45rem,2.6vw,2rem)">{t.title}</h1>
+        {t.public_summary && <p class="page-subtitle" style="margin-top:10px">{t.public_summary}</p>}
+
+        <div class="modal-actions" style="margin-top:16px">
+          <a class="btn btn-primary btn-sm" href={waHref} target="_blank" rel="noopener" data-i18n="shareWhatsApp">
+            Partekatu WhatsApp-en
+          </a>
+          <button type="button" class="btn btn-sm" id="copy-page-link" data-i18n="copyLink">
+            Kopiatu esteka
+          </button>
+          <a class="btn btn-sm" href={singleIcsHref}>
+            .ics
+          </a>
+        </div>
+
+        <dl class="detail-dl">
+          <dt data-i18n="detailWhen">Data eta ordua</dt>
+          <dd>
+            {dateDisplay}
+            {timeDisplay ? ` (${timeDisplay})` : ''}
+          </dd>
+
+          <dt data-i18n="detailWhere">Lekua</dt>
+          <dd>
+            {t.location ? `${t.location}, ` : ''}
+            {t.town} ({t.province})
+          </dd>
+
+          <dt data-i18n="detailEligibility">Mailak eta adina</dt>
+          <dd>
+            {t.categories_raw.length > 0 ? t.categories_raw.join(' / ') : '—'}
+            {(t.min_birth_year !== null || t.max_birth_year !== null) && (
+              <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:2px">
+                {t.min_birth_year && t.max_birth_year
+                  ? `${t.min_birth_year}–${t.max_birth_year}`
+                  : t.min_birth_year
+                    ? `>= ${t.min_birth_year}`
+                    : `<= ${t.max_birth_year}`}
+              </div>
+            )}
+          </dd>
+
+          {(t.format || t.time_control) && (
+            <>
+              <dt data-i18n="detailFormat">Sistema eta erritmoa</dt>
+              <dd>{[t.time_control, t.format].filter(Boolean).join(' — ')}</dd>
+            </>
+          )}
+
+          <dt data-i18n="detailElo">ELO puntuagarria</dt>
+          <dd>{t.elo_detail || (t.elo_rated === true ? 'FIDE' : t.elo_rated === false ? 'No' : '—')}</dd>
+
+          {t.fee && (
+            <>
+              <dt data-i18n="detailFee">Kuota</dt>
+              <dd>{t.fee}</dd>
+            </>
+          )}
+
+          {t.organizer && (
+            <>
+              <dt data-i18n="detailOrganizer">Antolatzailea</dt>
+              <dd>{t.organizer}</dd>
+            </>
+          )}
+
+          {t.registration_info && (
+            <>
+              <dt data-i18n="detailRegistration">Izen-ematea</dt>
+              <dd>{t.registration_info}</dd>
+            </>
+          )}
+
+          {t.field_stats && (
+            <>
+              <dt data-i18n="detailFieldStats">Parte-hartzaileak (Chess-Results)</dt>
+              <dd>
+                <div class="field-stats">
+                  <strong>{t.field_stats.participants_count}</strong>
+                  {t.field_stats.fide_elo_pct !== null && (
+                    <span>{Math.round(t.field_stats.fide_elo_pct)}% FIDE</span>
+                  )}
+                  {t.field_stats.elo_min !== null && t.field_stats.elo_max !== null && (
+                    <span>
+                      ELO {t.field_stats.elo_min}–{t.field_stats.elo_max}
+                      {t.field_stats.elo_avg ? ` (avg ${t.field_stats.elo_avg})` : ''}
+                    </span>
+                  )}
+                </div>
+              </dd>
+            </>
+          )}
+
+          {(t.source_url || t.bases_url || t.chess_results_url) && (
+            <>
+              <dt data-i18n="detailLinks">Esteka ofizialak</dt>
+              <dd>
+                <div class="fixture-links" style="margin-top:0">
+                  {t.source_url && (
+                    <a class="link-chip" href={t.source_url} target="_blank" rel="noopener" data-i18n="linkWeb">
+                      Webgunea
+                    </a>
+                  )}
+                  {t.bases_url && (
+                    <a class="link-chip" href={t.bases_url} target="_blank" rel="noopener" data-i18n="linkBases">
+                      Oinarriak
+                    </a>
+                  )}
+                  {t.chess_results_url && (
+                    <a class="link-chip" href={t.chess_results_url} target="_blank" rel="noopener" data-i18n="linkPlayers">
+                      Chess-Results
+                    </a>
+                  )}
+                </div>
+              </dd>
+            </>
+          )}
+        </dl>
+      </div>
+
+      {t.poster_path && (
+        <aside class="poster-frame">
+          <a href={t.poster_path} target="_blank" rel="noopener">
+            <img src={t.poster_path} alt={t.title} />
+          </a>
+        </aside>
+      )}
+    </div>
+  </section>
+
+  <script>
+    import { COPY } from '../../lib/i18n';
+    import type { Lang } from '../../lib/types';
+
+    const btn = document.getElementById('copy-page-link');
+    btn?.addEventListener('click', async () => {
+      const lang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        btn.textContent = COPY[lang].copied;
+        setTimeout(() => {
+          btn.textContent = COPY[lang].copyLink;
+        }, 1800);
+      } catch {}
+    });
+  </script>
+</BaseLayout>

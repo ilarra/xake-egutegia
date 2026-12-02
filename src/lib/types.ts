@@ -1,0 +1,102 @@
+export type Audience = 'youth' | 'open' | 'both';
+
+export type EligibleCategory =
+  | 'sub-8'
+  | 'sub-10'
+  | 'sub-12'
+  | 'sub-14'
+  | 'sub-16'
+  | 'sub-18'
+  | 'open';
+
+export type TimeControl = 'classical' | 'rapid' | 'blitz';
+
+export type EloType = 'fide-standard' | 'fide-rapid' | 'fide-blitz' | 'feda';
+
+export interface FieldStats {
+  participants_count: number;
+  fide_federated_pct: number | null;
+  fide_elo_pct: number | null;
+  elo_avg: number | null;
+  elo_min: number | null;
+  elo_max: number | null;
+  checked_at: string;
+}
+
+export interface Tournament {
+  slug: string;
+  title: string;
+  date_start: string;
+  date_end: string;
+  time_start: string | null;
+  time_end: string | null;
+  reg_open: string | null;
+  reg_deadline: string | null;
+  location: string | null;
+  town: string;
+  province: string;
+  lat: number;
+  lng: number;
+  audience: Audience;
+  categories_raw: string[];
+  eligible_categories: EligibleCategory[];
+  min_birth_year: number | null;
+  max_birth_year: number | null;
+  age_data_complete: boolean;
+  time_control: TimeControl | null;
+  format: string | null;
+  elo_rated: boolean | null;
+  elo_types: EloType[];
+  elo_detail: string | null;
+  fee: string | null;
+  capacity: number | null;
+  organizer: string | null;
+  public_summary: string | null;
+  registration_info: string | null;
+  source_url: string | null;
+  bases_url: string | null;
+  chess_results_url: string | null;
+  poster_path: string | null;
+  field_stats: FieldStats | null;
+  created: string;
+  updated: string;
+}
+
+export interface Town {
+  id: string;
+  name: string;
+  province: string;
+  lat: number;
+  lng: number;
+}
+
+export type DurationFilter = 'all' | 'one-day' | 'multi-day';
+export type ViewTab = 'upcoming' | 'past';
+export type Lang = 'eu' | 'es';
+
+export interface FilterState {
+  tab: ViewTab;
+  originId: string;
+  customLat: number | null;
+  customLng: number | null;
+  customLabel: string | null;
+  maxKm: number | null;
+  audience: 'all' | 'youth' | 'open';
+  birthYear: number | null;
+  includeOpen: boolean;
+  category: EligibleCategory | null;
+  eloOnly: boolean;
+  eloType: EloType | null;
+  timeControl: TimeControl | null;
+  duration: DurationFilter;
+  query: string;
+}
+
+export interface EnrichedTournament extends Tournament {
+  approx_km: number | null;
+  approx_drive_min: number | null;
+  duration_days: number;
+  is_multi_day: boolean;
+  is_past: boolean;
+  needs_bases_check: boolean;
+}

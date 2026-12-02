@@ -1,0 +1,221 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG } from '../lib/config';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string | null;
+  canonicalPath?: string;
+}
+
+const { title, description, ogImage = null, canonicalPath = '/' } = Astro.props;
+const siteUrl = (Astro.site?.toString() || SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
+const canonicalUrl = `${siteUrl}${canonicalPath === '/' ? '' : canonicalPath}`;
+const absoluteOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`
+  : null;
+---
+
+<!doctype html>
+<html lang="eu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    {absoluteOgImage && <meta property="og:image" content={absoluteOgImage} />}
+    <meta name="twitter:card" content={absoluteOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {absoluteOgImage && <meta name="twitter:image" content={absoluteOgImage} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('xake-theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="28" height="28" />
+          <span>{SITE_CONFIG.brandName}</span>
+        </a>
+
+        <div class="topbar-actions">
+          <div class="seg-control" role="group" aria-label="Hizkuntza / Idioma">
+            <button type="button" class="seg-btn" data-lang-btn="eu" aria-pressed="true">EU</button>
+            <button type="button" class="seg-btn" data-lang-btn="es" aria-pressed="false">ES</button>
+          </div>
+
+          <button type="button" class="btn btn-sm" id="theme-toggle-btn" aria-label="Theme">
+            <span id="theme-toggle-label">Iluna</span>
+          </button>
+
+          <button type="button" class="btn btn-sm btn-primary" id="open-submit-modal">
+            <span data-i18n="submitBtn">Bidali txapelketa</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span data-i18n="footerCredit">Aloña Mendi Xake klubak bultzatutako eskualdeko egutegi irekia.</span>
+        <span data-i18n="footerUpdated">Egunero eguneratua federazioetatik eta kluben karteletatik.</span>
+      </div>
+    </footer>
+
+    <!-- Submit tournament modal (available on every page) -->
+    <dialog class="modal" id="submit-modal">
+      <div class="modal-head">
+        <h2 data-i18n="submitTitle">Bidali zure klubeko txapelketa</h2>
+        <button type="button" class="btn btn-sm btn-ghost" data-close-modal="submit-modal" data-i18n="close">
+          Itxi
+        </button>
+      </div>
+      <div class="modal-body">
+        <p data-i18n="submitBody">
+          Ez duzu formulario luzerik bete behar. Bidaliguzu kartela (irudia edo PDFa) edo oinarrien esteka posta elektronikoz, eta 24 ordutan egutegian argitaratuko dugu.
+        </p>
+        <input class="url-box" id="submit-email-box" type="text" readonly value={SITE_CONFIG.submissionEmail} />
+        <div class="modal-actions">
+          <a
+            class="btn btn-primary"
+            id="submit-mailto-link"
+            href={`mailto:${SITE_CONFIG.submissionEmail}?subject=Txapelketa%20berria%20/%20Nuevo%20torneo`}
+            data-i18n="submitMailCta"
+          >
+            Bidali posta elektronikoz
+          </a>
+          <button type="button" class="btn" id="copy-submit-email" data-i18n="submitCopyEmail">
+            Kopiatu helbidea
+          </button>
+        </div>
+        <p style="font-size:0.82rem" data-i18n="submitTip">
+          Ahal baduzu, gehitu data, herria, mailak eta izen-emate modua (edo kartela bera).
+        </p>
+      </div>
+    </dialog>
+
+    <script>
+      import { COPY } from '../lib/i18n';
+      import type { Lang } from '../lib/types';
+
+      function getInitialLang(): Lang {
+        const qp = new URLSearchParams(window.location.search).get('lang');
+        if (qp === 'eu' || qp === 'es') return qp;
+        try {
+          const saved = localStorage.getItem('xake-lang');
+          if (saved === 'eu' || saved === 'es') return saved;
+        } catch {}
+        return 'eu';
+      }
+
+      function applyGlobalI18n(lang: Lang) {
+        const c = COPY[lang];
+        document.documentElement.lang = lang;
+        document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n as keyof typeof c;
+          const val = c[key];
+          if (typeof val === 'string') {
+            el.textContent = val;
+          }
+        });
+        document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.langBtn === lang ? 'true' : 'false');
+        });
+        const themeLabel = document.getElementById('theme-toggle-label');
+        if (themeLabel) {
+          const isDark = document.documentElement.dataset.theme === 'dark';
+          themeLabel.textContent = isDark ? c.themeLight : c.themeDark;
+        }
+        window.dispatchEvent(new CustomEvent('xake:langchange', { detail: { lang } }));
+      }
+
+      let currentLang: Lang = getInitialLang();
+      applyGlobalI18n(currentLang);
+
+      document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.langBtn === 'es' ? 'es' : 'eu';
+          currentLang = next;
+          try {
+            localStorage.setItem('xake-lang', next);
+          } catch {}
+          applyGlobalI18n(next);
+        });
+      });
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      themeBtn?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('xake-theme', next);
+        } catch {}
+        applyGlobalI18n(currentLang);
+      });
+
+      const submitModal = document.getElementById('submit-modal') as HTMLDialogElement | null;
+      document.getElementById('open-submit-modal')?.addEventListener('click', () => {
+        submitModal?.showModal();
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.closeModal;
+          if (id) (document.getElementById(id) as HTMLDialogElement | null)?.close();
+        });
+      });
+
+      document.querySelectorAll<HTMLDialogElement>('dialog').forEach((dlg) => {
+        dlg.addEventListener('click', (e) => {
+          if (e.target === dlg) dlg.close();
+        });
+      });
+
+      const copyEmailBtn = document.getElementById('copy-submit-email');
+      const emailBox = document.getElementById('submit-email-box') as HTMLInputElement | null;
+      copyEmailBtn?.addEventListener('click', async () => {
+        if (!emailBox) return;
+        try {
+          await navigator.clipboard.writeText(emailBox.value);
+          const c = COPY[currentLang];
+          copyEmailBtn.textContent = c.copied;
+          setTimeout(() => {
+            copyEmailBtn.textContent = COPY[currentLang].submitCopyEmail;
+          }, 1800);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

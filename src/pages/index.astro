@@ -1,0 +1,709 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tournamentsData from '../generated/tournaments.json';
+import { SITE_CONFIG } from '../lib/config';
+import { TOWNS } from '../lib/filter';
+import type { Tournament } from '../lib/types';
+
+const tournaments = tournamentsData as Tournament[];
+const townsByProvince = Array.from(
+  TOWNS.reduce((map, town) => {
+    const list = map.get(town.province) || [];
+    list.push(town);
+    map.set(town.province, list);
+    return map;
+  }, new Map<string, typeof TOWNS>()),
+);
+---
+
+<BaseLayout
+  title={`${SITE_CONFIG.brandName} — Euskal Herriko xake txapelketak`}
+  description="Euskal Herriko eta inguruko xake txapelketen egutegia: iragazi distantzia, jaiotze-urtea, maila eta FIDE ELOaren arabera."
+  canonicalPath="/"
+>
+  <section class="page-head">
+    <div>
+      <h1 class="page-title">{SITE_CONFIG.brandName}</h1>
+      <p class="page-subtitle" data-i18n="siteTagline">
+        Euskal Herriko eta inguruko xake txapelketen egutegi eguneratua.
+      </p>
+    </div>
+
+    <div class="tab-bar" role="tablist" aria-label="Tournaments view">
+      <button type="button" class="tab-btn" role="tab" id="tab-upcoming" aria-selected="true" data-i18n="tabUpcoming">
+        Datozenak
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-past" aria-selected="false" data-i18n="tabPast">
+        Amaitutakoak
+      </button>
+    </div>
+  </section>
+
+  <!-- Filter Shell -->
+  <section class="filter-shell" aria-label="Filters">
+    <div class="filter-grid">
+      <div class="field">
+        <label class="field-label" for="origin-select">
+          <span data-i18n="originLabel">Nondik</span>
+        </label>
+        <div class="input-row">
+          <select id="origin-select" class="select">
+            {townsByProvince.map(([province, list]) => (
+              <optgroup label={province}>
+                {list.map((town) => (
+                  <option value={town.id} selected={town.id === SITE_CONFIG.defaultOriginId}>
+                    {town.name}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <button type="button" class="geo-btn" id="geo-btn" title="Use my location" data-i18n="useLocation">
+            Nire kokapena
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="max-km-select" data-i18n="distanceLabel">Distantzia max.</label>
+        <select id="max-km-select" class="select">
+          <option value="" data-i18n="distanceAny">Edozein</option>
+          <option value="25">&le; 25 km (~25 min)</option>
+          <option value="45">&le; 45 km (~40 min)</option>
+          <option value="75">&le; 75 km (~1 h)</option>
+          <option value="120">&le; 120 km (~1h 30m)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="birth-year-input" data-i18n="birthYearLabel">Jaiotze-urtea</label>
+        <input
+          id="birth-year-input"
+          class="input"
+          type="number"
+          min="1930"
+          max="2024"
+          inputmode="numeric"
+          placeholder="Adib. 2016"
+        />
+        <label class="check-inline" for="include-open-check">
+          <input id="include-open-check" type="checkbox" checked />
+          <span data-i18n="includeOpenLabel">Open guztiak barne</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <span class="field-label" data-i18n="eloLabel">FIDE ELO</span>
+        <div class="pill-group">
+          <button type="button" class="pill pill-amber" id="elo-only-btn" aria-pressed="false" data-i18n="eloOnly">
+            FIDE ELO puntuagarria
+          </button>
+        </div>
+        <div class="pill-group hidden" id="elo-sub-group" style="margin-top:4px">
+          <button type="button" class="pill pill-amber" data-elo-type="" aria-pressed="true" data-i18n="eloTypeAll">
+            Edozein FIDE
+          </button>
+          <button type="button" class="pill pill-amber" data-elo-type="fide-standard" aria-pressed="false">
+            Standard
+          </button>
+          <button type="button" class="pill pill-amber" data-elo-type="fide-rapid" aria-pressed="false">
+            Rapid
+          </button>
+          <button type="button" class="pill pill-amber" data-elo-type="fide-blitz" aria-pressed="false">
+            Blitz
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-pills-row">
+      <div class="pill-group" aria-label="Age category">
+        <button type="button" class="pill" data-cat="" aria-pressed="true" data-i18n="categoryAll">Guztiak</button>
+        <button type="button" class="pill" data-cat="sub-8" aria-pressed="false">Sub-8</button>
+        <button type="button" class="pill" data-cat="sub-10" aria-pressed="false">Sub-10</button>
+        <button type="button" class="pill" data-cat="sub-12" aria-pressed="false">Sub-12</button>
+        <button type="button" class="pill" data-cat="sub-14" aria-pressed="false">Sub-14</button>
+        <button type="button" class="pill" data-cat="sub-16" aria-pressed="false">Sub-16</button>
+        <button type="button" class="pill" data-cat="sub-18" aria-pressed="false">Sub-18</button>
+        <button type="button" class="pill" data-cat="open" aria-pressed="false">Open</button>
+      </div>
+
+      <div class="pill-group" aria-label="Duration">
+        <button type="button" class="pill" data-duration="all" aria-pressed="true" data-i18n="durationAll">Guztiak</button>
+        <button type="button" class="pill" data-duration="one-day" aria-pressed="false" data-i18n="durationOneDay">
+          Egun 1 / Asteburua
+        </button>
+        <button type="button" class="pill" data-duration="multi-day" aria-pressed="false" data-i18n="durationMultiDay">
+          Egun anitzekoa
+        </button>
+      </div>
+
+      <div class="search-wrap">
+        <input id="search-input" class="input" type="search" placeholder="Bilatu herria, kluba edo txapelketa..." />
+      </div>
+    </div>
+  </section>
+
+  <!-- Results & ICS subscription bar -->
+  <div class="results-bar">
+    <div class="results-meta">
+      <span class="results-count" id="results-count">{tournaments.length} txapelketa</span>
+      <button type="button" class="btn btn-sm btn-ghost hidden" id="reset-filters-btn" data-i18n="resetFilters">
+        Garbitu iragazkiak
+      </button>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="open-subscribe-modal">
+      <span data-i18n="subscribeBtn">Harpidetu (.ics)</span>
+    </button>
+  </div>
+
+  <!-- Tournament list container -->
+  <div id="fixture-root" aria-live="polite">
+    <noscript>
+      <div class="fixture-list">
+        {tournaments.map((t) => (
+          <article class="fixture-card no-poster">
+            <div class="date-block">
+              <span class="date-day">{t.date_start.slice(8, 10)}</span>
+              <span class="date-month">{t.date_start.slice(0, 7)}</span>
+            </div>
+            <div class="fixture-body">
+              <h3 class="fixture-title">
+                <a href={`/t/${t.slug}`}>{t.title}</a>
+              </h3>
+              <div class="fixture-loc">
+                {t.town} ({t.province})
+              </div>
+              {t.public_summary && <p class="fixture-summary">{t.public_summary}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </noscript>
+  </div>
+
+  <!-- Subscribe (.ics) Modal -->
+  <dialog class="modal" id="subscribe-modal">
+    <div class="modal-head">
+      <h2 data-i18n="subscribeTitle">Harpidetu egutegira (.ics)</h2>
+      <button type="button" class="btn btn-sm btn-ghost" data-close-modal="subscribe-modal" data-i18n="close">
+        Itxi
+      </button>
+    </div>
+    <div class="modal-body">
+      <p data-i18n="subscribeBody">
+        Esteka honek orain hautatuta dituzun iragazki berberak jarraitzen ditu. Zure mugikorreko egutegia (Google Calendar / Apple Calendar) automatikoki eguneratuko da.
+      </p>
+      <div class="badge" id="subscribe-filter-summary" style="align-self:flex-start; white-space:normal"></div>
+      <label class="check-inline" for="subscribe-deadlines-check">
+        <input id="subscribe-deadlines-check" type="checkbox" />
+        <span data-i18n="subscribeDeadlines">Gehitu izen-emate muga-datak gertaera gisa</span>
+      </label>
+      <input class="url-box" id="subscribe-url-box" type="text" readonly />
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="copy-ics-btn" data-i18n="subscribeCopyUrl">
+          Kopiatu .ics esteka
+        </button>
+        <a class="btn" id="webcal-link" href="#" data-i18n="subscribeOpenApple">
+          Ireki egutegian (webcal)
+        </a>
+      </div>
+      <p style="font-size:0.82rem" data-i18n="subscribeGoogleHint">
+        Google Calendar-en: Ezarpenak &gt; Gehitu egutegia &gt; URL bidez, eta itsatsi esteka.
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Poster Lightbox -->
+  <dialog class="lightbox" id="poster-lightbox">
+    <div class="lightbox-inner">
+      <div class="modal-head">
+        <h2 id="lightbox-title" style="font-size:1rem"></h2>
+        <button type="button" class="btn btn-sm btn-ghost" data-close-modal="poster-lightbox" data-i18n="close">
+          Itxi
+        </button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </dialog>
+
+  <script id="tournaments-payload" type="application/json" set:html={JSON.stringify(tournaments)} />
+
+  <script>
+    import { COPY } from '../lib/i18n';
+    import {
+      defaultFilterState,
+      filterTournaments,
+      getOriginCoords,
+      parseFilterSearchParams,
+      serializeFilterSearchParams,
+    } from '../lib/filter';
+    import type {
+      DurationFilter,
+      EligibleCategory,
+      EloType,
+      EnrichedTournament,
+      FilterState,
+      Lang,
+      Tournament,
+    } from '../lib/types';
+
+    const payloadEl = document.getElementById('tournaments-payload');
+    const ALL_TOURNAMENTS: Tournament[] = payloadEl ? JSON.parse(payloadEl.textContent || '[]') : [];
+
+    let lang: Lang = (document.documentElement.lang === 'es' ? 'es' : 'eu');
+    let state: FilterState = parseFilterSearchParams(new URLSearchParams(window.location.search));
+
+    const el = {
+      tabUpcoming: document.getElementById('tab-upcoming') as HTMLButtonElement,
+      tabPast: document.getElementById('tab-past') as HTMLButtonElement,
+      originSelect: document.getElementById('origin-select') as HTMLSelectElement,
+      geoBtn: document.getElementById('geo-btn') as HTMLButtonElement,
+      maxKmSelect: document.getElementById('max-km-select') as HTMLSelectElement,
+      birthYearInput: document.getElementById('birth-year-input') as HTMLInputElement,
+      includeOpenCheck: document.getElementById('include-open-check') as HTMLInputElement,
+      eloOnlyBtn: document.getElementById('elo-only-btn') as HTMLButtonElement,
+      eloSubGroup: document.getElementById('elo-sub-group') as HTMLElement,
+      searchInput: document.getElementById('search-input') as HTMLInputElement,
+      resultsCount: document.getElementById('results-count') as HTMLElement,
+      resetBtn: document.getElementById('reset-filters-btn') as HTMLButtonElement,
+      fixtureRoot: document.getElementById('fixture-root') as HTMLElement,
+      subscribeModal: document.getElementById('subscribe-modal') as HTMLDialogElement,
+      openSubscribeBtn: document.getElementById('open-subscribe-modal') as HTMLButtonElement,
+      subscribeDeadlines: document.getElementById('subscribe-deadlines-check') as HTMLInputElement,
+      subscribeUrlBox: document.getElementById('subscribe-url-box') as HTMLInputElement,
+      subscribeSummary: document.getElementById('subscribe-filter-summary') as HTMLElement,
+      copyIcsBtn: document.getElementById('copy-ics-btn') as HTMLButtonElement,
+      webcalLink: document.getElementById('webcal-link') as HTMLAnchorElement,
+      lightbox: document.getElementById('poster-lightbox') as HTMLDialogElement,
+      lightboxImg: document.getElementById('lightbox-img') as HTMLImageElement,
+      lightboxTitle: document.getElementById('lightbox-title') as HTMLElement,
+    };
+
+    function escapeHtml(str: string): string {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatMonthHeading(ym: string): string {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(Date.UTC(y, m - 1, 1));
+      const locale = lang === 'eu' ? 'eu-ES' : 'es-ES';
+      return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
+    }
+
+    function formatDateBlock(t: EnrichedTournament): { day: string; isRange: boolean; month: string; time: string } {
+      const c = COPY[lang];
+      const [sy, sm, sd] = t.date_start.split('-').map(Number);
+      const startDate = new Date(Date.UTC(sy, sm - 1, sd));
+      const wd = c.weekdaysShort[startDate.getUTCDay()];
+      const mon = c.monthsShort[sm - 1];
+      const isRange = t.date_end !== t.date_start;
+      let dayStr = String(sd);
+      if (isRange) {
+        const [, em, ed] = t.date_end.split('-').map(Number);
+        dayStr = em === sm ? `${sd}–${ed}` : `${sd}/${sm}–${ed}/${em}`;
+      }
+      const time = t.time_start ? (t.time_end ? `${t.time_start}–${t.time_end}` : t.time_start) : wd;
+      return { day: dayStr, isRange, month: `${mon} · ${wd}`, time: t.time_start ? time : '' };
+    }
+
+    function hasActiveFilters(): boolean {
+      const def = defaultFilterState();
+      return (
+        state.maxKm !== def.maxKm ||
+        state.birthYear !== def.birthYear ||
+        state.includeOpen !== def.includeOpen ||
+        state.category !== def.category ||
+        state.eloOnly !== def.eloOnly ||
+        state.eloType !== def.eloType ||
+        state.duration !== def.duration ||
+        state.query.trim() !== ''
+      );
+    }
+
+    function syncControlsFromState() {
+      const c = COPY[lang];
+      el.tabUpcoming.setAttribute('aria-selected', state.tab === 'upcoming' ? 'true' : 'false');
+      el.tabPast.setAttribute('aria-selected', state.tab === 'past' ? 'true' : 'false');
+
+      if (state.customLat === null) {
+        el.originSelect.value = state.originId;
+      }
+      el.maxKmSelect.value = state.maxKm ? String(state.maxKm) : '';
+      el.birthYearInput.value = state.birthYear ? String(state.birthYear) : '';
+      el.birthYearInput.placeholder = c.birthYearPlaceholder;
+      el.includeOpenCheck.checked = state.includeOpen;
+      el.searchInput.value = state.query;
+      el.searchInput.placeholder = c.searchPlaceholder;
+
+      el.eloOnlyBtn.setAttribute('aria-pressed', state.eloOnly ? 'true' : 'false');
+      el.eloSubGroup.classList.toggle('hidden', !state.eloOnly);
+      el.eloSubGroup.querySelectorAll<HTMLButtonElement>('[data-elo-type]').forEach((btn) => {
+        const val = (btn.dataset.eloType || '') as EloType | '';
+        btn.setAttribute('aria-pressed', (state.eloType || '') === val ? 'true' : 'false');
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((btn) => {
+        const val = (btn.dataset.cat || '') as EligibleCategory | '';
+        btn.setAttribute('aria-pressed', (state.category || '') === val ? 'true' : 'false');
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-duration]').forEach((btn) => {
+        const val = (btn.dataset.duration || 'all') as DurationFilter;
+        btn.setAttribute('aria-pressed', state.duration === val ? 'true' : 'false');
+      });
+
+      el.resetBtn.classList.toggle('hidden', !hasActiveFilters());
+    }
+
+    function syncUrl() {
+      const params = serializeFilterSearchParams(state, { lang });
+      const qs = params.toString();
+      const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      window.history.replaceState(null, '', nextUrl);
+    }
+
+    function renderCard(t: EnrichedTournament): string {
+      const c = COPY[lang];
+      const db = formatDateBlock(t);
+      const origin = getOriginCoords(state);
+      const distChip =
+        t.approx_km !== null
+          ? `<span class="distance-chip">${
+              t.approx_km === 0
+                ? `${escapeHtml(t.town)}`
+                : `~${t.approx_km} km · ~${t.approx_drive_min} min`
+            }</span>`
+          : '';
+
+      const badges: string[] = [];
+      if (t.elo_rated === true) {
+        const fideText = t.elo_detail ? t.elo_detail : c.badgeFide;
+        badges.push(`<span class="badge badge-fide">${escapeHtml(fideText)}</span>`);
+      } else if (t.elo_rated === false) {
+        badges.push(`<span class="badge">${escapeHtml(c.badgeNoElo)}</span>`);
+      }
+
+      badges.push(
+        `<span class="badge">${t.is_multi_day ? escapeHtml(c.badgeDays(t.duration_days)) : escapeHtml(c.badgeOneDay)}</span>`,
+      );
+
+      if (t.time_control) {
+        const tcMap = { classical: 'Classical', rapid: 'Rapid', blitz: 'Blitz' };
+        badges.push(`<span class="badge">${tcMap[t.time_control]}</span>`);
+      }
+
+      if (t.audience === 'youth') {
+        badges.push(`<span class="badge badge-youth">${escapeHtml(c.audienceYouth)}</span>`);
+      } else if (t.audience === 'open') {
+        badges.push(`<span class="badge badge-open">${escapeHtml(c.badgeOpen)}</span>`);
+      } else {
+        badges.push(`<span class="badge badge-youth">${escapeHtml(c.audienceYouth)}</span>`);
+        badges.push(`<span class="badge badge-open">${escapeHtml(c.badgeOpen)}</span>`);
+      }
+
+      if (t.reg_deadline && !t.is_past) {
+        badges.push(`<span class="badge badge-warn">${escapeHtml(c.badgeRegDeadline)}: ${escapeHtml(t.reg_deadline)}</span>`);
+      }
+
+      if (t.needs_bases_check) {
+        badges.push(`<span class="badge badge-warn">${escapeHtml(c.badgeCheckBases)}</span>`);
+      }
+
+      const catTags = t.categories_raw.length > 0 ? `<div class="fixture-loc" style="font-size:0.83rem">${escapeHtml(t.categories_raw.join(' / '))}</div>` : '';
+
+      let statsHtml = '';
+      if (t.field_stats) {
+        const fs = t.field_stats;
+        const pct = fs.fide_elo_pct !== null ? Math.round(fs.fide_elo_pct) : null;
+        const parts: string[] = [`<strong>${escapeHtml(c.playersRegistered(fs.participants_count))}</strong>`];
+        if (pct !== null) {
+          parts.push(
+            `<span>${escapeHtml(c.fideRatedPct(pct))} <span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, pct)}%"></span></span></span>`,
+          );
+        }
+        if (fs.elo_min !== null && fs.elo_max !== null) {
+          parts.push(`<span>${escapeHtml(c.eloRange(fs.elo_min, fs.elo_max))}</span>`);
+        }
+        statsHtml = `<div class="field-stats">${parts.join('')}</div>`;
+      }
+
+      const links: string[] = [
+        `<a class="link-chip" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.linkDetails)}</a>`,
+      ];
+      if (t.source_url) {
+        links.push(`<a class="link-chip" href="${escapeHtml(t.source_url)}" target="_blank" rel="noopener">${escapeHtml(c.linkWeb)}</a>`);
+      }
+      if (t.bases_url) {
+        links.push(`<a class="link-chip" href="${escapeHtml(t.bases_url)}" target="_blank" rel="noopener">${escapeHtml(c.linkBases)}</a>`);
+      }
+      if (t.chess_results_url) {
+        links.push(`<a class="link-chip" href="${escapeHtml(t.chess_results_url)}" target="_blank" rel="noopener">${escapeHtml(c.linkPlayers)}</a>`);
+      }
+
+      const posterHtml = t.poster_path
+        ? `<button type="button" class="fixture-poster-btn" data-poster-src="${escapeHtml(t.poster_path)}" data-poster-title="${escapeHtml(t.title)}" aria-label="${escapeHtml(c.viewPoster)}: ${escapeHtml(t.title)}">
+            <img src="${escapeHtml(t.poster_path)}" alt="${escapeHtml(t.title)}" loading="lazy" width="84" height="114" />
+          </button>`
+        : '';
+
+      const locLine = t.location
+        ? `${escapeHtml(t.town)} (${escapeHtml(t.province)}) — ${escapeHtml(t.location)}`
+        : `${escapeHtml(t.town)} (${escapeHtml(t.province)})`;
+
+      return `
+        <article class="fixture-card ${t.poster_path ? '' : 'no-poster'}">
+          <div class="date-block">
+            <span class="date-day ${db.isRange ? 'range' : ''}">${escapeHtml(db.day)}</span>
+            <span class="date-month">${escapeHtml(db.month)}</span>
+            ${db.time ? `<span class="date-time">${escapeHtml(db.time)}</span>` : ''}
+          </div>
+          ${posterHtml}
+          <div class="fixture-body">
+            <div class="fixture-top">
+              <h3 class="fixture-title"><a href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(t.title)}</a></h3>
+              ${origin ? distChip : ''}
+            </div>
+            <div class="fixture-loc">${locLine}</div>
+            ${catTags}
+            ${t.public_summary ? `<p class="fixture-summary">${escapeHtml(t.public_summary)}</p>` : ''}
+            <div class="badge-row">${badges.join('')}</div>
+            ${statsHtml}
+            <div class="fixture-links">${links.join('')}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const c = COPY[lang];
+      syncControlsFromState();
+      syncUrl();
+
+      const matched = filterTournaments(ALL_TOURNAMENTS, state);
+      el.resultsCount.textContent = c.resultsCount(matched.length);
+
+      if (matched.length === 0) {
+        el.fixtureRoot.innerHTML = `
+          <div class="empty-state">
+            <h3>${escapeHtml(c.emptyTitle)}</h3>
+            <p>${escapeHtml(c.emptyBody)}</p>
+            <button type="button" class="btn btn-primary" id="empty-reset-btn">${escapeHtml(c.resetFilters)}</button>
+          </div>
+        `;
+        document.getElementById('empty-reset-btn')?.addEventListener('click', resetFilters);
+        return;
+      }
+
+      const groups = new Map<string, EnrichedTournament[]>();
+      for (const t of matched) {
+        const ym = t.date_start.slice(0, 7);
+        const list = groups.get(ym) || [];
+        list.push(t);
+        groups.set(ym, list);
+      }
+
+      const sectionsHtml: string[] = [];
+      for (const [ym, items] of groups.entries()) {
+        sectionsHtml.push(`
+          <section class="month-group">
+            <h2 class="month-heading">
+              <span>${escapeHtml(formatMonthHeading(ym))}</span>
+              <span class="month-count">${escapeHtml(c.resultsCount(items.length))}</span>
+            </h2>
+            <div class="fixture-list">
+              ${items.map(renderCard).join('')}
+            </div>
+          </section>
+        `);
+      }
+
+      el.fixtureRoot.innerHTML = sectionsHtml.join('');
+
+      el.fixtureRoot.querySelectorAll<HTMLButtonElement>('[data-poster-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          el.lightboxImg.src = btn.dataset.posterSrc || '';
+          el.lightboxImg.alt = btn.dataset.posterTitle || '';
+          el.lightboxTitle.textContent = btn.dataset.posterTitle || '';
+          el.lightbox.showModal();
+        });
+      });
+    }
+
+    function updateSubscribeModal() {
+      const c = COPY[lang];
+      const icsState: FilterState = { ...state, tab: 'upcoming' };
+      const params = serializeFilterSearchParams(icsState, {
+        deadlines: el.subscribeDeadlines.checked,
+        lang,
+      });
+      const qs = params.toString();
+      const httpsUrl = `${window.location.origin}/calendar.ics${qs ? `?${qs}` : ''}`;
+      const webcalUrl = httpsUrl.replace(/^https?:\/\//, 'webcal://');
+
+      el.subscribeUrlBox.value = httpsUrl;
+      el.webcalLink.href = webcalUrl;
+
+      const summaryParts: string[] = [];
+      const origin = getOriginCoords(state);
+      if (state.maxKm && origin) summaryParts.push(`<= ${state.maxKm} km (${origin.label})`);
+      if (state.birthYear) summaryParts.push(`${c.birthYearLabel}: ${state.birthYear}`);
+      if (state.category) summaryParts.push(state.category.toUpperCase());
+      if (state.eloOnly) summaryParts.push(state.eloType ? state.eloType.toUpperCase() : 'FIDE ELO');
+      if (state.duration === 'one-day') summaryParts.push(c.durationOneDay);
+      if (state.duration === 'multi-day') summaryParts.push(c.durationMultiDay);
+      if (state.query.trim()) summaryParts.push(`"${state.query.trim()}"`);
+
+      el.subscribeSummary.textContent =
+        summaryParts.length > 0
+          ? `${c.subscribeSummaryPrefix} ${summaryParts.join(' · ')}`
+          : `${c.subscribeSummaryPrefix} ${c.subscribeAllTournaments}`;
+    }
+
+    function resetFilters() {
+      const keepOrigin = state.originId;
+      const keepLat = state.customLat;
+      const keepLng = state.customLng;
+      const keepLabel = state.customLabel;
+      const keepTab = state.tab;
+      state = {
+        ...defaultFilterState(),
+        tab: keepTab,
+        originId: keepOrigin,
+        customLat: keepLat,
+        customLng: keepLng,
+        customLabel: keepLabel,
+      };
+      render();
+    }
+
+    // Event wiring
+    el.tabUpcoming.addEventListener('click', () => {
+      state.tab = 'upcoming';
+      render();
+    });
+    el.tabPast.addEventListener('click', () => {
+      state.tab = 'past';
+      render();
+    });
+
+    el.originSelect.addEventListener('change', () => {
+      state.originId = el.originSelect.value;
+      state.customLat = null;
+      state.customLng = null;
+      state.customLabel = null;
+      render();
+    });
+
+    el.geoBtn.addEventListener('click', () => {
+      const c = COPY[lang];
+      if (!navigator.geolocation) {
+        alert(c.locationError);
+        return;
+      }
+      el.geoBtn.textContent = c.locating;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.customLat = pos.coords.latitude;
+          state.customLng = pos.coords.longitude;
+          state.customLabel = COPY[lang].myLocationLabel;
+          el.geoBtn.textContent = COPY[lang].myLocationLabel;
+          render();
+        },
+        () => {
+          el.geoBtn.textContent = COPY[lang].useLocation;
+          alert(COPY[lang].locationError);
+        },
+        { enableHighAccuracy: false, timeout: 8000 },
+      );
+    });
+
+    el.maxKmSelect.addEventListener('change', () => {
+      state.maxKm = el.maxKmSelect.value ? Number(el.maxKmSelect.value) : null;
+      render();
+    });
+
+    el.birthYearInput.addEventListener('input', () => {
+      const v = el.birthYearInput.value.trim();
+      const num = Number(v);
+      state.birthYear = v.length === 4 && Number.isInteger(num) && num >= 1930 && num <= 2024 ? num : null;
+      render();
+    });
+
+    el.includeOpenCheck.addEventListener('change', () => {
+      state.includeOpen = el.includeOpenCheck.checked;
+      render();
+    });
+
+    el.eloOnlyBtn.addEventListener('click', () => {
+      state.eloOnly = !state.eloOnly;
+      if (!state.eloOnly) state.eloType = null;
+      render();
+    });
+
+    el.eloSubGroup.querySelectorAll<HTMLButtonElement>('[data-elo-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.eloType || '';
+        state.eloOnly = true;
+        state.eloType = val ? (val as EloType) : null;
+        render();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.cat || '';
+        state.category = val ? (val as EligibleCategory) : null;
+        render();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-duration]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.duration = (btn.dataset.duration || 'all') as DurationFilter;
+        render();
+      });
+    });
+
+    el.searchInput.addEventListener('input', () => {
+      state.query = el.searchInput.value;
+      render();
+    });
+
+    el.resetBtn.addEventListener('click', resetFilters);
+
+    el.openSubscribeBtn.addEventListener('click', () => {
+      updateSubscribeModal();
+      el.subscribeModal.showModal();
+    });
+
+    el.subscribeDeadlines.addEventListener('change', updateSubscribeModal);
+
+    el.copyIcsBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(el.subscribeUrlBox.value);
+        el.copyIcsBtn.textContent = COPY[lang].copied;
+        setTimeout(() => {
+          el.copyIcsBtn.textContent = COPY[lang].subscribeCopyUrl;
+        }, 1800);
+      } catch {}
+    });
+
+    window.addEventListener('xake:langchange', (ev) => {
+      const detail = (ev as CustomEvent<{ lang: Lang }>).detail;
+      if (detail?.lang) {
+        lang = detail.lang;
+        render();
+        if (el.subscribeModal.open) updateSubscribeModal();
+      }
+    });
+
+    render();
+  </script>
+</BaseLayout>

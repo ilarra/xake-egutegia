@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+src/generated/
+public/tournaments.json
+.DS_Store

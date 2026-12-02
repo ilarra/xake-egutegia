@@ -1,0 +1,44 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": null,
+  "capacity": null,
+  "categories_raw": [
+    "Absoluto"
+  ],
+  "chess_results_url": null,
+  "created": "2026-11-20",
+  "date_end": "2026-12-29",
+  "date_start": "2026-12-26",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Standard",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": null,
+  "field_stats": null,
+  "format": "6 rondas, 45'+30\" (1ª ronda 16:30; computa estándar FIDE)",
+  "lat": 42.82303,
+  "lng": -1.61408,
+  "location": "Burlada",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Club Burlada",
+  "poster_path": null,
+  "province": "Nafarroa",
+  "public_summary": "II Torneo Navideño Mikel Deuna clásico en Burlada, valedero para ELO FIDE Standard.",
+  "reg_deadline": null,
+  "reg_open": null,
+  "registration_info": "Consultar bases e inscripción en fnajedrez.com.",
+  "slug": "2026-12-26-ii-torneo-navideno-mikel-deuna",
+  "source_url": "https://xake.net/2026-fva/02-Torneos.html",
+  "time_control": "classical",
+  "time_end": null,
+  "time_start": null,
+  "title": "II Torneo Navideño Mikel Deuna",
+  "town": "Burlada",
+  "updated": "2026-11-21"
+}

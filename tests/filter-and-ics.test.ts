@@ -1,0 +1,146 @@
+import { describe, expect, it } from 'vitest';
+import tournamentsData from '../src/generated/tournaments.json';
+import {
+  defaultFilterState,
+  filterTournaments,
+  parseFilterSearchParams,
+  serializeFilterSearchParams,
+} from '../src/lib/filter';
+import { onRequestGet } from '../functions/calendar.ics';
+import { generateIcs } from '../src/lib/ics';
+import type { Tournament } from '../src/lib/types';
+
+const TOURNAMENTS = tournamentsData as Tournament[];
+const FIXED_TODAY = '2026-12-01';
+
+describe('xake-egutegia filtering', () => {
+  it('separates upcoming vs past tournaments using Madrid today', () => {
+    const upcoming = filterTournaments(TOURNAMENTS, { ...defaultFilterState(), tab: 'upcoming' }, FIXED_TODAY);
+    const past = filterTournaments(TOURNAMENTS, { ...defaultFilterState(), tab: 'past' }, FIXED_TODAY);
+
+    expect(upcoming.length).toBeGreaterThan(20);
+    expect(past.length).toBeGreaterThanOrEqual(3);
+    expect(upcoming.every((t) => t.date_end >= FIXED_TODAY)).toBe(true);
+    expect(past.every((t) => t.date_end < FIXED_TODAY)).toBe(true);
+  });
+
+  it('filters by distance from a user-selected town (Oñati vs Pamplona)', () => {
+    const nearOnati = filterTournaments(
+      TOURNAMENTS,
+      { ...defaultFilterState(), originId: 'onati', maxKm: 35 },
+      FIXED_TODAY,
+    );
+    const slugsOnati = nearOnati.map((t) => t.slug);
+    expect(slugsOnati).toContain('2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa');
+    expect(slugsOnati).toContain('2027-01-17-circuito-escolar-de-gipuzkoa-j2-bergara');
+    expect(slugsOnati).not.toContain('2027-02-06-ii-torneo-internacional-ciudad-de-pamplona-pepe');
+
+    const nearPamplona = filterTournaments(
+      TOURNAMENTS,
+      { ...defaultFilterState(), originId: 'pamplona', maxKm: 25 },
+      FIXED_TODAY,
+    );
+    const slugsPamplona = nearPamplona.map((t) => t.slug);
+    expect(slugsPamplona).toContain('2027-02-06-ii-torneo-internacional-ciudad-de-pamplona-pepe');
+    expect(slugsPamplona).not.toContain('2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa');
+  });
+
+  it('filters accurately by birth year with and without Open tournaments', () => {
+    const born2016WithOpen = filterTournaments(
+      TOURNAMENTS,
+      { ...defaultFilterState(), birthYear: 2016, includeOpen: true },
+      FIXED_TODAY,
+    );
+    const born2016YouthOnly = filterTournaments(
+      TOURNAMENTS,
+      { ...defaultFilterState(), birthYear: 2016, includeOpen: false },
+      FIXED_TODAY,
+    );
+
+    const slugsYouth = born2016YouthOnly.map((t) => t.slug);
+    // Abadiño S-16 (>= 2010) and Bergara Circuito Escolar (2013-2018) match 2016
+    expect(slugsYouth).toContain('2026-12-20-abadino-2026-s-16-xake-txapelketa');
+    expect(slugsYouth).toContain('2027-01-17-circuito-escolar-de-gipuzkoa-j2-bergara');
+    // San Juan Sub-8/10 (2017-2018) does NOT match 2016
+    expect(slugsYouth).not.toContain('2027-01-24-cie-san-juan-sub-8-10');
+    // Durango Femenino (<= 2014) does NOT match 2016
+    expect(slugsYouth).not.toContain('2026-12-12-ii-memorial-miriam-sarmiento');
+    // Open-only tournaments excluded when includeOpen=false, included when includeOpen=true
+    expect(slugsYouth).not.toContain('2026-12-04-ii-open-internacional-ciudad-de-irun');
+    expect(born2016WithOpen.map((t) => t.slug)).toContain('2026-12-04-ii-open-internacional-ciudad-de-irun');
+  });
+
+  it('filters by FIDE ELO and duration (1-day vs multi-day)', () => {
+    const fide = filterTournaments(
+      TOURNAMENTS,
+      { ...defaultFilterState(), eloOnly: true, eloType: 'fide-standard' },
+      FIXED_TODAY,
+    );
+    expect(fide.length).toBeGreaterThan(0);
+    expect(fide.every((t) => t.elo_rated === true && t.elo_types.includes('fide-standard'))).toBe(true);
+
+    const oneDay = filterTournaments(
+      TOURNAMENTS,
+      { ...defaultFilterState(), duration: 'one-day' },
+      FIXED_TODAY,
+    );
+    const multiDay = filterTournaments(
+      TOURNAMENTS,
+      { ...defaultFilterState(), duration: 'multi-day' },
+      FIXED_TODAY,
+    );
+    expect(oneDay.every((t) => !t.is_multi_day)).toBe(true);
+    expect(multiDay.every((t) => t.is_multi_day)).toBe(true);
+    expect(multiDay.length).toBeGreaterThan(0);
+  });
+
+  it('round-trips URL search parameters cleanly', () => {
+    const input = {
+      ...defaultFilterState(),
+      originId: 'bilbao',
+      maxKm: 45,
+      birthYear: 2016,
+      includeOpen: false,
+      eloOnly: true,
+      eloType: 'fide-rapid' as const,
+      duration: 'one-day' as const,
+    };
+    const qs = serializeFilterSearchParams(input);
+    const parsed = parseFilterSearchParams(qs);
+    expect(parsed).toEqual(input);
+  });
+});
+
+describe('xake-egutegia ICS generator', () => {
+  it('generates valid VCALENDAR without deadline events by default and adds them when enabled', () => {
+    const matched = filterTournaments(TOURNAMENTS, defaultFilterState(), FIXED_TODAY).slice(0, 8);
+    const icsDefault = generateIcs(matched, { includeDeadlines: false, lang: 'eu' });
+    const icsWithDeadlines = generateIcs(matched, { includeDeadlines: true, lang: 'eu' });
+
+    const unfold = (s: string) => s.replace(/\r\n /g, '');
+    const unfoldedDefault = unfold(icsDefault);
+    const unfoldedDeadlines = unfold(icsWithDeadlines);
+
+    expect(unfoldedDefault).toContain('BEGIN:VCALENDAR');
+    expect(unfoldedDefault).toContain('END:VCALENDAR');
+    expect(unfoldedDefault).not.toContain('-reg-deadline@xake-egutegia');
+
+    const hasDeadlineInSlice = matched.some((t) => Boolean(t.reg_deadline));
+    if (hasDeadlineInSlice) {
+      expect(unfoldedDeadlines).toContain('-reg-deadline@xake-egutegia');
+      expect(unfoldedDeadlines).toContain('BEGIN:VALARM');
+    }
+  });
+
+  it('serves filtered text/calendar responses from Cloudflare Pages Function', async () => {
+    const req = new Request('https://xake-egutegia.pages.dev/calendar.ics?town=onati&km=45&birthYear=2016&includeOpen=0&deadlines=1&lang=es');
+    const res = await onRequestGet({ request: req });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Content-Type')).toContain('text/calendar');
+    const body = (await res.text()).replace(/\r\n /g, '');
+    expect(body).toContain('BEGIN:VCALENDAR');
+    expect(body).toContain('X-WR-CALNAME:Xake Egutegia · 2016 · <= 45km Oñati');
+    expect(body).toContain('2026-12-20-abadino-2026-s-16-xake-txapelketa@xake-egutegia');
+    expect(body).not.toContain('2027-02-06-ii-torneo-internacional-ciudad-de-pamplona-pepe@xake-egutegia');
+  });
+});
