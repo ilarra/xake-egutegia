@@ -141,7 +141,7 @@ describe('xake-egutegia ICS generator', () => {
     expect(res.headers.get('Content-Type')).toContain('text/calendar');
     const body = (await res.text()).replace(/\r\n /g, '');
     expect(body).toContain('BEGIN:VCALENDAR');
-    expect(body).toContain('X-WR-CALNAME:Xake Egutegia · 2016 · <= 45km Oñati');
+    expect(body).toContain('X-WR-CALNAME:xake.app · 2016 · <= 45km Oñati');
     expect(body).toContain('2026-12-20-abadino-2026-s-16-xake-txapelketa@xake-egutegia');
     expect(body).not.toContain('2027-02-06-ii-torneo-internacional-ciudad-de-pamplona-pepe@xake-egutegia');
   });
@@ -163,13 +163,20 @@ describe('xake-egutegia ICS generator', () => {
       { ASSETS: mockAssets },
     );
     expect(await assetRes.text()).toBe('asset-ok');
+
+    const wwwRes = await worker.fetch(
+      new Request('https://www.xake.app/t/test?lang=es'),
+      { ASSETS: mockAssets },
+    );
+    expect(wwwRes.status).toBe(301);
+    expect(wwwRes.headers.get('Location')).toBe('https://xake.app/t/test?lang=es');
   });
 });
 
 describe('text linkification and localization', () => {
   it('turns URLs, bare domains, and emails into clickable links while escaping HTML', () => {
     const input =
-      'Izen-ematea online (https://forms.gle/kBidekkc4gaUcyYX9), Turismo Bulegoan (www.deba.eus), fnajedrez.com edo info@fnajedrez.com <script>alert(1)</script>.';
+      'Izen-ematea online (https://forms.gle/kBidekkc4gaUcyYX9), Turismo Bulegoan (www.deba.eus), xake.app, fnajedrez.com edo info@fnajedrez.com <script>alert(1)</script>.';
     const html = linkifyToHtml(input);
 
     expect(html).toContain(
@@ -177,6 +184,9 @@ describe('text linkification and localization', () => {
     );
     expect(html).toContain(
       '(<a class="inline-link" href="https://www.deba.eus" target="_blank" rel="noopener">www.deba.eus</a>)',
+    );
+    expect(html).toContain(
+      '<a class="inline-link" href="https://xake.app" target="_blank" rel="noopener">xake.app</a>',
     );
     expect(html).toContain(
       '<a class="inline-link" href="https://fnajedrez.com" target="_blank" rel="noopener">fnajedrez.com</a>',

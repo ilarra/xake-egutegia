@@ -27,7 +27,7 @@ interface Props {
 
 const { tournament: t } = Astro.props;
 const durationDays = computeDurationDays(t.date_start, t.date_end);
-const dateDisplay = t.date_end !== t.date_start ? `${t.date_start} — ${t.date_end}` : t.date_start;
+const dateDisplay = t.date_end !== t.date_start ? `${t.date_start} / ${t.date_end}` : t.date_start;
 const timeDisplay = t.time_start ? (t.time_end ? `${t.time_start}–${t.time_end}` : t.time_start) : null;
 
 const summaryEu = localizedSummary(t, 'eu');
@@ -42,8 +42,8 @@ const regHtmlEs = regEs ? linkifyToHtml(regEs) : '';
 
 const tcEu = localizedTimeControl(t.time_control, 'eu');
 const tcEs = localizedTimeControl(t.time_control, 'es');
-const formatEu = [tcEu, t.format].filter(Boolean).join(' — ');
-const formatEs = [tcEs, t.format].filter(Boolean).join(' — ');
+const formatEu = [tcEu, t.format].filter(Boolean).join(', ');
+const formatEs = [tcEs, t.format].filter(Boolean).join(', ');
 const eloEu = localizedEloText(t, 'eu');
 const eloEs = localizedEloText(t, 'es');
 const durEu = durationDays > 1 ? `${durationDays} egun` : 'Egun 1';
@@ -55,7 +55,7 @@ const ogDescriptionParts = [
   t.elo_rated === true ? `ELO: ${t.elo_detail || 'FIDE'}` : null,
   t.categories_raw.length > 0 ? t.categories_raw.join(', ') : null,
 ].filter(Boolean);
-const ogDescription = summaryEu || ogDescriptionParts.join(' · ');
+const ogDescription = summaryEu || ogDescriptionParts.join(', ');
 
 const siteUrl = (Astro.site?.toString() || SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
 const shareUrl = `${siteUrl}/t/${t.slug}`;
@@ -70,13 +70,13 @@ function renderFieldStatsHtml(fs: Tournament['field_stats'], lang: 'eu' | 'es'):
   if (fs.fide_federated_pct !== null) {
     const pct = Math.round(fs.fide_federated_pct);
     parts.push(
-      `<span>${c.fideFederatedPct(pct)} <span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, pct)}%"></span></span></span>`,
+      `<span>${c.fideFederatedPct(pct)}<span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, pct)}%"></span></span></span>`,
     );
   }
   if (fs.fide_elo_pct !== null) {
     const pct = Math.round(fs.fide_elo_pct);
     parts.push(
-      `<span>${c.fideRatedPct(pct)} <span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, pct)}%"></span></span></span>`,
+      `<span>${c.fideRatedPct(pct)}<span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, pct)}%"></span></span></span>`,
     );
   }
   if (fs.elo_min !== null && fs.elo_max !== null) {
@@ -109,45 +109,51 @@ const detailI18nPayload = {
     duration: durEs,
   },
 };
+
+const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_rated === null || Boolean(t.reg_deadline);
 ---
 
 <BaseLayout
-  title={`${t.title} — ${SITE_CONFIG.brandName}`}
+  title={`${t.title} | ${SITE_CONFIG.brandName}`}
   description={ogDescription}
   ogImage={t.poster_path}
   canonicalPath={`/t/${t.slug}`}
 >
   <section class="detail-shell">
-    <a class="btn btn-sm" href="/" data-i18n="backToCalendar">Egutegira itzuli</a>
+    <a class="back-link" href="/" data-i18n="backToCalendar">Egutegira itzuli</a>
 
     <div class="detail-grid">
       <div class="detail-card">
-        <div class="badge-row" style="margin-bottom:10px">
-          {t.elo_rated === true && (
-            <span class="badge badge-fide">{t.elo_detail || 'FIDE'}</span>
-          )}
-          {t.elo_rated === false && (
-            <span class="badge" data-i18n="badgeNoElo">ELOrik gabe</span>
-          )}
-          {t.elo_rated === null && (
-            <span class="badge badge-warn" data-i18n="badgeCheckBases">Ikusi oinarriak</span>
-          )}
-          <span class="badge" id="detail-duration-badge">{durEu}</span>
-          {t.time_control && <span class="badge" id="detail-tc-badge">{tcEu}</span>}
-          {t.reg_deadline && (
-            <span class="badge badge-warn">
-              <span data-i18n="badgeRegDeadline">Izen-ematea</span>: {t.reg_deadline}
-            </span>
-          )}
-        </div>
-
-        <h1 class="page-title" style="font-size:clamp(1.45rem,2.6vw,2rem)">{t.title}</h1>
-        {summaryHtmlEu && (
-          <p class="page-subtitle" id="detail-summary" style="margin-top:10px" set:html={summaryHtmlEu} />
+        {showSemanticTags && (
+          <div class="detail-tags">
+            {t.elo_rated === true && (
+              <span class="tag tag-fide">{t.elo_detail || 'FIDE'}</span>
+            )}
+            {t.reg_deadline && (
+              <span class="tag tag-deadline">
+                <span data-i18n="badgeRegDeadline">Izen-ematea</span>: {t.reg_deadline}
+              </span>
+            )}
+            {(!t.age_data_complete || t.elo_rated === null) && (
+              <span class="tag tag-warn" data-i18n="badgeCheckBases">Ikusi oinarriak</span>
+            )}
+          </div>
         )}
 
-        <div class="modal-actions" style="margin-top:16px">
-          <a class="btn btn-primary btn-sm" href={waHref} target="_blank" rel="noopener" data-i18n="shareWhatsApp">
+        <h1 class="detail-title">{t.title}</h1>
+
+        <div class="detail-submeta">
+          <span>{t.town} ({t.province})</span>
+          <span id="detail-duration-text">{durEu}</span>
+          {t.time_control && <span id="detail-tc-text">{tcEu}</span>}
+        </div>
+
+        {summaryHtmlEu && (
+          <p class="detail-summary" id="detail-summary" set:html={summaryHtmlEu} />
+        )}
+
+        <div class="detail-actions">
+          <a class="btn btn-amber" href={waHref} target="_blank" rel="noopener" data-i18n="shareWhatsApp">
             Partekatu WhatsApp-en
           </a>
           <button type="button" class="btn btn-sm" id="copy-page-link" data-i18n="copyLink">
@@ -175,7 +181,7 @@ const detailI18nPayload = {
           <dd>
             {t.categories_raw.length > 0 ? t.categories_raw.join(' / ') : '—'}
             {(t.min_birth_year !== null || t.max_birth_year !== null) && (
-              <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:2px">
+              <div class="detail-subnote">
                 {t.min_birth_year && t.max_birth_year
                   ? `${t.min_birth_year}–${t.max_birth_year}`
                   : t.min_birth_year
@@ -220,7 +226,7 @@ const detailI18nPayload = {
             <>
               <dt data-i18n="detailFieldStats">Parte-hartzaileak (Chess-Results)</dt>
               <dd>
-                <div class="field-stats" id="detail-field-stats" set:html={fieldStatsHtmlEu} />
+                <div class="field-stats-inline" id="detail-field-stats" set:html={fieldStatsHtmlEu} />
               </dd>
             </>
           )}
@@ -229,19 +235,19 @@ const detailI18nPayload = {
             <>
               <dt data-i18n="detailLinks">Esteka ofizialak</dt>
               <dd>
-                <div class="fixture-links" style="margin-top:0">
+                <div class="fixture-links" style="padding-top:0">
                   {t.source_url && (
-                    <a class="link-chip" href={t.source_url} target="_blank" rel="noopener" data-i18n="linkWeb">
+                    <a class="fixture-link" href={t.source_url} target="_blank" rel="noopener" data-i18n="linkWeb">
                       Webgunea
                     </a>
                   )}
                   {t.bases_url && (
-                    <a class="link-chip" href={t.bases_url} target="_blank" rel="noopener" data-i18n="linkBases">
+                    <a class="fixture-link" href={t.bases_url} target="_blank" rel="noopener" data-i18n="linkBases">
                       Oinarriak
                     </a>
                   )}
                   {t.chess_results_url && (
-                    <a class="link-chip" href={t.chess_results_url} target="_blank" rel="noopener" data-i18n="linkPlayers">
+                    <a class="fixture-link" href={t.chess_results_url} target="_blank" rel="noopener" data-i18n="linkPlayers">
                       Chess-Results
                     </a>
                   )}
@@ -284,9 +290,9 @@ const detailI18nPayload = {
       if (fmtEl && d.format) fmtEl.textContent = d.format;
       const eloEl = document.getElementById('detail-elo');
       if (eloEl && d.elo) eloEl.textContent = d.elo;
-      const durEl = document.getElementById('detail-duration-badge');
+      const durEl = document.getElementById('detail-duration-text');
       if (durEl && d.duration) durEl.textContent = d.duration;
-      const tcEl = document.getElementById('detail-tc-badge');
+      const tcEl = document.getElementById('detail-tc-text');
       if (tcEl && d.tc) tcEl.textContent = d.tc;
     }
 

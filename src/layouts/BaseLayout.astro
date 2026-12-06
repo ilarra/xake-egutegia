@@ -12,11 +12,10 @@ interface Props {
 const { title, description, ogImage = null, canonicalPath = '/' } = Astro.props;
 const siteUrl = (Astro.site?.toString() || SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
 const canonicalUrl = `${siteUrl}${canonicalPath === '/' ? '' : canonicalPath}`;
-const absoluteOgImage = ogImage
-  ? ogImage.startsWith('http')
-    ? ogImage
-    : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`
-  : null;
+const resolvedOgImage = ogImage || '/og-default.png';
+const absoluteOgImage = resolvedOgImage.startsWith('http')
+  ? resolvedOgImage
+  : `${siteUrl}${resolvedOgImage.startsWith('/') ? '' : '/'}${resolvedOgImage}`;
 ---
 
 <!doctype html>
@@ -24,6 +23,7 @@ const absoluteOgImage = ogImage
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B3B2A" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -34,16 +34,16 @@ const absoluteOgImage = ogImage
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    {absoluteOgImage && <meta property="og:image" content={absoluteOgImage} />}
-    <meta name="twitter:card" content={absoluteOgImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {absoluteOgImage && <meta name="twitter:image" content={absoluteOgImage} />}
+    <meta name="twitter:image" content={absoluteOgImage} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap"
       rel="stylesheet"
     />
 
@@ -59,27 +59,36 @@ const absoluteOgImage = ogImage
     </script>
   </head>
   <body>
-    <header class="topbar">
-      <div class="container topbar-inner">
-        <a class="brand" href="/">
-          <img class="brand-mark" src="/favicon.svg" alt="" width="28" height="28" />
-          <span>{SITE_CONFIG.brandName}</span>
-        </a>
+    <header class="masthead">
+      <div class="container">
+        <div class="masthead-top">
+          <a class="brand" href="/">
+            <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" />
+            <span class="brand-text">
+              <span class="brand-word">xake<span class="brand-tld">.app</span></span>
+              <span class="brand-tagline" data-i18n="siteTagline">
+                Euskal Herriko eta inguruko xake txapelketak
+              </span>
+            </span>
+          </a>
 
-        <div class="topbar-actions">
-          <div class="seg-control" role="group" aria-label="Hizkuntza / Idioma">
-            <button type="button" class="seg-btn" data-lang-btn="eu" aria-pressed="true">EU</button>
-            <button type="button" class="seg-btn" data-lang-btn="es" aria-pressed="false">ES</button>
+          <div class="topbar-actions">
+            <div class="seg-control" role="group" aria-label="Hizkuntza / Idioma">
+              <button type="button" class="seg-btn" data-lang-btn="eu" aria-pressed="true">EU</button>
+              <button type="button" class="seg-btn" data-lang-btn="es" aria-pressed="false">ES</button>
+            </div>
+
+            <button type="button" class="mast-btn" id="theme-toggle-btn" aria-label="Theme">
+              <span id="theme-toggle-label">Iluna</span>
+            </button>
+
+            <button type="button" class="mast-btn mast-btn-outline" id="open-submit-modal">
+              <span data-i18n="submitBtn">Bidali txapelketa</span>
+            </button>
           </div>
-
-          <button type="button" class="btn btn-sm" id="theme-toggle-btn" aria-label="Theme">
-            <span id="theme-toggle-label">Iluna</span>
-          </button>
-
-          <button type="button" class="btn btn-sm btn-primary" id="open-submit-modal">
-            <span data-i18n="submitBtn">Bidali txapelketa</span>
-          </button>
         </div>
+
+        <slot name="masthead-extra" />
       </div>
     </header>
 
@@ -109,7 +118,7 @@ const absoluteOgImage = ogImage
         <input class="url-box" id="submit-email-box" type="text" readonly value={SITE_CONFIG.submissionEmail} />
         <div class="modal-actions">
           <a
-            class="btn btn-primary"
+            class="btn btn-amber"
             id="submit-mailto-link"
             href={`mailto:${SITE_CONFIG.submissionEmail}?subject=Txapelketa%20berria%20/%20Nuevo%20torneo`}
             data-i18n="submitMailCta"
@@ -120,7 +129,7 @@ const absoluteOgImage = ogImage
             Kopiatu helbidea
           </button>
         </div>
-        <p style="font-size:0.82rem" data-i18n="submitTip">
+        <p class="modal-hint" data-i18n="submitTip">
           Ahal baduzu, gehitu data, herria, mailak eta izen-emate modua (edo kartela bera).
         </p>
       </div>

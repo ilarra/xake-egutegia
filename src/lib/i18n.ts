@@ -2,7 +2,7 @@ import type { Lang } from './types';
 
 export const COPY = {
   eu: {
-    siteTagline: 'Euskal Herriko eta inguruko xake txapelketen egutegi eguneratua.',
+    siteTagline: 'Euskal Herriko eta inguruko xake txapelketak',
     submitBtn: 'Bidali txapelketa',
     subscribeBtn: 'Harpidetu (.ics)',
     tabUpcoming: 'Datozenak',
@@ -14,6 +14,8 @@ export const COPY = {
     myLocationLabel: 'Nire kokapena',
     distanceLabel: 'Distantzia max.',
     distanceAny: 'Edozein',
+    allDistances: 'Edozein distantzia',
+    filtersBtn: 'Iragazkiak',
     birthYearLabel: 'Jaiotze-urtea',
     birthYearPlaceholder: 'Adib. 2016',
     includeOpenLabel: 'Open guztiak barne',
@@ -90,7 +92,7 @@ export const COPY = {
     weekdaysShort: ['ig.', 'al.', 'ar.', 'az.', 'og.', 'or.', 'lr.'],
   },
   es: {
-    siteTagline: 'Calendario actualizado de torneos de ajedrez en Euskal Herria y alrededores.',
+    siteTagline: 'Torneos de ajedrez en Euskal Herria y alrededores',
     submitBtn: 'Enviar torneo',
     subscribeBtn: 'Suscribirse (.ics)',
     tabUpcoming: 'Próximos',
@@ -102,6 +104,8 @@ export const COPY = {
     myLocationLabel: 'Mi ubicación',
     distanceLabel: 'Distancia máx.',
     distanceAny: 'Cualquiera',
+    allDistances: 'Cualquier distancia',
+    filtersBtn: 'Filtros',
     birthYearLabel: 'Año nacimiento',
     birthYearPlaceholder: 'Ej. 2016',
     includeOpenLabel: 'Incluir Open',

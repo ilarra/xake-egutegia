@@ -1,10 +1,10 @@
-# Xake Egutegia
+# xake.app
 
 Regional chess tournament calendar for Euskal Herria, Nafarroa, and neighboring provinces, powered by Aloña Mendi Xake.
 
 ## Features
 
-- **Bilingual UI (Euskara / Castellano)** with editorial light/dark themes.
+- **Bilingual UI (Euskara / Castellano)** with Club & Clock light and dark themes.
 - **Client-side distance filtering** from any regional town (default Oñati) or browser location.
 - **Age & eligibility filtering** by exact birth year (with optional *Include Open* toggle) or category pills (`Sub-8`–`Sub-18`, `Open`).
 - **FIDE ELO** (Standard / Rapid / Blitz), **1-day vs. Multi-day**, and **Upcoming / Past** filters.
@@ -28,4 +28,4 @@ Configured via `wrangler.jsonc` (`main: "src/worker.ts"`, `assets.directory: "./
 
 - **Build command:** `npm run build`
 - **Deploy command:** `npx wrangler deploy`
-- Static HTML/CSS/JS/posters are served directly from Cloudflare's edge; `/calendar.ics` is served dynamically by `src/worker.ts`.
+- Static HTML/CSS/JS/posters are served directly from Cloudflare's edge on `https://xake.app` (with `www.xake.app` redirecting 301 to apex); `/calendar.ics` is served dynamically by `src/worker.ts`.

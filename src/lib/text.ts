@@ -10,7 +10,7 @@ export function escapeHtml(str: string): string {
 }
 
 const TOKEN_RE =
-  /([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})|(https?:\/\/[^\s<>"]+)|(\b(?:www\.[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+|[A-Za-z0-9-]+\.(?:eus|com|org|net|es|gle|info))(?:\/[^\s<>"]*)?)/g;
+  /([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})|(https?:\/\/[^\s<>"]+)|(\b(?:www\.[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+|[A-Za-z0-9-]+\.(?:eus|com|org|net|es|gle|info|app))(?:\/[^\s<>"]*)?)/g;
 
 const TRAILING_PUNCT_RE = /[.,;:!?)\]]+$/;
 

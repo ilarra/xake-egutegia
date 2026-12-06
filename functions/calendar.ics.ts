@@ -42,7 +42,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
     status: 200,
     headers: {
       'Content-Type': 'text/calendar; charset=utf-8',
-      'Content-Disposition': 'inline; filename="xake-egutegia.ics"',
+      'Content-Disposition': 'inline; filename="xake-app.ics"',
       'Cache-Control': 'public, max-age=1800',
     },
   });

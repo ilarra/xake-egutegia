@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
-  brandName: 'Xake Egutegia',
+  brandName: 'xake.app',
   defaultOriginId: 'onati',
-  defaultSiteUrl: 'https://xake-egutegia.ilarranaga.workers.dev',
+  defaultSiteUrl: 'https://xake.app',
   timezone: 'Europe/Madrid',
   submissionEmail: 'xakeegutegia@gmail.com',
   roadDistanceMultiplier: 1.28,
