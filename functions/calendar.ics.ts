@@ -44,6 +44,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
       'Content-Type': 'text/calendar; charset=utf-8',
       'Content-Disposition': 'inline; filename="xake-app.ics"',
       'Cache-Control': 'public, max-age=1800',
+      'X-Robots-Tag': 'noindex, nofollow',
     },
   });
 }

@@ -1,0 +1,249 @@
+import { SITE_CONFIG } from './config';
+import type { Tournament } from './types';
+
+export interface LandingHub {
+  slug: string;
+  labelEu: string;
+  labelEs: string;
+  title: string;
+  description: string;
+  headingEu: string;
+  headingEs: string;
+  introEu: string;
+  introEs: string;
+  filterHref: string;
+  icsHref: string;
+  match: (t: Tournament) => boolean;
+}
+
+export const LANDING_HUBS: readonly LandingHub[] = [
+  {
+    slug: 'bizkaia',
+    labelEu: 'Bizkaia',
+    labelEs: 'Bizkaia / Vizcaya',
+    title: 'Bizkaiko xake txapelketak / Torneos de ajedrez en Bizkaia | xake.app',
+    description:
+      'Bizkaiko xake txapelketen egutegi eguneratua (Bilbao, Barakaldo, Getxo, Erandio, Santurtzi, Durango, Sestao). Calendario actualizado de torneos abiertos y escolares de ajedrez en Bizkaia / Vizcaya.',
+    headingEu: 'Bizkaiko xake txapelketak',
+    headingEs: 'Torneos de ajedrez en Bizkaia / Vizcaya',
+    introEu:
+      'Bilbo, Barakaldo, Getxo, Erandio, Santurtzi, Durango, Abadiño, Elorrio eta Bizkaiko gainerako herrietako xake txapelketak (irekiak, eskolarrak eta FIDE ELO puntuagarriak).',
+    introEs:
+      'Calendario actualizado de torneos de ajedrez en Bizkaia (Bilbao, Barakaldo, Getxo, Erandio, Santurtzi, Durango, Abadiño y clubes locales): abiertos, rápidos, escolares y torneos FIDE.',
+    filterHref: '/?town=bilbao&km=45',
+    icsHref: '/calendar.ics?town=bilbao&km=45',
+    match: (t) => t.province.toLowerCase() === 'bizkaia',
+  },
+  {
+    slug: 'araba',
+    labelEu: 'Araba',
+    labelEs: 'Araba / Álava',
+    title: 'Arabako xake txapelketak / Torneos de ajedrez en Álava | xake.app',
+    description:
+      'Arabako eta Gasteizko xake txapelketen egutegi eguneratua (FADA/AXF, eskolarrak, irekiak eta FIDE). Calendario de torneos de ajedrez en Álava y Vitoria-Gasteiz.',
+    headingEu: 'Arabako xake txapelketak',
+    headingEs: 'Torneos de ajedrez en Álava / Araba',
+    introEu:
+      'Gasteiz, Laudio, Amurrio eta Arabako xake txapelketak: Arabako Federazioaren (FADA/AXF) txapelketak, eskola kirola, Gabonetako eta San Prudentzioko irekiak.',
+    introEs:
+      'Calendario de torneos de ajedrez en Álava y Vitoria-Gasteiz: torneos abiertos, circuitos escolares, campeonatos oficiales FADA/AXF y rápidos de clubes alaveses.',
+    filterHref: '/?town=vitoria-gasteiz&km=45',
+    icsHref: '/calendar.ics?town=vitoria-gasteiz&km=45',
+    match: (t) => t.province.toLowerCase() === 'araba',
+  },
+  {
+    slug: 'gipuzkoa',
+    labelEu: 'Gipuzkoa',
+    labelEs: 'Gipuzkoa / Guipúzcoa',
+    title: 'Gipuzkoako xake txapelketak / Torneos de ajedrez en Gipuzkoa | xake.app',
+    description:
+      'Gipuzkoako xake txapelketen egutegi eguneratua (Donostia, Irun, Errenteria, Oñati, Bergara, Tolosa, Azkoitia). Calendario de torneos de ajedrez en Gipuzkoa.',
+    headingEu: 'Gipuzkoako xake txapelketak',
+    headingEs: 'Torneos de ajedrez en Gipuzkoa',
+    introEu:
+      'Donostia, Irun, Errenteria, Oñati, Bergara, Tolosa, Azkoitia, Deba, Zumaia eta Gipuzkoako xake txapelketak: Eskolarteko Zirkuitua, irekiak eta FIDE txapelketak.',
+    introEs:
+      'Calendario de torneos de ajedrez en Gipuzkoa: Circuito Escolar de Gipuzkoa, abiertos internacionales, torneos de Navidad y rápidos de clubes locales.',
+    filterHref: '/?town=donostia&km=75',
+    icsHref: '/calendar.ics?town=donostia&km=75',
+    match: (t) => t.province.toLowerCase() === 'gipuzkoa',
+  },
+  {
+    slug: 'nafarroa',
+    labelEu: 'Nafarroa',
+    labelEs: 'Nafarroa / Navarra',
+    title: 'Nafarroako xake txapelketak / Torneos de ajedrez en Navarra | xake.app',
+    description:
+      'Nafarroako xake txapelketen egutegi eguneratua (Iruña, Sakana, Barañáin, Berriozar, CIE eskolarrak). Calendario de torneos de ajedrez en Navarra.',
+    headingEu: 'Nafarroako xake txapelketak',
+    headingEs: 'Torneos de ajedrez en Navarra / Nafarroa',
+    introEu:
+      'Iruña, Sakana, Berriozar, Oberena, San Juan eta Nafarroako Xake Federazioaren (FNA) egutegiko txapelketa irekiak eta CIE Eskola Zirkuitua.',
+    introEs:
+      'Calendario de torneos de ajedrez en Navarra (Pamplona, Sakana, Berriozar, Oberena, San Juan): Circuito Escolar CIE de la FNA, abiertos y torneos rápidos.',
+    filterHref: '/?town=pamplona&km=75',
+    icsHref: '/calendar.ics?town=pamplona&km=75',
+    match: (t) => t.province.toLowerCase() === 'nafarroa',
+  },
+  {
+    slug: 'escolar',
+    labelEu: 'Eskolarrak / Gazteak',
+    labelEs: 'Escolar / Juvenil',
+    title: 'Eskolarteko eta gazteen xake txapelketak / Ajedrez escolar Euskadi y Navarra | xake.app',
+    description:
+      'Sub-8, Sub-10, Sub-12, Sub-14, Sub-16 eta Sub-18 xake txapelketak Euskal Herrian eta Nafarroan. Torneos de ajedrez escolar y juvenil en Gipuzkoa, Bizkaia, Álava y Navarra.',
+    headingEu: 'Eskolarteko eta gazteen xake txapelketak',
+    headingEs: 'Torneos de ajedrez escolar y juvenil',
+    introEu:
+      'Benjamin, Alebin, Infantil, Kadete eta Jubenil mailetako txapelketak (Sub-8tik Sub-18ra) Gipuzkoa, Bizkaia, Araba eta Nafarroan.',
+    introEs:
+      'Torneos escolares y juveniles (Benjamín, Alevín, Infantil, Cadete y Juvenil; Sub-8 a Sub-18) en Gipuzkoa, Bizkaia, Álava y Navarra.',
+    filterHref: '/?cat=sub-12',
+    icsHref: '/calendar.ics?cat=sub-12',
+    match: (t) => t.audience === 'youth' || t.audience === 'both',
+  },
+  {
+    slug: 'fide',
+    labelEu: 'FIDE ELO',
+    labelEs: 'Torneos FIDE ELO',
+    title: 'FIDE ELO xake txapelketak / Torneos de ajedrez valederos para ELO FIDE | xake.app',
+    description:
+      'FIDE ELO puntuagarriak diren xake txapelketak (Standard, Rapid, Blitz) Euskal Herrian eta Nafarroan. Torneos de ajedrez valederos para ELO FIDE en País Vasco y Navarra.',
+    headingEu: 'FIDE ELO puntuagarriko xake txapelketak',
+    headingEs: 'Torneos de ajedrez valederos para ELO FIDE',
+    introEu:
+      'Euskal Herrian eta Nafarroan FIDE ELO (Standard, Rapid eta Blitz) puntuatzen duten txapelketa ireki eta ofizialen egutegia.',
+    introEs:
+      'Calendario de torneos abiertos y oficiales valederos para ELO FIDE (Standard, Rapid y Blitz) en Bizkaia, Álava, Gipuzkoa y Navarra.',
+    filterHref: '/?elo=1',
+    icsHref: '/calendar.ics?elo=1',
+    match: (t) => t.elo_rated === true,
+  },
+];
+
+export function provinceToHub(province: string): LandingHub | null {
+  const norm = province.trim().toLowerCase();
+  return LANDING_HUBS.find((h) => h.slug === norm) || null;
+}
+
+export function normalizeSiteUrl(site?: URL | string | null): string {
+  return (site ? site.toString() : SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
+}
+
+export function buildWebsiteJsonLd(siteUrl: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_CONFIG.brandName,
+    url: `${siteUrl}/`,
+    inLanguage: ['eu', 'es'],
+    description:
+      'Euskal Herriko eta Nafarroako xake txapelketen egutegi irekia (Gipuzkoa, Bizkaia, Araba, Nafarroa).',
+    publisher: {
+      '@type': 'SportsOrganization',
+      name: 'Aloña Mendi Xake',
+      sport: 'Chess',
+    },
+  };
+}
+
+export function buildBreadcrumbJsonLd(
+  items: Array<{ name: string; path: string }>,
+  siteUrl: string,
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.path === '/' ? `${siteUrl}/` : `${siteUrl}${item.path}`,
+    })),
+  };
+}
+
+export function buildTournamentJsonLd(t: Tournament, siteUrl: string): Record<string, unknown> {
+  const startDate = t.time_start ? `${t.date_start}T${t.time_start}:00` : t.date_start;
+  const endDate = t.time_end ? `${t.date_end}T${t.time_end}:00` : t.date_end;
+  const imageUrl = t.poster_path
+    ? t.poster_path.startsWith('http')
+      ? t.poster_path
+      : `${siteUrl}${t.poster_path.startsWith('/') ? '' : '/'}${t.poster_path}`
+    : `${siteUrl}/og-default.png`;
+
+  const event: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'SportsEvent',
+    sport: 'Chess',
+    name: t.title,
+    url: `${siteUrl}/t/${t.slug}`,
+    startDate,
+    endDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    image: [imageUrl],
+    location: {
+      '@type': 'Place',
+      name: t.location || t.town,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: t.town,
+        addressRegion: t.province,
+        addressCountry: 'ES',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: t.lat,
+        longitude: t.lng,
+      },
+    },
+  };
+
+  const desc = t.public_summary || t.public_summary_eu;
+  if (desc) {
+    event.description = desc;
+  }
+  if (t.organizer) {
+    event.organizer = {
+      '@type': 'Organization',
+      name: t.organizer,
+      ...(t.source_url ? { url: t.source_url } : {}),
+    };
+  }
+  if (typeof t.capacity === 'number' && t.capacity > 0) {
+    event.maximumAttendeeCapacity = t.capacity;
+  }
+  if (t.fee && /gratuit|doan|gratis|0\s*€/i.test(t.fee)) {
+    event.isAccessibleForFree = true;
+  }
+
+  return event;
+}
+
+export function buildCollectionJsonLd(params: {
+  name: string;
+  description: string;
+  path: string;
+  tournaments: Tournament[];
+  siteUrl: string;
+}): Record<string, unknown> {
+  const pageUrl = params.path === '/' ? `${params.siteUrl}/` : `${params.siteUrl}${params.path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: params.name,
+    description: params.description,
+    url: pageUrl,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: params.tournaments.length,
+      itemListElement: params.tournaments.slice(0, 50).map((t, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${params.siteUrl}/t/${t.slug}`,
+        name: t.title,
+      })),
+    },
+  };
+}

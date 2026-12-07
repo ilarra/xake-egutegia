@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /?
+Disallow: /calendar.ics
+Disallow: /tournaments.json
+Allow: /
+
+Sitemap: https://xake.app/sitemap.xml

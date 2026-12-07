@@ -8,7 +8,7 @@
     "Alevín (2015-2016)",
     "Infantil (2013-2014)"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://s4.chess-results.com/tnr1557357.aspx?lan=2",
   "created": "2026-11-24",
   "date_end": "2026-12-13",
   "date_start": "2026-12-13",
@@ -21,7 +21,15 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 54,
+    "fide_federated_pct": 0.0,
+    "fide_elo_pct": 0.0,
+    "elo_avg": null,
+    "elo_min": null,
+    "elo_max": null,
+    "checked_at": "2026-12-06"
+  },
   "format": "Suizo 6 rondas, 10'+5\"",
   "lat": 43.28157,
   "lng": -1.94748,
@@ -44,5 +52,5 @@
   "time_start": "10:00",
   "title": "Circuito Escolar de Gipuzkoa J1 – Astigarraga",
   "town": "Astigarraga",
-  "updated": "2026-11-24"
+  "updated": "2026-12-06"
 }

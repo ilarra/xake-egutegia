@@ -1321,8 +1321,76 @@ dialog.lightbox::backdrop {
 }
 
 /* ===========================
-   Footer
+   Footer & SEO Hub Pages
    =========================== */
+.detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.detail-breadcrumb .back-link {
+  margin-bottom: 0;
+}
+
+.crumb-sep,
+.crumb-current {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.hub-shell {
+  padding: 20px 0 36px;
+}
+
+.hub-hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+
+.hub-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.hub-intro {
+  margin: 0 0 16px;
+  color: var(--ink-muted);
+  max-width: 72ch;
+}
+
+.hub-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hub-section {
+  margin-bottom: 28px;
+}
+
+.hub-section-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+}
+
+.hub-section-past {
+  opacity: 0.85;
+}
+
+.hub-empty {
+  color: var(--ink-muted);
+}
+
 .site-footer {
   margin-top: auto;
   border-top: 1px solid var(--border);
@@ -1330,6 +1398,30 @@ dialog.lightbox::backdrop {
   padding: 18px 0;
   font-size: var(--text-sm);
   color: var(--ink-muted);
+}
+
+.footer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-hubs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-hub-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-hub-link:hover {
+  text-decoration: underline;
 }
 
 .footer-inner {

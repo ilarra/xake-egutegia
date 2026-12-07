@@ -1,0 +1,49 @@
+{
+  "age_data_complete": true,
+  "audience": "youth",
+  "bases_url": "https://www.fadaajedrez.com/alava/2027/BASES-CTO-JUVENIL-CADETE-ALAVA-2026-27.pdf",
+  "capacity": null,
+  "categories_raw": [
+    "Sub-16",
+    "Sub-18",
+    "Juvenil y Cadete (2009-2015)"
+  ],
+  "chess_results_url": null,
+  "created": "2026-12-07",
+  "date_end": "2027-01-17",
+  "date_start": "2027-01-16",
+  "eligible_categories": [
+    "sub-16",
+    "sub-18"
+  ],
+  "elo_detail": "FIDE Standard",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": null,
+  "field_stats": null,
+  "format": "Clásico 60'+30\", suizo 5–7 rondas (empieza vie 15 si >=16)",
+  "lat": 42.84651,
+  "lng": -2.6724,
+  "location": "Frontones Beti Jai de Mendizorroza, Vitoria-Gasteiz",
+  "max_birth_year": 2015,
+  "min_birth_year": 2009,
+  "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
+  "poster_path": null,
+  "province": "Araba",
+  "public_summary": "Campeonato de Álava Juvenil y Cadete 2027 en Vitoria-Gasteiz para nacidos entre 2009 y 2015, valedero para ELO FIDE Standard.",
+  "public_summary_eu": "2027ko Arabako Jubenil eta Kadete Txapelketa Gasteizen (2009–2015 artean jaioak), FIDE Standard ELO puntuagarria.",
+  "reg_deadline": "2026-12-28",
+  "reg_open": null,
+  "registration_info": "Inscripción abierta hasta el 28 de diciembre de 2026 en fadaajedrez.com.",
+  "registration_info_eu": "Izen-ematea zabalik 2026ko abenduaren 28ra arte fadaajedrez.com webgunean.",
+  "slug": "2027-01-16-campeonato-de-alava-juvenil-y-cadete-2027",
+  "source_url": "https://www.fadaajedrez.com/es/competiciones/2027/juvenil-cadete-alava-2027/",
+  "time_control": "classical",
+  "time_end": null,
+  "time_start": "10:00",
+  "title": "Campeonato de Álava Juvenil y Cadete 2027",
+  "town": "Vitoria-Gasteiz",
+  "updated": "2026-12-07"
+}

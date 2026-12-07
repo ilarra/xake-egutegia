@@ -5,6 +5,12 @@ import { COPY } from '../../lib/i18n';
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays } from '../../lib/filter';
 import {
+  buildBreadcrumbJsonLd,
+  buildTournamentJsonLd,
+  normalizeSiteUrl,
+  provinceToHub,
+} from '../../lib/seo';
+import {
   linkifyToHtml,
   localizedEloText,
   localizedRegistration,
@@ -57,8 +63,18 @@ const ogDescriptionParts = [
 ].filter(Boolean);
 const ogDescription = summaryEu || ogDescriptionParts.join(', ');
 
-const siteUrl = (Astro.site?.toString() || SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
+const siteUrl = normalizeSiteUrl(Astro.site);
 const shareUrl = `${siteUrl}/t/${t.slug}`;
+const provinceHub = provinceToHub(t.province);
+const breadcrumbItems = [
+  { name: SITE_CONFIG.brandName, path: '/' },
+  ...(provinceHub ? [{ name: provinceHub.labelEu, path: `/${provinceHub.slug}` }] : []),
+  { name: t.title, path: `/t/${t.slug}` },
+];
+const detailJsonLd = [
+  buildTournamentJsonLd(t, siteUrl),
+  buildBreadcrumbJsonLd(breadcrumbItems, siteUrl),
+];
 const waText = encodeURIComponent(`${t.title} (${dateDisplay}, ${t.town})\n${shareUrl}`);
 const waHref = `https://wa.me/?text=${waText}`;
 const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
@@ -118,9 +134,25 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
   description={ogDescription}
   ogImage={t.poster_path}
   canonicalPath={`/t/${t.slug}`}
+  jsonLd={detailJsonLd}
 >
   <section class="detail-shell">
-    <a class="back-link" href="/" data-i18n="backToCalendar">Egutegira itzuli</a>
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <a class="back-link" href="/" data-i18n="backToCalendar">Egutegira itzuli</a>
+      {provinceHub && (
+        <>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <a
+            class="back-link"
+            href={`/${provinceHub.slug}`}
+            data-hub-eu={provinceHub.labelEu}
+            data-hub-es={provinceHub.labelEs}
+          >
+            {provinceHub.labelEu}
+          </a>
+        </>
+      )}
+    </nav>
 
     <div class="detail-grid">
       <div class="detail-card">

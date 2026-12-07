@@ -3,9 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import tournamentsData from '../generated/tournaments.json';
 import { SITE_CONFIG } from '../lib/config';
 import { TOWNS } from '../lib/filter';
+import { buildCollectionJsonLd, buildWebsiteJsonLd, normalizeSiteUrl } from '../lib/seo';
 import type { Tournament } from '../lib/types';
 
 const tournaments = tournamentsData as Tournament[];
+const todayIso = new Date().toISOString().slice(0, 10);
+const upcomingStatic = tournaments.filter((t) => t.date_end >= todayIso);
+const siteUrl = normalizeSiteUrl(Astro.site);
+const homeDescription =
+  'Euskal Herriko eta inguruko xake txapelketen egutegia (Gipuzkoa, Bizkaia, Araba, Nafarroa): iragazi distantzia, jaiotze-urtea, maila eta FIDE ELOaren arabera.';
+const homeJsonLd = [
+  buildWebsiteJsonLd(siteUrl),
+  buildCollectionJsonLd({
+    name: `${SITE_CONFIG.brandName} | Euskal Herriko xake txapelketak`,
+    description: homeDescription,
+    path: '/',
+    tournaments: upcomingStatic,
+    siteUrl,
+  }),
+];
 const townsByProvince = Array.from(
   TOWNS.reduce((map, town) => {
     const list = map.get(town.province) || [];
@@ -18,8 +34,9 @@ const townsByProvince = Array.from(
 
 <BaseLayout
   title={`${SITE_CONFIG.brandName} | Euskal Herriko xake txapelketak`}
-  description="Euskal Herriko eta inguruko xake txapelketen egutegia: iragazi distantzia, jaiotze-urtea, maila eta FIDE ELOaren arabera."
+  description={homeDescription}
   canonicalPath="/"
+  jsonLd={homeJsonLd}
 >
   <h1 class="sr-only">xake.app, Euskal Herriko eta inguruko xake txapelketak</h1>
 
@@ -177,29 +194,31 @@ const townsByProvince = Array.from(
     </div>
   </div>
 
-  <!-- Tournament list container -->
+  <!-- Tournament list container (SSR-rendered for instant crawlability & FCP, enhanced client-side) -->
   <div id="fixture-root" aria-live="polite">
-    <noscript>
-      <div class="fixture-list">
-        {tournaments.map((t) => (
-          <article class="fixture-card no-poster">
-            <div class="date-block">
-              <span class="date-day">{t.date_start.slice(8, 10)}</span>
-              <span class="date-month">{t.date_start.slice(0, 7)}</span>
+    <div class="fixture-list">
+      {upcomingStatic.map((t) => (
+        <article class={`fixture-card${t.poster_path ? '' : ' no-poster'}`}>
+          <div class="date-block">
+            <span class="date-day">{t.date_start.slice(8, 10)}</span>
+            <span class="date-month">{t.date_start.slice(0, 7)}</span>
+          </div>
+          <div class="fixture-body">
+            <h3 class="fixture-title">
+              <a href={`/t/${t.slug}`}>{t.title}</a>
+            </h3>
+            <div class="fixture-meta">
+              <span>{t.town} ({t.province})</span>
+              {t.elo_rated === true && <span class="tag tag-fide">{t.elo_detail || 'FIDE'}</span>}
+              {t.categories_raw.length > 0 && <span>{t.categories_raw.slice(0, 3).join(' · ')}</span>}
             </div>
-            <div class="fixture-body">
-              <h3 class="fixture-title">
-                <a href={`/t/${t.slug}`}>{t.title}</a>
-              </h3>
-              <div class="fixture-meta">
-                <span>{t.town} ({t.province})</span>
-              </div>
-              {t.public_summary && <p class="fixture-summary">{t.public_summary}</p>}
-            </div>
-          </article>
-        ))}
-      </div>
-    </noscript>
+            {(t.public_summary_eu || t.public_summary) && (
+              <p class="fixture-summary">{t.public_summary_eu || t.public_summary}</p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
 
   <!-- Subscribe (.ics) Modal -->

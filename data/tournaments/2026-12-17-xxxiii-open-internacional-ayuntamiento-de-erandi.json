@@ -18,7 +18,7 @@
   "elo_types": [
     "fide-standard"
   ],
-  "fee": null,
+  "fee": "15 € (12 € Sub-18 / +55; >2300 gratis; +3 € el día 17)",
   "field_stats": null,
   "format": "Clásico, suizo 8 rondas, 60'+30\" (1ª ronda jue 18:00; hasta 3 byes R1-R5)",
   "lat": 43.30282,
@@ -31,7 +31,7 @@
   "province": "Bizkaia",
   "public_summary": "XXXIII Open Internacional clásico en Erandio (7 días), valedero para ELO FIDE Standard.",
   "public_summary_eu": "Erandioko XXXIII. Nazioarteko Open klasikoa (7 egun), FIDE Standard ELOrako puntuagarria.",
-  "reg_deadline": null,
+  "reg_deadline": "2026-12-15",
   "reg_open": null,
   "registration_info": "Consultar bases e inscripción en xake.net / web de la organización.",
   "registration_info_eu": "Kontsultatu oinarriak eta izen-ematea xake.net webgunean edo antolakuntzaren atarian.",
@@ -42,5 +42,5 @@
   "time_start": null,
   "title": "XXXIII Open Internacional Ayuntamiento de Erandio",
   "town": "Erandio",
-  "updated": "2026-11-21"
+  "updated": "2026-12-06"
 }

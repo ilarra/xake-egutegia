@@ -1,15 +1,18 @@
 ---
 import '../styles/global.css';
 import { SITE_CONFIG } from '../lib/config';
+import { LANDING_HUBS } from '../lib/seo';
 
 interface Props {
   title: string;
   description: string;
   ogImage?: string | null;
   canonicalPath?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, ogImage = null, canonicalPath = '/' } = Astro.props;
+const { title, description, ogImage = null, canonicalPath = '/', jsonLd } = Astro.props;
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const siteUrl = (Astro.site?.toString() || SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
 const canonicalUrl = `${siteUrl}${canonicalPath === '/' ? '' : canonicalPath}`;
 const resolvedOgImage = ogImage || '/og-default.png';
@@ -26,10 +29,14 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
     <meta name="theme-color" content="#0B3B2A" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:locale" content="eu_ES" />
+    <meta property="og:locale:alternate" content="es_ES" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -39,6 +46,10 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteOgImage} />
+
+    {jsonLdList.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -97,9 +108,18 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <span data-i18n="footerCredit">Aloña Mendi Xake klubak bultzatutako eskualdeko egutegi irekia.</span>
-        <span data-i18n="footerUpdated">Egunero eguneratua federazioetatik eta kluben karteletatik.</span>
+      <div class="container footer-stack">
+        <nav class="footer-hubs" aria-label="Probintziak eta kategoriak / Provincias y categorías">
+          {LANDING_HUBS.map((hub) => (
+            <a class="footer-hub-link" href={`/${hub.slug}`} data-hub-eu={hub.labelEu} data-hub-es={hub.labelEs}>
+              {hub.labelEu}
+            </a>
+          ))}
+        </nav>
+        <div class="footer-inner">
+          <span data-i18n="footerCredit">Aloña Mendi Xake klubak bultzatutako eskualdeko egutegi irekia.</span>
+          <span data-i18n="footerUpdated">Egunero eguneratua federazioetatik eta kluben karteletatik.</span>
+        </div>
       </div>
     </footer>
 
@@ -167,6 +187,10 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
           const isDark = document.documentElement.dataset.theme === 'dark';
           themeLabel.textContent = isDark ? c.themeLight : c.themeDark;
         }
+        document.querySelectorAll<HTMLElement>('[data-hub-eu]').forEach((el) => {
+          const val = lang === 'es' ? el.dataset.hubEs : el.dataset.hubEu;
+          if (val) el.textContent = val;
+        });
         window.dispatchEvent(new CustomEvent('xake:langchange', { detail: { lang } }));
       }
 

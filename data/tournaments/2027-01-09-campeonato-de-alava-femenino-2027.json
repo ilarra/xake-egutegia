@@ -1,0 +1,47 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "https://www.fadaajedrez.com/alava/2027/BASES-CTO-FEMENINO-ALAVA-BASES-2026-27.pdf",
+  "capacity": null,
+  "categories_raw": [
+    "Femenino",
+    "Federados Álava"
+  ],
+  "chess_results_url": "https://chess-results.com/tnr1541684.aspx?lan=2",
+  "created": "2026-12-07",
+  "date_end": "2027-01-10",
+  "date_start": "2027-01-09",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Standard",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": null,
+  "field_stats": null,
+  "format": "Clásico 45'+15\", liga o suizo (5–7 rondas según inscritas)",
+  "lat": 42.84651,
+  "lng": -2.6724,
+  "location": "Frontones Beti Jai de Mendizorroza, Vitoria-Gasteiz",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
+  "poster_path": null,
+  "province": "Araba",
+  "public_summary": "Campeonato oficial de Álava Femenino 2027 en Vitoria-Gasteiz, valedero para ELO FIDE Standard (45'+15\").",
+  "public_summary_eu": "2027ko Arabako Emakumezkoen Txapelketa ofiziala Gasteizen, FIDE Standard ELO puntuagarria (45'+15\").",
+  "reg_deadline": "2026-12-21",
+  "reg_open": null,
+  "registration_info": "Inscripción abierta hasta el 21 de diciembre de 2026 en fadaajedrez.com.",
+  "registration_info_eu": "Izen-ematea zabalik 2026ko abenduaren 21era arte fadaajedrez.com webgunean.",
+  "slug": "2027-01-09-campeonato-de-alava-femenino-2027",
+  "source_url": "https://www.fadaajedrez.com/es/competiciones/2027/femenino-alava-2027/",
+  "time_control": "classical",
+  "time_end": null,
+  "time_start": "10:00",
+  "title": "Campeonato de Álava Femenino 2027",
+  "town": "Vitoria-Gasteiz",
+  "updated": "2026-12-07"
+}

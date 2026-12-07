@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tournamentsData from '../generated/tournaments.json';
+import { SITE_CONFIG } from '../lib/config';
+import { computeDurationDays } from '../lib/filter';
+import {
+  LANDING_HUBS,
+  buildBreadcrumbJsonLd,
+  buildCollectionJsonLd,
+  normalizeSiteUrl,
+  type LandingHub,
+} from '../lib/seo';
+import { localizedSummary, localizedTimeControl } from '../lib/text';
+import type { Tournament } from '../lib/types';
+
+export function getStaticPaths() {
+  return LANDING_HUBS.map((hub) => ({
+    params: { hub: hub.slug },
+    props: { hub },
+  }));
+}
+
+interface Props {
+  hub: LandingHub;
+}
+
+const { hub } = Astro.props;
+const tournaments = tournamentsData as Tournament[];
+const todayIso = new Date().toISOString().slice(0, 10);
+
+const matched = tournaments.filter(hub.match);
+const upcoming = matched
+  .filter((t) => t.date_end >= todayIso)
+  .sort((a, b) => a.date_start.localeCompare(b.date_start));
+const past = matched
+  .filter((t) => t.date_end < todayIso)
+  .sort((a, b) => b.date_start.localeCompare(a.date_start));
+
+const siteUrl = normalizeSiteUrl(Astro.site);
+const hubPath = `/${hub.slug}`;
+const hubJsonLd = [
+  buildCollectionJsonLd({
+    name: hub.title,
+    description: hub.description,
+    path: hubPath,
+    tournaments: upcoming.length > 0 ? upcoming : matched,
+    siteUrl,
+  }),
+  buildBreadcrumbJsonLd(
+    [
+      { name: SITE_CONFIG.brandName, path: '/' },
+      { name: hub.labelEu, path: hubPath },
+    ],
+    siteUrl,
+  ),
+];
+
+function formatDateRange(t: Tournament): string {
+  return t.date_end !== t.date_start ? `${t.date_start} – ${t.date_end}` : t.date_start;
+}
+---
+
+<BaseLayout title={hub.title} description={hub.description} canonicalPath={hubPath} jsonLd={hubJsonLd}>
+  <section class="hub-shell">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <a class="back-link" href="/" data-i18n="backToCalendar">Egutegira itzuli</a>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <span class="crumb-current" data-hub-eu={hub.labelEu} data-hub-es={hub.labelEs}>
+        {hub.labelEu}
+      </span>
+    </nav>
+
+    <header class="hub-hero">
+      <h1 class="hub-title" data-hub-eu={hub.headingEu} data-hub-es={hub.headingEs}>
+        {hub.headingEu}
+      </h1>
+      <p class="hub-intro" data-hub-eu={hub.introEu} data-hub-es={hub.introEs}>
+        {hub.introEu}
+      </p>
+      <div class="hub-actions">
+        <a
+          class="btn btn-amber"
+          href={hub.filterHref}
+          data-hub-eu="Ireki iragazki interaktiboa"
+          data-hub-es="Abrir filtro interactivo"
+        >
+          Ireki iragazki interaktiboa
+        </a>
+        <a
+          class="btn btn-sm"
+          href={hub.icsHref}
+          data-hub-eu="Harpidetu (.ics)"
+          data-hub-es="Suscribirse (.ics)"
+        >
+          Harpidetu (.ics)
+        </a>
+      </div>
+    </header>
+
+    <section class="hub-section">
+      <h2
+        class="hub-section-title"
+        data-hub-eu={`Datozen txapelketak (${upcoming.length})`}
+        data-hub-es={`Próximos torneos (${upcoming.length})`}
+      >
+        Datozen txapelketak ({upcoming.length})
+      </h2>
+
+      {upcoming.length === 0 ? (
+        <p
+          class="hub-empty"
+          data-hub-eu="Une honetan ez dago txapelketa berririk argitaratuta. Egunero eguneratzen dugu egutegia."
+          data-hub-es="No hay torneos próximos publicados ahora mismo. Actualizamos el calendario a diario."
+        >
+          Une honetan ez dago txapelketa berririk argitaratuta. Egunero eguneratzen dugu egutegia.
+        </p>
+      ) : (
+        <div class="fixture-list">
+          {upcoming.map((t) => {
+            const dur = computeDurationDays(t.date_start, t.date_end);
+            const sumEu = localizedSummary(t, 'eu');
+            const sumEs = localizedSummary(t, 'es');
+            const tcEu = localizedTimeControl(t.time_control, 'eu');
+            const tcEs = localizedTimeControl(t.time_control, 'es');
+            return (
+              <article class={`fixture-card${t.poster_path ? '' : ' no-poster'}`}>
+                <div class="date-block">
+                  <span class="date-day">{t.date_start.slice(8, 10)}</span>
+                  <span class="date-month">{t.date_start.slice(0, 7)}</span>
+                </div>
+                <div class="fixture-body">
+                  <h3 class="fixture-title">
+                    <a href={`/t/${t.slug}`}>{t.title}</a>
+                  </h3>
+                  <div class="fixture-meta">
+                    <span>{t.town} ({t.province})</span>
+                    <span>{formatDateRange(t)}</span>
+                    {dur > 1 && <span>{dur} d</span>}
+                    {t.time_control && (
+                      <span data-hub-eu={tcEu || ''} data-hub-es={tcEs || ''}>
+                        {tcEu}
+                      </span>
+                    )}
+                    {t.elo_rated === true && <span class="tag tag-fide">{t.elo_detail || 'FIDE'}</span>}
+                    {t.categories_raw.length > 0 && <span>{t.categories_raw.slice(0, 3).join(' · ')}</span>}
+                  </div>
+                  {(sumEu || sumEs) && (
+                    <p class="fixture-summary" data-hub-eu={sumEu || sumEs || ''} data-hub-es={sumEs || sumEu || ''}>
+                      {sumEu || sumEs}
+                    </p>
+                  )}
+                  <div class="fixture-links">
+                    <a class="fixture-link" href={`/t/${t.slug}`} data-i18n="linkDetails">
+                      Fitxa
+                    </a>
+                    {t.bases_url && (
+                      <a class="fixture-link" href={t.bases_url} target="_blank" rel="noopener" data-i18n="linkBases">
+                        Oinarriak
+                      </a>
+                    )}
+                    {t.chess_results_url && (
+                      <a
+                        class="fixture-link"
+                        href={t.chess_results_url}
+                        target="_blank"
+                        rel="noopener"
+                        data-i18n="linkPlayers"
+                      >
+                        Chess-Results
+                      </a>
+                    )}
+                  </div>
+                </div>
+                {t.poster_path && (
+                  <a class="fixture-poster" href={`/t/${t.slug}`} aria-label={t.title}>
+                    <img src={t.poster_path} alt={t.title} loading="lazy" />
+                  </a>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
+
+    {past.length > 0 && (
+      <section class="hub-section hub-section-past">
+        <h2
+          class="hub-section-title"
+          data-hub-eu={`Amaitutako txapelketak (${past.length})`}
+          data-hub-es={`Torneos finalizados (${past.length})`}
+        >
+          Amaitutako txapelketak ({past.length})
+        </h2>
+        <div class="fixture-list">
+          {past.map((t) => (
+            <article class="fixture-card no-poster">
+              <div class="date-block">
+                <span class="date-day">{t.date_start.slice(8, 10)}</span>
+                <span class="date-month">{t.date_start.slice(0, 7)}</span>
+              </div>
+              <div class="fixture-body">
+                <h3 class="fixture-title">
+                  <a href={`/t/${t.slug}`}>{t.title}</a>
+                </h3>
+                <div class="fixture-meta">
+                  <span>{t.town} ({t.province})</span>
+                  <span>{formatDateRange(t)}</span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+  </section>
+</BaseLayout>

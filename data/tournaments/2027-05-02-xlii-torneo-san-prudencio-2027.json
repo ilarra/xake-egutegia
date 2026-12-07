@@ -19,8 +19,8 @@
   "fee": null,
   "field_stats": null,
   "format": null,
-  "lat": 42.85058,
-  "lng": -2.66145,
+  "lat": 42.84651,
+  "lng": -2.6724,
   "location": "Vitoria-Gasteiz",
   "max_birth_year": null,
   "min_birth_year": null,
@@ -34,11 +34,11 @@
   "registration_info": "Pendiente de publicación de bases definitivas.",
   "registration_info_eu": "Behin betiko oinarriak argitaratzeke.",
   "slug": "2027-05-02-xlii-torneo-san-prudencio-2027",
-  "source_url": "https://www.ajedrezeguidazu.com/abiertos",
+  "source_url": "https://www.fadaajedrez.com/es/competiciones/2027/san-prudencio-2027/",
   "time_control": "rapid",
   "time_end": null,
   "time_start": null,
   "title": "XLII Torneo San Prudencio 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-11-21"
+  "updated": "2026-12-06"
 }
