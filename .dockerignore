@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-server
+.astro
+.wrangler
+.git
+.gitignore
+.env
+.env.*
+tests
+README.md

@@ -9,6 +9,8 @@
     "dev": "astro dev",
     "prebuild": "node scripts/build-dataset.mjs",
     "build": "astro build",
+    "build:server": "esbuild src/server.ts --bundle --platform=node --format=esm --outfile=dist-server/server.mjs",
+    "start": "node dist-server/server.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run"

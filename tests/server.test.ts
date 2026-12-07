@@ -1,0 +1,148 @@
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import type { AddressInfo } from 'node:net';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { createAppServer } from '../src/server';
+
+interface RawResponse {
+  status: number;
+  headers: http.IncomingHttpHeaders;
+  body: Buffer;
+}
+
+function sendRawRequest(
+  port: number,
+  reqPath: string,
+  headers: Record<string, string> = {},
+  method: string = 'GET',
+): Promise<RawResponse> {
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      {
+        hostname: '127.0.0.1',
+        port,
+        path: reqPath,
+        method,
+        headers,
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on('data', (chunk: Buffer) => chunks.push(chunk));
+        res.on('end', () => {
+          resolve({
+            status: res.statusCode || 0,
+            headers: res.headers,
+            body: Buffer.concat(chunks),
+          });
+        });
+      },
+    );
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+describe('xake.app Node production server', () => {
+  let tmpRoot: string;
+  let distDir: string;
+  let server: http.Server;
+  let port: number;
+
+  beforeAll(async () => {
+    tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'xake-app-server-'));
+    distDir = path.join(tmpRoot, 'dist');
+    fs.mkdirSync(path.join(distDir, 't', '2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa'), {
+      recursive: true,
+    });
+    fs.mkdirSync(path.join(distDir, '_astro'), { recursive: true });
+
+    fs.writeFileSync(path.join(tmpRoot, 'secret.txt'), 'do-not-leak', 'utf8');
+    fs.writeFileSync(path.join(distDir, 'index.html'), '<!doctype html><title>xake.app</title>', 'utf8');
+    fs.writeFileSync(path.join(distDir, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>', 'utf8');
+    fs.writeFileSync(path.join(distDir, 'og-default.png'), Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+    fs.writeFileSync(
+      path.join(distDir, 't', '2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa', 'index.html'),
+      '<!doctype html><h1>Oñati</h1>',
+      'utf8',
+    );
+    fs.writeFileSync(path.join(distDir, '_astro', 'app.css'), 'body{margin:0}', 'utf8');
+
+    server = createAppServer({ distDir });
+    await new Promise<void>((resolve) => {
+      server.listen(0, '127.0.0.1', () => resolve());
+    });
+    port = (server.address() as AddressInfo).port;
+  });
+
+  afterAll(async () => {
+    await new Promise<void>((resolve, reject) => {
+      server.close((err) => (err ? reject(err) : resolve()));
+    });
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  });
+
+  it('returns 200 ok on /healthz', async () => {
+    const res = await sendRawRequest(port, '/healthz');
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toContain('text/plain');
+    expect(res.body.toString('utf8')).toBe('ok\n');
+  });
+
+  it('redirects www.xake.app (via X-Forwarded-Host) 301 to https://xake.app', async () => {
+    const res = await sendRawRequest(port, '/t/test?lang=es', {
+      'x-forwarded-host': 'www.xake.app',
+      'x-forwarded-proto': 'https',
+    });
+    expect(res.status).toBe(301);
+    expect(res.headers.location).toBe('https://xake.app/t/test?lang=es');
+  });
+
+  it('serves dynamic /calendar.ics using forwarded https://xake.app URLs', async () => {
+    const res = await sendRawRequest(port, '/calendar.ics?town=onati&km=45', {
+      'x-forwarded-host': 'xake.app',
+      'x-forwarded-proto': 'https',
+    });
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toContain('text/calendar');
+    expect(res.headers['content-disposition']).toContain('xake-app.ics');
+    expect(res.headers['x-robots-tag']).toBe('noindex, nofollow');
+    const unfolded = res.body.toString('utf8').replace(/\r\n /g, '');
+    expect(unfolded).toContain('BEGIN:VCALENDAR');
+    expect(unfolded).toContain('URL:https://xake.app/t/');
+  });
+
+  it('serves static files, Astro directory routes, and blocks path traversal', async () => {
+    const home = await sendRawRequest(port, '/');
+    expect(home.status).toBe(200);
+    expect(home.headers['content-type']).toContain('text/html');
+    expect(home.headers['cache-control']).toBe('public, max-age=0, must-revalidate');
+
+    const favicon = await sendRawRequest(port, '/favicon.svg');
+    expect(favicon.status).toBe(200);
+    expect(favicon.headers['content-type']).toBe('image/svg+xml');
+
+    const og = await sendRawRequest(port, '/og-default.png');
+    expect(og.status).toBe(200);
+    expect(og.headers['content-type']).toBe('image/png');
+
+    const detail = await sendRawRequest(port, '/t/2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa');
+    expect(detail.status).toBe(200);
+    expect(detail.headers['content-type']).toContain('text/html');
+    expect(detail.body.toString('utf8')).toContain('Oñati');
+
+    const asset = await sendRawRequest(port, '/_astro/app.css');
+    expect(asset.status).toBe(200);
+    expect(asset.headers['content-type']).toContain('text/css');
+    expect(asset.headers['cache-control']).toBe('public, max-age=31536000, immutable');
+
+    const travRaw = await sendRawRequest(port, '/../secret.txt');
+    expect([400, 404]).toContain(travRaw.status);
+    expect(travRaw.body.toString('utf8')).not.toContain('do-not-leak');
+
+    const travEncoded = await sendRawRequest(port, '/%2e%2e/secret.txt');
+    expect([400, 404]).toContain(travEncoded.status);
+    expect(travEncoded.body.toString('utf8')).not.toContain('do-not-leak');
+  });
+});
