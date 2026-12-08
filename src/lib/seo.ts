@@ -163,9 +163,64 @@ export function buildBreadcrumbJsonLd(
   };
 }
 
+export interface ParsedTournamentOffer {
+  price: number;
+  isFree: boolean;
+  description?: string;
+}
+
+const PURE_FREE_RE = /\b(gratuit[oa]|doan|doakoa|gratis|sin cuota)\b/i;
+const CHARITY_FOOD_RE = /\balimentos\b/i;
+
+export function parseTournamentOffer(t: Pick<Tournament, 'fee' | 'registration_info' | 'registration_info_eu'>): ParsedTournamentOffer | null {
+  const rawFee = (t.fee || '').trim();
+  if (rawFee) {
+    const prices: number[] = [];
+    const euroRegex = /(?:^|[^\d+])(?:(\d+(?:[.,]\d{1,2})?)\s*€|€\s*(\d+(?:[.,]\d{1,2})?))/g;
+    for (const m of rawFee.matchAll(euroRegex)) {
+      const rawNum = m[1] ?? m[2];
+      if (!rawNum) continue;
+      const val = Number.parseFloat(rawNum.replace(',', '.'));
+      if (Number.isFinite(val) && val >= 0) {
+        prices.push(val);
+      }
+    }
+
+    if (prices.length > 0) {
+      const minPrice = Math.min(...prices);
+      const isSimpleSingle = /^\d+(?:[.,]\d{1,2})?\s*€$/.test(rawFee);
+      return {
+        price: minPrice,
+        isFree: minPrice === 0,
+        ...(isSimpleSingle ? {} : { description: rawFee }),
+      };
+    }
+
+    if (PURE_FREE_RE.test(rawFee) || CHARITY_FOOD_RE.test(rawFee)) {
+      const isSimpleFree = /^(gratuit[oa]|doan|doakoa|gratis)$/i.test(rawFee);
+      return {
+        price: 0,
+        isFree: true,
+        ...(isSimpleFree ? {} : { description: rawFee }),
+      };
+    }
+
+    return null;
+  }
+
+  const regText = `${t.registration_info || ''} ${t.registration_info_eu || ''}`.trim();
+  if (regText && /\b(sin cuota|inscripci[oó]n gratuita|izen-emate doakoa|doako izen-ematea)\b/i.test(regText)) {
+    return { price: 0, isFree: true };
+  }
+
+  return null;
+}
+
 export function buildTournamentJsonLd(t: Tournament, siteUrl: string): Record<string, unknown> {
   const startDate = t.time_start ? `${t.date_start}T${t.time_start}:00` : t.date_start;
   const endDate = t.time_end ? `${t.date_end}T${t.time_end}:00` : t.date_end;
+  const eventUrl = `${siteUrl}/t/${t.slug}`;
+  const primaryInfoUrl = t.source_url || t.bases_url || t.chess_results_url || eventUrl;
   const imageUrl = t.poster_path
     ? t.poster_path.startsWith('http')
       ? t.poster_path
@@ -177,7 +232,7 @@ export function buildTournamentJsonLd(t: Tournament, siteUrl: string): Record<st
     '@type': 'SportsEvent',
     sport: 'Chess',
     name: t.title,
-    url: `${siteUrl}/t/${t.slug}`,
+    url: eventUrl,
     startDate,
     endDate,
     eventStatus: 'https://schema.org/EventScheduled',
@@ -208,14 +263,32 @@ export function buildTournamentJsonLd(t: Tournament, siteUrl: string): Record<st
     event.organizer = {
       '@type': 'Organization',
       name: t.organizer,
-      ...(t.source_url ? { url: t.source_url } : {}),
+      url: primaryInfoUrl,
+    };
+    event.performer = {
+      '@type': 'PerformingGroup',
+      name: t.organizer,
     };
   }
   if (typeof t.capacity === 'number' && t.capacity > 0) {
     event.maximumAttendeeCapacity = t.capacity;
   }
-  if (t.fee && /gratuit|doan|gratis|0\s*€/i.test(t.fee)) {
-    event.isAccessibleForFree = true;
+
+  const parsedOffer = parseTournamentOffer(t);
+  if (parsedOffer) {
+    if (parsedOffer.isFree) {
+      event.isAccessibleForFree = true;
+    }
+    const validFrom = t.reg_open || t.created || undefined;
+    event.offers = {
+      '@type': 'Offer',
+      url: primaryInfoUrl,
+      price: parsedOffer.price,
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      ...(validFrom ? { validFrom } : {}),
+      ...(parsedOffer.description ? { description: parsedOffer.description } : {}),
+    };
   }
 
   return event;
