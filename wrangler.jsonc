@@ -16,5 +16,13 @@
       "pattern": "www.xake.app",
       "custom_domain": true
     }
-  ]
+  ],
+  "triggers": {
+    "crons": ["0 7 * * 1", "0 7 * * 2"]
+  },
+  "vars": {
+    "SITE_URL": "https://xake.app",
+    "MAIL_FROM": "xake.app <egutegia@xake.app>",
+    "MAX_DAILY_SENDS": "90"
+  }
 }

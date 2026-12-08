@@ -28,4 +28,22 @@ Configured via `wrangler.jsonc` (`main: "src/worker.ts"`, `assets.directory: "./
 
 - **Build command:** `npm run build`
 - **Deploy command:** `npx wrangler deploy`
-- Static HTML/CSS/JS/posters are served directly from Cloudflare's edge on `https://xake.app` (with `www.xake.app` redirecting 301 to apex); `/calendar.ics` is served dynamically by `src/worker.ts`.
+- Static HTML/CSS/JS/posters are served directly from Cloudflare's edge on `https://xake.app` (with `www.xake.app` redirecting 301 to apex); `/calendar.ics` and `/api/*` are served dynamically by `src/worker.ts`.
+
+## Weekly Newsletter Setup (Hetzner VPS / Dokploy + SQLite + Resend)
+
+The personalized weekly digest runs inside `src/server.ts` backed by a local SQLite database (`NEWSLETTER_DB_PATH=/data/newsletter.sqlite`, auto-migrated on startup) and Resend (`POST /emails/batch`). Weekly sends are triggered every Monday & Tuesday at 07:00 UTC by `.github/workflows/weekly-digest.yml`.
+
+1. **Dokploy persistent volume:** Mount a persistent volume at `/data` in the Dokploy app settings so `/data/newsletter.sqlite` survives container redeploys.
+2. **Dokploy environment variables:**
+   - `RESEND_API_KEY` — Resend sending key (with `xake.app` verified in Resend DNS)
+   - `ADMIN_SECRET` — random 64-char hex secret for `/api/admin/*`
+   - *(Optional)* `MAIL_FROM="xake.app <egutegia@xake.app>"`, `SITE_URL="https://xake.app"`, `MAX_DAILY_SENDS="90"`
+3. **GitHub Actions secret:** Add the same `ADMIN_SECRET` under repo Settings → Secrets → Actions so `.github/workflows/weekly-digest.yml` can invoke `POST https://xake.app/api/admin/run-digest`.
+
+Preview a digest email anytime (requires `ADMIN_SECRET`):
+
+```bash
+curl -H "Authorization: Bearer $ADMIN_SECRET" \
+  "https://xake.app/api/admin/digest-preview?town=onati&km=45&birthYear=2016&lang=eu"
+```

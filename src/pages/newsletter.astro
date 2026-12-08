@@ -1,0 +1,583 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tournamentsData from '../generated/tournaments.json';
+import { SITE_CONFIG } from '../lib/config';
+import { TOWNS } from '../lib/filter';
+import { buildBreadcrumbJsonLd, normalizeSiteUrl } from '../lib/seo';
+import type { Tournament } from '../lib/types';
+
+const tournaments = tournamentsData as Tournament[];
+const townsByProvince = Array.from(
+  TOWNS.reduce((map, town) => {
+    const list = map.get(town.province) || [];
+    list.push(town);
+    map.set(town.province, list);
+    return map;
+  }, new Map<string, typeof TOWNS>()),
+);
+
+const siteUrl = normalizeSiteUrl(Astro.site);
+const jsonLd = buildBreadcrumbJsonLd(
+  [
+    { name: SITE_CONFIG.brandName, path: '/' },
+    { name: 'Asteko buletina / Boletín semanal', path: '/newsletter' },
+  ],
+  siteUrl,
+);
+---
+
+<BaseLayout
+  title={`Asteko xake buletina / Boletín semanal de torneos | ${SITE_CONFIG.brandName}`}
+  description="Jaso astelehenero zure herri, distantzia, adin eta FIDE ELO iragazkietara egokitutako xake txapelketak posta elektronikoz. Recibe cada lunes tu boletín personalizado de torneos de ajedrez."
+  canonicalPath="/newsletter"
+  jsonLd={jsonLd}
+>
+  <section class="newsletter-shell">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <a class="back-link" href="/" data-i18n="backToCalendar">Egutegira itzuli</a>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <span class="crumb-current" data-hub-eu="Asteko buletina" data-hub-es="Boletín semanal">Asteko buletina</span>
+    </nav>
+
+    <div id="nl-status-banner" class="newsletter-banner hidden" role="status" aria-live="polite"></div>
+
+    <div class="newsletter-card">
+      <header class="newsletter-head">
+        <h1
+          class="hub-title"
+          id="nl-heading"
+          data-hub-eu="Asteko xake buletina"
+          data-hub-es="Boletín semanal de torneos"
+        >
+          Asteko xake buletina
+        </h1>
+        <p
+          class="hub-intro"
+          id="nl-intro"
+          data-hub-eu="Astelehenero posta bakarra, zure iragazkiekin bat datozen datozen 6 asteetako txapelketekin (txapelketa berririk ez badago, ez dizugu mezurik bidaliko)."
+          data-hub-es="Un único correo cada lunes con los torneos de las próximas 6 semanas que encajan con tus filtros (si no hay torneos, no enviamos nada)."
+        >
+          Astelehenero posta bakarra, zure iragazkiekin bat datozen datozen 6 asteetako txapelketekin (txapelketa berririk ez badago, ez dizugu mezurik bidaliko).
+        </p>
+      </header>
+
+      <form id="newsletter-form" class="newsletter-form" novalidate>
+        <!-- Honeypot anti-spam field -->
+        <div class="honeypot-field" aria-hidden="true">
+          <label for="nl-website">Website</label>
+          <input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="nl-grid">
+          <div class="nl-field nl-field-wide" id="nl-email-wrap">
+            <label class="nl-label" for="nl-email" data-hub-eu="Posta elektronikoa" data-hub-es="Correo electrónico">
+              Posta elektronikoa
+            </label>
+            <input
+              id="nl-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              class="nl-input"
+              placeholder="izena@adibidea.eus"
+            />
+          </div>
+
+          <div class="nl-field hidden nl-field-wide" id="nl-masked-wrap">
+            <span class="nl-label" data-hub-eu="Harpidetutako helbidea" data-hub-es="Correo suscrito">
+              Harpidetutako helbidea
+            </span>
+            <div class="nl-masked-box" id="nl-masked-email"></div>
+          </div>
+
+          <div class="nl-field">
+            <label class="nl-label" for="nl-lang" data-hub-eu="Buletinaren hizkuntza" data-hub-es="Idioma del boletín">
+              Buletinaren hizkuntza
+            </label>
+            <select id="nl-lang" name="lang" class="nl-input">
+              <option value="eu">Euskara (EU)</option>
+              <option value="es">Castellano (ES)</option>
+            </select>
+          </div>
+
+          <div class="nl-field">
+            <label class="nl-label" for="nl-role" data-hub-eu="Profila (aukerakoa)" data-hub-es="Perfil (opcional)">
+              Profila (aukerakoa)
+            </label>
+            <select id="nl-role" name="role" class="nl-input">
+              <option value="" data-hub-eu="Zehaztu gabe" data-hub-es="Sin especificar">Zehaztu gabe</option>
+              <option value="family" data-hub-eu="Familia / Gurasoa" data-hub-es="Familia / Madre o padre">Familia / Gurasoa</option>
+              <option value="player" data-hub-eu="Jokalaria" data-hub-es="Jugador / Jugadora">Jokalaria</option>
+              <option value="club" data-hub-eu="Kluba / Entrenatzailea" data-hub-es="Club / Entrenador">Kluba / Entrenatzailea</option>
+            </select>
+          </div>
+
+          <div class="nl-field">
+            <label class="nl-label" for="nl-town" data-i18n="originLabel">Nondik</label>
+            <select id="nl-town" name="originId" class="nl-input">
+              {townsByProvince.map(([province, list]) => (
+                <optgroup label={province}>
+                  {list.map((town) => (
+                    <option value={town.id} selected={town.id === SITE_CONFIG.defaultOriginId}>
+                      {town.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+
+          <div class="nl-field">
+            <label class="nl-label" for="nl-km" data-i18n="distanceLabel">Distantzia max.</label>
+            <select id="nl-km" name="maxKm" class="nl-input">
+              <option value="" data-i18n="allDistances">Edozein distantzia</option>
+              <option value="25">&le; 25 km (~25 min)</option>
+              <option value="45">&le; 45 km (~40 min)</option>
+              <option value="75">&le; 75 km (~1 h)</option>
+              <option value="120">&le; 120 km (~1h 30m)</option>
+            </select>
+          </div>
+
+          <div class="nl-field">
+            <label class="nl-label" for="nl-birth" data-i18n="birthYearLabel">Jaiotze-urtea</label>
+            <input
+              id="nl-birth"
+              name="birthYear"
+              type="number"
+              min="1930"
+              max="2025"
+              inputmode="numeric"
+              class="nl-input"
+              placeholder="Adib. 2016"
+            />
+          </div>
+
+          <div class="nl-field">
+            <label class="nl-label" for="nl-cat" data-i18n="categoryLabel">Maila</label>
+            <select id="nl-cat" name="category" class="nl-input">
+              <option value="" data-i18n="categoryAll">Guztiak</option>
+              <option value="sub-8">Sub-8</option>
+              <option value="sub-10">Sub-10</option>
+              <option value="sub-12">Sub-12</option>
+              <option value="sub-14">Sub-14</option>
+              <option value="sub-16">Sub-16</option>
+              <option value="sub-18">Sub-18</option>
+              <option value="open">Open</option>
+            </select>
+          </div>
+
+          <div class="nl-field">
+            <label class="nl-label" for="nl-duration" data-i18n="durationLabel">Iraupena</label>
+            <select id="nl-duration" name="duration" class="nl-input">
+              <option value="all" data-i18n="durationAll">Guztiak</option>
+              <option value="one-day" data-i18n="durationOneDay">Egun 1 / Asteburua</option>
+              <option value="multi-day" data-i18n="durationMultiDay">Egun anitzekoa</option>
+            </select>
+          </div>
+
+          <div class="nl-field">
+            <label class="nl-label" for="nl-elo-type" data-i18n="eloLabel">FIDE ELO</label>
+            <select id="nl-elo-type" name="eloFilter" class="nl-input">
+              <option value="" data-hub-eu="Edozein (ELOrekin eta gabe)" data-hub-es="Cualquiera (con y sin ELO)">
+                Edozein (ELOrekin eta gabe)
+              </option>
+              <option value="any-fide" data-i18n="eloOnly">FIDE ELO puntuagarria</option>
+              <option value="fide-standard">FIDE Standard</option>
+              <option value="fide-rapid">FIDE Rapid</option>
+              <option value="fide-blitz">FIDE Blitz</option>
+              <option value="feda">FEDA</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="nl-check" for="nl-include-open">
+          <input id="nl-include-open" name="includeOpen" type="checkbox" checked />
+          <span data-i18n="includeOpenLabel">Open guztiak barne</span>
+        </label>
+
+        <!-- Live 6-week preview box -->
+        <div class="newsletter-preview" id="nl-preview-box">
+          <div class="nl-preview-count" id="nl-preview-count"></div>
+          <ul class="nl-preview-list" id="nl-preview-list"></ul>
+        </div>
+
+        <label class="nl-check nl-consent" id="nl-consent-wrap" for="nl-consent">
+          <input id="nl-consent" name="consent" type="checkbox" required />
+          <span>
+            <span
+              data-hub-eu="Onartzen dut xake.app-en asteko txapelketa buletina eta tarteka argi etiketatutako xake babesle edo txapelketa nabarmendu bat jasotzea. Edozein unetan kendu dezaket harpidetza klik bakarrarekin."
+              data-hub-es="Acepto recibir el boletín semanal de torneos de xake.app y ocasionalmente un patrocinador o torneo destacado de ajedrez claramente etiquetado. Puedo darme de baja en cualquier momento con un clic."
+            >
+              Onartzen dut xake.app-en asteko txapelketa buletina eta tarteka argi etiketatutako xake babesle edo txapelketa nabarmendu bat jasotzea. Edozein unetan kendu dezaket harpidetza klik bakarrarekin.
+            </span>{' '}
+            <a class="inline-link" href="/privacy" target="_blank" rel="noopener" data-hub-eu="Pribatutasuna" data-hub-es="Privacidad">
+              Pribatutasuna
+            </a>
+          </span>
+        </label>
+
+        <div class="nl-actions">
+          <button
+            type="submit"
+            class="btn btn-amber"
+            id="nl-submit-btn"
+            data-hub-eu="Harpidetu asteko buletinera"
+            data-hub-es="Suscribirme al boletín semanal"
+          >
+            Harpidetu asteko buletinera
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-ghost hidden"
+            id="nl-unsub-btn"
+            data-hub-eu="Kendu harpidetza"
+            data-hub-es="Darse de baja"
+          >
+            Kendu harpidetza
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script
+    id="nl-tournaments-payload"
+    type="application/json"
+    set:html={JSON.stringify(tournaments).replace(/</g, '\\u003c')}
+  />
+
+  <script>
+    import { filterTournaments, getMadridTodayISO, parseFilterSearchParams } from '../lib/filter';
+    import { addDaysISO, findNearestTownId, savedFiltersToFilterState } from '../lib/newsletter/validation';
+    import { escapeHtml } from '../lib/text';
+    import type { SavedFilters, SubscriberRole } from '../lib/newsletter/types';
+    import type { DurationFilter, EligibleCategory, EloType, Lang, Tournament } from '../lib/types';
+
+    const payloadEl = document.getElementById('nl-tournaments-payload');
+    const ALL_TOURNAMENTS: Tournament[] = payloadEl ? JSON.parse(payloadEl.textContent || '[]') : [];
+
+    const params = new URLSearchParams(window.location.search);
+    let manageToken = (params.get('token') || '').trim();
+
+    if (manageToken) {
+      const existingRobots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+      if (existingRobots) {
+        existingRobots.content = 'noindex, nofollow';
+      } else {
+        const meta = document.createElement('meta');
+        meta.name = 'robots';
+        meta.content = 'noindex, nofollow';
+        document.head.appendChild(meta);
+      }
+      const refMeta = document.createElement('meta');
+      refMeta.name = 'referrer';
+      refMeta.content = 'no-referrer';
+      document.head.appendChild(refMeta);
+    }
+
+    const form = document.getElementById('newsletter-form') as HTMLFormElement;
+    const banner = document.getElementById('nl-status-banner') as HTMLElement;
+    const emailWrap = document.getElementById('nl-email-wrap') as HTMLElement;
+    const emailInput = document.getElementById('nl-email') as HTMLInputElement;
+    const maskedWrap = document.getElementById('nl-masked-wrap') as HTMLElement;
+    const maskedEmailEl = document.getElementById('nl-masked-email') as HTMLElement;
+    const langSelect = document.getElementById('nl-lang') as HTMLSelectElement;
+    const roleSelect = document.getElementById('nl-role') as HTMLSelectElement;
+    const townSelect = document.getElementById('nl-town') as HTMLSelectElement;
+    const kmSelect = document.getElementById('nl-km') as HTMLSelectElement;
+    const birthInput = document.getElementById('nl-birth') as HTMLInputElement;
+    const catSelect = document.getElementById('nl-cat') as HTMLSelectElement;
+    const durSelect = document.getElementById('nl-duration') as HTMLSelectElement;
+    const eloSelect = document.getElementById('nl-elo-type') as HTMLSelectElement;
+    const includeOpenCheck = document.getElementById('nl-include-open') as HTMLInputElement;
+    const consentWrap = document.getElementById('nl-consent-wrap') as HTMLElement;
+    const consentCheck = document.getElementById('nl-consent') as HTMLInputElement;
+    const honeypotInput = document.getElementById('nl-website') as HTMLInputElement;
+    const submitBtn = document.getElementById('nl-submit-btn') as HTMLButtonElement;
+    const unsubBtn = document.getElementById('nl-unsub-btn') as HTMLButtonElement;
+    const previewCount = document.getElementById('nl-preview-count') as HTMLElement;
+    const previewList = document.getElementById('nl-preview-list') as HTMLElement;
+
+    const MESSAGES = {
+      eu: {
+        confirmed: 'Harpidetza baieztatuta! Astelehenero jasoko duzu zure xake buletina.',
+        unsubscribed: 'Harpidetza kendu da eta zure datuak ezabatu dira. Edozein unetan harpidetu zaitezke berriro.',
+        invalidToken: 'Esteka baliogabea edo iraungia da. Hemen harpidetu zaitezke berriro.',
+        sentConfirm: 'Egiaztatu zure posta elektronikoa! Baieztapen-esteka bat bidali dizugu harpidetza aktibatzeko.',
+        savedPrefs: 'Hobespenak ondo gorde dira.',
+        errEmail: 'Idatzi baliozko posta elektroniko bat.',
+        errConsent: 'Mesedez, markatu baimen-laukia jarraitzeko.',
+        errGeneric: 'Errore bat gertatu da. Saiatu berriro minutu batzuen buruan.',
+        saveBtn: 'Gorde hobespenak',
+        submitting: 'Bidaltzen...',
+        previewCount: (n: number) =>
+          n === 0
+            ? 'Datozen 6 asteetan ez dago iragazki hauekin bat datorren txapelketarik (txapelketarik ez badago, ez dizugu mezurik bidaliko).'
+            : `Zure iragazkiekin: ${n} txapelketa datozen 6 asteetan`,
+      },
+      es: {
+        confirmed: '¡Suscripción confirmada! Recibirás tu boletín personalizado cada lunes.',
+        unsubscribed: 'Te has dado de baja y hemos eliminado tus datos. Puedes volver a suscribirte cuando quieras.',
+        invalidToken: 'El enlace no es válido o ha caducado. Puedes suscribirte de nuevo aquí.',
+        sentConfirm: '¡Revisa tu correo! Te hemos enviado un enlace de confirmación para activar el boletín.',
+        savedPrefs: 'Preferencias guardadas correctamente.',
+        errEmail: 'Introduce un correo electrónico válido.',
+        errConsent: 'Por favor, marca la casilla de consentimiento para continuar.',
+        errGeneric: 'Ha ocurrido un error. Inténtalo de nuevo en unos minutos.',
+        saveBtn: 'Guardar preferencias',
+        submitting: 'Enviando...',
+        previewCount: (n: number) =>
+          n === 0
+            ? 'No hay torneos que encajen con estos filtros en las próximas 6 semanas (si no hay ninguno, no enviamos correo).'
+            : `Con tus filtros: ${n} torneos en las próximas 6 semanas`,
+      },
+    } as const;
+
+    let uiLang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
+    let activeBannerKey: keyof (typeof MESSAGES)['eu'] | null = null;
+    let activeBannerKind: 'success' | 'error' = 'success';
+
+    function showBanner(text: string, kind: 'success' | 'error', key: keyof (typeof MESSAGES)['eu'] | null = null) {
+      activeBannerKey = key;
+      activeBannerKind = kind;
+      banner.textContent = text;
+      banner.classList.remove('hidden', 'is-success', 'is-error');
+      banner.classList.add(kind === 'success' ? 'is-success' : 'is-error');
+    }
+
+    function readFiltersFromForm(): SavedFilters {
+      const eloVal = eloSelect.value;
+      const eloOnly = eloVal !== '';
+      const eloType: EloType | null =
+        eloVal === 'fide-standard' || eloVal === 'fide-rapid' || eloVal === 'fide-blitz' || eloVal === 'feda'
+          ? eloVal
+          : null;
+      const kmVal = kmSelect.value ? Number(kmSelect.value) : null;
+      const birthVal = birthInput.value ? Number(birthInput.value) : null;
+      return {
+        originId: townSelect.value || 'onati',
+        maxKm: kmVal && Number.isFinite(kmVal) ? kmVal : null,
+        birthYear: birthVal && Number.isInteger(birthVal) ? birthVal : null,
+        includeOpen: includeOpenCheck.checked,
+        category: (catSelect.value || null) as EligibleCategory | null,
+        eloOnly,
+        eloType,
+        duration: (durSelect.value || 'all') as DurationFilter,
+      };
+    }
+
+    function applyFiltersToForm(f: SavedFilters) {
+      townSelect.value = f.originId || 'onati';
+      if (f.maxKm) {
+        const kmStr = String(f.maxKm);
+        const exists = Array.from(kmSelect.options).some((opt) => opt.value === kmStr);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = kmStr;
+          opt.textContent = `≤ ${kmStr} km`;
+          kmSelect.appendChild(opt);
+        }
+        kmSelect.value = kmStr;
+      } else {
+        kmSelect.value = '';
+      }
+      birthInput.value = f.birthYear ? String(f.birthYear) : '';
+      catSelect.value = f.category || '';
+      includeOpenCheck.checked = f.includeOpen;
+      durSelect.value = f.duration || 'all';
+      if (f.eloType) eloSelect.value = f.eloType;
+      else if (f.eloOnly) eloSelect.value = 'any-fide';
+      else eloSelect.value = '';
+    }
+
+    function renderPreview() {
+      const filters = readFiltersFromForm();
+      const todayISO = getMadridTodayISO();
+      const horizonISO = addDaysISO(todayISO, 42);
+      const state = savedFiltersToFilterState(filters);
+      const matched = filterTournaments(ALL_TOURNAMENTS, state, todayISO).filter(
+        (t) => t.date_start <= horizonISO,
+      );
+      previewCount.textContent = MESSAGES[uiLang].previewCount(matched.length);
+      previewList.innerHTML = matched
+        .slice(0, 3)
+        .map(
+          (t) =>
+            `<li><span>${escapeHtml(t.date_start)}</span> · <strong>${escapeHtml(t.title)}</strong> (${escapeHtml(t.town)})</li>`,
+        )
+        .join('');
+    }
+
+    // Initial state from query params
+    if (params.get('confirmed') === '1') {
+      showBanner(MESSAGES[uiLang].confirmed, 'success', 'confirmed');
+    } else if (params.get('unsubscribed') === '1') {
+      showBanner(MESSAGES[uiLang].unsubscribed, 'success', 'unsubscribed');
+    } else if (params.get('error') === 'invalid_token') {
+      showBanner(MESSAGES[uiLang].invalidToken, 'error', 'invalidToken');
+    }
+
+    function applyInitialQueryPrefill() {
+      const parsed = parseFilterSearchParams(params);
+      const originId =
+        parsed.customLat !== null && parsed.customLng !== null
+          ? findNearestTownId(parsed.customLat, parsed.customLng)
+          : parsed.originId;
+      applyFiltersToForm({
+        originId,
+        maxKm: parsed.maxKm,
+        birthYear: parsed.birthYear,
+        includeOpen: parsed.includeOpen,
+        category: parsed.category,
+        eloOnly: parsed.eloOnly,
+        eloType: parsed.eloType,
+        duration: parsed.duration,
+      });
+    }
+
+    async function initForm() {
+      langSelect.value = params.get('lang') === 'es' ? 'es' : uiLang;
+
+      if (manageToken) {
+        try {
+          const res = await fetch(`/api/preferences?token=${encodeURIComponent(manageToken)}`);
+          if (!res.ok) {
+            // Invalid/expired token: stay in clean new-signup mode and scrub token from URL
+            manageToken = '';
+            window.history.replaceState(null, '', '/newsletter');
+            showBanner(MESSAGES[uiLang].invalidToken, 'error', 'invalidToken');
+            applyInitialQueryPrefill();
+          } else {
+            const data = (await res.json()) as {
+              maskedEmail: string;
+              lang: Lang;
+              role: SubscriberRole | null;
+              filters: SavedFilters;
+            };
+            emailWrap.classList.add('hidden');
+            emailInput.required = false;
+            consentWrap.classList.add('hidden');
+            consentCheck.required = false;
+            maskedWrap.classList.remove('hidden');
+            unsubBtn.classList.remove('hidden');
+            submitBtn.textContent = MESSAGES[uiLang].saveBtn;
+            submitBtn.dataset.hubEu = MESSAGES.eu.saveBtn;
+            submitBtn.dataset.hubEs = MESSAGES.es.saveBtn;
+            maskedEmailEl.textContent = data.maskedEmail;
+            langSelect.value = data.lang;
+            roleSelect.value = data.role || '';
+            applyFiltersToForm(data.filters);
+          }
+        } catch {
+          manageToken = '';
+          showBanner(MESSAGES[uiLang].errGeneric, 'error', 'errGeneric');
+          applyInitialQueryPrefill();
+        }
+      } else {
+        applyInitialQueryPrefill();
+      }
+
+      renderPreview();
+    }
+
+    form.addEventListener('change', renderPreview);
+    birthInput.addEventListener('input', renderPreview);
+
+    window.addEventListener('xake:langchange', (ev) => {
+      const detail = (ev as CustomEvent<{ lang: Lang }>).detail;
+      if (detail?.lang) {
+        uiLang = detail.lang;
+        if (activeBannerKey) {
+          const val = MESSAGES[uiLang][activeBannerKey];
+          if (typeof val === 'string') {
+            showBanner(val, activeBannerKind, activeBannerKey);
+          }
+        }
+        renderPreview();
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = MESSAGES[uiLang];
+      const filters = readFiltersFromForm();
+      const role = (roleSelect.value || null) as SubscriberRole | null;
+      const lang = (langSelect.value === 'es' ? 'es' : 'eu') as Lang;
+
+      if (!manageToken) {
+        if (!emailInput.value.trim() || !emailInput.checkValidity()) {
+          showBanner(msg.errEmail, 'error');
+          emailInput.focus();
+          return;
+        }
+        if (!consentCheck.checked) {
+          showBanner(msg.errConsent, 'error');
+          consentCheck.focus();
+          return;
+        }
+      }
+
+      const prevLabel = submitBtn.textContent || '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = msg.submitting;
+
+      try {
+        const endpoint = manageToken ? '/api/preferences' : '/api/subscribe';
+        const body = manageToken
+          ? { token: manageToken, lang, role, filters }
+          : {
+              email: emailInput.value.trim(),
+              lang,
+              role,
+              filters,
+              consent: consentCheck.checked,
+              website: honeypotInput.value,
+            };
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) {
+          showBanner(msg.errGeneric, 'error');
+        } else {
+          showBanner(manageToken ? msg.savedPrefs : msg.sentConfirm, 'success');
+          if (!manageToken) {
+            emailInput.value = '';
+          }
+        }
+      } catch {
+        showBanner(msg.errGeneric, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevLabel;
+      }
+    });
+
+    unsubBtn.addEventListener('click', async () => {
+      if (!manageToken) return;
+      unsubBtn.disabled = true;
+      try {
+        const res = await fetch('/api/unsubscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: manageToken }),
+        });
+        if (res.ok) {
+          window.location.href = '/newsletter?unsubscribed=1';
+        } else {
+          showBanner(MESSAGES[uiLang].errGeneric, 'error');
+          unsubBtn.disabled = false;
+        }
+      } catch {
+        showBanner(MESSAGES[uiLang].errGeneric, 'error');
+        unsubBtn.disabled = false;
+      }
+    });
+
+    initForm();
+  </script>
+</BaseLayout>

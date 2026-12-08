@@ -4,6 +4,7 @@ import tournamentsData from '../generated/tournaments.json';
 import { SITE_CONFIG } from '../lib/config';
 import { TOWNS } from '../lib/filter';
 import { buildCollectionJsonLd, buildWebsiteJsonLd, normalizeSiteUrl } from '../lib/seo';
+import { localizedCategories } from '../lib/text';
 import type { Tournament } from '../lib/types';
 
 const tournaments = tournamentsData as Tournament[];
@@ -71,7 +72,7 @@ const townsByProvince = Array.from(
               </optgroup>
             ))}
           </select>
-          <button type="button" class="geo-btn" id="geo-btn" title="Use my location" data-i18n="useLocation">
+          <button type="button" class="geo-btn" id="geo-btn" data-i18n="useLocation">
             Nire kokapena
           </button>
         </div>
@@ -93,7 +94,7 @@ const townsByProvince = Array.from(
             class="rail-input"
             type="number"
             min="1930"
-            max="2024"
+            max="2025"
             inputmode="numeric"
             placeholder="Adib. 2016"
           />
@@ -110,6 +111,10 @@ const townsByProvince = Array.from(
           <span id="more-filters-glyph" aria-hidden="true">+</span>
           <span class="drawer-count hidden" id="secondary-active-count"></span>
         </button>
+
+        <a class="mast-btn mast-btn-outline" id="newsletter-cta-link" href="/newsletter" data-i18n="newsletterBtn">
+          Asteko buletina
+        </a>
 
         <button type="button" class="btn-amber rail-ics-btn" id="open-subscribe-modal" data-i18n="subscribeBtn">
           Harpidetu (.ics)
@@ -210,7 +215,9 @@ const townsByProvince = Array.from(
             <div class="fixture-meta">
               <span>{t.town} ({t.province})</span>
               {t.elo_rated === true && <span class="tag tag-fide">{t.elo_detail || 'FIDE'}</span>}
-              {t.categories_raw.length > 0 && <span>{t.categories_raw.slice(0, 3).join(' · ')}</span>}
+              {t.categories_raw.length > 0 && (
+                <span>{localizedCategories(t.categories_raw, 'eu').slice(0, 3).join(' · ')}</span>
+              )}
             </div>
             {(t.public_summary_eu || t.public_summary) && (
               <p class="fixture-summary">{t.public_summary_eu || t.public_summary}</p>
@@ -277,7 +284,15 @@ const townsByProvince = Array.from(
       parseFilterSearchParams,
       serializeFilterSearchParams,
     } from '../lib/filter';
-    import { escapeHtml, linkifyToHtml, localizedSummary, localizedTimeControl } from '../lib/text';
+    import {
+      escapeHtml,
+      formatMonthHeading,
+      linkifyToHtml,
+      localizedCategories,
+      localizedEloText,
+      localizedSummary,
+      localizedTimeControl,
+    } from '../lib/text';
     import type {
       DurationFilter,
       EligibleCategory,
@@ -329,6 +344,7 @@ const townsByProvince = Array.from(
       subscribeModal: document.getElementById('subscribe-modal') as HTMLDialogElement,
       openSubscribeBtn: document.getElementById('open-subscribe-modal') as HTMLButtonElement,
       openSubscribeMobileBtn: document.getElementById('open-subscribe-modal-mobile') as HTMLButtonElement,
+      newsletterCtaLink: document.getElementById('newsletter-cta-link') as HTMLAnchorElement | null,
       subscribeDeadlines: document.getElementById('subscribe-deadlines-check') as HTMLInputElement,
       subscribeUrlBox: document.getElementById('subscribe-url-box') as HTMLInputElement,
       subscribeSummary: document.getElementById('subscribe-filter-summary') as HTMLElement,
@@ -338,13 +354,6 @@ const townsByProvince = Array.from(
       lightboxImg: document.getElementById('lightbox-img') as HTMLImageElement,
       lightboxTitle: document.getElementById('lightbox-title') as HTMLElement,
     };
-
-    function formatMonthHeading(ym: string): string {
-      const [y, m] = ym.split('-').map(Number);
-      const d = new Date(Date.UTC(y, m - 1, 1));
-      const locale = lang === 'eu' ? 'eu-ES' : 'es-ES';
-      return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
-    }
 
     function formatDateBlock(t: EnrichedTournament): {
       day: string;
@@ -467,6 +476,9 @@ const townsByProvince = Array.from(
       const qs = params.toString();
       const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
       window.history.replaceState(null, '', nextUrl);
+      if (el.newsletterCtaLink) {
+        el.newsletterCtaLink.href = qs ? `/newsletter?${qs}` : '/newsletter';
+      }
     }
 
     function renderCard(t: EnrichedTournament): string {
@@ -483,7 +495,7 @@ const townsByProvince = Array.from(
       const metaParts: string[] = [];
 
       if (t.elo_rated === true) {
-        const fideText = t.elo_detail ? t.elo_detail : c.badgeFide;
+        const fideText = localizedEloText(t, lang);
         metaParts.push(`<span class="tag tag-fide">${escapeHtml(fideText)}</span>`);
       }
 
@@ -503,7 +515,7 @@ const townsByProvince = Array.from(
       }
 
       if (t.categories_raw.length > 0) {
-        metaParts.push(`<span>${escapeHtml(t.categories_raw.join(', '))}</span>`);
+        metaParts.push(`<span>${escapeHtml(localizedCategories(t.categories_raw, lang).join(', '))}</span>`);
       } else if (t.audience === 'youth') {
         metaParts.push(`<span>${escapeHtml(c.audienceYouth)}</span>`);
       } else if (t.audience === 'open') {
@@ -617,7 +629,7 @@ const townsByProvince = Array.from(
         sectionsHtml.push(`
           <section class="month-group">
             <h2 class="month-heading">
-              <span>${escapeHtml(formatMonthHeading(ym))}</span>
+              <span>${escapeHtml(formatMonthHeading(ym, lang))}</span>
               <span class="month-count">${escapeHtml(c.resultsCount(items.length))}</span>
             </h2>
             <div class="fixture-list">

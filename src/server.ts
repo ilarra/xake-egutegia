@@ -4,11 +4,34 @@ import http, { type IncomingMessage, type ServerResponse } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { onRequestGet as handleCalendarIcs } from '../functions/calendar.ics';
+import tournamentsData from './generated/tournaments.json';
+import { SITE_CONFIG } from './lib/config';
+import { handleNewsletterApi, type NewsletterDeps } from './lib/newsletter/handlers';
+import { createResendSender } from './lib/newsletter/resend';
+import { openSqliteDatabase, type SqliteDbHandle } from './lib/newsletter/sqlite-db';
+import type { D1LikeDatabase, EmailSender } from './lib/newsletter/types';
+import type { Tournament } from './lib/types';
+
+export interface NewsletterServerOptions {
+  dbPath?: string;
+  db?: D1LikeDatabase;
+  sender?: EmailSender;
+  resendApiKey?: string;
+  adminSecret?: string;
+  mailFrom?: string;
+  siteUrl?: string;
+  maxDailySends?: number;
+  subscribeRateLimit?: { maxRequests: number; windowMs: number };
+}
 
 export interface AppServerOptions {
   distDir?: string;
   canonicalHost?: string;
+  newsletter?: NewsletterServerOptions;
 }
+
+const MAX_API_BODY_BYTES = 64 * 1024;
+const DEFAULT_SUBSCRIBE_RATE_LIMIT = { maxRequests: 10, windowMs: 10 * 60 * 1000 };
 
 const MIME_TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -51,6 +74,35 @@ function sendText(res: ServerResponse, status: number, body: string, isHead: boo
     'Cache-Control': 'no-store',
   });
   res.end(isHead ? undefined : buf);
+}
+
+function sendJson(res: ServerResponse, status: number, body: unknown, isHead: boolean): void {
+  const buf = Buffer.from(JSON.stringify(body), 'utf8');
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': String(buf.byteLength),
+    'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex, nofollow',
+  });
+  res.end(isHead ? undefined : buf);
+}
+
+async function readRequestBody(req: IncomingMessage, maxBytes: number): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let total = 0;
+    req.on('data', (chunk: Buffer) => {
+      total += chunk.byteLength;
+      if (total > maxBytes) {
+        reject(new Error('PAYLOAD_TOO_LARGE'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
 }
 
 function cacheControlFor(urlPath: string, ext: string): string {
@@ -106,12 +158,73 @@ export function resolveDefaultDistDir(): string {
   return path.resolve(currentDir, '../dist');
 }
 
+function createIpRateLimiter(maxRequests: number, windowMs: number) {
+  const hits = new Map<string, number[]>();
+  return function allow(ip: string, nowMs: number = Date.now()): boolean {
+    const cutoff = nowMs - windowMs;
+    const prev = (hits.get(ip) || []).filter((ts) => ts > cutoff);
+    if (prev.length >= maxRequests) {
+      hits.set(ip, prev);
+      return false;
+    }
+    prev.push(nowMs);
+    hits.set(ip, prev);
+    if (hits.size > 5000) {
+      for (const [k, list] of hits.entries()) {
+        const fresh = list.filter((ts) => ts > cutoff);
+        if (fresh.length === 0) hits.delete(k);
+        else hits.set(k, fresh);
+      }
+    }
+    return true;
+  };
+}
+
 export function createAppServer(options: AppServerOptions = {}): http.Server {
   const distDir = path.resolve(options.distDir || resolveDefaultDistDir());
   const canonicalHost = (options.canonicalHost || 'xake.app').toLowerCase();
   const wwwHost = `www.${canonicalHost}`;
 
-  return http.createServer(async (req: IncomingMessage, res: ServerResponse) => {
+  const nlOpts = options.newsletter || {};
+  let sqliteHandle: SqliteDbHandle | null = null;
+  let resolvedDb: D1LikeDatabase | null = nlOpts.db || null;
+  let dbInitFailed = false;
+
+  const rateCfg = nlOpts.subscribeRateLimit || DEFAULT_SUBSCRIBE_RATE_LIMIT;
+  const allowSubscribeIp = createIpRateLimiter(rateCfg.maxRequests, rateCfg.windowMs);
+
+  function getNewsletterDeps(): NewsletterDeps | null {
+    if (!resolvedDb && !dbInitFailed) {
+      const dbPath = nlOpts.dbPath || process.env.NEWSLETTER_DB_PATH || '/data/newsletter.sqlite';
+      try {
+        sqliteHandle = openSqliteDatabase(dbPath);
+        resolvedDb = sqliteHandle.db;
+      } catch (err) {
+        dbInitFailed = true;
+        console.error(`Failed to open newsletter SQLite DB at ${dbPath}:`, err);
+        return null;
+      }
+    }
+    if (!resolvedDb) return null;
+
+    const resendApiKey = nlOpts.resendApiKey ?? process.env.RESEND_API_KEY ?? '';
+    const mailFrom = nlOpts.mailFrom ?? process.env.MAIL_FROM ?? 'xake.app <egutegia@xake.app>';
+    const siteUrl = (nlOpts.siteUrl ?? process.env.SITE_URL ?? SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
+    const adminSecret = nlOpts.adminSecret ?? process.env.ADMIN_SECRET;
+    const rawMax = nlOpts.maxDailySends ?? Number(process.env.MAX_DAILY_SENDS || 90);
+    const maxDailySends = Number.isFinite(rawMax) && rawMax > 0 ? rawMax : 90;
+
+    return {
+      db: resolvedDb,
+      sender: nlOpts.sender || createResendSender(resendApiKey, mailFrom),
+      tournaments: tournamentsData as Tournament[],
+      siteUrl,
+      adminSecret,
+      maxDailySends,
+    };
+  }
+
+  const server = http.createServer(async (req: IncomingMessage, res: ServerResponse) => {
     const method = (req.method || 'GET').toUpperCase();
     const isHead = method === 'HEAD';
 
@@ -178,6 +291,72 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
       return;
     }
 
+    if (url.pathname.startsWith('/api/')) {
+      if (url.pathname === '/api/subscribe' && method === 'POST') {
+        const clientIp =
+          firstHeaderValue(req.headers['cf-connecting-ip']) ||
+          firstHeaderValue(req.headers['x-forwarded-for']) ||
+          req.socket.remoteAddress ||
+          'unknown';
+        if (!allowSubscribeIp(clientIp)) {
+          sendJson(res, 429, { error: 'Too many requests, please try again later' }, isHead);
+          return;
+        }
+      }
+
+      const deps = getNewsletterDeps();
+      if (!deps) {
+        sendJson(res, 503, { error: 'Newsletter database unavailable' }, isHead);
+        return;
+      }
+
+      try {
+        let bodyBuf: Buffer | undefined;
+        if (method !== 'GET' && method !== 'HEAD') {
+          try {
+            bodyBuf = await readRequestBody(req, MAX_API_BODY_BYTES);
+          } catch (err) {
+            if (err instanceof Error && err.message === 'PAYLOAD_TOO_LARGE') {
+              sendJson(res, 413, { error: 'Payload too large' }, isHead);
+              return;
+            }
+            throw err;
+          }
+        }
+
+        const reqHeaders = new Headers();
+        for (const [k, v] of Object.entries(req.headers)) {
+          if (typeof v === 'string') reqHeaders.set(k, v);
+          else if (Array.isArray(v)) reqHeaders.set(k, v.join(', '));
+        }
+
+        const webReq = new Request(`${proto}://${rawHost}${url.pathname}${url.search}`, {
+          method,
+          headers: reqHeaders,
+          body: bodyBuf && bodyBuf.byteLength > 0 ? new Uint8Array(bodyBuf) : undefined,
+        });
+
+        const webRes = await handleNewsletterApi(webReq, deps);
+        if (!webRes) {
+          sendJson(res, 404, { error: 'Not Found' }, isHead);
+          return;
+        }
+
+        const outHeaders: Record<string, string> = {};
+        webRes.headers.forEach((value, key) => {
+          outHeaders[key] = value;
+        });
+        const outBuf = Buffer.from(await webRes.arrayBuffer());
+        outHeaders['content-length'] = String(outBuf.byteLength);
+        res.writeHead(webRes.status, outHeaders);
+        res.end(isHead ? undefined : outBuf);
+      } catch (err) {
+        console.error('Newsletter API error:', err);
+        sendJson(res, 500, { error: 'Internal Server Error' }, isHead);
+      }
+      return;
+    }
+
     if (method !== 'GET' && !isHead) {
       res.setHeader('Allow', 'GET, HEAD');
       sendText(res, 405, 'Method Not Allowed\n', false);
@@ -208,12 +387,17 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
     const ext = path.extname(match.filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
     const cacheControl = cacheControlFor(url.pathname, ext);
-
-    res.writeHead(200, {
+    const respHeaders: Record<string, string> = {
       'Content-Type': contentType,
       'Content-Length': String(match.size),
       'Cache-Control': cacheControl,
-    });
+    };
+
+    if ((url.pathname === '/newsletter' || url.pathname === '/newsletter/') && url.search) {
+      respHeaders['X-Robots-Tag'] = 'noindex, nofollow';
+    }
+
+    res.writeHead(200, respHeaders);
 
     if (isHead) {
       res.end();
@@ -231,6 +415,19 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
     });
     stream.pipe(res);
   });
+
+  server.on('close', () => {
+    if (sqliteHandle) {
+      try {
+        sqliteHandle.close();
+      } catch {
+        // ignore close errors during shutdown
+      }
+      sqliteHandle = null;
+    }
+  });
+
+  return server;
 }
 
 function isEntrypoint(): boolean {

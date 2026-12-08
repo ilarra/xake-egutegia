@@ -1,5 +1,8 @@
 User-agent: *
 Disallow: /?
+Disallow: /newsletter?
+Disallow: /newsletter/?
+Disallow: /api/
 Disallow: /calendar.ics
 Disallow: /tournaments.json
 Allow: /

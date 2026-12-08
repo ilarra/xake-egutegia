@@ -29,6 +29,18 @@ export const GET: APIRoute = ({ site }) => {
       changefreq: 'daily',
       priority: '1.0',
     },
+    {
+      loc: `${siteUrl}/newsletter`,
+      lastmod: latestUpdate,
+      changefreq: 'monthly',
+      priority: '0.6',
+    },
+    {
+      loc: `${siteUrl}/privacy`,
+      lastmod: latestUpdate,
+      changefreq: 'yearly',
+      priority: '0.3',
+    },
   ];
 
   for (const hub of LANDING_HUBS) {

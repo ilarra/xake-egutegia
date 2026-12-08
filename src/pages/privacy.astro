@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../lib/config';
+import { buildBreadcrumbJsonLd, normalizeSiteUrl } from '../lib/seo';
+
+const siteUrl = normalizeSiteUrl(Astro.site);
+const jsonLd = buildBreadcrumbJsonLd(
+  [
+    { name: SITE_CONFIG.brandName, path: '/' },
+    { name: 'Pribatutasuna / Privacidad', path: '/privacy' },
+  ],
+  siteUrl,
+);
+---
+
+<BaseLayout
+  title={`Pribatutasuna / Privacidad | ${SITE_CONFIG.brandName}`}
+  description="xake.app pribatutasun-oharra: nola kudeatzen ditugun asteko xake buletineko datuak. Política de privacidad del boletín semanal de xake.app."
+  canonicalPath="/privacy"
+  jsonLd={jsonLd}
+>
+  <section class="privacy-shell">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <a class="back-link" href="/" data-i18n="backToCalendar">Egutegira itzuli</a>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <span class="crumb-current" data-hub-eu="Pribatutasuna" data-hub-es="Privacidad">Pribatutasuna</span>
+    </nav>
+
+    <article class="privacy-prose">
+      <h1 data-hub-eu="Pribatutasun-oharra" data-hub-es="Política de privacidad">Pribatutasun-oharra</h1>
+      <p
+        class="privacy-lead"
+        data-hub-eu="xake.app Euskal Herriko eta inguruko xake txapelketen egutegi komunitario irekia da. Hemen azaltzen dizugu zein datu gordetzen ditugun asteko buletinean harpidetzen zarenean."
+        data-hub-es="xake.app es un calendario comunitario abierto de torneos de ajedrez en Euskal Herria y alrededores. Aquí explicamos qué datos guardamos cuando te suscribes al boletín semanal."
+      >
+        xake.app Euskal Herriko eta inguruko xake txapelketen egutegi komunitario irekia da. Hemen azaltzen dizugu zein datu gordetzen ditugun asteko buletinean harpidetzen zarenean.
+      </p>
+
+      <h2 data-hub-eu="Arduraduna eta kontaktua" data-hub-es="Responsable y contacto">Arduraduna eta kontaktua</h2>
+      <p>
+        <strong data-hub-eu="Proiektua:" data-hub-es="Proyecto:">Proiektua:</strong> xake.app
+        <br />
+        <strong data-hub-eu="Harremanetarako posta:" data-hub-es="Correo de contacto:">Harremanetarako posta:</strong>{' '}
+        <a class="inline-link" href={`mailto:${SITE_CONFIG.submissionEmail}`}>{SITE_CONFIG.submissionEmail}</a>
+      </p>
+
+      <h2 data-hub-eu="Zein datu gordetzen ditugun" data-hub-es="Qué datos guardamos">Zein datu gordetzen ditugun</h2>
+      <ul>
+        <li
+          data-hub-eu="Zure posta elektronikoa, hizkuntza (EU/ES), hautatutako iragazkiak (herria, distantzia, jaiotze-urtea edo maila, FIDE ELO, iraupena) eta aukerako profila (familia, jokalaria edo kluba)."
+          data-hub-es="Tu correo electrónico, idioma (EU/ES), filtros elegidos (localidad, distancia, año de nacimiento o categoría, ELO FIDE, duración) y perfil opcional (familia, jugador o club)."
+        >
+          Zure posta elektronikoa, hizkuntza (EU/ES), hautatutako iragazkiak (herria, distantzia, jaiotze-urtea edo maila, FIDE ELO, iraupena) eta aukerako profila (familia, jokalaria edo kluba).
+        </li>
+        <li
+          data-hub-eu="Ez dugu zure GPS koordenatu zehatzik gordetzen: kokapena erabiltzen baduzu, hurbileneko herria hautatzen da."
+          data-hub-es="No guardamos tus coordenadas GPS exactas: si usas tu ubicación, seleccionamos la localidad más cercana."
+        >
+          Ez dugu zure GPS koordenatu zehatzik gordetzen: kokapena erabiltzen baduzu, hurbileneko herria hautatzen da.
+        </li>
+        <li
+          data-hub-eu="Baimenaren data eta bertsioa, eta bidalketen erregistro teknikoa mezu berbera bitan ez bidaltzeko."
+          data-hub-es="La fecha y versión del consentimiento, junto con un registro técnico de envíos para evitar duplicados."
+        >
+          Baimenaren data eta bertsioa, eta bidalketen erregistro teknikoa mezu berbera bitan ez bidaltzeko.
+        </li>
+      </ul>
+
+      <h2 data-hub-eu="Helburua eta oinarri juridikoa" data-hub-es="Finalidad y base jurídica">
+        Helburua eta oinarri juridikoa
+      </h2>
+      <p
+        data-hub-eu="Zure berariazko baimenaren bidez (RGPD 6.1.a art.), astero zure iragazkietara egokitutako xake txapelketen buletina bidaltzeko erabiltzen dugu helbidea, eta tarteka argi etiketatutako xake babesle edo txapelketa nabarmendu bat erakusteko. Ez dizkiegu zure datuak hirugarrenei saltzen edo lagatzen."
+        data-hub-es="Con tu consentimiento explícito (art. 6.1.a del RGPD), usamos tu correo para enviarte el boletín semanal de torneos adaptado a tus filtros y mostrar ocasionalmente un patrocinador o torneo destacado claramente etiquetado. Nunca vendemos ni cedemos tus datos a terceros."
+      >
+        Zure berariazko baimenaren bidez (RGPD 6.1.a art.), astero zure iragazkietara egokitutako xake txapelketen buletina bidaltzeko erabiltzen dugu helbidea, eta tarteka argi etiketatutako xake babesle edo txapelketa nabarmendu bat erakusteko. Ez dizkiegu zure datuak hirugarrenei saltzen edo lagatzen.
+      </p>
+
+      <h2 data-hub-eu="Zerbitzu-hornitzaile teknikoak" data-hub-es="Proveedores técnicos">
+        Zerbitzu-hornitzaile teknikoak
+      </h2>
+      <p
+        data-hub-eu="Webgunea eta datu-basea Cloudflare-n ostatatzen dira, eta posta elektronikoaren bidalketak Resend bidez egiten dira, zerbitzua emateko soilik."
+        data-hub-es="La web y la base de datos se alojan en Cloudflare, y los envíos de correo se realizan mediante Resend exclusivamente para prestar el servicio."
+      >
+        Webgunea eta datu-basea Cloudflare-n ostatatzen dira, eta posta elektronikoaren bidalketak Resend bidez egiten dira, zerbitzua emateko soilik.
+      </p>
+
+      <h2 data-hub-eu="Kontserbazioa eta zure eskubideak" data-hub-es="Conservación y tus derechos">
+        Kontserbazioa eta zure eskubideak
+      </h2>
+      <ul>
+        <li
+          data-hub-eu="Baieztatu gabeko eskaerak automatikoki ezabatzen dira 30 egun igarotzean."
+          data-hub-es="Las solicitudes sin confirmar se eliminan automáticamente a los 30 días."
+        >
+          Baieztatu gabeko eskaerak automatikoki ezabatzen dira 30 egun igarotzean.
+        </li>
+        <li
+          data-hub-eu="Edozein mezutan dagoen «Kendu harpidetza» estekan klik egitean, zure harpidetza eta lotutako datu guztiak berehala ezabatzen dira."
+          data-hub-es="Al pulsar «Darse de baja» en cualquier correo, tu suscripción y todos los datos asociados se eliminan de inmediato."
+        >
+          Edozein mezutan dagoen «Kendu harpidetza» estekan klik egitean, zure harpidetza eta lotutako datu guztiak berehala ezabatzen dira.
+        </li>
+        <li
+          data-hub-eu="Edozein kontsulta, zuzenketa edo ezabatze-eskaera egiteko, idatzi helbide honetara:"
+          data-hub-es="Para cualquier consulta, rectificación o solicitud de supresión, escribe a:"
+        >
+          Edozein kontsulta, zuzenketa edo ezabatze-eskaera egiteko, idatzi helbide honetara:
+        </li>
+      </ul>
+      <p>
+        <a class="inline-link" href={`mailto:${SITE_CONFIG.submissionEmail}`}>{SITE_CONFIG.submissionEmail}</a>
+      </p>
+    </article>
+  </section>
+</BaseLayout>

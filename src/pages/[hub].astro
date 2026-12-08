@@ -10,7 +10,7 @@ import {
   normalizeSiteUrl,
   type LandingHub,
 } from '../lib/seo';
-import { localizedSummary, localizedTimeControl } from '../lib/text';
+import { localizedCategories, localizedEloText, localizedSummary, localizedTimeControl } from '../lib/text';
 import type { Tournament } from '../lib/types';
 
 export function getStaticPaths() {
@@ -88,6 +88,13 @@ function formatDateRange(t: Tournament): string {
         </a>
         <a
           class="btn btn-sm"
+          href={hub.filterHref.startsWith('/?') ? `/newsletter${hub.filterHref.slice(1)}` : '/newsletter'}
+          data-i18n="newsletterBtn"
+        >
+          Asteko buletina
+        </a>
+        <a
+          class="btn btn-sm"
           href={hub.icsHref}
           data-hub-eu="Harpidetu (.ics)"
           data-hub-es="Suscribirse (.ics)"
@@ -135,14 +142,33 @@ function formatDateRange(t: Tournament): string {
                   <div class="fixture-meta">
                     <span>{t.town} ({t.province})</span>
                     <span>{formatDateRange(t)}</span>
-                    {dur > 1 && <span>{dur} d</span>}
+                    {dur > 1 && (
+                      <span data-hub-eu={`${dur} egun`} data-hub-es={`${dur} días`}>
+                        {dur} egun
+                      </span>
+                    )}
                     {t.time_control && (
                       <span data-hub-eu={tcEu || ''} data-hub-es={tcEs || ''}>
                         {tcEu}
                       </span>
                     )}
-                    {t.elo_rated === true && <span class="tag tag-fide">{t.elo_detail || 'FIDE'}</span>}
-                    {t.categories_raw.length > 0 && <span>{t.categories_raw.slice(0, 3).join(' · ')}</span>}
+                    {t.elo_rated === true && (
+                      <span
+                        class="tag tag-fide"
+                        data-hub-eu={localizedEloText(t, 'eu')}
+                        data-hub-es={localizedEloText(t, 'es')}
+                      >
+                        {localizedEloText(t, 'eu')}
+                      </span>
+                    )}
+                    {t.categories_raw.length > 0 && (
+                      <span
+                        data-hub-eu={localizedCategories(t.categories_raw, 'eu').slice(0, 3).join(' · ')}
+                        data-hub-es={localizedCategories(t.categories_raw, 'es').slice(0, 3).join(' · ')}
+                      >
+                        {localizedCategories(t.categories_raw, 'eu').slice(0, 3).join(' · ')}
+                      </span>
+                    )}
                   </div>
                   {(sumEu || sumEs) && (
                     <p class="fixture-summary" data-hub-eu={sumEu || sumEs || ''} data-hub-es={sumEs || sumEu || ''}>

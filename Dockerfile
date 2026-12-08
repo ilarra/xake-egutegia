@@ -12,10 +12,12 @@ WORKDIR /app
 
 ENV NODE_ENV=production \
     PORT=3000 \
-    HOST=0.0.0.0
+    HOST=0.0.0.0 \
+    NEWSLETTER_DB_PATH=/data/newsletter.sqlite
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/dist-server/server.mjs ./dist-server/server.mjs
+RUN mkdir -p /data && chown node:node /data
 
 USER node
 EXPOSE 3000

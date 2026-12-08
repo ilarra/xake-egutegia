@@ -1,0 +1,86 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
+import { NEWSLETTER_SCHEMA_SQL } from './schema';
+import type {
+  D1LikeDatabase,
+  D1LikePreparedStatement,
+  D1LikeQueryResult,
+  D1LikeRunResult,
+} from './types';
+
+export interface SqliteDbHandle {
+  db: D1LikeDatabase;
+  raw: DatabaseSync;
+  close(): void;
+}
+
+export function openSqliteDatabase(filePath: string): SqliteDbHandle {
+  if (filePath !== ':memory:') {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  }
+  const raw = new DatabaseSync(filePath);
+  if (filePath !== ':memory:') {
+    raw.exec('PRAGMA journal_mode = WAL;');
+  }
+  raw.exec('PRAGMA foreign_keys = ON;');
+  raw.exec('PRAGMA busy_timeout = 5000;');
+  raw.exec(NEWSLETTER_SCHEMA_SQL);
+
+  const db: D1LikeDatabase = {
+    prepare(sql: string): D1LikePreparedStatement {
+      let bound: SQLInputValue[] = [];
+      const stmt: D1LikePreparedStatement = {
+        bind(...values: unknown[]) {
+          bound = values.map((v) => (v === undefined ? null : (v as SQLInputValue)));
+          return stmt;
+        },
+        async first<T = Record<string, unknown>>(): Promise<T | null> {
+          const prepared = raw.prepare(sql);
+          const row = prepared.get(...bound);
+          return row ? (row as T) : null;
+        },
+        async all<T = Record<string, unknown>>(): Promise<D1LikeQueryResult<T>> {
+          const prepared = raw.prepare(sql);
+          const rows = prepared.all(...bound);
+          return { results: rows as T[], success: true };
+        },
+        async run(): Promise<D1LikeRunResult> {
+          const prepared = raw.prepare(sql);
+          const info = prepared.run(...bound);
+          return {
+            success: true,
+            meta: {
+              changes: Number(info.changes),
+              last_row_id: Number(info.lastInsertRowid),
+            },
+          };
+        },
+      };
+      return stmt;
+    },
+
+    async batch(statements: D1LikePreparedStatement[]): Promise<D1LikeRunResult[]> {
+      raw.exec('BEGIN');
+      try {
+        const results: D1LikeRunResult[] = [];
+        for (const stmt of statements) {
+          results.push(await stmt.run());
+        }
+        raw.exec('COMMIT');
+        return results;
+      } catch (err) {
+        raw.exec('ROLLBACK');
+        throw err;
+      }
+    },
+  };
+
+  return {
+    db,
+    raw,
+    close() {
+      raw.close();
+    },
+  };
+}

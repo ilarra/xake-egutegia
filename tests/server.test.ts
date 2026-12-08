@@ -17,15 +17,19 @@ function sendRawRequest(
   reqPath: string,
   headers: Record<string, string> = {},
   method: string = 'GET',
+  body?: string,
 ): Promise<RawResponse> {
   return new Promise((resolve, reject) => {
+    const bodyBuf = body ? Buffer.from(body, 'utf8') : undefined;
     const req = http.request(
       {
         hostname: '127.0.0.1',
         port,
         path: reqPath,
         method,
-        headers,
+        headers: bodyBuf
+          ? { ...headers, 'content-length': String(bodyBuf.byteLength) }
+          : headers,
       },
       (res) => {
         const chunks: Buffer[] = [];
@@ -40,6 +44,7 @@ function sendRawRequest(
       },
     );
     req.on('error', reject);
+    if (bodyBuf) req.write(bodyBuf);
     req.end();
   });
 }
@@ -67,9 +72,26 @@ describe('xake.app Node production server', () => {
       '<!doctype html><h1>Oñati</h1>',
       'utf8',
     );
+    fs.mkdirSync(path.join(distDir, 'newsletter'), { recursive: true });
+    fs.writeFileSync(path.join(distDir, 'newsletter', 'index.html'), '<!doctype html><h1>Newsletter</h1>', 'utf8');
     fs.writeFileSync(path.join(distDir, '_astro', 'app.css'), 'body{margin:0}', 'utf8');
 
-    server = createAppServer({ distDir });
+    server = createAppServer({
+      distDir,
+      newsletter: {
+        dbPath: path.join(tmpRoot, 'newsletter.sqlite'),
+        adminSecret: 'test-admin-secret',
+        sender: {
+          async sendOne() {
+            return { ok: true, id: 'mock_1' };
+          },
+          async sendBatch(msgs) {
+            return { results: msgs.map((_, i) => ({ ok: true, id: `mock_b_${i}` })) };
+          },
+        },
+        subscribeRateLimit: { maxRequests: 2, windowMs: 60_000 },
+      },
+    });
     await new Promise<void>((resolve) => {
       server.listen(0, '127.0.0.1', () => resolve());
     });
@@ -144,5 +166,55 @@ describe('xake.app Node production server', () => {
     const travEncoded = await sendRawRequest(port, '/%2e%2e/secret.txt');
     expect([400, 404]).toContain(travEncoded.status);
     expect(travEncoded.body.toString('utf8')).not.toContain('do-not-leak');
+  });
+
+  it('serves newsletter API routes backed by local SQLite, rate-limits /api/subscribe, and marks /newsletter? noindex', async () => {
+    const nlWithQuery = await sendRawRequest(port, '/newsletter?town=bilbao');
+    expect(nlWithQuery.status).toBe(200);
+    expect(nlWithQuery.headers['x-robots-tag']).toBe('noindex, nofollow');
+
+    const payload = JSON.stringify({
+      email: 'vps-test@example.eus',
+      consent: true,
+      lang: 'eu',
+      filters: { originId: 'onati', maxKm: 45 },
+    });
+    const r1 = await sendRawRequest(
+      port,
+      '/api/subscribe',
+      { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.10' },
+      'POST',
+      payload,
+    );
+    expect(r1.status).toBe(200);
+    expect(r1.headers['x-robots-tag']).toBe('noindex, nofollow');
+
+    const r2 = await sendRawRequest(
+      port,
+      '/api/subscribe',
+      { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.10' },
+      'POST',
+      payload,
+    );
+    expect(r2.status).toBe(200);
+
+    // 3rd request from same IP hits rate limit (maxRequests=2 in test config)
+    const r3 = await sendRawRequest(
+      port,
+      '/api/subscribe',
+      { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.10' },
+      'POST',
+      payload,
+    );
+    expect(r3.status).toBe(429);
+
+    const preview = await sendRawRequest(
+      port,
+      '/api/admin/digest-preview?town=onati&km=60&lang=eu',
+      { authorization: 'Bearer test-admin-secret' },
+    );
+    expect(preview.status).toBe(200);
+    expect(preview.headers['content-type']).toContain('text/html');
+    expect(preview.body.toString('utf8')).toContain('xake');
   });
 });

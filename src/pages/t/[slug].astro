@@ -12,7 +12,9 @@ import {
 } from '../../lib/seo';
 import {
   linkifyToHtml,
+  localizedCategories,
   localizedEloText,
+  localizedFee,
   localizedRegistration,
   localizedSummary,
   localizedTimeControl,
@@ -52,6 +54,10 @@ const formatEu = [tcEu, t.format].filter(Boolean).join(', ');
 const formatEs = [tcEs, t.format].filter(Boolean).join(', ');
 const eloEu = localizedEloText(t, 'eu');
 const eloEs = localizedEloText(t, 'es');
+const catsEu = t.categories_raw.length > 0 ? localizedCategories(t.categories_raw, 'eu').join(' / ') : '—';
+const catsEs = t.categories_raw.length > 0 ? localizedCategories(t.categories_raw, 'es').join(' / ') : '—';
+const feeEu = localizedFee(t.fee, 'eu');
+const feeEs = localizedFee(t.fee, 'es');
 const durEu = durationDays > 1 ? `${durationDays} egun` : 'Egun 1';
 const durEs = durationDays > 1 ? `${durationDays} días` : '1 día';
 
@@ -113,6 +119,8 @@ const detailI18nPayload = {
     tc: tcEu,
     format: formatEu,
     elo: eloEu,
+    cats: catsEu,
+    fee: feeEu,
     duration: durEu,
   },
   es: {
@@ -122,6 +130,8 @@ const detailI18nPayload = {
     tc: tcEs,
     format: formatEs,
     elo: eloEs,
+    cats: catsEs,
+    fee: feeEs,
     duration: durEs,
   },
 };
@@ -159,7 +169,7 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
         {showSemanticTags && (
           <div class="detail-tags">
             {t.elo_rated === true && (
-              <span class="tag tag-fide">{t.elo_detail || 'FIDE'}</span>
+              <span class="tag tag-fide" id="detail-elo-badge">{eloEu}</span>
             )}
             {t.reg_deadline && (
               <span class="tag tag-deadline">
@@ -211,7 +221,7 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
 
           <dt data-i18n="detailEligibility">Mailak eta adina</dt>
           <dd>
-            {t.categories_raw.length > 0 ? t.categories_raw.join(' / ') : '—'}
+            <span id="detail-cats">{catsEu}</span>
             {(t.min_birth_year !== null || t.max_birth_year !== null) && (
               <div class="detail-subnote">
                 {t.min_birth_year && t.max_birth_year
@@ -236,7 +246,7 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
           {t.fee && (
             <>
               <dt data-i18n="detailFee">Kuota</dt>
-              <dd>{t.fee}</dd>
+              <dd id="detail-fee">{feeEu}</dd>
             </>
           )}
 
@@ -322,6 +332,12 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
       if (fmtEl && d.format) fmtEl.textContent = d.format;
       const eloEl = document.getElementById('detail-elo');
       if (eloEl && d.elo) eloEl.textContent = d.elo;
+      const eloBadgeEl = document.getElementById('detail-elo-badge');
+      if (eloBadgeEl && d.elo) eloBadgeEl.textContent = d.elo;
+      const catsEl = document.getElementById('detail-cats');
+      if (catsEl && d.cats) catsEl.textContent = d.cats;
+      const feeEl = document.getElementById('detail-fee');
+      if (feeEl && d.fee) feeEl.textContent = d.fee;
       const durEl = document.getElementById('detail-duration-text');
       if (durEl && d.duration) durEl.textContent = d.duration;
       const tcEl = document.getElementById('detail-tc-text');

@@ -286,7 +286,7 @@ export function parseFilterSearchParams(params: URLSearchParams): FilterState {
   const by = params.get('birthYear');
   if (by !== null && by !== '') {
     const parsed = Number(by);
-    if (Number.isInteger(parsed) && parsed >= 1930 && parsed <= 2024) {
+    if (Number.isInteger(parsed) && parsed >= 1930 && parsed <= 2025) {
       state.birthYear = parsed;
     }
   }

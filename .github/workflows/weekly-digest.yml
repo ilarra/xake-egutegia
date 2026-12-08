@@ -1,0 +1,34 @@
+name: Weekly Digest Newsletter
+
+on:
+  schedule:
+    # Mondays & Tuesdays at 07:00 UTC (08:00 CET / 09:00 CEST; Tuesday acts as idempotent catch-up)
+    - cron: '0 7 * * 1,2'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (compute matches without sending emails)'
+        type: boolean
+        default: true
+
+jobs:
+  send-digest:
+    name: Run Weekly Digest Batch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger weekly digest endpoint on xake.app
+        env:
+          ADMIN_SECRET: ${{ secrets.ADMIN_SECRET }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ADMIN_SECRET" ]; then
+            echo "::error::ADMIN_SECRET GitHub Actions secret is not configured."
+            exit 1
+          fi
+          BODY="{\"dryRun\":${DRY_RUN}}"
+          curl -fsS -X POST "https://xake.app/api/admin/run-digest" \
+            -H "Authorization: Bearer ${ADMIN_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d "$BODY"
+          echo ""
