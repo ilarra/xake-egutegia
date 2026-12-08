@@ -1,0 +1,94 @@
+name: Test & Deploy to Hetzner
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-xake-app
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Validate, Test & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build static site and server
+        run: npm run build && npm run build:server
+
+  deploy:
+    name: Deploy via Dokploy (Tailscale)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Trigger Dokploy deployment and wait for completion
+        env:
+          DOKPLOY_URL: ${{ secrets.DOKPLOY_URL }}
+          DOKPLOY_APP_ID: ${{ secrets.DOKPLOY_APP_ID }}
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+        run: |
+          set -euo pipefail
+          BASE="${DOKPLOY_URL%/}/api"
+
+          echo "Triggering Dokploy deployment..."
+          curl -fsS -X POST "$BASE/application.deploy" \
+            -H "x-api-key: $DOKPLOY_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"applicationId\":\"$DOKPLOY_APP_ID\",\"title\":\"GitHub Actions (${GITHUB_SHA::7})\"}" >/dev/null
+
+          # Wait briefly for the new deployment record to register
+          sleep 4
+
+          echo "Waiting for Dokploy build to complete..."
+          for i in $(seq 1 60); do
+            STATUS=$(curl -fsS -H "x-api-key: $DOKPLOY_API_KEY" \
+              "$BASE/deployment.all?applicationId=$DOKPLOY_APP_ID" | jq -r '.[0].status // "unknown"')
+            echo "[$i] deployment status: $STATUS"
+            if [ "$STATUS" = "done" ]; then
+              echo "Deployment succeeded."
+              exit 0
+            fi
+            if [ "$STATUS" = "error" ]; then
+              echo "::error::Dokploy deployment failed."
+              exit 1
+            fi
+            sleep 5
+          done
+
+          echo "::error::Timed out waiting for Dokploy deployment."
+          exit 1
+
+      - name: Verify live /healthz
+        run: |
+          for i in $(seq 1 10); do
+            if curl -fsS https://xake.app/healthz | grep -qx "ok"; then
+              echo "https://xake.app/healthz is healthy."
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::https://xake.app/healthz check failed."
+          exit 1
