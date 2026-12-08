@@ -11,6 +11,7 @@ import {
   type LandingHub,
 } from '../lib/seo';
 import { localizedCategories, localizedEloText, localizedSummary, localizedTimeControl } from '../lib/text';
+import { formatCurrentParticipants, formatPreviousEdition, hasVisibleStats } from '../lib/stats';
 import type { Tournament } from '../lib/types';
 
 export function getStaticPaths() {
@@ -175,6 +176,32 @@ function formatDateRange(t: Tournament): string {
                       {sumEu || sumEs}
                     </p>
                   )}
+                  {hasVisibleStats(t) && (
+                    <div class="field-stats-inline">
+                      {t.field_stats && t.field_stats.participants_count > 0 && (
+                        <strong
+                          data-hub-eu={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', false)}
+                          data-hub-es={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'es', false)}
+                        >
+                          {formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', false)}
+                        </strong>
+                      )}
+                      {t.previous_edition && t.previous_edition.participants_count > 0 && (() => {
+                        const compact = Boolean(
+                          t.field_stats &&
+                            t.field_stats.participants_count > 0 &&
+                            t.previous_edition.participants_unit === t.field_stats.participants_unit,
+                        );
+                        const prevEu = formatPreviousEdition(t.previous_edition, 'eu', compact);
+                        const prevEs = formatPreviousEdition(t.previous_edition, 'es', compact);
+                        return (
+                          <span class="prev-edition-stat" data-hub-eu={prevEu} data-hub-es={prevEs}>
+                            {prevEu}
+                          </span>
+                        );
+                      })()}
+                    </div>
+                  )}
                   <div class="fixture-links">
                     <a class="fixture-link" href={`/t/${t.slug}`} data-i18n="linkDetails">
                       Fitxa
@@ -233,6 +260,32 @@ function formatDateRange(t: Tournament): string {
                   <span>{t.town} ({t.province})</span>
                   <span>{formatDateRange(t)}</span>
                 </div>
+                {hasVisibleStats(t) && (
+                  <div class="field-stats-inline">
+                    {t.field_stats && t.field_stats.participants_count > 0 && (
+                      <strong
+                        data-hub-eu={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', true)}
+                        data-hub-es={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'es', true)}
+                      >
+                        {formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', true)}
+                      </strong>
+                    )}
+                    {t.previous_edition && t.previous_edition.participants_count > 0 && (() => {
+                      const compact = Boolean(
+                        t.field_stats &&
+                          t.field_stats.participants_count > 0 &&
+                          t.previous_edition.participants_unit === t.field_stats.participants_unit,
+                      );
+                      const prevEu = formatPreviousEdition(t.previous_edition, 'eu', compact);
+                      const prevEs = formatPreviousEdition(t.previous_edition, 'es', compact);
+                      return (
+                        <span class="prev-edition-stat" data-hub-eu={prevEu} data-hub-es={prevEs}>
+                          {prevEu}
+                        </span>
+                      );
+                    })()}
+                  </div>
+                )}
               </div>
             </article>
           ))}

@@ -28,6 +28,7 @@
   "min_birth_year": 2017,
   "organizer": "FNA / AD San Juan",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Nafarroa",
   "public_summary": "Jornada del Circuito Escolar de Navarra (FNA) en A.D. San Juan (Pamplona) específica para Sub-8 y Sub-10.",
   "public_summary_eu": "Nafarroako Eskolarteko Zirkuituko (FNA) jardunaldia Iruñeko A.D. San Juanen, Sub-8 eta Sub-10 mailetarako.",
@@ -42,5 +43,5 @@
   "time_start": null,
   "title": "CIE – San Juan (Sub 8-10)",
   "town": "Pamplona",
-  "updated": "2026-11-21"
+  "updated": "2026-12-08"
 }

@@ -30,6 +30,7 @@
   "min_birth_year": 2011,
   "organizer": "FNA / Oberena",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Nafarroa",
   "public_summary": "Jornada del Circuito Escolar de Navarra (FNA) en Oberena, Pamplona. Horario y bases detalladas se publican más cerca de la fecha.",
   "public_summary_eu": "Nafarroako Eskolarteko Zirkuituko (FNA) jardunaldia Iruñeko Oberenan. Ordutegia eta oinarriak datatik gertuago argitaratuko dira.",
@@ -44,5 +45,5 @@
   "time_start": null,
   "title": "CIE – Oberena (Circuito Escolar FNA)",
   "town": "Pamplona",
-  "updated": "2026-11-21"
+  "updated": "2026-12-08"
 }

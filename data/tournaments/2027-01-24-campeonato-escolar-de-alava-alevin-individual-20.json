@@ -7,7 +7,7 @@
     "Alevín (2015-2016)",
     "Sub-12"
   ],
-  "chess_results_url": "https://chess-results.com/tnr1543924.aspx?lan=2",
+  "chess_results_url": "https://s4.chess-results.com/tnr1543924.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2027-01-31",
   "date_start": "2027-01-24",
@@ -18,7 +18,15 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 40,
+    "fide_federated_pct": 0.0,
+    "fide_elo_pct": 0.0,
+    "elo_avg": null,
+    "elo_min": null,
+    "elo_max": null,
+    "checked_at": "2026-12-08"
+  },
   "format": "Rápido 20', 9–10 rondas (días 24 y 31 ene)",
   "lat": 42.84651,
   "lng": -2.6724,
@@ -27,6 +35,7 @@
   "min_birth_year": 2015,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
   "poster_path": "/posters/2027-01-24-campeonato-escolar-de-alava-alevin-individual-20.webp",
+  "previous_edition": null,
   "province": "Araba",
   "public_summary": "Campeonato Escolar de Álava Alevín Individual (2015–2016) en Vitoria-Gasteiz, para escolares dados de alta en deporte escolar de Álava.",
   "public_summary_eu": "2027ko Arabako Eskolarteko Alebin Banakako Txapelketa (2015–2016) Gasteizen, Arabako eskola kirolean izena emandakoentzat.",
@@ -41,5 +50,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Alevín Individual 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

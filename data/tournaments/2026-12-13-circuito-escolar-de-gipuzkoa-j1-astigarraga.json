@@ -22,13 +22,13 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 54,
+    "participants_count": 65,
     "fide_federated_pct": 0.0,
     "fide_elo_pct": 0.0,
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-06"
+    "checked_at": "2026-12-08"
   },
   "format": "Suizo 6 rondas, 10'+5\"",
   "lat": 43.28157,
@@ -38,6 +38,7 @@
   "min_birth_year": 2013,
   "organizer": "Federación Guipuzcoana de Ajedrez (FGA/GXF)",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Gipuzkoa",
   "public_summary": "1.ª jornada clasificatoria del Circuito Escolar de Gipuzkoa 2026-2027 (Benjamín, Alevín e Infantil). Entrada por Tranbia Ibilbidea (planta -1); sala de juego exclusiva para jugadores y organización.",
   "public_summary_eu": "2026-2027 Gipuzkoako Eskolarteko Zirkuituko 1. sailkapen jardunaldia (Benjamin, Alebin eta Infantil). Sarrera Tranbia Ibilbidetik (-1 solairua); joko-gela jokalari eta antolakuntzarentzat soilik.",
@@ -52,5 +53,5 @@
   "time_start": "10:00",
   "title": "Circuito Escolar de Gipuzkoa J1 – Astigarraga",
   "town": "Astigarraga",
-  "updated": "2026-12-06"
+  "updated": "2026-12-08"
 }

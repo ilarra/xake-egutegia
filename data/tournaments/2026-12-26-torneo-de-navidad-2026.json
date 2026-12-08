@@ -40,6 +40,7 @@
   "min_birth_year": null,
   "organizer": "Federación Navarra de Ajedrez (FNA)",
   "poster_path": "/posters/2026-12-26-torneo-de-navidad-2026.webp",
+  "previous_edition": null,
   "province": "Nafarroa",
   "public_summary": "Torneo de Navidad 2026 de la FNA en Institución Oberena (Pamplona). Clásico suizo a 6 rondas (60'+30\"), válido para ELO FIDE Standard. Imprescindible estar federado en Navarra.",
   "public_summary_eu": "Nafarroako Xake Federazioaren (FNA) 2026ko Gabonetako Txapelketa Iruñeko Oberenan. 6 txandako klasiko suitzarra (60'+30\"), FIDE Standard ELOrako puntuagarria. Ezinbestekoa da Nafarroan federatuta egotea.",
@@ -54,5 +55,5 @@
   "time_start": null,
   "title": "Torneo de Navidad 2026",
   "town": "Pamplona",
-  "updated": "2026-12-02"
+  "updated": "2026-12-08"
 }

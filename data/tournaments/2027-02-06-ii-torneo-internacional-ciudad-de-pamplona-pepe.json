@@ -19,7 +19,15 @@
     "fide-standard"
   ],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 61,
+    "fide_federated_pct": 100.0,
+    "fide_elo_pct": 95.1,
+    "elo_avg": 2163,
+    "elo_min": 1463,
+    "elo_max": 2604,
+    "checked_at": "2026-12-08"
+  },
   "format": "Clásico, suizo 9 rondas, 90'+30\" (R1 sáb 17:30; clausura sáb 13 feb 14:30)",
   "lat": 42.81569,
   "lng": -1.65224,
@@ -28,6 +36,7 @@
   "min_birth_year": null,
   "organizer": "Federación Navarra de Ajedrez (FNA)",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Nafarroa",
   "public_summary": "II Torneo Internacional Ciudad de Pamplona clásico (8 días), valedero para ELO FIDE Standard y normas.",
   "public_summary_eu": "II. Iruña Hiria Nazioarteko Txapelketa klasikoa (8 egun), FIDE Standard ELOrako eta normetarako puntuagarria.",
@@ -42,5 +51,5 @@
   "time_start": null,
   "title": "II Torneo Internacional Ciudad de Pamplona – Pepe Leuza in Memoriam",
   "town": "Pamplona",
-  "updated": "2026-11-30"
+  "updated": "2026-12-08"
 }

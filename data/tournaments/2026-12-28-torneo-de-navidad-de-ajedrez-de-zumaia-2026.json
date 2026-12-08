@@ -36,6 +36,11 @@
   "min_birth_year": null,
   "organizer": "KBI Zumaiako Xake Kluba / Zumaiako Udala",
   "poster_path": "/posters/2026-12-28-torneo-de-navidad-de-ajedrez-de-zumaia-2026.webp",
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 84,
+    "chess_results_url": "https://s4.chess-results.com/tnr1313432.aspx?lan=2"
+  },
   "province": "Gipuzkoa",
   "public_summary": "Torneo de Navidad de Ajedrez de Zumaia 2026 en la Sala Oxford de la Alondegia (KBI Zumaiako Xake Kluba). A las 11:30 fiesta de ajedrez con niños y familias (sin inscripción) y a las 17:00 torneo blitz abierto de 9 rondas a 3'+2\" (gratuito, 80 plazas), con premio especial a primer/a joven (nacidos 2011+).",
   "public_summary_eu": "Zumaiako 2026ko Gabonetako Xake Txapelketa Alondegiko Oxford aretoan (KBI Zumaiako Xake Kluba). 11:30ean haurrekin eta familiekin xake festa (izen-ematerik gabe) eta 17:00etan 9 txandako (3'+2\") blitz txapelketa irekia (doakoa, 80 plaza), gazte onenarentzako (2011+) sariarekin.",
@@ -50,5 +55,5 @@
   "time_start": "17:00",
   "title": "Torneo de Navidad de Ajedrez de Zumaia 2026",
   "town": "Zumaia",
-  "updated": "2026-12-03"
+  "updated": "2026-12-08"
 }

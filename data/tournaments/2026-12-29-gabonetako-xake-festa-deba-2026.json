@@ -6,7 +6,7 @@
   "categories_raw": [
     "Sub-16 (<16 urte)"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://s4.chess-results.com/tnr1560128.aspx?lan=2",
   "created": "2026-12-01",
   "date_end": "2026-12-29",
   "date_start": "2026-12-29",
@@ -21,7 +21,15 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 15,
+    "fide_federated_pct": 40.0,
+    "fide_elo_pct": 26.7,
+    "elo_avg": 1519,
+    "elo_min": 1441,
+    "elo_max": 1657,
+    "checked_at": "2026-12-08"
+  },
   "format": "Suizo 6 rondas, 10' finish",
   "lat": 43.29414,
   "lng": -2.35393,
@@ -30,6 +38,11 @@
   "min_birth_year": 2011,
   "organizer": "San Roke Xake Taldea / Debako Udala / FGA",
   "poster_path": "/posters/2026-12-29-gabonetako-xake-festa-deba-2026.webp",
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 48,
+    "chess_results_url": "https://s4.chess-results.com/tnr1304578.aspx?lan=2"
+  },
   "province": "Gipuzkoa",
   "public_summary": "Gabonetako Xake Festa Deba 2026 para menores de 16 años en Ispiluen Gela. Suizo a 6 rondas (10 min finish), aforo limitado a 60 plazas.",
   "public_summary_eu": "Debako Gabonetako Xake Festa 2026, 16 urtetik beherakoentzat, Ispiluen Gelan. 6 txandako sistema suitzarra (10 min finish), gehienez 60 plaza.",
@@ -44,5 +57,5 @@
   "time_start": "17:00",
   "title": "Gabonetako Xake Festa Deba 2026",
   "town": "Deba",
-  "updated": "2026-12-01"
+  "updated": "2026-12-08"
 }

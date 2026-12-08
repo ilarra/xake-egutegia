@@ -962,6 +962,26 @@ select {
   color: var(--ink);
 }
 
+.prev-edition-stat {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.prev-edition-link:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+  text-decoration: underline;
+}
+
 .elo-bar {
   width: 54px;
   height: 5px;

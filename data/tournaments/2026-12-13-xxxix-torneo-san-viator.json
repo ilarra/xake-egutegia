@@ -27,6 +27,12 @@
   "min_birth_year": null,
   "organizer": "S.D. San Viator / FADA-AXF",
   "poster_path": null,
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 14,
+    "chess_results_url": "https://s4.chess-results.com/tnr1321488.aspx?lan=2",
+    "participants_unit": "teams"
+  },
   "province": "Araba",
   "public_summary": "Clásico torneo blitz por equipos (4 tableros, 3'+2\") en el Colegio San Viator de Vitoria-Gasteiz, por invitación (16 equipos).",
   "public_summary_eu": "Taldekako blitz txapelketa klasikoa (4 taula, 3'+2\") Gasteizko San Viator ikastetxean, gonbidapenez (16 talde).",
@@ -41,5 +47,5 @@
   "time_start": "10:15",
   "title": "XXXIX Torneo San Viator",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

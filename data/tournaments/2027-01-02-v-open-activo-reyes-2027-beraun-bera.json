@@ -7,7 +7,7 @@
     "Absoluto",
     "Sub-18"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://s4.chess-results.com/tnr1497846.aspx?lan=2",
   "created": "2026-11-20",
   "date_end": "2027-01-02",
   "date_start": "2027-01-02",
@@ -19,7 +19,15 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": "20 € (15 € Sub-18 y socios Beraun; gratis >2300)",
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 38,
+    "fide_federated_pct": 78.9,
+    "fide_elo_pct": 63.2,
+    "elo_avg": 1815,
+    "elo_min": 1458,
+    "elo_max": 2406,
+    "checked_at": "2026-12-08"
+  },
   "format": "Suizo 7 rondas, 10'+2\"",
   "lat": 43.31253,
   "lng": -1.89861,
@@ -28,6 +36,11 @@
   "min_birth_year": null,
   "organizer": "S.C.D.R. Beraun Bera",
   "poster_path": "/posters/2027-01-02-v-open-activo-reyes-2027-beraun-bera.webp",
+  "previous_edition": {
+    "year": 2026,
+    "participants_count": 160,
+    "chess_results_url": "https://s4.chess-results.com/tnr1327201.aspx?lan=2"
+  },
   "province": "Gipuzkoa",
   "public_summary": "V Open Activo de Reyes en Errenteria (Beraun Bera) de partidas rápidas, abierto a categoría Absoluta y Sub-18.",
   "public_summary_eu": "Errenteriako (Beraun Bera) V. Erregeetako Open Aktiboa (partida azkarrak), Absolutu eta Sub-18 mailetarako irekia.",
@@ -42,5 +55,5 @@
   "time_start": "09:45",
   "title": "V Open Activo Reyes 2027 (Beraun Bera)",
   "town": "Errenteria",
-  "updated": "2026-11-21"
+  "updated": "2026-12-08"
 }

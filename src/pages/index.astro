@@ -5,6 +5,7 @@ import { SITE_CONFIG } from '../lib/config';
 import { TOWNS } from '../lib/filter';
 import { buildCollectionJsonLd, buildWebsiteJsonLd, normalizeSiteUrl } from '../lib/seo';
 import { localizedCategories } from '../lib/text';
+import { hasVisibleStats, renderFieldStatsHtml } from '../lib/stats';
 import type { Tournament } from '../lib/types';
 
 const tournaments = tournamentsData as Tournament[];
@@ -222,6 +223,9 @@ const townsByProvince = Array.from(
             {(t.public_summary_eu || t.public_summary) && (
               <p class="fixture-summary">{t.public_summary_eu || t.public_summary}</p>
             )}
+            {hasVisibleStats(t) && (
+              <div class="field-stats-inline" set:html={renderFieldStatsHtml(t, 'eu', { isPast: false })} />
+            )}
           </div>
         </article>
       ))}
@@ -293,6 +297,7 @@ const townsByProvince = Array.from(
       localizedSummary,
       localizedTimeControl,
     } from '../lib/text';
+    import { renderFieldStatsHtml } from '../lib/stats';
     import type {
       DurationFilter,
       EligibleCategory,
@@ -530,27 +535,8 @@ const townsByProvince = Array.from(
         metaParts.push(`<span class="tag tag-warn">${escapeHtml(c.badgeCheckBases)}</span>`);
       }
 
-      let statsHtml = '';
-      if (t.field_stats) {
-        const fs = t.field_stats;
-        const fedPct = fs.fide_federated_pct !== null ? Math.round(fs.fide_federated_pct) : null;
-        const eloPct = fs.fide_elo_pct !== null ? Math.round(fs.fide_elo_pct) : null;
-        const parts: string[] = [`<strong>${escapeHtml(c.playersRegistered(fs.participants_count))}</strong>`];
-        if (fedPct !== null) {
-          parts.push(
-            `<span>${escapeHtml(c.fideFederatedPct(fedPct))}<span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, fedPct)}%"></span></span></span>`,
-          );
-        }
-        if (eloPct !== null) {
-          parts.push(
-            `<span>${escapeHtml(c.fideRatedPct(eloPct))}<span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, eloPct)}%"></span></span></span>`,
-          );
-        }
-        if (fs.elo_min !== null && fs.elo_max !== null) {
-          parts.push(`<span>${escapeHtml(c.eloRange(fs.elo_min, fs.elo_max))}</span>`);
-        }
-        statsHtml = `<div class="field-stats-inline">${parts.join('')}</div>`;
-      }
+      const statsInner = renderFieldStatsHtml(t, lang, { isPast: t.is_past });
+      const statsHtml = statsInner ? `<div class="field-stats-inline">${statsInner}</div>` : '';
 
       const links: string[] = [
         `<a class="fixture-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.linkDetails)}</a>`,

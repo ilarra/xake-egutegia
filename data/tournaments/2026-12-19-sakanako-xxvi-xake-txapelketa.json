@@ -28,6 +28,7 @@
   "min_birth_year": null,
   "organizer": "Zaldi Beltza Xake Taldea / FNA",
   "poster_path": "/posters/2026-12-19-sakanako-xxvi-xake-txapelketa.webp",
+  "previous_edition": null,
   "province": "Nafarroa",
   "public_summary": "XXVI Torneo rápido de Sakana en Urdiain para jugadores con ELO clásico < 1900, con premios general y juvenil.",
   "public_summary_eu": "Urdiainen jokatuko den Sakanako XXVI. partida azkarren txapelketa (< 1900 ELO klasikoa), sari orokorrekin eta gazteekin.",
@@ -42,5 +43,5 @@
   "time_start": "10:00",
   "title": "Sakanako XXVI. Xake Txapelketa",
   "town": "Urdiain",
-  "updated": "2026-11-21"
+  "updated": "2026-12-08"
 }

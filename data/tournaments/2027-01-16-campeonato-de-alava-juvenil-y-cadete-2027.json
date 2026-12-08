@@ -31,6 +31,11 @@
   "min_birth_year": 2009,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
   "poster_path": null,
+  "previous_edition": {
+    "year": 2026,
+    "participants_count": 45,
+    "chess_results_url": "https://info64.org/campeonato-de-alava-juvenil-2026"
+  },
   "province": "Araba",
   "public_summary": "Campeonato de Álava Juvenil y Cadete 2027 en Vitoria-Gasteiz para nacidos entre 2009 y 2015, valedero para ELO FIDE Standard.",
   "public_summary_eu": "2027ko Arabako Jubenil eta Kadete Txapelketa Gasteizen (2009–2015 artean jaioak), FIDE Standard ELO puntuagarria.",
@@ -45,5 +50,5 @@
   "time_start": "10:00",
   "title": "Campeonato de Álava Juvenil y Cadete 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

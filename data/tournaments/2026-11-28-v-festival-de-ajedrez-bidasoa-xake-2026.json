@@ -26,10 +26,10 @@
     "participants_count": 74,
     "fide_federated_pct": 28.4,
     "fide_elo_pct": 20.3,
-    "elo_avg": 1613,
+    "elo_avg": 1628,
     "elo_min": 1456,
-    "elo_max": 1873,
-    "checked_at": "2026-11-27"
+    "elo_max": 1924,
+    "checked_at": "2026-12-08"
   },
   "format": "Suizo 5-6 rondas, 7'+3\"",
   "lat": 43.33832,
@@ -39,6 +39,11 @@
   "min_birth_year": 2010,
   "organizer": "Salto Bidasoa Xake Kluba",
   "poster_path": "/posters/2026-11-28-v-festival-de-ajedrez-bidasoa-xake-2026.webp",
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 87,
+    "chess_results_url": "https://s4.chess-results.com/tnr1285846.aspx?lan=2"
+  },
   "province": "Gipuzkoa",
   "public_summary": "V Festival infantil y juvenil organizado por Bidasoa Xake en Irun con categorías Debutantes, Sub-12 A/B y Sub-16.",
   "public_summary_eu": "Bidasoa Xake klubak Irunen antolatutako V. haur eta gazteen jaialdia: Hasiberriak, Sub-12 A/B eta Sub-16 mailak.",
@@ -53,5 +58,5 @@
   "time_start": "16:20",
   "title": "V Festival de Ajedrez Bidasoa Xake 2026",
   "town": "Irun",
-  "updated": "2026-11-27"
+  "updated": "2026-12-08"
 }

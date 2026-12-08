@@ -7,7 +7,7 @@
     "Open",
     "Por equipos (4 tableros)"
   ],
-  "chess_results_url": "https://chess-results.com/tnr1541685.aspx?lan=2",
+  "chess_results_url": "https://s4.chess-results.com/tnr1541685.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2026-12-19",
   "date_start": "2026-12-19",
@@ -20,7 +20,16 @@
     "fide-rapid"
   ],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 15,
+    "fide_federated_pct": null,
+    "fide_elo_pct": null,
+    "elo_avg": null,
+    "elo_min": null,
+    "elo_max": null,
+    "checked_at": "2026-12-08",
+    "participants_unit": "teams"
+  },
   "format": "Por equipos (4 tableros), suizo 6 rondas, 10'+3\"",
   "lat": 42.84651,
   "lng": -2.6724,
@@ -29,6 +38,7 @@
   "min_birth_year": null,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Araba",
   "public_summary": "Campeonato de Álava de ajedrez rápido por equipos (Fase Álava del Cto. de Semirrápidas de Euskadi), valedero para ELO FIDE Rapid.",
   "public_summary_eu": "Arabako taldekako xake azkarreko txapelketa (Euskadiko Semiazkarreko Arabako fasea), FIDE Rapid ELO puntuagarria.",
@@ -43,5 +53,5 @@
   "time_start": "16:00",
   "title": "Campeonato de Álava de Rápidas por Equipos 2026 - 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

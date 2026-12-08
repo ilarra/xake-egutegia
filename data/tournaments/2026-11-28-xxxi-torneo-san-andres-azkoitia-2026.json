@@ -6,7 +6,7 @@
   "categories_raw": [
     "Absoluto"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://s4.chess-results.com/tnr1356330.aspx?lan=2",
   "created": "2026-11-20",
   "date_end": "2026-11-28",
   "date_start": "2026-11-28",
@@ -17,7 +17,15 @@
   "elo_rated": null,
   "elo_types": [],
   "fee": "10 €",
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 138,
+    "fide_federated_pct": 91.3,
+    "fide_elo_pct": 73.2,
+    "elo_avg": 1821,
+    "elo_min": 1438,
+    "elo_max": 2467,
+    "checked_at": "2026-12-08"
+  },
   "format": "Blitz, suizo 9 rondas, 3'+2\"",
   "lat": 43.17816,
   "lng": -2.3115,
@@ -26,6 +34,11 @@
   "min_birth_year": null,
   "organizer": "Anaitasuna Kakute Xake Taldea",
   "poster_path": null,
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 186,
+    "chess_results_url": "https://s4.chess-results.com/tnr1204036.aspx?lan=2"
+  },
   "province": "Gipuzkoa",
   "public_summary": "XXXI edición del torneo de partidas relámpago de San Andrés en Azkoitia.",
   "public_summary_eu": "Azkoitiko San Andres tximista (blitz) xake txapelketaren XXXI. edizioa.",
@@ -40,5 +53,5 @@
   "time_start": "10:00",
   "title": "XXXI Torneo San Andrés Azkoitia 2026",
   "town": "Azkoitia",
-  "updated": "2026-11-22"
+  "updated": "2026-12-08"
 }

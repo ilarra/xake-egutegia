@@ -28,6 +28,7 @@
   "min_birth_year": 2019,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
   "poster_path": "/posters/2026-12-13-arabako-abenduaren-topaketa-monodeportiva-2026.webp",
+  "previous_edition": null,
   "province": "Araba",
   "public_summary": "Encuentro amistoso de deporte escolar en Vitoria-Gasteiz para prebenjamines (nacidos en 2019 y 2020) con licencia escolar.",
   "public_summary_eu": "Eskola kirolaren lagunarteko topaketa Gasteizen, eskola-lizentzia duten aurrebenjaminentzat (2019 eta 2020an jaioak).",
@@ -42,5 +43,5 @@
   "time_start": "10:00",
   "title": "Arabako Abenduaren Topaketa Monodeportiva 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

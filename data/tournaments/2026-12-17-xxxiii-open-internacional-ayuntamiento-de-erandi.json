@@ -28,6 +28,11 @@
   "min_birth_year": null,
   "organizer": "S.P. Erandio / FVA",
   "poster_path": null,
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 69,
+    "chess_results_url": "https://s4.chess-results.com/tnr1309375.aspx?lan=2"
+  },
   "province": "Bizkaia",
   "public_summary": "XXXIII Open Internacional clásico en Erandio (7 días), valedero para ELO FIDE Standard.",
   "public_summary_eu": "Erandioko XXXIII. Nazioarteko Open klasikoa (7 egun), FIDE Standard ELOrako puntuagarria.",
@@ -42,5 +47,5 @@
   "time_start": null,
   "title": "XXXIII Open Internacional Ayuntamiento de Erandio",
   "town": "Erandio",
-  "updated": "2026-12-06"
+  "updated": "2026-12-08"
 }

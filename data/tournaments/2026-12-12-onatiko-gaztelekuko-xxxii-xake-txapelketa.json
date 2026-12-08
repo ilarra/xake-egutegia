@@ -28,6 +28,11 @@
   "min_birth_year": null,
   "organizer": "Oñatiko Gaztelekua",
   "poster_path": "/posters/2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa.webp",
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 41,
+    "chess_results_url": "https://s4.chess-results.com/tnr1299202.aspx?lan=2"
+  },
   "province": "Gipuzkoa",
   "public_summary": "XXXII. Xake Txapelketa en Oñatiko Gaztelekua con clasificación Absoluta y Gazte (<= 18 años).",
   "public_summary_eu": "Oñatiko Gaztelekuko XXXII. Xake Txapelketa, sailkapen absolutuarekin eta Gazte (<= 18 urte) mailarekin.",
@@ -42,5 +47,5 @@
   "time_start": "09:00",
   "title": "Oñatiko Gaztelekuko XXXII. Xake Txapelketa",
   "town": "Oñati",
-  "updated": "2026-11-21"
+  "updated": "2026-12-08"
 }

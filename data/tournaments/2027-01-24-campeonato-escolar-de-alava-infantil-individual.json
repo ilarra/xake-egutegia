@@ -7,7 +7,7 @@
     "Infantil (2013-2014)",
     "Sub-14"
   ],
-  "chess_results_url": "https://chess-results.com/tnr1543930.aspx?lan=2",
+  "chess_results_url": "https://s4.chess-results.com/tnr1543930.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2027-02-21",
   "date_start": "2027-01-24",
@@ -18,7 +18,15 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 24,
+    "fide_federated_pct": 0.0,
+    "fide_elo_pct": 20.8,
+    "elo_avg": 1615,
+    "elo_min": 1506,
+    "elo_max": 1832,
+    "checked_at": "2026-12-08"
+  },
   "format": "Clásico 45'+15\", 8 rondas (24 y 31 ene; 14 y 21 feb)",
   "lat": 42.84651,
   "lng": -2.6724,
@@ -27,6 +35,11 @@
   "min_birth_year": 2013,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
   "poster_path": "/posters/2027-01-24-campeonato-escolar-de-alava-infantil-individual.webp",
+  "previous_edition": {
+    "year": 2026,
+    "participants_count": 38,
+    "chess_results_url": "https://s4.chess-results.com/tnr1328577.aspx?lan=2"
+  },
   "province": "Araba",
   "public_summary": "Campeonato Escolar de Álava Infantil Individual (2013–2014) en Vitoria-Gasteiz a ritmo clásico (45'+15\", 4 jornadas).",
   "public_summary_eu": "2027ko Arabako Eskolarteko Infantil Banakako Txapelketa (2013–2014) Gasteizen, erritmo klasikoan (45'+15\", 4 jardunaldi).",
@@ -41,5 +54,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Infantil Individual 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

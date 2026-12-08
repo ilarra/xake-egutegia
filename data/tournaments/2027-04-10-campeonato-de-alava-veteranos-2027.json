@@ -26,6 +26,11 @@
   "min_birth_year": null,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
   "poster_path": null,
+  "previous_edition": {
+    "year": 2026,
+    "participants_count": 15,
+    "chess_results_url": "https://info64.org/cto-de-alava-de-veteranos-2026"
+  },
   "province": "Araba",
   "public_summary": "Campeonato individual de Álava para jugadores veteranos en Vitoria-Gasteiz (5 jornadas en abril y mayo).",
   "public_summary_eu": "Arabako Beteranoen Banakako Txapelketa Gasteizen (5 jardunaldi apirilean eta maiatzean).",
@@ -40,5 +45,5 @@
   "time_start": null,
   "title": "Campeonato de Álava Veteranos 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

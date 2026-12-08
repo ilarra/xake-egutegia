@@ -2,6 +2,7 @@ import { SITE_CONFIG } from '../config';
 import { filterTournaments, getOriginCoords } from '../filter';
 import { COPY } from '../i18n';
 import { escapeHtml, localizedCategories, localizedEloText, localizedTimeControl } from '../text';
+import { formatStatsPlainText } from '../stats';
 import type { EnrichedTournament, Lang, Tournament } from '../types';
 import type { SavedFilters, SponsorRow, SubscriberRow } from './types';
 import { addDaysISO, savedFiltersToFilterState } from './validation';
@@ -172,12 +173,14 @@ export function renderDigestEmail(params: {
       const cats =
         t.categories_raw.length > 0 ? localizedCategories(t.categories_raw, lang).slice(0, 3).join(' · ') : '';
       const tc = localizedTimeControl(t.time_control, lang);
+      const statsText = formatStatsPlainText(t, lang, false);
       const metaBits = [
         `${t.town} (${t.province})`,
         dist,
         tc,
         t.elo_rated === true ? localizedEloText(t, lang) : '',
         cats,
+        statsText,
       ].filter(Boolean);
 
       const badges: string[] = [];
@@ -282,8 +285,9 @@ export function renderDigestEmail(params: {
   }
   for (const t of matched) {
     const newPrefix = newSlugs.has(t.slug) ? `[${tCopy.newBadge}] ` : '';
+    const stats = formatStatsPlainText(t, lang, false);
     textLines.push(`${newPrefix}${formatDateDisplay(t)} — ${t.title}`);
-    textLines.push(`  ${t.town} (${t.province}) · ${siteUrl}/t/${t.slug}`);
+    textLines.push(`  ${t.town} (${t.province})${stats ? ` · ${stats}` : ''} · ${siteUrl}/t/${t.slug}`);
   }
   if (sponsorText) {
     textLines.push(sponsorText.trim());

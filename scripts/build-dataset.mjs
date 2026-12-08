@@ -51,6 +51,7 @@ const ALLOWED_KEYS = new Set([
   'chess_results_url',
   'poster_path',
   'field_stats',
+  'previous_edition',
   'created',
   'updated',
 ]);
@@ -69,14 +70,22 @@ const VALID_AUDIENCES = new Set(['youth', 'open', 'both']);
 const VALID_CATEGORIES = new Set(['sub-8', 'sub-10', 'sub-12', 'sub-14', 'sub-16', 'sub-18', 'open']);
 const VALID_TIME_CONTROLS = new Set(['classical', 'rapid', 'blitz']);
 const VALID_ELO_TYPES = new Set(['fide-standard', 'fide-rapid', 'fide-blitz', 'feda']);
+const VALID_PARTICIPANTS_UNITS = new Set(['players', 'teams']);
 const ALLOWED_FIELD_STATS_KEYS = new Set([
   'participants_count',
+  'participants_unit',
   'fide_federated_pct',
   'fide_elo_pct',
   'elo_avg',
   'elo_min',
   'elo_max',
   'checked_at',
+]);
+const ALLOWED_PREVIOUS_EDITION_KEYS = new Set([
+  'year',
+  'participants_count',
+  'participants_unit',
+  'chess_results_url',
 ]);
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -179,7 +188,64 @@ function validateRecord(rec, filename) {
       for (const k of Object.keys(rec.field_stats)) {
         assert(ALLOWED_FIELD_STATS_KEYS.has(k), `${prefix} disallowed key in field_stats: "${k}"`, errors);
       }
-      assert(typeof rec.field_stats.participants_count === 'number' && Number.isInteger(rec.field_stats.participants_count), `${prefix} field_stats.participants_count must be int`, errors);
+      assert(
+        typeof rec.field_stats.participants_count === 'number' &&
+          Number.isInteger(rec.field_stats.participants_count) &&
+          rec.field_stats.participants_count >= 0,
+        `${prefix} field_stats.participants_count must be non-negative int`,
+        errors,
+      );
+      if (rec.field_stats.participants_unit !== undefined) {
+        assert(
+          VALID_PARTICIPANTS_UNITS.has(rec.field_stats.participants_unit),
+          `${prefix} field_stats.participants_unit must be "players" or "teams"`,
+          errors,
+        );
+      }
+    }
+  }
+
+  if (rec.previous_edition !== null) {
+    assert(
+      typeof rec.previous_edition === 'object' && !Array.isArray(rec.previous_edition),
+      `${prefix} previous_edition must be object|null`,
+      errors,
+    );
+    if (rec.previous_edition && typeof rec.previous_edition === 'object') {
+      for (const k of Object.keys(rec.previous_edition)) {
+        assert(ALLOWED_PREVIOUS_EDITION_KEYS.has(k), `${prefix} disallowed key in previous_edition: "${k}"`, errors);
+      }
+      assert(
+        typeof rec.previous_edition.year === 'number' &&
+          Number.isInteger(rec.previous_edition.year) &&
+          rec.previous_edition.year >= 2000 &&
+          rec.previous_edition.year <= 2100,
+        `${prefix} previous_edition.year must be valid year int`,
+        errors,
+      );
+      assert(
+        typeof rec.previous_edition.participants_count === 'number' &&
+          Number.isInteger(rec.previous_edition.participants_count) &&
+          rec.previous_edition.participants_count > 0,
+        `${prefix} previous_edition.participants_count must be positive int`,
+        errors,
+      );
+      if (rec.previous_edition.participants_unit !== undefined) {
+        assert(
+          VALID_PARTICIPANTS_UNITS.has(rec.previous_edition.participants_unit),
+          `${prefix} previous_edition.participants_unit must be "players" or "teams"`,
+          errors,
+        );
+      }
+      const prevUrl = rec.previous_edition.chess_results_url;
+      assert(isNullableString(prevUrl), `${prefix} previous_edition.chess_results_url must be string|null`, errors);
+      if (typeof prevUrl === 'string') {
+        assert(
+          !prevUrl.includes('drive.google.com'),
+          `${prefix} previous_edition.chess_results_url must never expose private Google Drive links`,
+          errors,
+        );
+      }
     }
   }
 

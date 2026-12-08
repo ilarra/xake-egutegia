@@ -26,6 +26,11 @@
   "min_birth_year": null,
   "organizer": "Beraun Bera Xake Taldea",
   "poster_path": null,
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 28,
+    "chess_results_url": "https://s4.chess-results.com/tnr1316237.aspx?lan=2"
+  },
   "province": "Gipuzkoa",
   "public_summary": "Torneo solidario blitz (5'+3\") en Errenteria abierto a federados y no federados; inscripción solidaria de 4 kg de alimentos.",
   "public_summary_eu": "Errenteriako blitz txapelketa solidarioa (5'+3\"), federatu zein ez-federatuei irekia; izen-ematea 4 kg elikagai.",
@@ -40,5 +45,5 @@
   "time_start": "11:00",
   "title": "Jaque Mate a la Pobreza 2026",
   "town": "Errenteria",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

@@ -27,6 +27,7 @@
   "min_birth_year": null,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Araba",
   "public_summary": "Campeonato oficial de Álava de ajedrez blitz por equipos 2026–2027 en Vitoria-Gasteiz.",
   "public_summary_eu": "2026–2027ko Arabako taldekako blitz xake txapelketa ofiziala Gasteizen.",
@@ -41,5 +42,5 @@
   "time_start": null,
   "title": "Campeonato de Álava de Blitz por Equipos 2026 - 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

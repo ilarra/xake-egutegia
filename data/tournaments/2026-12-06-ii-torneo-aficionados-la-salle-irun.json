@@ -18,13 +18,13 @@
   "elo_types": [],
   "fee": "Gratuito",
   "field_stats": {
-    "participants_count": 14,
+    "participants_count": 34,
     "fide_federated_pct": 0.0,
     "fide_elo_pct": 0.0,
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-11-29"
+    "checked_at": "2026-12-08"
   },
   "format": "Suizo 5 rondas, 7'+3\"",
   "lat": 43.33832,
@@ -34,6 +34,11 @@
   "min_birth_year": null,
   "organizer": "Salto Bidasoa Xake Kluba / Sociedad La Salle San Marcial",
   "poster_path": "/posters/2026-12-06-ii-torneo-aficionados-la-salle-irun.webp",
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 53,
+    "chess_results_url": "https://s4.chess-results.com/tnr1285830.aspx?lan=2"
+  },
   "province": "Gipuzkoa",
   "public_summary": "Torneo blitz de categoría única para todas las edades en La Salle Irun (50 plazas).",
   "public_summary_eu": "Adin guztietarako maila bakarreko blitz txapelketa Iruneko La Sallen (50 plaza).",
@@ -48,5 +53,5 @@
   "time_start": "10:30",
   "title": "II Torneo de Ajedrez para Aficionados La Salle San Marcial 2026",
   "town": "Irun",
-  "updated": "2026-11-29"
+  "updated": "2026-12-08"
 }

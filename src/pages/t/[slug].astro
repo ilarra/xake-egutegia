@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import tournamentsData from '../../generated/tournaments.json';
-import { COPY } from '../../lib/i18n';
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays } from '../../lib/filter';
 import {
@@ -19,6 +18,7 @@ import {
   localizedSummary,
   localizedTimeControl,
 } from '../../lib/text';
+import { hasVisibleStats, renderFieldStatsHtml } from '../../lib/stats';
 import type { Tournament } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -85,31 +85,10 @@ const waText = encodeURIComponent(`${t.title} (${dateDisplay}, ${t.town})\n${sha
 const waHref = `https://wa.me/?text=${waText}`;
 const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
 
-function renderFieldStatsHtml(fs: Tournament['field_stats'], lang: 'eu' | 'es'): string {
-  if (!fs) return '';
-  const c = COPY[lang];
-  const parts: string[] = [`<strong>${c.playersRegistered(fs.participants_count)}</strong>`];
-  if (fs.fide_federated_pct !== null) {
-    const pct = Math.round(fs.fide_federated_pct);
-    parts.push(
-      `<span>${c.fideFederatedPct(pct)}<span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, pct)}%"></span></span></span>`,
-    );
-  }
-  if (fs.fide_elo_pct !== null) {
-    const pct = Math.round(fs.fide_elo_pct);
-    parts.push(
-      `<span>${c.fideRatedPct(pct)}<span class="elo-bar" aria-hidden="true"><span class="elo-bar-fill" style="width:${Math.min(100, pct)}%"></span></span></span>`,
-    );
-  }
-  if (fs.elo_min !== null && fs.elo_max !== null) {
-    const avg = fs.elo_avg !== null ? ` (${c.eloAvg(fs.elo_avg)})` : '';
-    parts.push(`<span>${c.eloRange(fs.elo_min, fs.elo_max)}${avg}</span>`);
-  }
-  return parts.join('');
-}
-
-const fieldStatsHtmlEu = renderFieldStatsHtml(t.field_stats, 'eu');
-const fieldStatsHtmlEs = renderFieldStatsHtml(t.field_stats, 'es');
+const isPast = t.date_end < new Date().toISOString().slice(0, 10);
+const showStats = hasVisibleStats(t);
+const fieldStatsHtmlEu = renderFieldStatsHtml(t, 'eu', { isPast, includeAvg: true, linkPrevious: true });
+const fieldStatsHtmlEs = renderFieldStatsHtml(t, 'es', { isPast, includeAvg: true, linkPrevious: true });
 
 const detailI18nPayload = {
   eu: {
@@ -264,9 +243,9 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
             </>
           )}
 
-          {t.field_stats && (
+          {showStats && (
             <>
-              <dt data-i18n="detailFieldStats">Parte-hartzaileak (Chess-Results)</dt>
+              <dt data-i18n="detailFieldStats">Parte-hartzaileak</dt>
               <dd>
                 <div class="field-stats-inline" id="detail-field-stats" set:html={fieldStatsHtmlEu} />
               </dd>

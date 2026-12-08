@@ -28,6 +28,7 @@
   "min_birth_year": 2011,
   "organizer": "FNA / AD San Juan",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Nafarroa",
   "public_summary": "Jornada del Circuito Escolar de Navarra (FNA) en A.D. San Juan (Pamplona) para Sub-12 (2015–2016) y Especial (2011–2014).",
   "public_summary_eu": "Nafarroako Eskolarteko Zirkuituko (FNA) jardunaldia Iruñeko A.D. San Juanen, Sub-12 (2015–2016) eta Berezia (2011–2014) mailetarako.",
@@ -42,5 +43,5 @@
   "time_start": null,
   "title": "CIE – San Juan (Sub 12-Especial)",
   "town": "Pamplona",
-  "updated": "2026-11-21"
+  "updated": "2026-12-08"
 }

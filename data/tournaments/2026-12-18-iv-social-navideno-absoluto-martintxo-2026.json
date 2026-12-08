@@ -6,7 +6,7 @@
   "categories_raw": [
     "Open"
   ],
-  "chess_results_url": "https://chess-results.com/tnr1529963.aspx?lan=2",
+  "chess_results_url": "https://s4.chess-results.com/tnr1529963.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2026-12-18",
   "date_start": "2026-12-18",
@@ -17,7 +17,15 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 21,
+    "fide_federated_pct": 0.0,
+    "fide_elo_pct": 76.2,
+    "elo_avg": 1718,
+    "elo_min": 1472,
+    "elo_max": 2169,
+    "checked_at": "2026-12-08"
+  },
   "format": "Blitz, suizo 9 rondas, 3'+2\"",
   "lat": 42.84651,
   "lng": -2.6724,
@@ -26,6 +34,11 @@
   "min_birth_year": null,
   "organizer": "Club de Ajedrez Martintxo",
   "poster_path": null,
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 33,
+    "chess_results_url": "https://s4.chess-results.com/tnr1302448.aspx?lan=2"
+  },
   "province": "Araba",
   "public_summary": "Torneo blitz navideño absoluto organizado por el Club de Ajedrez Martintxo en Vitoria-Gasteiz (9 rondas, 3'+2\").",
   "public_summary_eu": "Gasteizko Martintxo Xake Taldeak antolatutako Gabonetako blitz txapelketa absolutua (9 txanda, 3'+2\").",
@@ -40,5 +53,5 @@
   "time_start": null,
   "title": "IV Social Navideño Absoluto Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

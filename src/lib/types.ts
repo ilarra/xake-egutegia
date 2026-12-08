@@ -13,14 +13,24 @@ export type TimeControl = 'classical' | 'rapid' | 'blitz';
 
 export type EloType = 'fide-standard' | 'fide-rapid' | 'fide-blitz' | 'feda';
 
+export type ParticipantsUnit = 'players' | 'teams';
+
 export interface FieldStats {
   participants_count: number;
+  participants_unit?: ParticipantsUnit;
   fide_federated_pct: number | null;
   fide_elo_pct: number | null;
   elo_avg: number | null;
   elo_min: number | null;
   elo_max: number | null;
   checked_at: string;
+}
+
+export interface PreviousEdition {
+  year: number;
+  participants_count: number;
+  participants_unit?: ParticipantsUnit;
+  chess_results_url: string | null;
 }
 
 export interface Tournament {
@@ -60,6 +70,7 @@ export interface Tournament {
   chess_results_url: string | null;
   poster_path: string | null;
   field_stats: FieldStats | null;
+  previous_edition: PreviousEdition | null;
   created: string;
   updated: string;
 }

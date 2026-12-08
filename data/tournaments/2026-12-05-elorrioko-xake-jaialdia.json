@@ -30,6 +30,11 @@
   "min_birth_year": 2011,
   "organizer": "Zaldi Baltza Elorrioko Xake Taldea / Elorrioko Udala",
   "poster_path": "/posters/2026-12-05-elorrioko-xake-jaialdia.webp",
+  "previous_edition": {
+    "year": 2025,
+    "participants_count": 58,
+    "chess_results_url": "https://s4.chess-results.com/tnr1290175.aspx?lan=2"
+  },
   "province": "Bizkaia",
   "public_summary": "Festival escolar de ajedrez rápido en Elorrio para nacidos en 2011 o posteriores (2011tik aurrera jaiotakoak).",
   "public_summary_eu": "Elorrioko eskola-mailako partida azkarren xake jaialdia, 2011n edo ondoren jaiotakoentzat.",
@@ -44,5 +49,5 @@
   "time_start": "10:00",
   "title": "Elorrioko Xake Jaialdia",
   "town": "Elorrio",
-  "updated": "2026-11-22"
+  "updated": "2026-12-08"
 }

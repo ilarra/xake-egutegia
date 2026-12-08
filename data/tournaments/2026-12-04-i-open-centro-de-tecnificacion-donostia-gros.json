@@ -28,6 +28,7 @@
   "min_birth_year": null,
   "organizer": "Gros Xake Taldea",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Gipuzkoa",
   "public_summary": "Open clásico valedero para ELO FIDE Standard y puntuable para el Challenge Gros 2026.",
   "public_summary_eu": "Open klasikoa, FIDE Standard ELOrako eta Challenge Gros 2026rako puntuagarria.",
@@ -42,5 +43,5 @@
   "time_start": null,
   "title": "I Open Centro de Tecnificación Donostia - Gros",
   "town": "Donostia-San Sebastián",
-  "updated": "2026-11-21"
+  "updated": "2026-12-08"
 }

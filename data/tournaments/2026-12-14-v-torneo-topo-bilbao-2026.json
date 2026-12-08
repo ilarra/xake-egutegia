@@ -27,6 +27,7 @@
   "min_birth_year": null,
   "organizer": "Federación Vizcaína de Ajedrez (FVDA/BXF)",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Bizkaia",
   "public_summary": "V Bilboko Sator Txapelketa (Torneo Topo Bilbao) organizado por la FVDA/BXF para jugadores con ELO mínimo de 1700.",
   "public_summary_eu": "Bizkaiko Xake Federakuntzak antolatutako V. Bilboko Sator Txapelketa (Torneo Topo Bilbao), gutxienez 1700 ELO duten jokalarientzat.",
@@ -41,5 +42,5 @@
   "time_start": null,
   "title": "V Torneo Topo Bilbao 2026",
   "town": "Bilbao",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

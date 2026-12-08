@@ -28,6 +28,7 @@
   "min_birth_year": null,
   "organizer": "Club Burlada",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Nafarroa",
   "public_summary": "II Torneo Navideño Mikel Deuna clásico en Burlada, valedero para ELO FIDE Standard.",
   "public_summary_eu": "Burlatan jokatuko den II. Mikel Deuna Gabonetako txapelketa klasikoa, FIDE Standard ELOrako puntuagarria.",
@@ -42,5 +43,5 @@
   "time_start": null,
   "title": "II Torneo Navideño Mikel Deuna",
   "town": "Burlada",
-  "updated": "2026-11-21"
+  "updated": "2026-12-08"
 }

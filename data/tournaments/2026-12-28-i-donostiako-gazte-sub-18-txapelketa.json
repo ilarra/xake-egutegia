@@ -17,7 +17,15 @@
   "elo_rated": null,
   "elo_types": [],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 12,
+    "fide_federated_pct": 91.7,
+    "fide_elo_pct": 33.3,
+    "elo_avg": 1702,
+    "elo_min": 1488,
+    "elo_max": 1974,
+    "checked_at": "2026-12-08"
+  },
   "format": "Clásico (3 días; consultar bases en info64)",
   "lat": 43.32242,
   "lng": -1.98389,
@@ -26,6 +34,7 @@
   "min_birth_year": null,
   "organizer": "Donostia",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Gipuzkoa",
   "public_summary": "Primera edición del torneo clásico juvenil Sub-18 de Donostia (28–30 de diciembre de 2026).",
   "public_summary_eu": "Donostiako 18 urtez azpiko gazteen txapelketa klasikoaren lehen edizioa (2026ko abenduak 28–30).",
@@ -40,5 +49,5 @@
   "time_start": null,
   "title": "I Donostiako Gazte Sub-18 Txapelketa",
   "town": "Donostia",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

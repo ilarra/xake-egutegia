@@ -30,6 +30,7 @@
   "min_birth_year": 2011,
   "organizer": "FNA / San Fermín Ikastola",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Nafarroa",
   "public_summary": "Jornada del Circuito Escolar de Navarra (FNA) en San Fermin Ikastola (Cizur Menor). Horario y bases pendientes de publicación.",
   "public_summary_eu": "Nafarroako Eskolarteko Zirkuituko (FNA) jardunaldia San Fermin Ikastolan (Zizur Txikia). Ordutegia eta oinarriak argitaratzeke.",
@@ -44,5 +45,5 @@
   "time_start": null,
   "title": "CIE – San Fermín Ikastola (Circuito Escolar FNA)",
   "town": "Cizur Menor",
-  "updated": "2026-11-21"
+  "updated": "2026-12-08"
 }

@@ -30,6 +30,7 @@
   "min_birth_year": 2013,
   "organizer": "Federación Guipuzcoana de Ajedrez (FGA/GXF)",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Gipuzkoa",
   "public_summary": "3.ª jornada clasificatoria del Circuito Escolar de Gipuzkoa 2026-2027 en Errenteria (Benjamín, Alevín e Infantil).",
   "public_summary_eu": "2026-2027 Gipuzkoako Eskolarteko Zirkuituko 3. sailkapen jardunaldia Errenterian (Benjamin, Alebin eta Infantil).",
@@ -44,5 +45,5 @@
   "time_start": "09:30",
   "title": "Circuito Escolar de Gipuzkoa J3 – Errenteria",
   "town": "Errenteria",
-  "updated": "2026-11-21"
+  "updated": "2026-12-08"
 }

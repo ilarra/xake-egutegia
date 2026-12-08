@@ -29,6 +29,7 @@
   "min_birth_year": 2015,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
   "poster_path": "/posters/2027-03-07-campeonato-escolar-de-alava-alevin-por-equipos-2.webp",
+  "previous_edition": null,
   "province": "Araba",
   "public_summary": "Campeonato Escolar de Álava Alevín por Equipos (2015–2016) en Vitoria-Gasteiz (equipos de 4 jugadores).",
   "public_summary_eu": "2027ko Arabako Eskolarteko Alebin Taldekako Txapelketa (2015–2016) Gasteizen (4 jokalariko taldeak).",
@@ -43,5 +44,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Alevín por Equipos 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }

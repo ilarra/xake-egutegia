@@ -31,6 +31,7 @@
   "min_birth_year": 2012,
   "organizer": "S.D. San Viator / FADA-AXF",
   "poster_path": null,
+  "previous_edition": null,
   "province": "Araba",
   "public_summary": "Competición amistosa para 20 equipos escolares (mixtos, nacidos entre 2012 y 2016) en el Colegio San Viator de Vitoria-Gasteiz.",
   "public_summary_eu": "Eskolako 20 talderentzako lagunarteko txapelketa (2012–2016 artean jaioak) Gasteizko San Viator ikastetxean.",
@@ -45,5 +46,5 @@
   "time_start": "16:00",
   "title": "Torneo de Promesas Infantiles Escolares 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }
