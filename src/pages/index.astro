@@ -55,7 +55,9 @@ const townsByProvince = Array.from(
         <span class="mobile-summary-text" id="mobile-filter-summary">Oñati</span>
         <span class="mobile-filter-cta" data-i18n="filtersBtn">Iragazkiak</span>
       </button>
-      <button type="button" class="btn-amber" id="open-subscribe-modal-mobile">.ics</button>
+      <a class="btn-amber mobile-newsletter-btn" id="newsletter-cta-mobile" href="/newsletter" data-i18n="newsletterBtn">
+        Asteko buletina
+      </a>
     </div>
 
     <div class="filter-controls-wrap" id="filter-controls-wrap">
@@ -113,12 +115,18 @@ const townsByProvince = Array.from(
           <span class="drawer-count hidden" id="secondary-active-count"></span>
         </button>
 
-        <a class="mast-btn mast-btn-outline" id="newsletter-cta-link" href="/newsletter" data-i18n="newsletterBtn">
+        <a class="btn-amber rail-newsletter-btn" id="newsletter-cta-link" href="/newsletter" data-i18n="newsletterBtn">
           Asteko buletina
         </a>
 
-        <button type="button" class="btn-amber rail-ics-btn" id="open-subscribe-modal" data-i18n="subscribeBtn">
-          Harpidetu (.ics)
+        <button
+          type="button"
+          class="mast-btn rail-ics-btn"
+          id="open-subscribe-modal"
+          title="Harpidetu egutegira (.ics) / Suscribirse al calendario (.ics)"
+          aria-label="Harpidetu (.ics)"
+        >
+          .ics
         </button>
       </section>
 
@@ -348,8 +356,8 @@ const townsByProvince = Array.from(
       filterControlsWrap: document.getElementById('filter-controls-wrap') as HTMLElement,
       subscribeModal: document.getElementById('subscribe-modal') as HTMLDialogElement,
       openSubscribeBtn: document.getElementById('open-subscribe-modal') as HTMLButtonElement,
-      openSubscribeMobileBtn: document.getElementById('open-subscribe-modal-mobile') as HTMLButtonElement,
       newsletterCtaLink: document.getElementById('newsletter-cta-link') as HTMLAnchorElement | null,
+      newsletterCtaMobileLink: document.getElementById('newsletter-cta-mobile') as HTMLAnchorElement | null,
       subscribeDeadlines: document.getElementById('subscribe-deadlines-check') as HTMLInputElement,
       subscribeUrlBox: document.getElementById('subscribe-url-box') as HTMLInputElement,
       subscribeSummary: document.getElementById('subscribe-filter-summary') as HTMLElement,
@@ -481,8 +489,12 @@ const townsByProvince = Array.from(
       const qs = params.toString();
       const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
       window.history.replaceState(null, '', nextUrl);
+      const newsletterHref = qs ? `/newsletter?${qs}` : '/newsletter';
       if (el.newsletterCtaLink) {
-        el.newsletterCtaLink.href = qs ? `/newsletter?${qs}` : '/newsletter';
+        el.newsletterCtaLink.href = newsletterHref;
+      }
+      if (el.newsletterCtaMobileLink) {
+        el.newsletterCtaMobileLink.href = newsletterHref;
       }
     }
 
@@ -793,7 +805,6 @@ const townsByProvince = Array.from(
 
     el.resetBtn.addEventListener('click', resetFilters);
     el.openSubscribeBtn.addEventListener('click', openSubscribeModal);
-    el.openSubscribeMobileBtn.addEventListener('click', openSubscribeModal);
     el.subscribeDeadlines.addEventListener('change', updateSubscribeModal);
 
     el.copyIcsBtn.addEventListener('click', async () => {

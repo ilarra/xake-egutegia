@@ -84,6 +84,9 @@ const detailJsonLd = [
 const waText = encodeURIComponent(`${t.title} (${dateDisplay}, ${t.town})\n${shareUrl}`);
 const waHref = `https://wa.me/?text=${waText}`;
 const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
+const detailNewsletterHref = provinceHub?.filterHref.startsWith('/?')
+  ? `/newsletter${provinceHub.filterHref.slice(1)}`
+  : '/newsletter';
 
 const isPast = t.date_end < new Date().toISOString().slice(0, 10);
 const showStats = hasVisibleStats(t);
@@ -187,10 +190,17 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
           <a class="btn btn-amber" href={waHref} target="_blank" rel="noopener" data-i18n="shareWhatsApp">
             Partekatu WhatsApp-en
           </a>
+          <a class="btn btn-sm" href={detailNewsletterHref} data-i18n="newsletterBtn">
+            Asteko buletina
+          </a>
           <button type="button" class="btn btn-sm" id="copy-page-link" data-i18n="copyLink">
             Kopiatu esteka
           </button>
-          <a class="btn btn-sm" href={singleIcsHref}>
+          <a
+            class="btn btn-sm btn-ghost"
+            href={singleIcsHref}
+            title="Harpidetu egutegira (.ics) / Suscribirse al calendario (.ics)"
+          >
             .ics
           </a>
         </div>

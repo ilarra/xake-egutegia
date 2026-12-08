@@ -455,8 +455,26 @@ select {
   font-size: 0.75rem;
 }
 
-.rail-ics-btn {
+.rail-newsletter-btn {
   margin-left: auto;
+  text-decoration: none;
+}
+
+.rail-ics-btn {
+  font-size: 0.78rem;
+  opacity: 0.76;
+  padding: 0 9px;
+}
+
+.rail-ics-btn:hover {
+  opacity: 1;
+}
+
+.mobile-newsletter-btn {
+  height: 36px;
+  padding: 0 12px;
+  font-size: var(--text-xs);
+  text-decoration: none;
 }
 
 /* Secondary filter drawer inside masthead */
@@ -578,7 +596,7 @@ select {
     width: 100%;
   }
 
-  .rail-ics-btn {
+  .rail-newsletter-btn {
     display: none;
   }
 

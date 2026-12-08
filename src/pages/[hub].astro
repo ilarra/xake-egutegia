@@ -86,14 +86,6 @@ function formatDateRange(t: Tournament): string {
       <div class="hub-actions">
         <a
           class="btn btn-amber"
-          href={hub.filterHref}
-          data-hub-eu="Ireki iragazki interaktiboa"
-          data-hub-es="Abrir filtro interactivo"
-        >
-          Ireki iragazki interaktiboa
-        </a>
-        <a
-          class="btn btn-sm"
           href={hub.filterHref.startsWith('/?') ? `/newsletter${hub.filterHref.slice(1)}` : '/newsletter'}
           data-i18n="newsletterBtn"
         >
@@ -101,11 +93,20 @@ function formatDateRange(t: Tournament): string {
         </a>
         <a
           class="btn btn-sm"
-          href={hub.icsHref}
-          data-hub-eu="Harpidetu (.ics)"
-          data-hub-es="Suscribirse (.ics)"
+          href={hub.filterHref}
+          data-hub-eu="Ireki iragazki interaktiboa"
+          data-hub-es="Abrir filtro interactivo"
         >
-          Harpidetu (.ics)
+          Ireki iragazki interaktiboa
+        </a>
+        <a
+          class="btn btn-sm btn-ghost"
+          href={hub.icsHref}
+          data-hub-eu=".ics"
+          data-hub-es=".ics"
+          title="Harpidetu egutegira (.ics) / Suscribirse al calendario (.ics)"
+        >
+          .ics
         </a>
       </div>
     </header>

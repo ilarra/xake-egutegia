@@ -66,8 +66,34 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
           const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
           document.documentElement.dataset.theme = theme;
         } catch {}
+        function scrubToken(raw) {
+          if (typeof raw !== 'string' || !raw.includes('token=')) return raw;
+          try {
+            const u = new URL(raw, window.location.origin);
+            u.searchParams.delete('token');
+            return raw.startsWith('http') ? u.toString() : u.pathname + u.search + u.hash;
+          } catch {
+            return raw.replace(/([?&])token=[^&#]*/g, '$1').replace(/[?&]+$/, '');
+          }
+        }
+        window.xakeUmamiBeforeSend = function (_type, payload) {
+          if (!payload || typeof payload !== 'object') return payload;
+          if (payload.url) payload.url = scrubToken(payload.url);
+          if (payload.referrer) payload.referrer = scrubToken(payload.referrer);
+          return payload;
+        };
       })();
     </script>
+    {SITE_CONFIG.umamiScriptUrl && SITE_CONFIG.umamiWebsiteId && (
+      <script
+        is:inline
+        defer
+        src={SITE_CONFIG.umamiScriptUrl}
+        data-website-id={SITE_CONFIG.umamiWebsiteId}
+        data-domains="xake.app"
+        data-before-send="xakeUmamiBeforeSend"
+      />
+    )}
   </head>
   <body>
     <header class="masthead">
