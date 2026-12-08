@@ -6,7 +6,7 @@
   "categories_raw": [
     "Absoluto"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://info64.org/xxxiii-open-internacional-ayuntamiento-de-erandio",
   "created": "2026-11-20",
   "date_end": "2026-12-23",
   "date_start": "2026-12-17",
@@ -19,7 +19,15 @@
     "fide-standard"
   ],
   "fee": "15 € (12 € Sub-18 / +55; >2300 gratis; +3 € el día 17)",
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 26,
+    "fide_federated_pct": 100.0,
+    "fide_elo_pct": 92.3,
+    "elo_avg": 1817,
+    "elo_min": 1443,
+    "elo_max": 2272,
+    "checked_at": "2026-12-08"
+  },
   "format": "Clásico, suizo 8 rondas, 60'+30\" (1ª ronda jue 18:00; hasta 3 byes R1-R5)",
   "lat": 43.30282,
   "lng": -2.97576,

@@ -6,7 +6,7 @@
   "categories_raw": [
     "Absoluto"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://info64.org/iii-torneo-navideno-mikel-deuna",
   "created": "2026-11-20",
   "date_end": "2026-12-29",
   "date_start": "2026-12-26",
@@ -19,7 +19,15 @@
     "fide-standard"
   ],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 10,
+    "fide_federated_pct": 70.0,
+    "fide_elo_pct": 70.0,
+    "elo_avg": 1629,
+    "elo_min": 1418,
+    "elo_max": 1852,
+    "checked_at": "2026-12-08"
+  },
   "format": "6 rondas, 45'+30\" (1ª ronda 16:30; computa estándar FIDE)",
   "lat": 42.82303,
   "lng": -1.61408,

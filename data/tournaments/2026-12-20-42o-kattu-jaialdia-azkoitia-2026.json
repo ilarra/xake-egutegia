@@ -22,6 +22,12 @@
   "fee": null,
   "field_stats": {
     "participants_count": 14,
+    "fide_federated_pct": 78.6,
+    "fide_elo_pct": 14.3,
+    "elo_avg": 1651,
+    "elo_min": 1645,
+    "elo_max": 1657,
+    "checked_at": "2026-12-08",
     "sections": [
       {
         "label": "Sub-12",
@@ -29,22 +35,16 @@
         "chess_results_url": "https://s4.chess-results.com/tnr1544520.aspx?lan=2"
       },
       {
-        "label": "Sub-14",
-        "participants_count": 4,
-        "chess_results_url": "https://s4.chess-results.com/tnr1544519.aspx?lan=2"
-      },
-      {
         "label": "Sub-20",
         "participants_count": 2,
         "chess_results_url": "https://s4.chess-results.com/tnr1461823.aspx?lan=2"
+      },
+      {
+        "label": "Sub-14",
+        "participants_count": 4,
+        "chess_results_url": "https://s4.chess-results.com/tnr1544519.aspx?lan=2"
       }
-    ],
-    "fide_federated_pct": 78.6,
-    "fide_elo_pct": 14.3,
-    "elo_avg": 1651,
-    "elo_min": 1645,
-    "elo_max": 1657,
-    "checked_at": "2026-12-08"
+    ]
   },
   "format": "Blitz, suizo 7 rondas, 3'+2\" (3 grupos por edades)",
   "lat": 43.17816,

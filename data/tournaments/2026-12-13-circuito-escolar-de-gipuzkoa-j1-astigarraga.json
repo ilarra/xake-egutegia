@@ -23,6 +23,12 @@
   "fee": null,
   "field_stats": {
     "participants_count": 65,
+    "fide_federated_pct": 0.0,
+    "fide_elo_pct": 0.0,
+    "elo_avg": null,
+    "elo_min": null,
+    "elo_max": null,
+    "checked_at": "2026-12-08",
     "sections": [
       {
         "label": "Benjamín",
@@ -39,13 +45,7 @@
         "participants_count": 15,
         "chess_results_url": "https://s4.chess-results.com/tnr1557360.aspx?lan=2"
       }
-    ],
-    "fide_federated_pct": 0.0,
-    "fide_elo_pct": 0.0,
-    "elo_avg": null,
-    "elo_min": null,
-    "elo_max": null,
-    "checked_at": "2026-12-08"
+    ]
   },
   "format": "Suizo 6 rondas, 10'+5\"",
   "lat": 43.28157,

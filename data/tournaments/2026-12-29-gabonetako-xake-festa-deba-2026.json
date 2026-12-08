@@ -22,9 +22,9 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 15,
-    "fide_federated_pct": 40.0,
-    "fide_elo_pct": 26.7,
+    "participants_count": 17,
+    "fide_federated_pct": 41.2,
+    "fide_elo_pct": 23.5,
     "elo_avg": 1519,
     "elo_min": 1441,
     "elo_max": 1657,
