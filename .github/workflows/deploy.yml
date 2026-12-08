@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate and generate tournament dataset
+        run: npm run validate-data
+
       - name: Run tests
         run: npm test
 
