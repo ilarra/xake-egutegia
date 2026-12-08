@@ -238,6 +238,14 @@ const jsonLd = buildBreadcrumbJsonLd(
             Kendu harpidetza
           </button>
         </div>
+
+        <div
+          id="nl-form-status"
+          class="newsletter-banner hidden"
+          style="margin-bottom:0;"
+          role="status"
+          aria-live="polite"
+        ></div>
       </form>
     </div>
   </section>
@@ -279,6 +287,7 @@ const jsonLd = buildBreadcrumbJsonLd(
 
     const form = document.getElementById('newsletter-form') as HTMLFormElement;
     const banner = document.getElementById('nl-status-banner') as HTMLElement;
+    const formStatus = document.getElementById('nl-form-status') as HTMLElement;
     const emailWrap = document.getElementById('nl-email-wrap') as HTMLElement;
     const emailInput = document.getElementById('nl-email') as HTMLInputElement;
     const maskedWrap = document.getElementById('nl-masked-wrap') as HTMLElement;
@@ -338,13 +347,27 @@ const jsonLd = buildBreadcrumbJsonLd(
     let uiLang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
     let activeBannerKey: keyof (typeof MESSAGES)['eu'] | null = null;
     let activeBannerKind: 'success' | 'error' = 'success';
+    let activeBannerPlacement: 'top' | 'inline' = 'top';
 
-    function showBanner(text: string, kind: 'success' | 'error', key: keyof (typeof MESSAGES)['eu'] | null = null) {
+    function showBanner(
+      text: string,
+      kind: 'success' | 'error',
+      key: keyof (typeof MESSAGES)['eu'] | null = null,
+      placement: 'top' | 'inline' = 'top',
+      scrollIntoView = false,
+    ) {
       activeBannerKey = key;
       activeBannerKind = kind;
-      banner.textContent = text;
-      banner.classList.remove('hidden', 'is-success', 'is-error');
-      banner.classList.add(kind === 'success' ? 'is-success' : 'is-error');
+      activeBannerPlacement = placement;
+      const target = placement === 'inline' ? formStatus : banner;
+      const other = placement === 'inline' ? banner : formStatus;
+      other.classList.add('hidden');
+      target.textContent = text;
+      target.classList.remove('hidden', 'is-success', 'is-error');
+      target.classList.add(kind === 'success' ? 'is-success' : 'is-error');
+      if (scrollIntoView) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     function readFiltersFromForm(): SavedFilters {
@@ -492,7 +515,7 @@ const jsonLd = buildBreadcrumbJsonLd(
         if (activeBannerKey) {
           const val = MESSAGES[uiLang][activeBannerKey];
           if (typeof val === 'string') {
-            showBanner(val, activeBannerKind, activeBannerKey);
+            showBanner(val, activeBannerKind, activeBannerKey, activeBannerPlacement, false);
           }
         }
         renderPreview();
@@ -508,12 +531,12 @@ const jsonLd = buildBreadcrumbJsonLd(
 
       if (!manageToken) {
         if (!emailInput.value.trim() || !emailInput.checkValidity()) {
-          showBanner(msg.errEmail, 'error');
+          showBanner(msg.errEmail, 'error', 'errEmail', 'inline', true);
           emailInput.focus();
           return;
         }
         if (!consentCheck.checked) {
-          showBanner(msg.errConsent, 'error');
+          showBanner(msg.errConsent, 'error', 'errConsent', 'inline', true);
           consentCheck.focus();
           return;
         }
@@ -542,15 +565,16 @@ const jsonLd = buildBreadcrumbJsonLd(
           body: JSON.stringify(body),
         });
         if (!res.ok) {
-          showBanner(msg.errGeneric, 'error');
+          showBanner(msg.errGeneric, 'error', 'errGeneric', 'inline', true);
         } else {
-          showBanner(manageToken ? msg.savedPrefs : msg.sentConfirm, 'success');
+          const key = manageToken ? 'savedPrefs' : 'sentConfirm';
+          showBanner(msg[key], 'success', key, 'inline', true);
           if (!manageToken) {
             emailInput.value = '';
           }
         }
       } catch {
-        showBanner(msg.errGeneric, 'error');
+        showBanner(msg.errGeneric, 'error', 'errGeneric', 'inline', true);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = prevLabel;
@@ -569,11 +593,11 @@ const jsonLd = buildBreadcrumbJsonLd(
         if (res.ok) {
           window.location.href = '/newsletter?unsubscribed=1';
         } else {
-          showBanner(MESSAGES[uiLang].errGeneric, 'error');
+          showBanner(MESSAGES[uiLang].errGeneric, 'error', 'errGeneric', 'inline', true);
           unsubBtn.disabled = false;
         }
       } catch {
-        showBanner(MESSAGES[uiLang].errGeneric, 'error');
+        showBanner(MESSAGES[uiLang].errGeneric, 'error', 'errGeneric', 'inline', true);
         unsubBtn.disabled = false;
       }
     });
