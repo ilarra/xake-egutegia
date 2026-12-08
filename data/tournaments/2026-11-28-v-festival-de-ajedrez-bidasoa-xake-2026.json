@@ -24,6 +24,28 @@
   "fee": "Gratuito",
   "field_stats": {
     "participants_count": 74,
+    "sections": [
+      {
+        "label": "Debutantes",
+        "participants_count": 15,
+        "chess_results_url": "https://s4.chess-results.com/tnr1533946.aspx?lan=2"
+      },
+      {
+        "label": "Sub-12 A",
+        "participants_count": 20,
+        "chess_results_url": "https://s4.chess-results.com/tnr1533944.aspx?lan=2"
+      },
+      {
+        "label": "Sub-12 B",
+        "participants_count": 17,
+        "chess_results_url": "https://s4.chess-results.com/tnr1533945.aspx?lan=2"
+      },
+      {
+        "label": "Sub-16",
+        "participants_count": 22,
+        "chess_results_url": "https://s4.chess-results.com/tnr1533943.aspx?lan=2"
+      }
+    ],
     "fide_federated_pct": 28.4,
     "fide_elo_pct": 20.3,
     "elo_avg": 1628,

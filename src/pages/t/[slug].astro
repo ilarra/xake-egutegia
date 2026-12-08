@@ -87,8 +87,18 @@ const singleIcsHref = `/calendar.ics?q=${encodeURIComponent(t.title)}`;
 
 const isPast = t.date_end < new Date().toISOString().slice(0, 10);
 const showStats = hasVisibleStats(t);
-const fieldStatsHtmlEu = renderFieldStatsHtml(t, 'eu', { isPast, includeAvg: true, linkPrevious: true });
-const fieldStatsHtmlEs = renderFieldStatsHtml(t, 'es', { isPast, includeAvg: true, linkPrevious: true });
+const fieldStatsHtmlEu = renderFieldStatsHtml(t, 'eu', {
+  isPast,
+  includeAvg: true,
+  linkPrevious: true,
+  sectionsStyle: 'chips',
+});
+const fieldStatsHtmlEs = renderFieldStatsHtml(t, 'es', {
+  isPast,
+  includeAvg: true,
+  linkPrevious: true,
+  sectionsStyle: 'chips',
+});
 
 const detailI18nPayload = {
   eu: {

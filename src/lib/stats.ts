@@ -1,6 +1,13 @@
 import { COPY } from './i18n';
-import { escapeHtml } from './text';
-import type { FieldStats, Lang, ParticipantsUnit, PreviousEdition, Tournament } from './types';
+import { escapeHtml, localizedCategory } from './text';
+import type {
+  FieldStats,
+  FieldStatsSection,
+  Lang,
+  ParticipantsUnit,
+  PreviousEdition,
+  Tournament,
+} from './types';
 
 export function formatBasqueYearInessive(year: number): string {
   const lastTwo = year % 100;
@@ -21,6 +28,17 @@ export function formatCurrentParticipants(
     return c.teamsRegistered(count);
   }
   return isPast ? c.playersParticipated(count) : c.playersRegistered(count);
+}
+
+export function formatSectionLabel(label: string, lang: Lang): string {
+  return localizedCategory(label, lang) || label;
+}
+
+export function formatSectionsText(sections: FieldStatsSection[] | undefined, lang: Lang): string {
+  if (!sections || sections.length < 2) return '';
+  return sections
+    .map((s) => `${formatSectionLabel(s.label, lang)} ${s.participants_count}`)
+    .join(' · ');
 }
 
 export function formatPreviousEdition(
@@ -55,6 +73,35 @@ export interface RenderStatsOptions {
   isPast?: boolean;
   includeAvg?: boolean;
   linkPrevious?: boolean;
+  sectionsStyle?: 'inline' | 'chips';
+}
+
+function renderSectionsHtml(
+  sections: FieldStatsSection[],
+  lang: Lang,
+  style: 'inline' | 'chips',
+): string {
+  if (sections.length < 2) return '';
+  if (style === 'chips') {
+    const chips = sections.map((sec) => {
+      const lbl = escapeHtml(formatSectionLabel(sec.label, lang));
+      const cnt = escapeHtml(String(sec.participants_count));
+      if (sec.chess_results_url) {
+        return `<a class="section-stat-chip section-stat-link" href="${escapeHtml(sec.chess_results_url)}" target="_blank" rel="noopener">${lbl} <strong>${cnt}</strong></a>`;
+      }
+      return `<span class="section-stat-chip">${lbl} <strong>${cnt}</strong></span>`;
+    });
+    return `<div class="field-sections-chips">${chips.join('')}</div>`;
+  }
+
+  const items = sections.map((sec) => {
+    const text = escapeHtml(`${formatSectionLabel(sec.label, lang)} ${sec.participants_count}`);
+    if (sec.chess_results_url) {
+      return `<a class="field-section-link" href="${escapeHtml(sec.chess_results_url)}" target="_blank" rel="noopener">${text}</a>`;
+    }
+    return `<span>${text}</span>`;
+  });
+  return `<span class="field-sections-inline">(${items.join(' · ')})</span>`;
 }
 
 export function renderFieldStatsHtml(
@@ -70,10 +117,15 @@ export function renderFieldStatsHtml(
 
   const c = COPY[lang];
   const parts: string[] = [];
+  const sectionsStyle = opts.sectionsStyle ?? 'inline';
+  const multiSections = fs?.sections && fs.sections.length >= 2 ? fs.sections : null;
 
   if (fs) {
     const currentLabel = formatCurrentParticipants(fs.participants_count, fs.participants_unit, lang, opts.isPast);
     parts.push(`<strong>${escapeHtml(currentLabel)}</strong>`);
+    if (multiSections && sectionsStyle === 'inline') {
+      parts.push(renderSectionsHtml(multiSections, lang, 'inline'));
+    }
   }
 
   if (prev) {
@@ -107,6 +159,10 @@ export function renderFieldStatsHtml(
     }
   }
 
+  if (multiSections && sectionsStyle === 'chips') {
+    parts.push(renderSectionsHtml(multiSections, lang, 'chips'));
+  }
+
   return parts.join('');
 }
 
@@ -120,7 +176,9 @@ export function formatStatsPlainText(
   if (!fs && !prev) return '';
   const bits: string[] = [];
   if (fs) {
-    bits.push(formatCurrentParticipants(fs.participants_count, fs.participants_unit, lang, isPast));
+    const cur = formatCurrentParticipants(fs.participants_count, fs.participants_unit, lang, isPast);
+    const secText = formatSectionsText(fs.sections, lang);
+    bits.push(secText ? `${cur} (${secText})` : cur);
   }
   if (prev) {
     const compact = Boolean(fs) && prev.participants_unit === fs?.participants_unit;

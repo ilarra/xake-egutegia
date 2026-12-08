@@ -112,4 +112,47 @@ describe('participant stats formatting (current + previous year)', () => {
       formatStatsPlainText({ field_stats: null, previous_edition: SAMPLE_PREV }, 'es'),
     ).toBe('2025: 172 participantes');
   });
+
+  it('renders localized per-section breakdowns inline on cards and as clickable chips on detail pages', () => {
+    const multiSectionStats: FieldStats = {
+      participants_count: 65,
+      sections: [
+        { label: 'Benjamín', participants_count: 22, chess_results_url: 'https://s4.chess-results.com/tnr1557357.aspx?lan=2' },
+        { label: 'Alevín', participants_count: 28, chess_results_url: 'https://s4.chess-results.com/tnr1557358.aspx?lan=2' },
+        { label: 'Infantil', participants_count: 15, chess_results_url: 'https://s4.chess-results.com/tnr1557360.aspx?lan=2' },
+      ],
+      fide_federated_pct: 0,
+      fide_elo_pct: 0,
+      elo_avg: null,
+      elo_min: null,
+      elo_max: null,
+      checked_at: '2026-12-08',
+    };
+
+    const inlineEu = renderFieldStatsHtml(
+      { field_stats: multiSectionStats, previous_edition: null },
+      'eu',
+      { sectionsStyle: 'inline' },
+    );
+    expect(inlineEu).toContain('<strong>65 izen-emate</strong>');
+    expect(inlineEu).toContain('<span class="field-sections-inline">');
+    expect(inlineEu).toContain('Benjamina 22</a> · <a class="field-section-link" href="https://s4.chess-results.com/tnr1557358.aspx?lan=2"');
+    expect(inlineEu).toContain('Alebina 28</a>');
+    expect(inlineEu).toContain('Infantila 15</a>');
+
+    const chipsEs = renderFieldStatsHtml(
+      { field_stats: multiSectionStats, previous_edition: null },
+      'es',
+      { sectionsStyle: 'chips' },
+    );
+    expect(chipsEs).toContain('<div class="field-sections-chips">');
+    expect(chipsEs).toContain('class="section-stat-chip section-stat-link"');
+    expect(chipsEs).toContain('Benjamín <strong>22</strong></a>');
+    expect(chipsEs).toContain('Alevín <strong>28</strong></a>');
+    expect(chipsEs).toContain('Infantil <strong>15</strong></a>');
+
+    expect(formatStatsPlainText({ field_stats: multiSectionStats, previous_edition: null }, 'eu')).toBe(
+      '65 izen-emate (Benjamina 22 · Alebina 28 · Infantila 15)',
+    );
+  });
 });

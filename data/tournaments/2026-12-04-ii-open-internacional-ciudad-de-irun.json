@@ -22,6 +22,18 @@
   "fee": null,
   "field_stats": {
     "participants_count": 161,
+    "sections": [
+      {
+        "label": "Grupo A",
+        "participants_count": 53,
+        "chess_results_url": "https://s4.chess-results.com/tnr1460883.aspx?lan=2"
+      },
+      {
+        "label": "Grupo B",
+        "participants_count": 108,
+        "chess_results_url": "https://s4.chess-results.com/tnr1460884.aspx?lan=2"
+      }
+    ],
     "fide_federated_pct": 100.0,
     "fide_elo_pct": 77.6,
     "elo_avg": 1872,

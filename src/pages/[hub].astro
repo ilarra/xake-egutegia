@@ -11,7 +11,12 @@ import {
   type LandingHub,
 } from '../lib/seo';
 import { localizedCategories, localizedEloText, localizedSummary, localizedTimeControl } from '../lib/text';
-import { formatCurrentParticipants, formatPreviousEdition, hasVisibleStats } from '../lib/stats';
+import {
+  formatCurrentParticipants,
+  formatPreviousEdition,
+  formatSectionsText,
+  hasVisibleStats,
+} from '../lib/stats';
 import type { Tournament } from '../lib/types';
 
 export function getStaticPaths() {
@@ -179,12 +184,23 @@ function formatDateRange(t: Tournament): string {
                   {hasVisibleStats(t) && (
                     <div class="field-stats-inline">
                       {t.field_stats && t.field_stats.participants_count > 0 && (
-                        <strong
-                          data-hub-eu={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', false)}
-                          data-hub-es={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'es', false)}
-                        >
-                          {formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', false)}
-                        </strong>
+                        <>
+                          <strong
+                            data-hub-eu={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', false)}
+                            data-hub-es={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'es', false)}
+                          >
+                            {formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', false)}
+                          </strong>
+                          {t.field_stats.sections && t.field_stats.sections.length >= 2 && (
+                            <span
+                              class="field-sections-inline"
+                              data-hub-eu={`(${formatSectionsText(t.field_stats.sections, 'eu')})`}
+                              data-hub-es={`(${formatSectionsText(t.field_stats.sections, 'es')})`}
+                            >
+                              ({formatSectionsText(t.field_stats.sections, 'eu')})
+                            </span>
+                          )}
+                        </>
                       )}
                       {t.previous_edition && t.previous_edition.participants_count > 0 && (() => {
                         const compact = Boolean(
@@ -263,12 +279,23 @@ function formatDateRange(t: Tournament): string {
                 {hasVisibleStats(t) && (
                   <div class="field-stats-inline">
                     {t.field_stats && t.field_stats.participants_count > 0 && (
-                      <strong
-                        data-hub-eu={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', true)}
-                        data-hub-es={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'es', true)}
-                      >
-                        {formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', true)}
-                      </strong>
+                      <>
+                        <strong
+                          data-hub-eu={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', true)}
+                          data-hub-es={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'es', true)}
+                        >
+                          {formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', true)}
+                        </strong>
+                        {t.field_stats.sections && t.field_stats.sections.length >= 2 && (
+                          <span
+                            class="field-sections-inline"
+                            data-hub-eu={`(${formatSectionsText(t.field_stats.sections, 'eu')})`}
+                            data-hub-es={`(${formatSectionsText(t.field_stats.sections, 'es')})`}
+                          >
+                            ({formatSectionsText(t.field_stats.sections, 'eu')})
+                          </span>
+                        )}
+                      </>
                     )}
                     {t.previous_edition && t.previous_edition.participants_count > 0 && (() => {
                       const compact = Boolean(

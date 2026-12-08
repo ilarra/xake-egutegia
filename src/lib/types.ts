@@ -15,9 +15,16 @@ export type EloType = 'fide-standard' | 'fide-rapid' | 'fide-blitz' | 'feda';
 
 export type ParticipantsUnit = 'players' | 'teams';
 
+export interface FieldStatsSection {
+  label: string;
+  participants_count: number;
+  chess_results_url: string | null;
+}
+
 export interface FieldStats {
   participants_count: number;
   participants_unit?: ParticipantsUnit;
+  sections?: FieldStatsSection[];
   fide_federated_pct: number | null;
   fide_elo_pct: number | null;
   elo_avg: number | null;

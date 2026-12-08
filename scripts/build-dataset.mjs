@@ -74,6 +74,7 @@ const VALID_PARTICIPANTS_UNITS = new Set(['players', 'teams']);
 const ALLOWED_FIELD_STATS_KEYS = new Set([
   'participants_count',
   'participants_unit',
+  'sections',
   'fide_federated_pct',
   'fide_elo_pct',
   'elo_avg',
@@ -81,6 +82,7 @@ const ALLOWED_FIELD_STATS_KEYS = new Set([
   'elo_max',
   'checked_at',
 ]);
+const ALLOWED_FIELD_STATS_SECTION_KEYS = new Set(['label', 'participants_count', 'chess_results_url']);
 const ALLOWED_PREVIOUS_EDITION_KEYS = new Set([
   'year',
   'participants_count',
@@ -201,6 +203,34 @@ function validateRecord(rec, filename) {
           `${prefix} field_stats.participants_unit must be "players" or "teams"`,
           errors,
         );
+      }
+      if (rec.field_stats.sections !== undefined) {
+        assert(Array.isArray(rec.field_stats.sections), `${prefix} field_stats.sections must be array`, errors);
+        if (Array.isArray(rec.field_stats.sections)) {
+          for (const sec of rec.field_stats.sections) {
+            assert(sec && typeof sec === 'object' && !Array.isArray(sec), `${prefix} field_stats.sections entry must be object`, errors);
+            if (!sec || typeof sec !== 'object' || Array.isArray(sec)) continue;
+            for (const sk of Object.keys(sec)) {
+              assert(ALLOWED_FIELD_STATS_SECTION_KEYS.has(sk), `${prefix} disallowed key in field_stats.sections: "${sk}"`, errors);
+            }
+            assert(typeof sec.label === 'string' && sec.label.trim().length > 0, `${prefix} section label must be non-empty string`, errors);
+            assert(
+              typeof sec.participants_count === 'number' &&
+                Number.isInteger(sec.participants_count) &&
+                sec.participants_count >= 0,
+              `${prefix} section participants_count must be non-negative int`,
+              errors,
+            );
+            assert(isNullableString(sec.chess_results_url), `${prefix} section chess_results_url must be string|null`, errors);
+            if (typeof sec.chess_results_url === 'string') {
+              assert(
+                !sec.chess_results_url.includes('drive.google.com'),
+                `${prefix} section chess_results_url must never expose private Google Drive links`,
+                errors,
+              );
+            }
+          }
+        }
       }
     }
   }

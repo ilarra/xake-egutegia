@@ -23,6 +23,23 @@
   "fee": null,
   "field_stats": {
     "participants_count": 65,
+    "sections": [
+      {
+        "label": "Benjamín",
+        "participants_count": 22,
+        "chess_results_url": "https://s4.chess-results.com/tnr1557357.aspx?lan=2"
+      },
+      {
+        "label": "Alevín",
+        "participants_count": 28,
+        "chess_results_url": "https://s4.chess-results.com/tnr1557358.aspx?lan=2"
+      },
+      {
+        "label": "Infantil",
+        "participants_count": 15,
+        "chess_results_url": "https://s4.chess-results.com/tnr1557360.aspx?lan=2"
+      }
+    ],
     "fide_federated_pct": 0.0,
     "fide_elo_pct": 0.0,
     "elo_avg": null,
