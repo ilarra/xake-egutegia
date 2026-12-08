@@ -63,7 +63,7 @@ export function generateIcs(
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//xake.app//Alona Mendi Xake//EU',
+    'PRODID:-//xake.app//Xake Egutegia//EU',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${escapeIcsText(calName)}`,

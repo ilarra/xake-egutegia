@@ -1,6 +1,6 @@
 # xake.app
 
-Regional chess tournament calendar for Euskal Herria, Nafarroa, and neighboring provinces, powered by Aloña Mendi Xake.
+Independent regional chess tournament calendar for Euskal Herria, Nafarroa, and neighboring provinces.
 
 ## Features
 

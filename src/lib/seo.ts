@@ -140,9 +140,9 @@ export function buildWebsiteJsonLd(siteUrl: string): Record<string, unknown> {
     description:
       'Euskal Herriko eta Nafarroako xake txapelketen egutegi irekia (Gipuzkoa, Bizkaia, Araba, Nafarroa).',
     publisher: {
-      '@type': 'SportsOrganization',
-      name: 'Aloña Mendi Xake',
-      sport: 'Chess',
+      '@type': 'Organization',
+      name: SITE_CONFIG.brandName,
+      url: `${siteUrl}/`,
     },
   };
 }
