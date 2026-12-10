@@ -1,7 +1,17 @@
 import holidaysData from '../data/holidays.json';
 import type { Lang, Tournament } from './types';
 
-export type HolidayRegion = 'euskadi' | 'nafarroa' | 'iparralde';
+export type HolidayRegion =
+  | 'araba'
+  | 'bizkaia'
+  | 'gipuzkoa'
+  | 'euskadi'
+  | 'nafarroa'
+  | 'iparralde'
+  | 'la-rioja'
+  | 'cantabria'
+  | 'castilla-y-leon';
+
 export type HolidayKind = 'school_break' | 'puente' | 'public_holiday';
 
 export interface HolidayEntry {
@@ -23,15 +33,13 @@ export interface HolidayBadge {
   detailEs: string;
 }
 
+interface LocationInfo {
+  regions: HolidayRegion[];
+  inEu: string;
+  inEs: string;
+}
+
 const DEFAULT_HOLIDAYS = holidaysData as HolidayEntry[];
-
-const REGION_ORDER: HolidayRegion[] = ['euskadi', 'nafarroa', 'iparralde'];
-
-const REGION_LABEL: Record<HolidayRegion, { eu: string; es: string }> = {
-  euskadi: { eu: 'Euskadi', es: 'Euskadi' },
-  nafarroa: { eu: 'Nafarroa', es: 'Navarra' },
-  iparralde: { eu: 'Iparralde', es: 'Iparralde' },
-};
 
 function stripAccents(value: string): string {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -69,34 +77,45 @@ function durationDays(startISO: string, endISO: string): number {
   return Math.floor((e - s) / 86_400_000) + 1;
 }
 
-function regionForProvince(province: string): HolidayRegion | null {
-  const norm = stripAccents(province || '');
-  if (norm.includes('nafarroa') && !norm.includes('beher')) return 'nafarroa';
-  if (norm.includes('navarra')) return 'nafarroa';
+function resolveEventLocation(province: string): LocationInfo | null {
+  const norm = stripAccents(province || '').trim();
+  if (!norm) return null;
+
+  if (norm.includes('araba') || norm.includes('alava')) {
+    return { regions: ['araba', 'euskadi'], inEu: 'Araban', inEs: 'en Álava' };
+  }
+  if (norm.includes('gipuzkoa') || norm.includes('guipuzcoa')) {
+    return { regions: ['gipuzkoa', 'euskadi'], inEu: 'Gipuzkoan', inEs: 'en Gipuzkoa' };
+  }
+  if (norm.includes('bizkaia') || norm.includes('vizcaya')) {
+    return { regions: ['bizkaia', 'euskadi'], inEu: 'Bizkaian', inEs: 'en Bizkaia' };
+  }
+  if (norm.includes('nafarroa beherea') || norm.includes('nafarroa behera')) {
+    return { regions: ['iparralde'], inEu: 'Iparraldean', inEs: 'en Iparralde' };
+  }
+  if (norm.includes('nafarroa') || norm.includes('navarra')) {
+    return { regions: ['nafarroa'], inEu: 'Nafarroan', inEs: 'en Navarra' };
+  }
   if (
     norm.includes('iparralde') ||
     norm.includes('lapurdi') ||
     norm.includes('zuberoa') ||
-    norm.includes('beherea') ||
-    norm.includes('behera') ||
-    norm.includes('pyrenees-atlantiques')
+    norm.includes('pyrenees-atlantiques') ||
+    norm.includes('france') ||
+    norm.includes('francia')
   ) {
-    return 'iparralde';
+    return { regions: ['iparralde'], inEu: 'Iparraldean', inEs: 'en Iparralde' };
   }
-  if (norm.includes('gipuzkoa') || norm.includes('bizkaia') || norm.includes('araba') || norm.includes('alava')) {
-    return 'euskadi';
+  if (norm.includes('rioja')) {
+    return { regions: ['la-rioja'], inEu: 'Errioxan', inEs: 'en La Rioja' };
+  }
+  if (norm.includes('cantabria')) {
+    return { regions: ['cantabria'], inEu: 'Kantabrian', inEs: 'en Cantabria' };
+  }
+  if (norm.includes('burgos') || norm.includes('castilla y leon')) {
+    return { regions: ['castilla-y-leon'], inEu: 'Burgosen', inEs: 'en Burgos' };
   }
   return null;
-}
-
-function includesIparraldePublic(province: string): boolean {
-  const norm = stripAccents(province || '');
-  return (
-    regionForProvince(province) === 'iparralde' ||
-    norm.includes('gipuzkoa') ||
-    norm.includes('nafarroa') ||
-    norm.includes('navarra')
-  );
 }
 
 function localizeHolidayName(
@@ -129,6 +148,24 @@ function localizeHolidayName(
     return context === 'puente'
       ? { shortEu: 'Maiatzeko zubia', shortEs: 'Puente de mayo' }
       : { shortEu: 'Maiatzak 1', shortEs: '1 de Mayo' };
+  }
+  if (norm.includes('san prudencio')) {
+    return { shortEu: 'San Prudentzio', shortEs: 'San Prudencio' };
+  }
+  if (norm.includes('san ignacio')) {
+    return { shortEu: 'San Inazio', shortEs: 'San Ignacio' };
+  }
+  if (norm.includes('la rioja')) {
+    return { shortEu: 'Errioxako eguna', shortEs: 'Día de La Rioja' };
+  }
+  if (norm.includes('instituciones')) {
+    return { shortEu: 'Kantabriako eguna', shortEs: 'Día de Cantabria' };
+  }
+  if (norm.includes('bien aparecida')) {
+    return { shortEu: 'La Bien Aparecida', shortEs: 'La Bien Aparecida' };
+  }
+  if (norm.includes('castilla y leon')) {
+    return { shortEu: 'Gaztela eta Leongo eguna', shortEs: 'Día de Castilla y León' };
   }
   if (norm.includes('todos los santos') || norm.includes('toussaint')) {
     return { shortEu: 'Santu Guztiak', shortEs: 'Todos los Santos' };
@@ -175,19 +212,9 @@ function localizeHolidayName(
   return { shortEu: rawName, shortEs: rawName };
 }
 
-function uniqueSortedRegions(regions: HolidayRegion[]): HolidayRegion[] {
-  const set = new Set(regions);
-  return REGION_ORDER.filter((r) => set.has(r));
-}
-
-function formatRegionList(regions: HolidayRegion[], lang: Lang): string {
-  return regions.map((r) => REGION_LABEL[r][lang]).join(', ');
-}
-
 function isBridgePublicDay(entryDate: string, startISO: string, endISO: string, touchesWeekend: boolean): boolean {
   const dow = dayOfWeekUTC(entryDate);
   if (rangesOverlap(entryDate, entryDate, startISO, endISO)) {
-    // Direct holiday on Mon or Fri, or part of a multi-day weekend tournament
     return dow === 1 || dow === 5 || (touchesWeekend && durationDays(startISO, endISO) >= 2);
   }
   if (!touchesWeekend) return false;
@@ -195,8 +222,7 @@ function isBridgePublicDay(entryDate: string, startISO: string, endISO: string, 
   if (dow === 1 && entryDate === addDaysISO(endISO, 1)) return true; // Mon after Sun
   if (dow === 4 && entryDate === addDaysISO(startISO, -2)) return true; // Thu before Sat
   if (dow === 2 && (entryDate === addDaysISO(endISO, 2) || entryDate === addDaysISO(endISO, 3))) {
-    // Tue after Sun or after Sat-only weekend (e.g. Dec 5 Sat -> Dec 8 Tue)
-    return true;
+    return true; // Tue after Sat/Sun weekend
   }
   return false;
 }
@@ -209,144 +235,90 @@ export function getTournamentHolidayBadge(
   const end = t.date_end || t.date_start;
   if (!start) return null;
 
-  // Priority 1: School breaks
-  const schoolHits = entries.filter(
+  const loc = resolveEventLocation(t.province);
+  if (!loc) return null;
+  const regionSet = new Set<HolidayRegion>(loc.regions);
+  const localEntries = entries.filter((e) => regionSet.has(e.region));
+
+  // Priority 1: School breaks at the event's location
+  const schoolHits = localEntries.filter(
     (e) => e.kind === 'school' && rangesOverlap(start, end, e.startDate, e.endDate),
   );
   if (schoolHits.length > 0) {
-    const regions = uniqueSortedRegions(schoolHits.map((h) => h.region));
-    const hegoaldeHit =
-      schoolHits.find((h) => h.region === 'euskadi') ||
-      schoolHits.find((h) => h.region === 'nafarroa');
-
-    if (hegoaldeHit) {
-      const loc = localizeHolidayName(hegoaldeHit.name, 'school');
-      return {
-        kind: 'school_break',
-        regions,
-        labelEu: loc.shortEu,
-        labelEs: loc.shortEs,
-        detailEu: `Eskola-oporrak (${formatRegionList(regions, 'eu')})`,
-        detailEs: `Vacaciones escolares (${formatRegionList(regions, 'es')})`,
-      };
-    }
-
-    const ipHit = schoolHits[0];
-    const loc = localizeHolidayName(ipHit.name, 'school');
+    const primary = schoolHits[0];
+    const name = localizeHolidayName(primary.name, 'school');
+    const regions = Array.from(new Set(schoolHits.map((h) => h.region)));
     return {
       kind: 'school_break',
-      regions: ['iparralde'],
-      labelEu: 'Iparralde oporrak',
-      labelEs: 'Vacaciones Iparralde',
-      detailEu: `${loc.shortEu} (Iparralde)`,
-      detailEs: `${loc.shortEs} (Iparralde)`,
+      regions,
+      labelEu: `${name.shortEu} ${loc.inEu}`,
+      labelEs: `${name.shortEs} ${loc.inEs}`,
+      detailEu: `Eskola-oporrak ${loc.inEu} (${name.shortEu})`,
+      detailEs: `Vacaciones escolares ${loc.inEs} (${name.shortEs})`,
     };
   }
 
-  // Priority 2: Public holidays & puentes
-  const allowedPubRegions = new Set<HolidayRegion>(['euskadi', 'nafarroa']);
-  if (includesIparraldePublic(t.province)) {
-    allowedPubRegions.add('iparralde');
-  }
-  const pubEntries = entries.filter((e) => e.kind === 'public' && allowedPubRegions.has(e.region));
+  // Priority 2: Direct public holidays & puentes at the event's location
+  const pubEntries = localEntries.filter((e) => e.kind === 'public');
   const touchesWeekend = rangeTouchesWeekend(start, end);
-  const primaryRegion = regionForProvince(t.province);
+  const windowStart = addDaysISO(start, -2);
+  const windowEnd = addDaysISO(end, 3);
+  const nearbyPubs = pubEntries.filter((e) => rangesOverlap(windowStart, windowEnd, e.startDate, e.endDate));
 
   interface PubCandidate {
     entry: HolidayEntry;
     direct: boolean;
     puente: boolean;
-    score: number;
+    priority: number;
   }
-
-  const windowStart = addDaysISO(start, -2);
-  const windowEnd = addDaysISO(end, 3);
-  const nearbyPubs = pubEntries.filter((e) => rangesOverlap(windowStart, windowEnd, e.startDate, e.endDate));
 
   const candidates: PubCandidate[] = [];
   for (const e of nearbyPubs) {
     const direct = rangesOverlap(start, end, e.startDate, e.endDate);
-    const sameRegionNearbyBridge = pubEntries.some(
+    const sameLocationBridge = pubEntries.some(
       (other) =>
-        other.region === e.region &&
         other.startDate !== e.startDate &&
         rangesOverlap(windowStart, windowEnd, other.startDate, other.endDate) &&
         isBridgePublicDay(other.startDate, start, end, touchesWeekend),
     );
-    const puente = isBridgePublicDay(e.startDate, start, end, touchesWeekend) || (direct && sameRegionNearbyBridge);
-
+    const puente = isBridgePublicDay(e.startDate, start, end, touchesWeekend) || (direct && sameLocationBridge);
     if (!direct && !puente) continue;
 
-    let score = 0;
-    if (primaryRegion && e.region === primaryRegion) score += 100;
-    if (e.region === 'euskadi') score += 20;
-    else if (e.region === 'nafarroa') score += 10;
-    if (direct) score += 8;
-    if (puente) score += 4;
-
-    candidates.push({ entry: e, direct, puente, score });
+    // Prefer province-specific patron holidays when direct, otherwise direct > puente
+    const isProvincial = e.region === 'araba' || e.region === 'gipuzkoa' || e.region === 'bizkaia';
+    const priority = (direct ? 10 : 0) + (isProvincial ? 5 : 0) + (puente ? 2 : 0);
+    candidates.push({ entry: e, direct, puente, priority });
   }
 
   if (candidates.length === 0) return null;
 
-  candidates.sort((a, b) => b.score - a.score || a.entry.startDate.localeCompare(b.entry.startDate));
-
-  // Prefer bridge holiday entry when the best cluster is a puente formed by an adjacent Mon/Tue/Thu/Fri holiday
+  candidates.sort((a, b) => b.priority - a.priority || a.entry.startDate.localeCompare(b.entry.startDate));
   const best =
-    candidates.find((c) => c.puente && c.entry.region === candidates[0].entry.region && isBridgePublicDay(c.entry.startDate, start, end, touchesWeekend)) ||
+    candidates.find((c) => c.puente && isBridgePublicDay(c.entry.startDate, start, end, touchesWeekend)) ||
     candidates[0];
-
-  const matchingRegions = uniqueSortedRegions(
-    candidates
-      .filter((c) => c.entry.startDate === best.entry.startDate || (best.puente && c.puente && c.entry.name === best.entry.name))
-      .map((c) => c.entry.region),
-  );
-
-  // If the chosen holiday is also in euskadi, drop unrelated single-region noise unless primaryRegion is that single region
-  const effectiveRegions =
-    matchingRegions.includes('euskadi') || !primaryRegion
-      ? matchingRegions
-      : matchingRegions.includes(primaryRegion)
-        ? matchingRegions.filter((r) => r === primaryRegion)
-        : matchingRegions;
-
-  const isOnlyNafarroa = effectiveRegions.length === 1 && effectiveRegions[0] === 'nafarroa';
-  const isOnlyIparralde = effectiveRegions.length === 1 && effectiveRegions[0] === 'iparralde';
-
-  const loc = localizeHolidayName(best.entry.name, best.puente ? 'puente' : 'public');
-  const regionSuffixEu = isOnlyNafarroa ? ' (Nafarroa)' : isOnlyIparralde ? ' (Iparralde)' : '';
-  const regionSuffixEs = isOnlyNafarroa ? ' (Navarra)' : isOnlyIparralde ? ' (Iparralde)' : '';
+  const regions = Array.from(new Set(candidates.map((c) => c.entry.region)));
+  const name = localizeHolidayName(best.entry.name, best.puente ? 'puente' : 'public');
 
   if (best.puente) {
-    const labelEu = loc.shortEu.toLowerCase().includes('zubia')
-      ? `${loc.shortEu}${regionSuffixEu}`
-      : best.direct
-        ? `Zubia · ${loc.shortEu}${regionSuffixEu}`
-        : `Zubia${regionSuffixEu}`;
-    const labelEs = loc.shortEs.toLowerCase().includes('puente')
-      ? `${loc.shortEs}${regionSuffixEs}`
-      : best.direct
-        ? `Puente · ${loc.shortEs}${regionSuffixEs}`
-        : `Puente${regionSuffixEs}`;
-    const detailEu = `${loc.shortEu} (${formatRegionList(effectiveRegions, 'eu')})`;
-    const detailEs = `${loc.shortEs} (${formatRegionList(effectiveRegions, 'es')})`;
+    const puenteTitleEu = name.shortEu.toLowerCase().includes('zubia') ? name.shortEu : 'Zubia';
+    const puenteTitleEs = name.shortEs.toLowerCase().includes('puente') ? name.shortEs : 'Puente';
     return {
       kind: 'puente',
-      regions: effectiveRegions,
-      labelEu,
-      labelEs,
-      detailEu,
-      detailEs,
+      regions,
+      labelEu: `${puenteTitleEu} ${loc.inEu}`,
+      labelEs: `${puenteTitleEs} ${loc.inEs}`,
+      detailEu: `Jaiegun-zubia ${loc.inEu} (${name.shortEu})`,
+      detailEs: `Puente festivo ${loc.inEs} (${name.shortEs})`,
     };
   }
 
   return {
     kind: 'public_holiday',
-    regions: effectiveRegions,
-    labelEu: `Jaieguna · ${loc.shortEu}${regionSuffixEu}`,
-    labelEs: `Festivo · ${loc.shortEs}${regionSuffixEs}`,
-    detailEu: `${best.entry.name} (${formatRegionList(effectiveRegions, 'eu')})`,
-    detailEs: `${best.entry.name} (${formatRegionList(effectiveRegions, 'es')})`,
+    regions,
+    labelEu: `Jaieguna ${loc.inEu} · ${name.shortEu}`,
+    labelEs: `Festivo ${loc.inEs} · ${name.shortEs}`,
+    detailEu: `Jaieguna ${loc.inEu}: ${best.entry.name}`,
+    detailEs: `Festivo ${loc.inEs}: ${best.entry.name}`,
   };
 }
 

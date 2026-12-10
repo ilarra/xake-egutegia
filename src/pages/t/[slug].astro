@@ -188,7 +188,15 @@ const showSemanticTags =
               </span>
             )}
             {(!t.age_data_complete || t.elo_rated === null) && (
-              <span class="tag tag-warn" data-i18n="badgeCheckBases">Ikusi oinarriak</span>
+              (t.source_url || t.bases_url || t.chess_results_url) ? (
+                <a class="tag tag-warn tag-link" href="#detail-links" data-i18n="badgeCheckBases">
+                  Datuak baieztatzeke
+                </a>
+              ) : (
+                <span class="tag tag-warn" data-i18n="badgeCheckBases">
+                  Datuak baieztatzeke
+                </span>
+              )
             )}
           </div>
         )}
@@ -296,7 +304,7 @@ const showSemanticTags =
 
           {(t.source_url || t.bases_url || t.chess_results_url) && (
             <>
-              <dt data-i18n="detailLinks">Esteka ofizialak</dt>
+              <dt id="detail-links" data-i18n="detailLinks">Esteka ofizialak</dt>
               <dd>
                 <div class="fixture-links" style="padding-top:0">
                   {t.source_url && (

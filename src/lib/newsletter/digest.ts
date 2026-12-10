@@ -121,9 +121,7 @@ export function renderDigestEmail(params: {
           closingHeading: 'Izen-ematea laster itxiko da',
           newBadge: 'Berria',
           deadlineLabel: 'Izen-ematea',
-          linkDetails: 'Fitxa',
-          linkBases: 'Oinarriak',
-          linkPlayers: 'Chess-Results',
+          linkDetails: 'Ikusi fitxa osoa →',
           manage: 'Aldatu hobespenak',
           unsubscribe: 'Kendu harpidetza',
           privacy: 'Pribatutasuna',
@@ -138,9 +136,7 @@ export function renderDigestEmail(params: {
           closingHeading: 'Cierre de inscripción próximo',
           newBadge: 'Nuevo',
           deadlineLabel: 'Inscripción',
-          linkDetails: 'Ficha',
-          linkBases: 'Bases',
-          linkPlayers: 'Chess-Results',
+          linkDetails: 'Ver ficha completa →',
           manage: 'Cambiar preferencias',
           unsubscribe: 'Darse de baja',
           privacy: 'Privacidad',
@@ -184,7 +180,6 @@ export function renderDigestEmail(params: {
         dist,
         tc,
         t.elo_rated === true ? localizedEloText(t, lang) : '',
-        weatherText,
         cats,
         statsText,
       ].filter(Boolean);
@@ -203,6 +198,11 @@ export function renderDigestEmail(params: {
           `<span style="display:inline-block;background:#E8F4F2;color:#0F564B;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;margin-right:6px;">${escapeHtml(holidayText)}</span>`,
         );
       }
+      if (weatherText) {
+        badges.push(
+          `<span style="display:inline-block;background:#E9F2F8;color:#1E4B6E;border:1px solid #C5DCEA;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;margin-right:6px;">${escapeHtml(weatherText)}</span>`,
+        );
+      }
       if (t.reg_deadline) {
         badges.push(
           `<span style="display:inline-block;background:#FFF2E6;color:#9A4B00;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;">${escapeHtml(tCopy.deadlineLabel)}: ${escapeHtml(t.reg_deadline)}</span>`,
@@ -210,18 +210,8 @@ export function renderDigestEmail(params: {
       }
 
       const links: string[] = [
-        `<a href="${escapeHtml(detailUrl)}" style="color:#0B3B2A;font-weight:600;text-decoration:underline;margin-right:12px;">${escapeHtml(tCopy.linkDetails)}</a>`,
+        `<a href="${escapeHtml(detailUrl)}" style="color:#0B3B2A;font-weight:600;text-decoration:underline;">${escapeHtml(tCopy.linkDetails)}</a>`,
       ];
-      if (t.bases_url) {
-        links.push(
-          `<a href="${escapeHtml(safeHttpUrl(t.bases_url, detailUrl))}" style="color:#0B3B2A;text-decoration:underline;margin-right:12px;">${escapeHtml(tCopy.linkBases)}</a>`,
-        );
-      }
-      if (t.chess_results_url) {
-        links.push(
-          `<a href="${escapeHtml(safeHttpUrl(t.chess_results_url, detailUrl))}" style="color:#0B3B2A;text-decoration:underline;">${escapeHtml(tCopy.linkPlayers)}</a>`,
-        );
-      }
 
       return `<tr><td style="padding:14px 0;border-bottom:1px solid #E8E3D8;">
         <div style="font-size:12px;color:#5B6760;font-weight:600;margin-bottom:4px;">${escapeHtml(formatDateDisplay(t))}</div>

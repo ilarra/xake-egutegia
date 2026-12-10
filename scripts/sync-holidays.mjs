@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
  * Syncs public holidays and school breaks from OpenHolidaysAPI (no API key required)
- * for Euskadi (ES-PV), Nafarroa (ES-NC), and Iparralde (FR-NA-PA / FR-ZA-BO),
- * filling known statutory/calendar gaps when OpenHolidaysAPI returns 0 records.
+ * for Euskadi (ES-PV), Nafarroa (ES-NC), Iparralde (FR-NA-PA / FR-ZA-BO),
+ * La Rioja (ES-RI), Cantabria (ES-CB), and Castilla y León (ES-CL),
+ * plus statutory Basque provincial patron holidays (San Prudencio / San Ignacio)
+ * and official 2027/school-break fallbacks when OpenHolidaysAPI returns 0 records.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,38 +25,88 @@ const SOURCES = [
   { region: 'nafarroa', kind: 'school', endpoint: 'SchoolHolidays', country: 'ES', subdivision: 'ES-NC', lang: 'ES' },
   { region: 'iparralde', kind: 'public', endpoint: 'PublicHolidays', country: 'FR', subdivision: 'FR-NA-PA', lang: 'FR' },
   { region: 'iparralde', kind: 'school', endpoint: 'SchoolHolidays', country: 'FR', subdivision: 'FR-ZA-BO', lang: 'FR' },
+  { region: 'la-rioja', kind: 'public', endpoint: 'PublicHolidays', country: 'ES', subdivision: 'ES-RI', lang: 'ES' },
+  { region: 'la-rioja', kind: 'school', endpoint: 'SchoolHolidays', country: 'ES', subdivision: 'ES-RI', lang: 'ES' },
+  { region: 'cantabria', kind: 'public', endpoint: 'PublicHolidays', country: 'ES', subdivision: 'ES-CB', lang: 'ES' },
+  { region: 'cantabria', kind: 'school', endpoint: 'SchoolHolidays', country: 'ES', subdivision: 'ES-CB', lang: 'ES' },
+  { region: 'castilla-y-leon', kind: 'public', endpoint: 'PublicHolidays', country: 'ES', subdivision: 'ES-CL', lang: 'ES' },
+  { region: 'castilla-y-leon', kind: 'school', endpoint: 'SchoolHolidays', country: 'ES', subdivision: 'ES-CL', lang: 'ES' },
+];
+
+function provincialEntriesForYears(years) {
+  const entries = [];
+  for (const year of years) {
+    entries.push(
+      {
+        id: `provincial-araba-public-${year}-04-28`,
+        region: 'araba',
+        kind: 'public',
+        startDate: `${year}-04-28`,
+        endDate: `${year}-04-28`,
+        name: 'San Prudencio',
+        source: 'provincial-official',
+      },
+      {
+        id: `provincial-gipuzkoa-public-${year}-07-31`,
+        region: 'gipuzkoa',
+        kind: 'public',
+        startDate: `${year}-07-31`,
+        endDate: `${year}-07-31`,
+        name: 'San Ignacio',
+        source: 'provincial-official',
+      },
+      {
+        id: `provincial-bizkaia-public-${year}-07-31`,
+        region: 'bizkaia',
+        kind: 'public',
+        startDate: `${year}-07-31`,
+        endDate: `${year}-07-31`,
+        name: 'San Ignacio',
+        source: 'provincial-official',
+      },
+    );
+  }
+  return entries;
+}
+
+const SPANISH_COMMON_2027 = [
+  ['2027-01-01', 'Año Nuevo'],
+  ['2027-01-06', 'Epifanía del Señor'],
+  ['2027-03-25', 'Jueves Santo'],
+  ['2027-03-26', 'Viernes Santo'],
+  ['2027-05-01', 'Día del Trabajador'],
+  ['2027-08-15', 'Asunción de la Virgen'],
+  ['2027-10-12', 'Fiesta Nacional de España'],
+  ['2027-11-01', 'Todos los Santos'],
+  ['2027-12-06', 'Día de la Constitución Española'],
+  ['2027-12-08', 'Inmaculada Concepción'],
+  ['2027-12-25', 'Navidad'],
 ];
 
 const FALLBACK_ENTRIES = [
   // 2027 statutory public holidays for Euskadi (ES-PV)
-  { region: 'euskadi', kind: 'public', startDate: '2027-01-01', endDate: '2027-01-01', name: 'Año Nuevo' },
-  { region: 'euskadi', kind: 'public', startDate: '2027-01-06', endDate: '2027-01-06', name: 'Epifanía del Señor' },
-  { region: 'euskadi', kind: 'public', startDate: '2027-03-25', endDate: '2027-03-25', name: 'Jueves Santo' },
-  { region: 'euskadi', kind: 'public', startDate: '2027-03-26', endDate: '2027-03-26', name: 'Viernes Santo' },
+  ...SPANISH_COMMON_2027.map(([d, name]) => ({ region: 'euskadi', kind: 'public', startDate: d, endDate: d, name })),
   { region: 'euskadi', kind: 'public', startDate: '2027-03-29', endDate: '2027-03-29', name: 'Lunes de Pascua' },
-  { region: 'euskadi', kind: 'public', startDate: '2027-05-01', endDate: '2027-05-01', name: 'Día del Trabajador' },
   { region: 'euskadi', kind: 'public', startDate: '2027-07-25', endDate: '2027-07-25', name: 'Santiago Apóstol' },
-  { region: 'euskadi', kind: 'public', startDate: '2027-08-15', endDate: '2027-08-15', name: 'Asunción de la Virgen' },
-  { region: 'euskadi', kind: 'public', startDate: '2027-10-12', endDate: '2027-10-12', name: 'Fiesta Nacional de España' },
-  { region: 'euskadi', kind: 'public', startDate: '2027-11-01', endDate: '2027-11-01', name: 'Todos los Santos' },
-  { region: 'euskadi', kind: 'public', startDate: '2027-12-06', endDate: '2027-12-06', name: 'Día de la Constitución Española' },
-  { region: 'euskadi', kind: 'public', startDate: '2027-12-08', endDate: '2027-12-08', name: 'Inmaculada Concepción' },
-  { region: 'euskadi', kind: 'public', startDate: '2027-12-25', endDate: '2027-12-25', name: 'Navidad' },
 
   // 2027 statutory public holidays for Nafarroa (ES-NC)
-  { region: 'nafarroa', kind: 'public', startDate: '2027-01-01', endDate: '2027-01-01', name: 'Año Nuevo' },
-  { region: 'nafarroa', kind: 'public', startDate: '2027-01-06', endDate: '2027-01-06', name: 'Epifanía del Señor' },
-  { region: 'nafarroa', kind: 'public', startDate: '2027-03-25', endDate: '2027-03-25', name: 'Jueves Santo' },
-  { region: 'nafarroa', kind: 'public', startDate: '2027-03-26', endDate: '2027-03-26', name: 'Viernes Santo' },
+  ...SPANISH_COMMON_2027.map(([d, name]) => ({ region: 'nafarroa', kind: 'public', startDate: d, endDate: d, name })),
   { region: 'nafarroa', kind: 'public', startDate: '2027-03-29', endDate: '2027-03-29', name: 'Lunes de Pascua' },
-  { region: 'nafarroa', kind: 'public', startDate: '2027-05-01', endDate: '2027-05-01', name: 'Día del Trabajador' },
-  { region: 'nafarroa', kind: 'public', startDate: '2027-08-15', endDate: '2027-08-15', name: 'Asunción de la Virgen' },
-  { region: 'nafarroa', kind: 'public', startDate: '2027-10-12', endDate: '2027-10-12', name: 'Fiesta Nacional de España' },
-  { region: 'nafarroa', kind: 'public', startDate: '2027-11-01', endDate: '2027-11-01', name: 'Todos los Santos' },
   { region: 'nafarroa', kind: 'public', startDate: '2027-12-03', endDate: '2027-12-03', name: 'San Francisco Javier' },
-  { region: 'nafarroa', kind: 'public', startDate: '2027-12-06', endDate: '2027-12-06', name: 'Día de la Constitución Española' },
-  { region: 'nafarroa', kind: 'public', startDate: '2027-12-08', endDate: '2027-12-08', name: 'Inmaculada Concepción' },
-  { region: 'nafarroa', kind: 'public', startDate: '2027-12-25', endDate: '2027-12-25', name: 'Navidad' },
+
+  // 2027 statutory public holidays for La Rioja (ES-RI)
+  ...SPANISH_COMMON_2027.map(([d, name]) => ({ region: 'la-rioja', kind: 'public', startDate: d, endDate: d, name })),
+  { region: 'la-rioja', kind: 'public', startDate: '2027-03-29', endDate: '2027-03-29', name: 'Lunes de Pascua' },
+  { region: 'la-rioja', kind: 'public', startDate: '2027-06-09', endDate: '2027-06-09', name: 'Día de La Rioja' },
+
+  // 2027 statutory public holidays for Cantabria (ES-CB)
+  ...SPANISH_COMMON_2027.map(([d, name]) => ({ region: 'cantabria', kind: 'public', startDate: d, endDate: d, name })),
+  { region: 'cantabria', kind: 'public', startDate: '2027-07-28', endDate: '2027-07-28', name: 'Día de las Instituciones de Cantabria' },
+  { region: 'cantabria', kind: 'public', startDate: '2027-09-15', endDate: '2027-09-15', name: 'La Bien Aparecida' },
+
+  // 2027 statutory public holidays for Castilla y León (ES-CL)
+  ...SPANISH_COMMON_2027.map(([d, name]) => ({ region: 'castilla-y-leon', kind: 'public', startDate: d, endDate: d, name })),
+  { region: 'castilla-y-leon', kind: 'public', startDate: '2027-04-23', endDate: '2027-04-23', name: 'Día de Castilla y León' },
 
   // Standard 2026-2027 Euskadi & Nafarroa school breaks (when OpenHolidaysAPI returns 0 records for that break)
   { region: 'euskadi', kind: 'school', startDate: '2026-12-23', endDate: '2027-01-06', name: 'Vacaciones de Navidad' },
@@ -129,7 +181,7 @@ async function main() {
     }
   }
 
-  // Deduplicate API entries across adjacent year-boundary queries (e.g. Dec-Jan school breaks)
+  // Deduplicate API entries across adjacent year-boundary queries
   const dedupedMap = new Map();
   for (const item of apiEntries) {
     const key = `${item.region}|${item.kind}|${item.startDate}|${item.endDate}|${item.name}`;
@@ -138,6 +190,16 @@ async function main() {
     }
   }
   const merged = Array.from(dedupedMap.values());
+
+  // Add statutory provincial patron holidays (Araba / Gipuzkoa / Bizkaia)
+  for (const provEntry of provincialEntriesForYears(YEARS)) {
+    const exists = merged.some(
+      (m) => m.region === provEntry.region && m.kind === provEntry.kind && m.startDate === provEntry.startDate,
+    );
+    if (!exists) {
+      merged.push(provEntry);
+    }
+  }
 
   // Apply fallback entries only when OpenHolidaysAPI has no matching coverage
   for (const fb of FALLBACK_ENTRIES) {
@@ -185,9 +247,10 @@ async function main() {
   fs.writeFileSync(OUT_FILE, JSON.stringify(merged, null, 2) + '\n', 'utf8');
 
   const apiCount = merged.filter((m) => m.source === 'openholidaysapi').length;
+  const provCount = merged.filter((m) => m.source === 'provincial-official').length;
   const fbCount = merged.filter((m) => m.source === 'fallback-official').length;
   console.log(
-    `Synced ${merged.length} holiday entries (${apiCount} openholidaysapi, ${fbCount} fallback-official) -> ${path.relative(ROOT, OUT_FILE)}`,
+    `Synced ${merged.length} holiday entries (${apiCount} openholidaysapi, ${provCount} provincial-official, ${fbCount} fallback-official) -> ${path.relative(ROOT, OUT_FILE)}`,
   );
 }
 

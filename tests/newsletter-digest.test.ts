@@ -195,6 +195,8 @@ describe('sponsor selection & weekly digest rendering', () => {
       date_start: '2026-12-26',
       date_end: '2026-12-26',
       reg_deadline: null,
+      bases_url: 'https://example.com/bases.pdf',
+      chess_results_url: 'https://chess-results.com/tnr123.aspx',
       created: '2026-12-01',
     };
     const wideFilters: SavedFilters = { ...BASE_FILTERS, maxKm: null, birthYear: null };
@@ -225,9 +227,12 @@ describe('sponsor selection & weekly digest rendering', () => {
       todayISO: '2026-12-20',
       siteUrl: 'https://xake.app',
     });
-    expect(euMail.html).toContain('Gabonak');
+    expect(euMail.html).toContain('Gabonak Gipuzkoan');
     expect(euMail.html).toContain('🌧️ 6°–11° · %55');
-    expect(euMail.text).toContain('Gabonak');
+    expect(euMail.html).toContain('Ikusi fitxa osoa →');
+    expect(euMail.html).not.toContain('https://example.com/bases.pdf');
+    expect(euMail.html).not.toContain('https://chess-results.com/tnr123.aspx');
+    expect(euMail.text).toContain('Gabonak Gipuzkoan');
     expect(euMail.text).toContain('🌧️ 6°–11° · %55');
 
     const esMail = renderDigestEmail({
@@ -241,9 +246,11 @@ describe('sponsor selection & weekly digest rendering', () => {
       todayISO: '2026-12-20',
       siteUrl: 'https://xake.app',
     });
-    expect(esMail.html).toContain('Navidad');
+    expect(esMail.html).toContain('Navidad en Gipuzkoa');
     expect(esMail.html).toContain('🌧️ 6°–11° · 55%');
-    expect(esMail.text).toContain('Navidad');
+    expect(esMail.html).toContain('Ver ficha completa →');
+    expect(esMail.html).not.toContain('https://example.com/bases.pdf');
+    expect(esMail.text).toContain('Navidad en Gipuzkoa');
     expect(esMail.text).toContain('🌧️ 6°–11° · 55%');
   });
 });

@@ -1,5 +1,14 @@
 [
   {
+    "id": "castilla-y-leon-school-2025-12-19-e1ff2225-f4a8-4f4d-9dcd-bf3beea1af07",
+    "region": "castilla-y-leon",
+    "kind": "school",
+    "startDate": "2025-12-19",
+    "endDate": "2026-01-08",
+    "name": "Vacaciones de Navidad",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "nafarroa-school-2025-12-20-f7ff3879-4724-46a4-9db7-c62daa24f340",
     "region": "nafarroa",
     "kind": "school",
@@ -18,12 +27,48 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "la-rioja-school-2025-12-23-4edba3ce-616a-4236-86f7-fd33a2edb6ef",
+    "region": "la-rioja",
+    "kind": "school",
+    "startDate": "2025-12-23",
+    "endDate": "2026-01-07",
+    "name": "Vacaciones de Navidad",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "cantabria-school-2025-12-24-21d9af83-5f22-4b71-a3dd-e31f3b936830",
+    "region": "cantabria",
+    "kind": "school",
+    "startDate": "2025-12-24",
+    "endDate": "2026-01-05",
+    "name": "No lectivos",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-school-2025-12-24-63cc903e-6081-4437-b38b-e2e42265d947",
     "region": "euskadi",
     "kind": "school",
     "startDate": "2025-12-24",
     "endDate": "2026-01-06",
     "name": "Vacaciones de Navidad",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "cantabria-public-2026-01-01-c689b888-3314-4b3d-9738-fe9bcc9aca5f",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-01-01",
+    "endDate": "2026-01-01",
+    "name": "Año Nuevo",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-01-01-c689b888-3314-4b3d-9738-fe9bcc9aca5f",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-01-01",
+    "endDate": "2026-01-01",
+    "name": "Año Nuevo",
     "source": "openholidaysapi"
   },
   {
@@ -45,6 +90,15 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "la-rioja-public-2026-01-01-c689b888-3314-4b3d-9738-fe9bcc9aca5f",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2026-01-01",
+    "endDate": "2026-01-01",
+    "name": "Año Nuevo",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "nafarroa-public-2026-01-01-c689b888-3314-4b3d-9738-fe9bcc9aca5f",
     "region": "nafarroa",
     "kind": "public",
@@ -54,8 +108,35 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "cantabria-public-2026-01-06-74485ddd-f0c3-4521-8897-99d25f1d4ee9",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-01-06",
+    "endDate": "2026-01-06",
+    "name": "Epifanía del Señor",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-01-06-74485ddd-f0c3-4521-8897-99d25f1d4ee9",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-01-06",
+    "endDate": "2026-01-06",
+    "name": "Epifanía del Señor",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-public-2026-01-06-74485ddd-f0c3-4521-8897-99d25f1d4ee9",
     "region": "euskadi",
+    "kind": "public",
+    "startDate": "2026-01-06",
+    "endDate": "2026-01-06",
+    "name": "Epifanía del Señor",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-public-2026-01-06-74485ddd-f0c3-4521-8897-99d25f1d4ee9",
+    "region": "la-rioja",
     "kind": "public",
     "startDate": "2026-01-06",
     "endDate": "2026-01-06",
@@ -81,6 +162,33 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "cantabria-school-2026-02-16-f6b4a886-6cf8-4d74-9c5c-b7e835813e70",
+    "region": "cantabria",
+    "kind": "school",
+    "startDate": "2026-02-16",
+    "endDate": "2026-02-20",
+    "name": "No lectivos",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-school-2026-02-16-3a23f326-9950-4623-bcba-aefbcaba186a",
+    "region": "castilla-y-leon",
+    "kind": "school",
+    "startDate": "2026-02-16",
+    "endDate": "2026-02-17",
+    "name": "Carnavales",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-school-2026-02-27-3724db1d-1c50-467c-8c64-d2a277a63a64",
+    "region": "la-rioja",
+    "kind": "school",
+    "startDate": "2026-02-27",
+    "endDate": "2026-02-27",
+    "name": "Día de la Comunidad Educativa",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-public-2026-03-19-6bd69150-e340-4cae-a496-2006b36852dd",
     "region": "euskadi",
     "kind": "public",
@@ -96,6 +204,51 @@
     "startDate": "2026-03-19",
     "endDate": "2026-03-19",
     "name": "Día de San José",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-school-2026-03-26-ba7d25a0-a870-499a-9144-4da833851517",
+    "region": "castilla-y-leon",
+    "kind": "school",
+    "startDate": "2026-03-26",
+    "endDate": "2026-04-07",
+    "name": "Vacaciones de Semana Santa",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "cantabria-school-2026-03-30-9702e0cb-ebf2-4c48-a7ff-296435a1472d",
+    "region": "cantabria",
+    "kind": "school",
+    "startDate": "2026-03-30",
+    "endDate": "2026-04-01",
+    "name": "No lectivos",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-school-2026-03-30-94616ab8-2477-4dd0-87a4-37993babc232",
+    "region": "la-rioja",
+    "kind": "school",
+    "startDate": "2026-03-30",
+    "endDate": "2026-04-06",
+    "name": "Vacaciones de Pascua",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "cantabria-public-2026-04-02-ea898eb7-58a4-49d8-baec-175885e2056d",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-04-02",
+    "endDate": "2026-04-02",
+    "name": "Jueves Santo",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-04-02-ea898eb7-58a4-49d8-baec-175885e2056d",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-04-02",
+    "endDate": "2026-04-02",
+    "name": "Jueves Santo",
     "source": "openholidaysapi"
   },
   {
@@ -117,6 +270,15 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "la-rioja-public-2026-04-02-ea898eb7-58a4-49d8-baec-175885e2056d",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2026-04-02",
+    "endDate": "2026-04-02",
+    "name": "Jueves Santo",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "nafarroa-public-2026-04-02-ea898eb7-58a4-49d8-baec-175885e2056d",
     "region": "nafarroa",
     "kind": "public",
@@ -135,8 +297,35 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "cantabria-public-2026-04-03-acf0abb8-6f76-41f3-a694-8394b4b3938d",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-04-03",
+    "endDate": "2026-04-03",
+    "name": "Viernes Santo",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-04-03-acf0abb8-6f76-41f3-a694-8394b4b3938d",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-04-03",
+    "endDate": "2026-04-03",
+    "name": "Viernes Santo",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-public-2026-04-03-acf0abb8-6f76-41f3-a694-8394b4b3938d",
     "region": "euskadi",
+    "kind": "public",
+    "startDate": "2026-04-03",
+    "endDate": "2026-04-03",
+    "name": "Viernes Santo",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-public-2026-04-03-acf0abb8-6f76-41f3-a694-8394b4b3938d",
+    "region": "la-rioja",
     "kind": "public",
     "startDate": "2026-04-03",
     "endDate": "2026-04-03",
@@ -162,6 +351,15 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "cantabria-public-2026-04-06-ee1a3366-69b6-44d0-b1d0-1f4c053de359",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-04-06",
+    "endDate": "2026-04-06",
+    "name": "Lunes de Pascua",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-public-2026-04-06-ee1a3366-69b6-44d0-b1d0-1f4c053de359",
     "region": "euskadi",
     "kind": "public",
@@ -180,12 +378,66 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "la-rioja-public-2026-04-06-ee1a3366-69b6-44d0-b1d0-1f4c053de359",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2026-04-06",
+    "endDate": "2026-04-06",
+    "name": "Lunes de Pascua",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "nafarroa-public-2026-04-06-ee1a3366-69b6-44d0-b1d0-1f4c053de359",
     "region": "nafarroa",
     "kind": "public",
     "startDate": "2026-04-06",
     "endDate": "2026-04-06",
     "name": "Lunes de Pascua",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-04-23-cfb4534e-e190-4222-981f-8591da638d52",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-04-23",
+    "endDate": "2026-04-23",
+    "name": "Día de Castilla y León",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-school-2026-04-24-4b6ec3d8-ba18-41a9-9531-0e8b668a1370",
+    "region": "castilla-y-leon",
+    "kind": "school",
+    "startDate": "2026-04-24",
+    "endDate": "2026-04-24",
+    "name": "Día no lectivo",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "provincial-araba-public-2026-04-28",
+    "region": "araba",
+    "kind": "public",
+    "startDate": "2026-04-28",
+    "endDate": "2026-04-28",
+    "name": "San Prudencio",
+    "source": "provincial-official"
+  },
+  {
+    "id": "cantabria-public-2026-05-01-58a20b33-5fde-4ae0-8f53-1812ca7af631",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-05-01",
+    "endDate": "2026-05-01",
+    "name": "Día del Trabajador",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-05-01-58a20b33-5fde-4ae0-8f53-1812ca7af631",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-05-01",
+    "endDate": "2026-05-01",
+    "name": "Día del Trabajador",
     "source": "openholidaysapi"
   },
   {
@@ -204,6 +456,15 @@
     "startDate": "2026-05-01",
     "endDate": "2026-05-01",
     "name": "Fête du Travail",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-public-2026-05-01-58a20b33-5fde-4ae0-8f53-1812ca7af631",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2026-05-01",
+    "endDate": "2026-05-01",
+    "name": "Día del Trabajador",
     "source": "openholidaysapi"
   },
   {
@@ -243,6 +504,24 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "la-rioja-school-2026-06-08-4e4ac061-e42a-4dd8-a7fb-308eb8cef08a",
+    "region": "la-rioja",
+    "kind": "school",
+    "startDate": "2026-06-08",
+    "endDate": "2026-06-08",
+    "name": "Día no lectivo",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-public-2026-06-09-e15271fb-8d24-456e-8dee-b94273962ec5",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2026-06-09",
+    "endDate": "2026-06-09",
+    "name": "Día de La Rioja",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "iparralde-school-2026-07-05-bb33e004-bbd1-498f-8ede-c16846238477",
     "region": "iparralde",
     "kind": "school",
@@ -279,6 +558,51 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "cantabria-public-2026-07-28-bfd1b0bf-62d6-4535-b9a5-c2bf61a51220",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-07-28",
+    "endDate": "2026-07-28",
+    "name": "Día de las Instituciones de Cantabria",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "provincial-bizkaia-public-2026-07-31",
+    "region": "bizkaia",
+    "kind": "public",
+    "startDate": "2026-07-31",
+    "endDate": "2026-07-31",
+    "name": "San Ignacio",
+    "source": "provincial-official"
+  },
+  {
+    "id": "provincial-gipuzkoa-public-2026-07-31",
+    "region": "gipuzkoa",
+    "kind": "public",
+    "startDate": "2026-07-31",
+    "endDate": "2026-07-31",
+    "name": "San Ignacio",
+    "source": "provincial-official"
+  },
+  {
+    "id": "cantabria-public-2026-08-15-e24cc85e-fe4e-4ada-a4e1-eec2ccd32163",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-08-15",
+    "endDate": "2026-08-15",
+    "name": "Asunción de la Virgen",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-08-15-e24cc85e-fe4e-4ada-a4e1-eec2ccd32163",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-08-15",
+    "endDate": "2026-08-15",
+    "name": "Asunción de la Virgen",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-public-2026-08-15-e24cc85e-fe4e-4ada-a4e1-eec2ccd32163",
     "region": "euskadi",
     "kind": "public",
@@ -297,6 +621,15 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "la-rioja-public-2026-08-15-e24cc85e-fe4e-4ada-a4e1-eec2ccd32163",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2026-08-15",
+    "endDate": "2026-08-15",
+    "name": "Asunción de la Virgen",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "nafarroa-public-2026-08-15-e24cc85e-fe4e-4ada-a4e1-eec2ccd32163",
     "region": "nafarroa",
     "kind": "public",
@@ -306,8 +639,44 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "cantabria-public-2026-09-15-3aafe138-7577-44d5-8f34-0b6ba358587c",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-09-15",
+    "endDate": "2026-09-15",
+    "name": "La Bien Aparecida",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "cantabria-public-2026-10-12-25ad34a1-a60e-4bed-b8a2-283ea892e1df",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-10-12",
+    "endDate": "2026-10-12",
+    "name": "Fiesta Nacional de España",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-10-12-25ad34a1-a60e-4bed-b8a2-283ea892e1df",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-10-12",
+    "endDate": "2026-10-12",
+    "name": "Fiesta Nacional de España",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-public-2026-10-12-25ad34a1-a60e-4bed-b8a2-283ea892e1df",
     "region": "euskadi",
+    "kind": "public",
+    "startDate": "2026-10-12",
+    "endDate": "2026-10-12",
+    "name": "Fiesta Nacional de España",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-public-2026-10-12-25ad34a1-a60e-4bed-b8a2-283ea892e1df",
+    "region": "la-rioja",
     "kind": "public",
     "startDate": "2026-10-12",
     "endDate": "2026-10-12",
@@ -333,6 +702,24 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "cantabria-public-2026-11-01-434cddcd-af59-435f-8183-f271c47f0b45",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-01",
+    "name": "Todos los Santos",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-11-01-434cddcd-af59-435f-8183-f271c47f0b45",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-01",
+    "name": "Todos los Santos",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-public-2026-11-01-434cddcd-af59-435f-8183-f271c47f0b45",
     "region": "euskadi",
     "kind": "public",
@@ -348,6 +735,15 @@
     "startDate": "2026-11-01",
     "endDate": "2026-11-01",
     "name": "Toussaint",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-public-2026-11-01-434cddcd-af59-435f-8183-f271c47f0b45",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-01",
+    "name": "Todos los Santos",
     "source": "openholidaysapi"
   },
   {
@@ -387,8 +783,35 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "cantabria-public-2026-12-06-3ed1d72f-b9c8-40b5-96f6-eea43cd33478",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-12-06",
+    "endDate": "2026-12-06",
+    "name": "Día de la Constitución Española",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-12-06-3ed1d72f-b9c8-40b5-96f6-eea43cd33478",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-12-06",
+    "endDate": "2026-12-06",
+    "name": "Día de la Constitución Española",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-public-2026-12-06-3ed1d72f-b9c8-40b5-96f6-eea43cd33478",
     "region": "euskadi",
+    "kind": "public",
+    "startDate": "2026-12-06",
+    "endDate": "2026-12-06",
+    "name": "Día de la Constitución Española",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-public-2026-12-06-3ed1d72f-b9c8-40b5-96f6-eea43cd33478",
+    "region": "la-rioja",
     "kind": "public",
     "startDate": "2026-12-06",
     "endDate": "2026-12-06",
@@ -405,8 +828,53 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "cantabria-public-2026-12-07-b9df5697-24af-4d19-afd6-9ffc754387be",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-12-07",
+    "endDate": "2026-12-07",
+    "name": "Lunes siguiente al Día de la Constitución Española",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-public-2026-12-07-b9df5697-24af-4d19-afd6-9ffc754387be",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2026-12-07",
+    "endDate": "2026-12-07",
+    "name": "Lunes siguiente al Día de la Constitución Española",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "cantabria-public-2026-12-08-a9d715d2-dd3a-48f7-8942-4e74b20c25dc",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "name": "Inmaculada Concepción",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-12-08-a9d715d2-dd3a-48f7-8942-4e74b20c25dc",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "name": "Inmaculada Concepción",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-public-2026-12-08-a9d715d2-dd3a-48f7-8942-4e74b20c25dc",
     "region": "euskadi",
+    "kind": "public",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-08",
+    "name": "Inmaculada Concepción",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "la-rioja-public-2026-12-08-a9d715d2-dd3a-48f7-8942-4e74b20c25dc",
+    "region": "la-rioja",
     "kind": "public",
     "startDate": "2026-12-08",
     "endDate": "2026-12-08",
@@ -450,6 +918,24 @@
     "source": "fallback-official"
   },
   {
+    "id": "cantabria-public-2026-12-25-c28833fa-7679-4a40-8a51-a7123bbf60a5",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-25",
+    "name": "Navidad",
+    "source": "openholidaysapi"
+  },
+  {
+    "id": "castilla-y-leon-public-2026-12-25-c28833fa-7679-4a40-8a51-a7123bbf60a5",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-25",
+    "name": "Navidad",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "euskadi-public-2026-12-25-c28833fa-7679-4a40-8a51-a7123bbf60a5",
     "region": "euskadi",
     "kind": "public",
@@ -468,6 +954,15 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "la-rioja-public-2026-12-25-c28833fa-7679-4a40-8a51-a7123bbf60a5",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-25",
+    "name": "Navidad",
+    "source": "openholidaysapi"
+  },
+  {
     "id": "nafarroa-public-2026-12-25-c28833fa-7679-4a40-8a51-a7123bbf60a5",
     "region": "nafarroa",
     "kind": "public",
@@ -475,6 +970,24 @@
     "endDate": "2026-12-25",
     "name": "Navidad",
     "source": "openholidaysapi"
+  },
+  {
+    "id": "fallback-cantabria-public-2027-01-01",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-01",
+    "name": "Año Nuevo",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-01-01",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-01",
+    "name": "Año Nuevo",
+    "source": "fallback-official"
   },
   {
     "id": "fallback-euskadi-public-2027-01-01",
@@ -495,6 +1008,15 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "fallback-la-rioja-public-2027-01-01",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-01",
+    "name": "Año Nuevo",
+    "source": "fallback-official"
+  },
+  {
     "id": "fallback-nafarroa-public-2027-01-01",
     "region": "nafarroa",
     "kind": "public",
@@ -504,8 +1026,35 @@
     "source": "fallback-official"
   },
   {
+    "id": "fallback-cantabria-public-2027-01-06",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-06",
+    "name": "Epifanía del Señor",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-01-06",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-06",
+    "name": "Epifanía del Señor",
+    "source": "fallback-official"
+  },
+  {
     "id": "fallback-euskadi-public-2027-01-06",
     "region": "euskadi",
+    "kind": "public",
+    "startDate": "2027-01-06",
+    "endDate": "2027-01-06",
+    "name": "Epifanía del Señor",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-la-rioja-public-2027-01-06",
+    "region": "la-rioja",
     "kind": "public",
     "startDate": "2027-01-06",
     "endDate": "2027-01-06",
@@ -531,6 +1080,24 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "fallback-cantabria-public-2027-03-25",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-03-25",
+    "endDate": "2027-03-25",
+    "name": "Jueves Santo",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-03-25",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-03-25",
+    "endDate": "2027-03-25",
+    "name": "Jueves Santo",
+    "source": "fallback-official"
+  },
+  {
     "id": "fallback-euskadi-public-2027-03-25",
     "region": "euskadi",
     "kind": "public",
@@ -546,6 +1113,15 @@
     "startDate": "2027-03-25",
     "endDate": "2027-04-04",
     "name": "Vacaciones de Pascua",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-la-rioja-public-2027-03-25",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2027-03-25",
+    "endDate": "2027-03-25",
+    "name": "Jueves Santo",
     "source": "fallback-official"
   },
   {
@@ -567,8 +1143,35 @@
     "source": "fallback-official"
   },
   {
+    "id": "fallback-cantabria-public-2027-03-26",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-03-26",
+    "endDate": "2027-03-26",
+    "name": "Viernes Santo",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-03-26",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-03-26",
+    "endDate": "2027-03-26",
+    "name": "Viernes Santo",
+    "source": "fallback-official"
+  },
+  {
     "id": "fallback-euskadi-public-2027-03-26",
     "region": "euskadi",
+    "kind": "public",
+    "startDate": "2027-03-26",
+    "endDate": "2027-03-26",
+    "name": "Viernes Santo",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-la-rioja-public-2027-03-26",
+    "region": "la-rioja",
     "kind": "public",
     "startDate": "2027-03-26",
     "endDate": "2027-03-26",
@@ -603,6 +1206,15 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "fallback-la-rioja-public-2027-03-29",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2027-03-29",
+    "endDate": "2027-03-29",
+    "name": "Lunes de Pascua",
+    "source": "fallback-official"
+  },
+  {
     "id": "fallback-nafarroa-public-2027-03-29",
     "region": "nafarroa",
     "kind": "public",
@@ -621,6 +1233,42 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "fallback-castilla-y-leon-public-2027-04-23",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-04-23",
+    "endDate": "2027-04-23",
+    "name": "Día de Castilla y León",
+    "source": "fallback-official"
+  },
+  {
+    "id": "provincial-araba-public-2027-04-28",
+    "region": "araba",
+    "kind": "public",
+    "startDate": "2027-04-28",
+    "endDate": "2027-04-28",
+    "name": "San Prudencio",
+    "source": "provincial-official"
+  },
+  {
+    "id": "fallback-cantabria-public-2027-05-01",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-05-01",
+    "endDate": "2027-05-01",
+    "name": "Día del Trabajador",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-05-01",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-05-01",
+    "endDate": "2027-05-01",
+    "name": "Día del Trabajador",
+    "source": "fallback-official"
+  },
+  {
     "id": "fallback-euskadi-public-2027-05-01",
     "region": "euskadi",
     "kind": "public",
@@ -637,6 +1285,15 @@
     "endDate": "2027-05-01",
     "name": "Fête du Travail",
     "source": "openholidaysapi"
+  },
+  {
+    "id": "fallback-la-rioja-public-2027-05-01",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2027-05-01",
+    "endDate": "2027-05-01",
+    "name": "Día del Trabajador",
+    "source": "fallback-official"
   },
   {
     "id": "fallback-nafarroa-public-2027-05-01",
@@ -684,6 +1341,15 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "fallback-la-rioja-public-2027-06-09",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2027-06-09",
+    "endDate": "2027-06-09",
+    "name": "Día de La Rioja",
+    "source": "fallback-official"
+  },
+  {
     "id": "iparralde-public-2027-07-14-5643849d-ead8-4345-9077-feb1098a394a",
     "region": "iparralde",
     "kind": "public",
@@ -699,6 +1365,51 @@
     "startDate": "2027-07-25",
     "endDate": "2027-07-25",
     "name": "Santiago Apóstol",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-cantabria-public-2027-07-28",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-07-28",
+    "endDate": "2027-07-28",
+    "name": "Día de las Instituciones de Cantabria",
+    "source": "fallback-official"
+  },
+  {
+    "id": "provincial-bizkaia-public-2027-07-31",
+    "region": "bizkaia",
+    "kind": "public",
+    "startDate": "2027-07-31",
+    "endDate": "2027-07-31",
+    "name": "San Ignacio",
+    "source": "provincial-official"
+  },
+  {
+    "id": "provincial-gipuzkoa-public-2027-07-31",
+    "region": "gipuzkoa",
+    "kind": "public",
+    "startDate": "2027-07-31",
+    "endDate": "2027-07-31",
+    "name": "San Ignacio",
+    "source": "provincial-official"
+  },
+  {
+    "id": "fallback-cantabria-public-2027-08-15",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-08-15",
+    "endDate": "2027-08-15",
+    "name": "Asunción de la Virgen",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-08-15",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-08-15",
+    "endDate": "2027-08-15",
+    "name": "Asunción de la Virgen",
     "source": "fallback-official"
   },
   {
@@ -720,6 +1431,15 @@
     "source": "openholidaysapi"
   },
   {
+    "id": "fallback-la-rioja-public-2027-08-15",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2027-08-15",
+    "endDate": "2027-08-15",
+    "name": "Asunción de la Virgen",
+    "source": "fallback-official"
+  },
+  {
     "id": "fallback-nafarroa-public-2027-08-15",
     "region": "nafarroa",
     "kind": "public",
@@ -729,8 +1449,44 @@
     "source": "fallback-official"
   },
   {
+    "id": "fallback-cantabria-public-2027-09-15",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-09-15",
+    "endDate": "2027-09-15",
+    "name": "La Bien Aparecida",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-cantabria-public-2027-10-12",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-10-12",
+    "endDate": "2027-10-12",
+    "name": "Fiesta Nacional de España",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-10-12",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-10-12",
+    "endDate": "2027-10-12",
+    "name": "Fiesta Nacional de España",
+    "source": "fallback-official"
+  },
+  {
     "id": "fallback-euskadi-public-2027-10-12",
     "region": "euskadi",
+    "kind": "public",
+    "startDate": "2027-10-12",
+    "endDate": "2027-10-12",
+    "name": "Fiesta Nacional de España",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-la-rioja-public-2027-10-12",
+    "region": "la-rioja",
     "kind": "public",
     "startDate": "2027-10-12",
     "endDate": "2027-10-12",
@@ -744,6 +1500,24 @@
     "startDate": "2027-10-12",
     "endDate": "2027-10-12",
     "name": "Fiesta Nacional de España",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-cantabria-public-2027-11-01",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-11-01",
+    "endDate": "2027-11-01",
+    "name": "Todos los Santos",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-11-01",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-11-01",
+    "endDate": "2027-11-01",
+    "name": "Todos los Santos",
     "source": "fallback-official"
   },
   {
@@ -763,6 +1537,15 @@
     "endDate": "2027-11-01",
     "name": "Toussaint",
     "source": "openholidaysapi"
+  },
+  {
+    "id": "fallback-la-rioja-public-2027-11-01",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2027-11-01",
+    "endDate": "2027-11-01",
+    "name": "Todos los Santos",
+    "source": "fallback-official"
   },
   {
     "id": "fallback-nafarroa-public-2027-11-01",
@@ -792,8 +1575,35 @@
     "source": "fallback-official"
   },
   {
+    "id": "fallback-cantabria-public-2027-12-06",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-12-06",
+    "endDate": "2027-12-06",
+    "name": "Día de la Constitución Española",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-12-06",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-12-06",
+    "endDate": "2027-12-06",
+    "name": "Día de la Constitución Española",
+    "source": "fallback-official"
+  },
+  {
     "id": "fallback-euskadi-public-2027-12-06",
     "region": "euskadi",
+    "kind": "public",
+    "startDate": "2027-12-06",
+    "endDate": "2027-12-06",
+    "name": "Día de la Constitución Española",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-la-rioja-public-2027-12-06",
+    "region": "la-rioja",
     "kind": "public",
     "startDate": "2027-12-06",
     "endDate": "2027-12-06",
@@ -810,8 +1620,35 @@
     "source": "fallback-official"
   },
   {
+    "id": "fallback-cantabria-public-2027-12-08",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-12-08",
+    "endDate": "2027-12-08",
+    "name": "Inmaculada Concepción",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-12-08",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-12-08",
+    "endDate": "2027-12-08",
+    "name": "Inmaculada Concepción",
+    "source": "fallback-official"
+  },
+  {
     "id": "fallback-euskadi-public-2027-12-08",
     "region": "euskadi",
+    "kind": "public",
+    "startDate": "2027-12-08",
+    "endDate": "2027-12-08",
+    "name": "Inmaculada Concepción",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-la-rioja-public-2027-12-08",
+    "region": "la-rioja",
     "kind": "public",
     "startDate": "2027-12-08",
     "endDate": "2027-12-08",
@@ -825,6 +1662,24 @@
     "startDate": "2027-12-08",
     "endDate": "2027-12-08",
     "name": "Inmaculada Concepción",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-cantabria-public-2027-12-25",
+    "region": "cantabria",
+    "kind": "public",
+    "startDate": "2027-12-25",
+    "endDate": "2027-12-25",
+    "name": "Navidad",
+    "source": "fallback-official"
+  },
+  {
+    "id": "fallback-castilla-y-leon-public-2027-12-25",
+    "region": "castilla-y-leon",
+    "kind": "public",
+    "startDate": "2027-12-25",
+    "endDate": "2027-12-25",
+    "name": "Navidad",
     "source": "fallback-official"
   },
   {
@@ -844,6 +1699,15 @@
     "endDate": "2027-12-25",
     "name": "Noël",
     "source": "openholidaysapi"
+  },
+  {
+    "id": "fallback-la-rioja-public-2027-12-25",
+    "region": "la-rioja",
+    "kind": "public",
+    "startDate": "2027-12-25",
+    "endDate": "2027-12-25",
+    "name": "Navidad",
+    "source": "fallback-official"
   },
   {
     "id": "fallback-nafarroa-public-2027-12-25",

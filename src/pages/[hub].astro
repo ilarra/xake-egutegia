@@ -138,13 +138,20 @@ function formatDateRange(t: Tournament): string {
             const tcEu = localizedTimeControl(t.time_control, 'eu');
             const tcEs = localizedTimeControl(t.time_control, 'es');
             const holidayBadge = getTournamentHolidayBadge(t);
+            const needsCheck = !t.age_data_complete || t.elo_rated === null;
             return (
               <article class={`fixture-card${t.poster_path ? '' : ' no-poster'}`}>
                 <div class="date-block">
                   <span class="date-day">{t.date_start.slice(8, 10)}</span>
                   <span class="date-month">{t.date_start.slice(0, 7)}</span>
                 </div>
+                {t.poster_path && (
+                  <a class="fixture-poster-link" href={`/t/${t.slug}`} aria-label={t.title}>
+                    <img src={t.poster_path} alt={t.title} loading="lazy" width="58" height="78" />
+                  </a>
+                )}
                 <div class="fixture-body">
+                  <div class="date-inline">{formatDateRange(t)}</div>
                   <h3 class="fixture-title">
                     <a href={`/t/${t.slug}`}>{t.title}</a>
                   </h3>
@@ -179,6 +186,16 @@ function formatDateRange(t: Tournament): string {
                       >
                         {getHolidayBadgeText(holidayBadge, 'eu')}
                       </span>
+                    )}
+                    {needsCheck && (
+                      <a
+                        class="tag tag-warn tag-link"
+                        href={`/t/${t.slug}`}
+                        data-hub-eu="Datuak baieztatzeke"
+                        data-hub-es="Datos por confirmar"
+                      >
+                        Datuak baieztatzeke
+                      </a>
                     )}
                     {t.categories_raw.length > 0 && (
                       <span
@@ -233,31 +250,10 @@ function formatDateRange(t: Tournament): string {
                   )}
                   <div class="fixture-links">
                     <a class="fixture-link" href={`/t/${t.slug}`} data-i18n="linkDetails">
-                      Fitxa
+                      Ikusi fitxa osoa →
                     </a>
-                    {t.bases_url && (
-                      <a class="fixture-link" href={t.bases_url} target="_blank" rel="noopener" data-i18n="linkBases">
-                        Oinarriak
-                      </a>
-                    )}
-                    {t.chess_results_url && (
-                      <a
-                        class="fixture-link"
-                        href={t.chess_results_url}
-                        target="_blank"
-                        rel="noopener"
-                        data-i18n="linkPlayers"
-                      >
-                        Chess-Results
-                      </a>
-                    )}
                   </div>
                 </div>
-                {t.poster_path && (
-                  <a class="fixture-poster" href={`/t/${t.slug}`} aria-label={t.title}>
-                    <img src={t.poster_path} alt={t.title} loading="lazy" />
-                  </a>
-                )}
               </article>
             );
           })}

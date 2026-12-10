@@ -214,13 +214,20 @@ const townsByProvince = Array.from(
     <div class="fixture-list">
       {upcomingStatic.map((t) => {
         const holidayBadge = getTournamentHolidayBadge(t);
+        const needsCheck = !t.age_data_complete || t.elo_rated === null;
         return (
         <article class={`fixture-card${t.poster_path ? '' : ' no-poster'}`}>
           <div class="date-block">
             <span class="date-day">{t.date_start.slice(8, 10)}</span>
             <span class="date-month">{t.date_start.slice(0, 7)}</span>
           </div>
+          {t.poster_path && (
+            <a class="fixture-poster-link" href={`/t/${t.slug}`} aria-label={t.title}>
+              <img src={t.poster_path} alt={t.title} loading="lazy" width="58" height="78" />
+            </a>
+          )}
           <div class="fixture-body">
+            <div class="date-inline">{t.date_start}</div>
             <h3 class="fixture-title">
               <a href={`/t/${t.slug}`}>{t.title}</a>
             </h3>
@@ -232,6 +239,11 @@ const townsByProvince = Array.from(
                   {getHolidayBadgeText(holidayBadge, 'eu')}
                 </span>
               )}
+              {needsCheck && (
+                <a class="tag tag-warn tag-link" href={`/t/${t.slug}`}>
+                  Datuak baieztatzeke
+                </a>
+              )}
               {t.categories_raw.length > 0 && (
                 <span>{localizedCategories(t.categories_raw, 'eu').slice(0, 3).join(' · ')}</span>
               )}
@@ -242,6 +254,11 @@ const townsByProvince = Array.from(
             {hasVisibleStats(t) && (
               <div class="field-stats-inline" set:html={renderFieldStatsHtml(t, 'eu', { isPast: false })} />
             )}
+            <div class="fixture-links">
+              <a class="fixture-link" href={`/t/${t.slug}`}>
+                Ikusi fitxa osoa →
+              </a>
+            </div>
           </div>
         </article>
         );
@@ -576,7 +593,9 @@ const townsByProvince = Array.from(
       }
 
       if (t.needs_bases_check) {
-        metaParts.push(`<span class="tag tag-warn">${escapeHtml(c.badgeCheckBases)}</span>`);
+        metaParts.push(
+          `<a class="tag tag-warn tag-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.badgeCheckBases)}</a>`,
+        );
       }
 
       const statsInner = renderFieldStatsHtml(t, lang, { isPast: t.is_past });
@@ -585,15 +604,6 @@ const townsByProvince = Array.from(
       const links: string[] = [
         `<a class="fixture-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.linkDetails)}</a>`,
       ];
-      if (t.source_url) {
-        links.push(`<a class="fixture-link" href="${escapeHtml(t.source_url)}" target="_blank" rel="noopener">${escapeHtml(c.linkWeb)}</a>`);
-      }
-      if (t.bases_url) {
-        links.push(`<a class="fixture-link" href="${escapeHtml(t.bases_url)}" target="_blank" rel="noopener">${escapeHtml(c.linkBases)}</a>`);
-      }
-      if (t.chess_results_url) {
-        links.push(`<a class="fixture-link" href="${escapeHtml(t.chess_results_url)}" target="_blank" rel="noopener">${escapeHtml(c.linkPlayers)}</a>`);
-      }
 
       const posterHtml = t.poster_path
         ? `<button type="button" class="fixture-poster-btn" data-poster-src="${escapeHtml(t.poster_path)}" data-poster-title="${escapeHtml(t.title)}" aria-label="${escapeHtml(c.viewPoster)}: ${escapeHtml(t.title)}">
