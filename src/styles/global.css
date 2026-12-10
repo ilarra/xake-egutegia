@@ -31,6 +31,10 @@
   --warn-soft: #fdece8;
   --warn-border: #f5c6bc;
 
+  --weather-soft: #e9f2f8;
+  --weather-ink: #1e4b6e;
+  --weather-border: #c5dcea;
+
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
 
@@ -77,6 +81,10 @@
   --warn: #f4866b;
   --warn-soft: rgba(244, 134, 107, 0.16);
   --warn-border: rgba(244, 134, 107, 0.36);
+
+  --weather-soft: rgba(96, 173, 224, 0.16);
+  --weather-ink: #8ec9f0;
+  --weather-border: rgba(96, 173, 224, 0.32);
 }
 
 *,
@@ -955,6 +963,19 @@ select {
 .tag-warn {
   background: var(--amber-soft);
   color: var(--amber-text);
+  font-weight: 600;
+}
+
+.tag-holiday {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.tag-weather {
+  background: var(--weather-soft);
+  color: var(--weather-ink);
+  border: 1px solid var(--weather-border);
   font-weight: 600;
 }
 

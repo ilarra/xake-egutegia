@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import tournamentsData from '../../generated/tournaments.json';
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays } from '../../lib/filter';
+import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../../lib/holidays';
 import {
   buildBreadcrumbJsonLd,
   buildTournamentJsonLd,
@@ -89,6 +90,7 @@ const detailNewsletterHref = provinceHub?.filterHref.startsWith('/?')
   : '/newsletter';
 
 const isPast = t.date_end < new Date().toISOString().slice(0, 10);
+const holidayBadge = getTournamentHolidayBadge(t);
 const showStats = hasVisibleStats(t);
 const fieldStatsHtmlEu = renderFieldStatsHtml(t, 'eu', {
   isPast,
@@ -104,10 +106,15 @@ const fieldStatsHtmlEs = renderFieldStatsHtml(t, 'es', {
 });
 
 const detailI18nPayload = {
+  slug: t.slug,
+  dateStart: t.date_start,
+  dateEnd: t.date_end,
   eu: {
     summaryHtml: summaryHtmlEu,
     regHtml: regHtmlEu,
     fieldStatsHtml: fieldStatsHtmlEu,
+    holidayLabel: holidayBadge ? getHolidayBadgeText(holidayBadge, 'eu') : '',
+    holidayDetail: holidayBadge ? getHolidayBadgeDetail(holidayBadge, 'eu') : '',
     tc: tcEu,
     format: formatEu,
     elo: eloEu,
@@ -119,6 +126,8 @@ const detailI18nPayload = {
     summaryHtml: summaryHtmlEs,
     regHtml: regHtmlEs,
     fieldStatsHtml: fieldStatsHtmlEs,
+    holidayLabel: holidayBadge ? getHolidayBadgeText(holidayBadge, 'es') : '',
+    holidayDetail: holidayBadge ? getHolidayBadgeDetail(holidayBadge, 'es') : '',
     tc: tcEs,
     format: formatEs,
     elo: eloEs,
@@ -128,7 +137,12 @@ const detailI18nPayload = {
   },
 };
 
-const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_rated === null || Boolean(t.reg_deadline);
+const showSemanticTags =
+  t.elo_rated === true ||
+  !t.age_data_complete ||
+  t.elo_rated === null ||
+  Boolean(t.reg_deadline) ||
+  Boolean(holidayBadge);
 ---
 
 <BaseLayout
@@ -166,6 +180,11 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
             {t.reg_deadline && (
               <span class="tag tag-deadline">
                 <span data-i18n="badgeRegDeadline">Izen-ematea</span>: {t.reg_deadline}
+              </span>
+            )}
+            {holidayBadge && (
+              <span class="tag tag-holiday" id="detail-holiday-badge" title={getHolidayBadgeDetail(holidayBadge, 'eu')}>
+                {getHolidayBadgeText(holidayBadge, 'eu')}
               </span>
             )}
             {(!t.age_data_complete || t.elo_rated === null) && (
@@ -211,6 +230,9 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
             {dateDisplay}
             {timeDisplay ? ` (${timeDisplay})` : ''}
           </dd>
+
+          <dt id="detail-weather-dt" class="hidden" data-i18n="detailWeather">Eguraldia (aurreikuspena)</dt>
+          <dd id="detail-weather-dd" class="hidden"></dd>
 
           <dt data-i18n="detailWhere">Lekua</dt>
           <dd>
@@ -312,11 +334,14 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
   <script id="detail-i18n-payload" type="application/json" set:html={JSON.stringify(detailI18nPayload)} />
 
   <script>
+    import { getMadridTodayISO } from '../../lib/filter';
     import { COPY } from '../../lib/i18n';
     import type { Lang } from '../../lib/types';
+    import { formatWeatherDetail, getForecastTargetDate, type TournamentWeather } from '../../lib/weather';
 
     const payloadEl = document.getElementById('detail-i18n-payload');
     const detailData = payloadEl ? JSON.parse(payloadEl.textContent || '{}') : {};
+    let loadedWeather: TournamentWeather | null = null;
 
     function applyDetailLang(lang: Lang) {
       const d = detailData[lang] || detailData.eu;
@@ -327,6 +352,11 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
       if (regEl && d.regHtml) regEl.innerHTML = d.regHtml;
       const fsEl = document.getElementById('detail-field-stats');
       if (fsEl && d.fieldStatsHtml) fsEl.innerHTML = d.fieldStatsHtml;
+      const holEl = document.getElementById('detail-holiday-badge');
+      if (holEl && d.holidayLabel) {
+        holEl.textContent = d.holidayLabel;
+        if (d.holidayDetail) holEl.title = d.holidayDetail;
+      }
       const fmtEl = document.getElementById('detail-format');
       if (fmtEl && d.format) fmtEl.textContent = d.format;
       const eloEl = document.getElementById('detail-elo');
@@ -341,10 +371,45 @@ const showSemanticTags = t.elo_rated === true || !t.age_data_complete || t.elo_r
       if (durEl && d.duration) durEl.textContent = d.duration;
       const tcEl = document.getElementById('detail-tc-text');
       if (tcEl && d.tc) tcEl.textContent = d.tc;
+      const weatherDd = document.getElementById('detail-weather-dd');
+      if (weatherDd && loadedWeather) {
+        weatherDd.textContent = formatWeatherDetail(loadedWeather, lang);
+      }
     }
 
     const initialLang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
     applyDetailLang(initialLang);
+
+    async function loadDetailWeather() {
+      const slug = detailData.slug;
+      const dateStart = detailData.dateStart;
+      const dateEnd = detailData.dateEnd;
+      if (!slug || !dateStart) return;
+      const todayISO = getMadridTodayISO();
+      if (!getForecastTargetDate({ date_start: dateStart, date_end: dateEnd || dateStart }, todayISO)) {
+        return;
+      }
+      try {
+        const res = await fetch(`/api/weather?slug=${encodeURIComponent(slug)}`);
+        if (!res.ok) return;
+        const data = (await res.json()) as { forecasts?: Record<string, TournamentWeather> };
+        const w = data?.forecasts?.[slug];
+        if (!w) return;
+        loadedWeather = w;
+        const langNow: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
+        const dt = document.getElementById('detail-weather-dt');
+        const dd = document.getElementById('detail-weather-dd');
+        if (dt && dd) {
+          dd.textContent = formatWeatherDetail(w, langNow);
+          dt.classList.remove('hidden');
+          dd.classList.remove('hidden');
+        }
+      } catch {
+        // Progressive enhancement: ignore weather fetch failures
+      }
+    }
+
+    void loadDetailWeather();
 
     window.addEventListener('xake:langchange', (ev) => {
       const detail = (ev as CustomEvent<{ lang: Lang }>).detail;

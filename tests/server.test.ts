@@ -3,8 +3,9 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createAppServer } from '../src/server';
+import { clearWeatherCache } from '../src/lib/weather';
 
 interface RawResponse {
   status: number;
@@ -76,8 +77,31 @@ describe('xake.app Node production server', () => {
     fs.writeFileSync(path.join(distDir, 'newsletter', 'index.html'), '<!doctype html><h1>Newsletter</h1>', 'utf8');
     fs.writeFileSync(path.join(distDir, '_astro', 'app.css'), 'body{margin:0}', 'utf8');
 
+    clearWeatherCache();
+    const mockWeatherFetch: typeof fetch = async (input) => {
+      const url = new URL(String(input));
+      const lats = (url.searchParams.get('latitude') || '').split(',').filter(Boolean);
+      const makeDaily = (idx: number) => ({
+        location_id: idx,
+        daily: {
+          time: ['2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17'],
+          weather_code: [3, 63, 51, 1, 0, 3, 61, 51],
+          temperature_2m_min: [3, 8, 9, 7, 5, 6, 7, 6],
+          temperature_2m_max: [11, 12, 13, 14, 15, 13, 12, 11],
+          precipitation_probability_max: [0, 50, 40, 10, 0, 20, 65, 35],
+        },
+      });
+      const body = lats.length <= 1 ? makeDaily(0) : lats.map((_, idx) => makeDaily(idx));
+      return new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    };
+
     server = createAppServer({
       distDir,
+      now: () => new Date('2026-12-10T09:00:00Z'),
+      weatherFetch: mockWeatherFetch,
       newsletter: {
         dbPath: path.join(tmpRoot, 'newsletter.sqlite'),
         adminSecret: 'test-admin-secret',
@@ -96,6 +120,10 @@ describe('xake.app Node production server', () => {
       server.listen(0, '127.0.0.1', () => resolve());
     });
     port = (server.address() as AddressInfo).port;
+  });
+
+  beforeEach(() => {
+    clearWeatherCache();
   });
 
   afterAll(async () => {
@@ -215,6 +243,35 @@ describe('xake.app Node production server', () => {
     );
     expect(preview.status).toBe(200);
     expect(preview.headers['content-type']).toContain('text/html');
-    expect(preview.body.toString('utf8')).toContain('xake');
+    const previewHtml = preview.body.toString('utf8');
+    expect(previewHtml).toContain('xake');
+    expect(previewHtml).toContain('Gabonak');
+    expect(previewHtml).toContain('9°–13°');
+  });
+
+  it('serves /api/weather with 7-day forecasts and slug filtering without needing newsletter DB', async () => {
+    const allRes = await sendRawRequest(port, '/api/weather');
+    expect(allRes.status).toBe(200);
+    expect(allRes.headers['content-type']).toContain('application/json');
+    expect(allRes.headers['cache-control']).toBe('public, max-age=1800');
+    expect(allRes.headers['x-robots-tag']).toBe('noindex, nofollow');
+    const allJson = JSON.parse(allRes.body.toString('utf8'));
+    expect(allJson.forecasts['2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa']).toEqual({
+      date: '2026-12-12',
+      weatherCode: 51,
+      tempMin: 9,
+      tempMax: 13,
+      precipProb: 40,
+    });
+
+    const oneRes = await sendRawRequest(
+      port,
+      '/api/weather?slug=2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa',
+    );
+    expect(oneRes.status).toBe(200);
+    const oneJson = JSON.parse(oneRes.body.toString('utf8'));
+    expect(Object.keys(oneJson.forecasts)).toEqual([
+      '2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa',
+    ]);
   });
 });

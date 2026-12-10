@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import tournamentsData from '../generated/tournaments.json';
 import { SITE_CONFIG } from '../lib/config';
 import { TOWNS } from '../lib/filter';
+import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../lib/holidays';
 import { buildCollectionJsonLd, buildWebsiteJsonLd, normalizeSiteUrl } from '../lib/seo';
 import { localizedCategories } from '../lib/text';
 import { hasVisibleStats, renderFieldStatsHtml } from '../lib/stats';
@@ -211,7 +212,9 @@ const townsByProvince = Array.from(
   <!-- Tournament list container (SSR-rendered for instant crawlability & FCP, enhanced client-side) -->
   <div id="fixture-root" aria-live="polite">
     <div class="fixture-list">
-      {upcomingStatic.map((t) => (
+      {upcomingStatic.map((t) => {
+        const holidayBadge = getTournamentHolidayBadge(t);
+        return (
         <article class={`fixture-card${t.poster_path ? '' : ' no-poster'}`}>
           <div class="date-block">
             <span class="date-day">{t.date_start.slice(8, 10)}</span>
@@ -224,6 +227,11 @@ const townsByProvince = Array.from(
             <div class="fixture-meta">
               <span>{t.town} ({t.province})</span>
               {t.elo_rated === true && <span class="tag tag-fide">{t.elo_detail || 'FIDE'}</span>}
+              {holidayBadge && (
+                <span class="tag tag-holiday" title={getHolidayBadgeDetail(holidayBadge, 'eu')}>
+                  {getHolidayBadgeText(holidayBadge, 'eu')}
+                </span>
+              )}
               {t.categories_raw.length > 0 && (
                 <span>{localizedCategories(t.categories_raw, 'eu').slice(0, 3).join(' · ')}</span>
               )}
@@ -236,7 +244,8 @@ const townsByProvince = Array.from(
             )}
           </div>
         </article>
-      ))}
+        );
+      })}
     </div>
   </div>
 
@@ -289,13 +298,21 @@ const townsByProvince = Array.from(
 
   <script>
     import { COPY } from '../lib/i18n';
+    import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../lib/holidays';
     import {
       defaultFilterState,
       filterTournaments,
+      getMadridTodayISO,
       getOriginCoords,
       parseFilterSearchParams,
       serializeFilterSearchParams,
     } from '../lib/filter';
+    import {
+      formatWeatherCompact,
+      formatWeatherDetail,
+      getForecastTargetDate,
+      type WeatherMap,
+    } from '../lib/weather';
     import {
       escapeHtml,
       formatMonthHeading,
@@ -321,6 +338,7 @@ const townsByProvince = Array.from(
 
     let lang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
     let state: FilterState = parseFilterSearchParams(new URLSearchParams(window.location.search));
+    let weatherBySlug: WeatherMap = {};
 
     // Auto-open the secondary drawer if the incoming shared URL uses any secondary filter
     let drawerOpen =
@@ -541,6 +559,20 @@ const townsByProvince = Array.from(
 
       if (t.reg_deadline && !t.is_past) {
         metaParts.push(`<span class="tag tag-deadline">${escapeHtml(c.badgeRegDeadline)}: ${escapeHtml(t.reg_deadline)}</span>`);
+      }
+
+      const holidayBadge = !t.is_past ? getTournamentHolidayBadge(t) : null;
+      if (holidayBadge) {
+        metaParts.push(
+          `<span class="tag tag-holiday" title="${escapeHtml(getHolidayBadgeDetail(holidayBadge, lang))}">${escapeHtml(getHolidayBadgeText(holidayBadge, lang))}</span>`,
+        );
+      }
+
+      const weather = !t.is_past ? weatherBySlug[t.slug] : undefined;
+      if (weather) {
+        metaParts.push(
+          `<span class="tag tag-weather" title="${escapeHtml(formatWeatherDetail(weather, lang))}">${escapeHtml(formatWeatherCompact(weather, lang))}</span>`,
+        );
       }
 
       if (t.needs_bases_check) {
@@ -826,6 +858,26 @@ const townsByProvince = Array.from(
       }
     });
 
+    async function loadUpcomingWeather() {
+      const todayISO = getMadridTodayISO();
+      const hasUpcomingInWindow = ALL_TOURNAMENTS.some(
+        (t) => getForecastTargetDate(t, todayISO) !== null,
+      );
+      if (!hasUpcomingInWindow) return;
+      try {
+        const res = await fetch('/api/weather');
+        if (!res.ok) return;
+        const data = (await res.json()) as { forecasts?: WeatherMap };
+        if (data?.forecasts && Object.keys(data.forecasts).length > 0) {
+          weatherBySlug = data.forecasts;
+          render();
+        }
+      } catch {
+        // Progressive enhancement: ignore weather fetch failures
+      }
+    }
+
     render();
+    void loadUpcomingWeather();
   </script>
 </BaseLayout>

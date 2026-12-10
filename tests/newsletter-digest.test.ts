@@ -184,4 +184,66 @@ describe('sponsor selection & weekly digest rendering', () => {
     });
     expect(manage.html).toContain('https://xake.app/newsletter?token=tok123');
   });
+
+  it('includes regional holiday pills and weather summaries in EU and ES digest emails', () => {
+    const xmasTournament: Tournament = {
+      ...tournaments[0],
+      slug: '2026-12-26-xmas-test',
+      title: 'Torneo de Navidad',
+      town: 'Oñati',
+      province: 'Gipuzkoa',
+      date_start: '2026-12-26',
+      date_end: '2026-12-26',
+      reg_deadline: null,
+      created: '2026-12-01',
+    };
+    const wideFilters: SavedFilters = { ...BASE_FILTERS, maxKm: null, birthYear: null };
+    const { matched, closingSoon, newSlugs } = selectDigestTournaments(
+      [xmasTournament],
+      wideFilters,
+      '2026-12-20',
+      42,
+    );
+    const weatherBySlug = {
+      '2026-12-26-xmas-test': {
+        date: '2026-12-26',
+        weatherCode: 63,
+        tempMin: 6.2,
+        tempMax: 11.4,
+        precipProb: 55,
+      },
+    };
+
+    const euMail = renderDigestEmail({
+      subscriber: { lang: 'eu', manage_token: 'tok-eu', role: 'family' },
+      filters: wideFilters,
+      matched,
+      closingSoon,
+      newSlugs,
+      sponsor: null,
+      weatherBySlug,
+      todayISO: '2026-12-20',
+      siteUrl: 'https://xake.app',
+    });
+    expect(euMail.html).toContain('Gabonak');
+    expect(euMail.html).toContain('🌧️ 6°–11° · %55');
+    expect(euMail.text).toContain('Gabonak');
+    expect(euMail.text).toContain('🌧️ 6°–11° · %55');
+
+    const esMail = renderDigestEmail({
+      subscriber: { lang: 'es', manage_token: 'tok-es', role: 'family' },
+      filters: wideFilters,
+      matched,
+      closingSoon,
+      newSlugs,
+      sponsor: null,
+      weatherBySlug,
+      todayISO: '2026-12-20',
+      siteUrl: 'https://xake.app',
+    });
+    expect(esMail.html).toContain('Navidad');
+    expect(esMail.html).toContain('🌧️ 6°–11° · 55%');
+    expect(esMail.text).toContain('Navidad');
+    expect(esMail.text).toContain('🌧️ 6°–11° · 55%');
+  });
 });

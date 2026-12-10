@@ -1,6 +1,7 @@
 import { onRequestGet as handleCalendarIcs } from '../functions/calendar.ics';
 import tournamentsData from './generated/tournaments.json';
 import { SITE_CONFIG } from './lib/config';
+import { getMadridTodayISO } from './lib/filter';
 import {
   handleNewsletterApi,
   runWeeklyDigestBatch,
@@ -9,6 +10,7 @@ import {
 import { createResendSender } from './lib/newsletter/resend';
 import type { NewsletterEnv } from './lib/newsletter/types';
 import type { Tournament } from './lib/types';
+import { getWeatherForTournaments } from './lib/weather';
 
 function buildNewsletterDeps(env: NewsletterEnv): NewsletterDeps | null {
   if (!env.DB) return null;
@@ -22,6 +24,7 @@ function buildNewsletterDeps(env: NewsletterEnv): NewsletterDeps | null {
     siteUrl,
     adminSecret: env.ADMIN_SECRET,
     maxDailySends: Number.isFinite(maxDailySends) && maxDailySends > 0 ? maxDailySends : 90,
+    getWeather: (ts, todayISO) => getWeatherForTournaments(ts, todayISO),
   };
 }
 
@@ -39,6 +42,26 @@ export default {
         return handleCalendarIcs({ request });
       }
       return new Response('Method Not Allowed', { status: 405 });
+    }
+
+    if (url.pathname === '/api/weather') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+      }
+      const allTournaments = tournamentsData as Tournament[];
+      const slugParam = (url.searchParams.get('slug') || '').trim();
+      const target = slugParam ? allTournaments.filter((t) => t.slug === slugParam) : allTournaments;
+      const todayISO = getMadridTodayISO();
+      const forecasts = await getWeatherForTournaments(target, todayISO).catch(() => ({}));
+      const body = JSON.stringify({ updatedAt: new Date().toISOString(), forecasts });
+      return new Response(request.method === 'HEAD' ? null : body, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=1800',
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      });
     }
 
     if (url.pathname.startsWith('/api/')) {

@@ -1,5 +1,6 @@
 import { getMadridTodayISO, parseFilterSearchParams } from '../filter';
 import type { Lang, Tournament } from '../types';
+import type { WeatherMap } from '../weather';
 import {
   renderConfirmationEmail,
   renderDigestEmail,
@@ -46,6 +47,7 @@ export interface NewsletterDeps {
   adminSecret?: string;
   maxDailySends?: number;
   now?: () => Date;
+  getWeather?: (tournaments: Tournament[], todayISO: string) => Promise<WeatherMap>;
 }
 
 export interface DigestRunSummary {
@@ -313,6 +315,9 @@ async function handleAdminDigestPreview(request: Request, deps: NewsletterDeps):
   const { matched, closingSoon, newSlugs } = selectDigestTournaments(deps.tournaments, filters, todayISO);
   const sponsors = await listActiveSponsors(deps.db, todayISO);
   const sponsor = selectSponsorForSubscriber(sponsors, matched, filters, null, todayISO);
+  const weatherBySlug = deps.getWeather
+    ? await deps.getWeather(deps.tournaments, todayISO).catch(() => ({}))
+    : {};
   const rendered = renderDigestEmail({
     subscriber: { lang, manage_token: 'preview-token', role: null },
     filters,
@@ -320,6 +325,7 @@ async function handleAdminDigestPreview(request: Request, deps: NewsletterDeps):
     closingSoon,
     newSlugs,
     sponsor,
+    weatherBySlug,
     todayISO,
     siteUrl: deps.siteUrl,
   });
@@ -348,6 +354,9 @@ async function handleAdminSendTest(request: Request, deps: NewsletterDeps): Prom
   const { matched, closingSoon, newSlugs } = selectDigestTournaments(deps.tournaments, filters, todayISO);
   const sponsors = await listActiveSponsors(deps.db, todayISO);
   const sponsor = selectSponsorForSubscriber(sponsors, matched, filters, null, todayISO);
+  const weatherBySlug = deps.getWeather
+    ? await deps.getWeather(deps.tournaments, todayISO).catch(() => ({}))
+    : {};
   const rendered = renderDigestEmail({
     subscriber: { lang, manage_token: 'test-token', role: null },
     filters,
@@ -355,6 +364,7 @@ async function handleAdminSendTest(request: Request, deps: NewsletterDeps): Prom
     closingSoon,
     newSlugs,
     sponsor,
+    weatherBySlug,
     todayISO,
     siteUrl: deps.siteUrl,
   });
@@ -419,6 +429,7 @@ export async function runWeeklyDigestBatch(
   let skippedEmpty = 0;
   let sent = 0;
   let failed = 0;
+  let weatherBySlug: WeatherMap | null = null;
 
   const skippedRecords: Array<{
     subscriberId: number;
@@ -467,6 +478,12 @@ export async function runWeeklyDigestBatch(
 
       const sponsor = selectSponsorForSubscriber(sponsors, matched, filters, sub.role, todayISO);
 
+      if (weatherBySlug === null) {
+        weatherBySlug = deps.getWeather
+          ? await deps.getWeather(deps.tournaments, todayISO).catch(() => ({}))
+          : {};
+      }
+
       if (!dryRun) {
         const claimed = await claimDigestSend(deps.db, {
           subscriberId: sub.id,
@@ -487,6 +504,7 @@ export async function runWeeklyDigestBatch(
         closingSoon,
         newSlugs,
         sponsor,
+        weatherBySlug,
         todayISO,
         siteUrl: deps.siteUrl,
       });

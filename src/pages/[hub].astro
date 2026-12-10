@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import tournamentsData from '../generated/tournaments.json';
 import { SITE_CONFIG } from '../lib/config';
 import { computeDurationDays } from '../lib/filter';
+import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../lib/holidays';
 import {
   LANDING_HUBS,
   buildBreadcrumbJsonLd,
@@ -136,6 +137,7 @@ function formatDateRange(t: Tournament): string {
             const sumEs = localizedSummary(t, 'es');
             const tcEu = localizedTimeControl(t.time_control, 'eu');
             const tcEs = localizedTimeControl(t.time_control, 'es');
+            const holidayBadge = getTournamentHolidayBadge(t);
             return (
               <article class={`fixture-card${t.poster_path ? '' : ' no-poster'}`}>
                 <div class="date-block">
@@ -166,6 +168,16 @@ function formatDateRange(t: Tournament): string {
                         data-hub-es={localizedEloText(t, 'es')}
                       >
                         {localizedEloText(t, 'eu')}
+                      </span>
+                    )}
+                    {holidayBadge && (
+                      <span
+                        class="tag tag-holiday"
+                        data-hub-eu={getHolidayBadgeText(holidayBadge, 'eu')}
+                        data-hub-es={getHolidayBadgeText(holidayBadge, 'es')}
+                        title={getHolidayBadgeDetail(holidayBadge, 'eu')}
+                      >
+                        {getHolidayBadgeText(holidayBadge, 'eu')}
                       </span>
                     )}
                     {t.categories_raw.length > 0 && (

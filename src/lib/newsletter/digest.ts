@@ -1,9 +1,11 @@
 import { SITE_CONFIG } from '../config';
 import { filterTournaments, getOriginCoords } from '../filter';
+import { getHolidayBadgeText, getTournamentHolidayBadge } from '../holidays';
 import { COPY } from '../i18n';
 import { escapeHtml, localizedCategories, localizedEloText, localizedTimeControl } from '../text';
 import { formatStatsPlainText } from '../stats';
 import type { EnrichedTournament, Lang, Tournament } from '../types';
+import { formatWeatherCompact, type WeatherMap } from '../weather';
 import type { SavedFilters, SponsorRow, SubscriberRow } from './types';
 import { addDaysISO, savedFiltersToFilterState } from './validation';
 
@@ -92,6 +94,7 @@ export function renderDigestEmail(params: {
   closingSoon: EnrichedTournament[];
   newSlugs: Set<string>;
   sponsor: SponsorRow | null;
+  weatherBySlug?: WeatherMap;
   todayISO: string;
   siteUrl: string;
 }): { subject: string; html: string; text: string; headers: Record<string, string> } {
@@ -174,19 +177,30 @@ export function renderDigestEmail(params: {
         t.categories_raw.length > 0 ? localizedCategories(t.categories_raw, lang).slice(0, 3).join(' · ') : '';
       const tc = localizedTimeControl(t.time_control, lang);
       const statsText = formatStatsPlainText(t, lang, false);
+      const weather = params.weatherBySlug?.[t.slug];
+      const weatherText = weather ? formatWeatherCompact(weather, lang) : '';
       const metaBits = [
         `${t.town} (${t.province})`,
         dist,
         tc,
         t.elo_rated === true ? localizedEloText(t, lang) : '',
+        weatherText,
         cats,
         statsText,
       ].filter(Boolean);
+
+      const holidayBadge = getTournamentHolidayBadge(t);
+      const holidayText = holidayBadge ? getHolidayBadgeText(holidayBadge, lang) : '';
 
       const badges: string[] = [];
       if (isNew) {
         badges.push(
           `<span style="display:inline-block;background:#E5F4EC;color:#0B3B2A;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-right:6px;">${escapeHtml(tCopy.newBadge)}</span>`,
+        );
+      }
+      if (holidayText) {
+        badges.push(
+          `<span style="display:inline-block;background:#E8F4F2;color:#0F564B;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;margin-right:6px;">${escapeHtml(holidayText)}</span>`,
         );
       }
       if (t.reg_deadline) {
@@ -286,8 +300,13 @@ export function renderDigestEmail(params: {
   for (const t of matched) {
     const newPrefix = newSlugs.has(t.slug) ? `[${tCopy.newBadge}] ` : '';
     const stats = formatStatsPlainText(t, lang, false);
+    const holidayBadge = getTournamentHolidayBadge(t);
+    const holidayText = holidayBadge ? getHolidayBadgeText(holidayBadge, lang) : '';
+    const weather = params.weatherBySlug?.[t.slug];
+    const weatherText = weather ? formatWeatherCompact(weather, lang) : '';
+    const lineMeta = [`${t.town} (${t.province})`, holidayText, weatherText, stats].filter(Boolean).join(' · ');
     textLines.push(`${newPrefix}${formatDateDisplay(t)} — ${t.title}`);
-    textLines.push(`  ${t.town} (${t.province})${stats ? ` · ${stats}` : ''} · ${siteUrl}/t/${t.slug}`);
+    textLines.push(`  ${lineMeta} · ${siteUrl}/t/${t.slug}`);
   }
   if (sponsorText) {
     textLines.push(sponsorText.trim());

@@ -6,11 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { onRequestGet as handleCalendarIcs } from '../functions/calendar.ics';
 import tournamentsData from './generated/tournaments.json';
 import { SITE_CONFIG } from './lib/config';
+import { getMadridTodayISO } from './lib/filter';
 import { handleNewsletterApi, type NewsletterDeps } from './lib/newsletter/handlers';
 import { createResendSender } from './lib/newsletter/resend';
 import { openSqliteDatabase, type SqliteDbHandle } from './lib/newsletter/sqlite-db';
 import type { D1LikeDatabase, EmailSender } from './lib/newsletter/types';
 import type { Tournament } from './lib/types';
+import { getWeatherForTournaments } from './lib/weather';
 
 export interface NewsletterServerOptions {
   dbPath?: string;
@@ -27,6 +29,8 @@ export interface NewsletterServerOptions {
 export interface AppServerOptions {
   distDir?: string;
   canonicalHost?: string;
+  weatherFetch?: typeof fetch;
+  now?: () => Date;
   newsletter?: NewsletterServerOptions;
 }
 
@@ -76,12 +80,18 @@ function sendText(res: ServerResponse, status: number, body: string, isHead: boo
   res.end(isHead ? undefined : buf);
 }
 
-function sendJson(res: ServerResponse, status: number, body: unknown, isHead: boolean): void {
+function sendJson(
+  res: ServerResponse,
+  status: number,
+  body: unknown,
+  isHead: boolean,
+  cacheControl: string = 'no-store',
+): void {
   const buf = Buffer.from(JSON.stringify(body), 'utf8');
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': String(buf.byteLength),
-    'Cache-Control': 'no-store',
+    'Cache-Control': cacheControl,
     'X-Robots-Tag': 'noindex, nofollow',
   });
   res.end(isHead ? undefined : buf);
@@ -221,6 +231,8 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
       siteUrl,
       adminSecret,
       maxDailySends,
+      now: options.now,
+      getWeather: (ts, todayISO) => getWeatherForTournaments(ts, todayISO, { fetchFn: options.weatherFetch }),
     };
   }
 
@@ -287,6 +299,42 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
       } catch (err) {
         console.error('Failed to generate calendar.ics:', err);
         sendText(res, 500, 'Internal Server Error\n', isHead);
+      }
+      return;
+    }
+
+    if (url.pathname === '/api/weather') {
+      if (method !== 'GET' && !isHead) {
+        res.setHeader('Allow', 'GET, HEAD');
+        sendText(res, 405, 'Method Not Allowed\n', false);
+        return;
+      }
+      try {
+        const allTournaments = tournamentsData as Tournament[];
+        const slugParam = (url.searchParams.get('slug') || '').trim();
+        const target = slugParam ? allTournaments.filter((t) => t.slug === slugParam) : allTournaments;
+        const nowDate = options.now ? options.now() : new Date();
+        const todayISO = getMadridTodayISO(nowDate);
+        const forecasts = await getWeatherForTournaments(target, todayISO, {
+          fetchFn: options.weatherFetch,
+          nowMs: nowDate.getTime(),
+        });
+        sendJson(
+          res,
+          200,
+          { updatedAt: nowDate.toISOString(), forecasts },
+          isHead,
+          'public, max-age=1800',
+        );
+      } catch (err) {
+        console.error('Failed to load weather forecasts:', err);
+        sendJson(
+          res,
+          200,
+          { updatedAt: new Date().toISOString(), forecasts: {} },
+          isHead,
+          'public, max-age=300',
+        );
       }
       return;
     }
