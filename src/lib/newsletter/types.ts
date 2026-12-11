@@ -3,6 +3,7 @@ import type { DurationFilter, EligibleCategory, EloType, Lang } from '../types';
 export type SubscriberRole = 'family' | 'player' | 'club';
 export type SubscriberPlan = 'free' | 'pro' | 'club';
 export type SubscriberStatus = 'pending' | 'active' | 'bounced';
+export type SendDay = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export type SponsorKind = 'sponsor' | 'featured_tournament';
 export type DigestSendStatus = 'sending' | 'sent' | 'skipped_empty' | 'failed';
 export type AudienceTag = 'youth' | 'open' | 'fide' | 'family' | 'player' | 'club';
@@ -22,6 +23,7 @@ export interface SubscribeInput {
   email: string;
   lang: Lang;
   role: SubscriberRole | null;
+  sendDay: SendDay;
   filters: SavedFilters;
   consentVersion: string;
 }
@@ -30,6 +32,7 @@ export interface PreferencesUpdateInput {
   token: string;
   lang: Lang;
   role: SubscriberRole | null;
+  sendDay: SendDay;
   filters: SavedFilters;
 }
 
@@ -40,6 +43,7 @@ export interface SubscriberRow {
   lang: Lang;
   role: SubscriberRole | null;
   plan: SubscriberPlan;
+  send_day: SendDay;
   consent_version: string;
   filters_json: string;
   confirm_token: string | null;

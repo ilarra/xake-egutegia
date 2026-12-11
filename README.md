@@ -32,7 +32,7 @@ Configured via `wrangler.jsonc` (`main: "src/worker.ts"`, `assets.directory: "./
 
 ## Weekly Newsletter Setup (Hetzner VPS / Dokploy + SQLite + Resend)
 
-The personalized weekly digest runs inside `src/server.ts` backed by a local SQLite database (`NEWSLETTER_DB_PATH=/data/newsletter.sqlite`, auto-migrated on startup) and Resend (`POST /emails/batch`). Weekly sends are triggered every Monday & Tuesday at 07:00 UTC by `.github/workflows/weekly-digest.yml`.
+The personalized weekly digest runs inside `src/server.ts` backed by a local SQLite database (`NEWSLETTER_DB_PATH=/data/newsletter.sqlite`, auto-migrated on startup) and Resend (`POST /emails/batch`). Daily triggers at 07:00 UTC via `.github/workflows/weekly-digest.yml` deliver each subscriber's weekly digest on their chosen weekday (default Wednesday).
 
 1. **Dokploy persistent volume:** Mount a persistent volume at `/data` in the Dokploy app settings so `/data/newsletter.sqlite` survives container redeploys.
 2. **Dokploy environment variables:**

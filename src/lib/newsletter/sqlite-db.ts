@@ -27,6 +27,12 @@ export function openSqliteDatabase(filePath: string): SqliteDbHandle {
   raw.exec('PRAGMA busy_timeout = 5000;');
   raw.exec(NEWSLETTER_SCHEMA_SQL);
 
+  const cols = raw.prepare('PRAGMA table_info(subscribers)').all() as Array<{ name: string }>;
+  if (!cols.some((c) => c.name === 'send_day')) {
+    raw.exec('ALTER TABLE subscribers ADD COLUMN send_day INTEGER NOT NULL DEFAULT 3;');
+  }
+  raw.exec('CREATE INDEX IF NOT EXISTS idx_subscribers_status_send_day ON subscribers(status, send_day);');
+
   const db: D1LikeDatabase = {
     prepare(sql: string): D1LikePreparedStatement {
       let bound: SQLInputValue[] = [];

@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS subscribers (
   lang TEXT NOT NULL DEFAULT 'eu',
   role TEXT,
   plan TEXT NOT NULL DEFAULT 'free',
+  send_day INTEGER NOT NULL DEFAULT 3,
   consent_version TEXT NOT NULL DEFAULT 'v1',
   filters_json TEXT NOT NULL,
   confirm_token TEXT UNIQUE,

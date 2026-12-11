@@ -23,14 +23,17 @@ import {
   updateSubscriberPreferences,
   upsertPendingSubscriber,
 } from './store';
-import type { D1LikeDatabase, EmailMessage, EmailSender, SavedFilters, SubscriberRow } from './types';
+import type { D1LikeDatabase, EmailMessage, EmailSender, SavedFilters, SendDay, SubscriberRow } from './types';
 import {
   addDaysISO,
   generateHexToken,
   getIsoWeekKey,
+  getIsoWeekStartISO,
+  getIsoWeekday,
   maskEmail,
   normalizeEmail,
   normalizeLang,
+  normalizeSendDay,
   validatePreferencesPayload,
   validateSavedFilters,
   validateSubscribePayload,
@@ -53,6 +56,7 @@ export interface NewsletterDeps {
 export interface DigestRunSummary {
   weekKey: string;
   todayISO: string;
+  sendDay: SendDay;
   purgedPending: number;
   processed: number;
   sent: number;
@@ -141,7 +145,7 @@ async function handleSubscribe(request: Request, deps: NewsletterDeps): Promise<
   const nowDate = deps.now ? deps.now() : new Date();
   const nowIso = nowDate.toISOString();
   const siteUrl = deps.siteUrl.replace(/\/$/, '');
-  const { email, lang, role, filters, consentVersion } = parsed.data;
+  const { email, lang, role, sendDay, filters, consentVersion } = parsed.data;
 
   const existing = await findSubscriberByEmail(deps.db, email);
 
@@ -171,6 +175,7 @@ async function handleSubscribe(request: Request, deps: NewsletterDeps): Promise<
     email,
     lang,
     role,
+    sendDay,
     filters,
     consentVersion,
     confirmToken,
@@ -180,7 +185,7 @@ async function handleSubscribe(request: Request, deps: NewsletterDeps): Promise<
 
   if (!inCooldown) {
     const confirmUrl = `${siteUrl}/api/confirm?token=${encodeURIComponent(confirmToken)}`;
-    const mail = renderConfirmationEmail({ lang, confirmUrl, filters, siteUrl });
+    const mail = renderConfirmationEmail({ lang, confirmUrl, filters, sendDay, siteUrl });
     const sent = await deps.sender.sendOne({ to: row.email, ...mail });
     if (sent.ok) {
       await touchConfirmSentAt(deps.db, row.id, nowIso);
@@ -210,8 +215,9 @@ async function handleConfirm(request: Request, deps: NewsletterDeps): Promise<Re
 
   const nowIso = (deps.now ? deps.now() : new Date()).toISOString();
   await activateSubscriber(deps.db, row.id, nowIso);
+  const day = normalizeSendDay(row.send_day);
   const langSuffix = row.lang === 'es' ? '&lang=es' : '';
-  return redirectResponse(`${siteUrl}/newsletter?confirmed=1${langSuffix}`);
+  return redirectResponse(`${siteUrl}/newsletter?confirmed=1&day=${day}${langSuffix}`);
 }
 
 async function handlePreferences(request: Request, deps: NewsletterDeps): Promise<Response> {
@@ -226,6 +232,7 @@ async function handlePreferences(request: Request, deps: NewsletterDeps): Promis
       status: row.status,
       lang: row.lang,
       role: row.role,
+      sendDay: normalizeSendDay(row.send_day),
       filters: parseStoredFilters(row.filters_json),
     });
   }
@@ -243,6 +250,7 @@ async function handlePreferences(request: Request, deps: NewsletterDeps): Promis
       {
         lang: parsed.data.lang,
         role: parsed.data.role,
+        sendDay: parsed.data.sendDay,
         filters: parsed.data.filters,
       },
       nowIso,
@@ -253,6 +261,7 @@ async function handlePreferences(request: Request, deps: NewsletterDeps): Promis
       maskedEmail: maskEmail(updated.email),
       lang: updated.lang,
       role: updated.role,
+      sendDay: normalizeSendDay(updated.send_day),
       filters: parseStoredFilters(updated.filters_json),
     });
   }
@@ -379,7 +388,8 @@ async function handleAdminRunDigest(request: Request, deps: NewsletterDeps): Pro
   }
   const raw = (await readJsonBody(request)) as Record<string, unknown> | null;
   const dryRun = raw?.dryRun === true;
-  const summary = await runWeeklyDigestBatch(deps, { dryRun });
+  const sendDay = raw?.sendDay !== undefined && raw?.sendDay !== null ? normalizeSendDay(raw.sendDay) : undefined;
+  const summary = await runWeeklyDigestBatch(deps, { dryRun, sendDay });
   return jsonResponse(summary, 200);
 }
 
@@ -410,13 +420,15 @@ export async function handleNewsletterApi(
 
 export async function runWeeklyDigestBatch(
   deps: NewsletterDeps,
-  options?: { dryRun?: boolean; now?: Date },
+  options?: { dryRun?: boolean; now?: Date; sendDay?: SendDay },
 ): Promise<DigestRunSummary> {
   const dryRun = options?.dryRun === true;
   const nowDate = options?.now || (deps.now ? deps.now() : new Date());
   const nowIso = nowDate.toISOString();
   const todayISO = getMadridTodayISO(nowDate);
   const weekKey = getIsoWeekKey(todayISO);
+  const sendDay = options?.sendDay ?? getIsoWeekday(todayISO);
+  const weekStartISO = getIsoWeekStartISO(todayISO);
   const maxToSend = Math.max(1, deps.maxDailySends ?? 90);
   const pageSize = Math.min(100, Math.max(25, maxToSend));
 
@@ -451,7 +463,10 @@ export async function runWeeklyDigestBatch(
 
   let afterId = 0;
   while (toSend.length < maxToSend) {
-    const page = await listUnsentSubscribersForWeek(deps.db, weekKey, pageSize, afterId);
+    const page = await listUnsentSubscribersForWeek(deps.db, weekKey, pageSize, afterId, {
+      weekday: sendDay,
+      weekStartISO,
+    });
     if (page.length === 0) break;
 
     for (const sub of page) {
@@ -588,6 +603,7 @@ export async function runWeeklyDigestBatch(
   return {
     weekKey,
     todayISO,
+    sendDay,
     purgedPending,
     processed,
     sent,

@@ -105,8 +105,10 @@ describe('newsletter HTTP API handlers and weekly batch runner', () => {
     );
     expect(subRes?.status).toBe(200);
     expect(stub.sentOne).toHaveLength(1);
+    expect(stub.sentOne[0].html).toContain('asteazkenero');
     const pending = await findSubscriberByEmail(handle.db, 'familia@example.eus');
     expect(pending?.status).toBe('pending');
+    expect(pending?.send_day).toBe(3);
     expect(pending?.confirm_token).toBeTruthy();
 
     // 3. Repeated subscribe within 10-minute cooldown -> 200 but NO second email
@@ -127,13 +129,13 @@ describe('newsletter HTTP API handlers and weekly batch runner', () => {
     expect(dupRes?.status).toBe(200);
     expect(stub.sentOne).toHaveLength(1);
 
-    // 4. Confirm via GET /api/confirm -> 302 to /newsletter?confirmed=1
+    // 4. Confirm via GET /api/confirm -> 302 to /newsletter?confirmed=1&day=3
     const confRes = await handleNewsletterApi(
       new Request(`https://xake.app/api/confirm?token=${pending!.confirm_token}`, { method: 'GET' }),
       deps,
     );
     expect(confRes?.status).toBe(302);
-    expect(confRes?.headers.get('location')).toBe('https://xake.app/newsletter?confirmed=1');
+    expect(confRes?.headers.get('location')).toBe('https://xake.app/newsletter?confirmed=1&day=3');
     const active = await findSubscriberByEmail(handle.db, 'familia@example.eus');
     expect(active?.status).toBe('active');
     expect(active?.confirm_token).toBeNull();
@@ -165,9 +167,10 @@ describe('newsletter HTTP API handlers and weekly batch runner', () => {
       deps,
     );
     expect(getPrefs?.status).toBe(200);
-    const prefsBody = (await getPrefs!.json()) as { maskedEmail: string; lang: string };
+    const prefsBody = (await getPrefs!.json()) as { maskedEmail: string; lang: string; sendDay: number };
     expect(prefsBody.maskedEmail).toBe('fa***@example.eus');
     expect(prefsBody.lang).toBe('eu');
+    expect(prefsBody.sendDay).toBe(3);
 
     const badPrefs = await handleNewsletterApi(
       new Request('https://xake.app/api/preferences?token=deadbeef'),
@@ -183,14 +186,18 @@ describe('newsletter HTTP API handlers and weekly batch runner', () => {
           token: active!.manage_token,
           lang: 'es',
           role: 'club',
+          sendDay: 5,
           filters: { originId: 'vitoria-gasteiz', maxKm: 45, includeOpen: true },
         }),
       }),
       deps,
     );
     expect(updPrefs?.status).toBe(200);
+    const updJson = (await updPrefs!.json()) as { sendDay: number };
+    expect(updJson.sendDay).toBe(5);
     const updatedRow = await findSubscriberByEmail(handle.db, 'familia@example.eus');
     expect(updatedRow?.lang).toBe('es');
+    expect(updatedRow?.send_day).toBe(5);
     expect(JSON.parse(updatedRow!.filters_json).originId).toBe('vitoria-gasteiz');
 
     // 7. POST /api/unsubscribe (RFC 8058 one-click) hard-deletes subscriber
@@ -204,7 +211,7 @@ describe('newsletter HTTP API handlers and weekly batch runner', () => {
     expect(await findSubscriberByEmail(handle.db, 'familia@example.eus')).toBeNull();
   });
 
-  it('batches weekly digests in 1 sendBatch call, skips 0-match users, purges stale pending, is idempotent, and retries failed sends', async () => {
+  it('schedules digests by chosen weekday (default Wednesday), retries failed sends, avoids post-day signups, and catches up overflows', async () => {
     const failStub = createStubSender({ failBatch: true });
     const deps = makeDeps(failStub.sender, new Date('2026-12-07T07:00:00Z'));
 
@@ -220,59 +227,164 @@ describe('newsletter HTTP API handlers and weekly batch runner', () => {
       nowIso: '2026-10-01T00:00:00Z',
     });
 
-    // Active subscriber with matches
-    const s1 = await upsertPendingSubscriber(deps.db, {
-      email: 'active1@example.eus',
+    // Monday subscriber (sendDay: 1) with matches
+    const monSub = await upsertPendingSubscriber(deps.db, {
+      email: 'monday1@example.eus',
       lang: 'eu',
       role: 'family',
+      sendDay: 1,
       filters: { originId: 'vitoria-gasteiz', maxKm: 50, birthYear: 2016, includeOpen: true, category: null, eloOnly: false, eloType: null, duration: 'all' },
       consentVersion: 'v1',
       confirmToken: 'c1',
       manageToken: 'm1',
       nowIso: '2026-12-01T00:00:00Z',
     });
-    handle!.raw.prepare("UPDATE subscribers SET status = 'active', confirm_token = NULL WHERE id = ?").run(s1.id);
+    handle!.raw
+      .prepare("UPDATE subscribers SET status = 'active', confirm_token = NULL, confirmed_at = '2026-12-01T00:05:00Z', updated_at = '2026-12-01T00:05:00Z' WHERE id = ?")
+      .run(monSub.id);
 
-    // Active subscriber with 0 matches (FIDE blitz only within 5km of a remote town)
-    const s2 = await upsertPendingSubscriber(deps.db, {
+    // Default Wednesday subscriber (sendDay: 3) with matches
+    const wedSub = await upsertPendingSubscriber(deps.db, {
+      email: 'wednesday@example.eus',
+      lang: 'eu',
+      role: 'family',
+      filters: { originId: 'vitoria-gasteiz', maxKm: 50, birthYear: 2016, includeOpen: true, category: null, eloOnly: false, eloType: null, duration: 'all' },
+      consentVersion: 'v1',
+      confirmToken: 'c_wed',
+      manageToken: 'm_wed',
+      nowIso: '2026-12-01T00:00:00Z',
+    });
+    handle!.raw
+      .prepare("UPDATE subscribers SET status = 'active', confirm_token = NULL, confirmed_at = '2026-12-01T00:05:00Z', updated_at = '2026-12-01T00:05:00Z' WHERE id = ?")
+      .run(wedSub.id);
+
+    // Monday subscriber with 0 matches (FIDE blitz only within 5km of a remote town)
+    const emptySub = await upsertPendingSubscriber(deps.db, {
       email: 'empty@example.eus',
       lang: 'es',
       role: 'player',
+      sendDay: 1,
       filters: { originId: 'onati', maxKm: 5, birthYear: null, includeOpen: true, category: null, eloOnly: true, eloType: 'fide-blitz', duration: 'multi-day' },
       consentVersion: 'v1',
       confirmToken: 'c2',
       manageToken: 'm2',
       nowIso: '2026-12-01T00:00:00Z',
     });
-    handle!.raw.prepare("UPDATE subscribers SET status = 'active', confirm_token = NULL WHERE id = ?").run(s2.id);
+    handle!.raw
+      .prepare("UPDATE subscribers SET status = 'active', confirm_token = NULL, confirmed_at = '2026-12-01T00:05:00Z', updated_at = '2026-12-01T00:05:00Z' WHERE id = ?")
+      .run(emptySub.id);
 
-    // Monday run: Resend fails -> active1 marked failed, empty marked skipped_empty, stale pending purged
-    const run1 = await runWeeklyDigestBatch(deps);
-    expect(run1.purgedPending).toBe(1);
-    expect(run1.skippedEmpty).toBe(1);
-    expect(run1.failed).toBe(1);
-    expect(run1.sent).toBe(0);
+    // Monday (2026-12-07): runs ONLY Monday subscribers; Wednesday subscriber is untouched
+    const runMon = await runWeeklyDigestBatch(deps);
+    expect(runMon.sendDay).toBe(1);
+    expect(runMon.purgedPending).toBe(1);
+    expect(runMon.skippedEmpty).toBe(1);
+    expect(runMon.failed).toBe(1);
+    expect(runMon.sent).toBe(0);
     expect(failStub.sentBatches).toHaveLength(1);
+    expect(failStub.sentBatches[0]).toHaveLength(1);
+    expect(failStub.sentBatches[0][0].to).toBe('monday1@example.eus');
 
-    // Tuesday retry with healthy sender -> retries active1 ONLY (not empty), sends in 1 batch
+    // Tuesday (2026-12-08) with healthy sender -> retries monday1 ONLY; still does NOT send to wednesday
     const okStub = createStubSender({ failBatch: false });
     const tuesdayDeps: NewsletterDeps = {
       ...deps,
       sender: okStub.sender,
       now: () => new Date('2026-12-08T07:00:00Z'),
     };
-    const run2 = await runWeeklyDigestBatch(tuesdayDeps);
-    expect(run2.sent).toBe(1);
-    expect(run2.skippedEmpty).toBe(0);
+    const runTue = await runWeeklyDigestBatch(tuesdayDeps);
+    expect(runTue.sendDay).toBe(2);
+    expect(runTue.sent).toBe(1);
+    expect(runTue.skippedEmpty).toBe(0);
     expect(okStub.sentBatches).toHaveLength(1);
     expect(okStub.sentBatches[0]).toHaveLength(1);
-    expect(okStub.sentBatches[0][0].to).toBe('active1@example.eus');
+    expect(okStub.sentBatches[0][0].to).toBe('monday1@example.eus');
 
-    // Third run in same ISO week -> 0 emails sent (strict idempotency)
-    const run3 = await runWeeklyDigestBatch(tuesdayDeps);
-    expect(run3.sent).toBe(0);
-    expect(run3.processed).toBe(0);
-    expect(okStub.sentBatches).toHaveLength(1);
+    // Wednesday (2026-12-09) -> sends to default Wednesday subscriber
+    const wedDeps: NewsletterDeps = {
+      ...deps,
+      sender: okStub.sender,
+      now: () => new Date('2026-12-09T07:00:00Z'),
+    };
+    const runWed = await runWeeklyDigestBatch(wedDeps);
+    expect(runWed.sendDay).toBe(3);
+    expect(runWed.sent).toBe(1);
+    expect(okStub.sentBatches).toHaveLength(2);
+    expect(okStub.sentBatches[1][0].to).toBe('wednesday@example.eus');
+
+    // Repeat Wednesday run in same ISO week -> 0 emails sent (strict idempotency)
+    const runWedRepeat = await runWeeklyDigestBatch(wedDeps);
+    expect(runWedRepeat.sent).toBe(0);
+    expect(runWedRepeat.processed).toBe(0);
+
+    // Subscriber who signs up & confirms on Thursday (2026-12-10) with sendDay=3 must NOT get a backdated Friday send
+    const lateWedSub = await upsertPendingSubscriber(deps.db, {
+      email: 'latewed@example.eus',
+      lang: 'eu',
+      role: 'family',
+      sendDay: 3,
+      filters: { originId: 'vitoria-gasteiz', maxKm: 50, birthYear: 2016, includeOpen: true, category: null, eloOnly: false, eloType: null, duration: 'all' },
+      consentVersion: 'v1',
+      confirmToken: 'c_late',
+      manageToken: 'm_late',
+      nowIso: '2026-12-10T09:00:00Z',
+    });
+    handle!.raw
+      .prepare("UPDATE subscribers SET status = 'active', confirm_token = NULL, confirmed_at = '2026-12-10T10:00:00Z', updated_at = '2026-12-10T10:00:00Z' WHERE id = ?")
+      .run(lateWedSub.id);
+
+    const friDeps: NewsletterDeps = {
+      ...deps,
+      sender: okStub.sender,
+      now: () => new Date('2026-12-11T07:00:00Z'),
+    };
+    const runFri = await runWeeklyDigestBatch(friDeps);
+    expect(runFri.sendDay).toBe(5);
+    expect(runFri.sent).toBe(0);
+    expect(okStub.sentBatches).toHaveLength(2);
+  });
+
+  it('catches up Wednesday subscribers deferred by maxDailySends overflow on Thursday', async () => {
+    const stub = createStubSender({ failBatch: false });
+    handle = createMockD1();
+    const deps: NewsletterDeps = {
+      db: handle.db,
+      sender: stub.sender,
+      tournaments,
+      siteUrl: 'https://xake.app',
+      adminSecret: 'super-secret-admin',
+      maxDailySends: 1,
+      now: () => new Date('2026-12-09T07:00:00Z'),
+    };
+
+    for (const email of ['cap1@example.eus', 'cap2@example.eus']) {
+      const row = await upsertPendingSubscriber(deps.db, {
+        email,
+        lang: 'eu',
+        role: 'family',
+        sendDay: 3,
+        filters: { originId: 'vitoria-gasteiz', maxKm: 50, birthYear: 2016, includeOpen: true, category: null, eloOnly: false, eloType: null, duration: 'all' },
+        consentVersion: 'v1',
+        confirmToken: `c_${email}`,
+        manageToken: `m_${email}`,
+        nowIso: '2026-12-01T00:00:00Z',
+      });
+      handle.raw
+        .prepare("UPDATE subscribers SET status = 'active', confirm_token = NULL, confirmed_at = '2026-12-01T00:05:00Z', updated_at = '2026-12-01T00:05:00Z' WHERE id = ?")
+        .run(row.id);
+    }
+
+    const wedRun = await runWeeklyDigestBatch(deps);
+    expect(wedRun.sent).toBe(1);
+    expect(stub.sentBatches[0][0].to).toBe('cap1@example.eus');
+
+    const thuRun = await runWeeklyDigestBatch({
+      ...deps,
+      now: () => new Date('2026-12-10T07:00:00Z'),
+    });
+    expect(thuRun.sendDay).toBe(4);
+    expect(thuRun.sent).toBe(1);
+    expect(stub.sentBatches[1][0].to).toBe('cap2@example.eus');
   });
 
   it('protects admin endpoints with ADMIN_SECRET and renders digest preview', async () => {

@@ -3,10 +3,12 @@ import type {
   D1LikeDatabase,
   DigestSendStatus,
   SavedFilters,
+  SendDay,
   SponsorRow,
   SubscriberRole,
   SubscriberRow,
 } from './types';
+import { DEFAULT_SEND_DAY } from './validation';
 
 export async function findSubscriberByEmail(
   db: D1LikeDatabase,
@@ -44,6 +46,7 @@ export async function upsertPendingSubscriber(
     email: string;
     lang: Lang;
     role: SubscriberRole | null;
+    sendDay?: SendDay;
     filters: SavedFilters;
     consentVersion: string;
     confirmToken: string;
@@ -52,16 +55,18 @@ export async function upsertPendingSubscriber(
   },
 ): Promise<SubscriberRow> {
   const filtersJson = JSON.stringify(input.filters);
+  const sendDay = input.sendDay ?? DEFAULT_SEND_DAY;
   await db
     .prepare(
       `INSERT INTO subscribers (
-        email, status, lang, role, plan, consent_version, filters_json,
+        email, status, lang, role, plan, send_day, consent_version, filters_json,
         confirm_token, manage_token, consent_at, confirmed_at, last_confirm_sent_at,
         created_at, updated_at
-      ) VALUES (?, 'pending', ?, ?, 'free', ?, ?, ?, ?, ?, NULL, NULL, ?, ?)
+      ) VALUES (?, 'pending', ?, ?, 'free', ?, ?, ?, ?, ?, ?, NULL, NULL, ?, ?)
       ON CONFLICT(email) DO UPDATE SET
         lang = excluded.lang,
         role = excluded.role,
+        send_day = excluded.send_day,
         consent_version = excluded.consent_version,
         filters_json = excluded.filters_json,
         confirm_token = excluded.confirm_token,
@@ -73,6 +78,7 @@ export async function upsertPendingSubscriber(
       input.email,
       input.lang,
       input.role,
+      sendDay,
       input.consentVersion,
       filtersJson,
       input.confirmToken,
@@ -119,16 +125,17 @@ export async function activateSubscriber(
 export async function updateSubscriberPreferences(
   db: D1LikeDatabase,
   manageToken: string,
-  input: { lang: Lang; role: SubscriberRole | null; filters: SavedFilters },
+  input: { lang: Lang; role: SubscriberRole | null; sendDay?: SendDay; filters: SavedFilters },
   nowIso: string,
 ): Promise<SubscriberRow | null> {
+  const sendDay = input.sendDay ?? DEFAULT_SEND_DAY;
   const res = await db
     .prepare(
       `UPDATE subscribers
-       SET lang = ?, role = ?, filters_json = ?, updated_at = ?
+       SET lang = ?, role = ?, send_day = ?, filters_json = ?, updated_at = ?
        WHERE manage_token = ?`,
     )
-    .bind(input.lang, input.role, JSON.stringify(input.filters), nowIso, manageToken)
+    .bind(input.lang, input.role, sendDay, JSON.stringify(input.filters), nowIso, manageToken)
     .run();
 
   if (!res.meta || (res.meta.changes ?? 0) === 0) {
@@ -179,7 +186,51 @@ export async function listUnsentSubscribersForWeek(
   weekKey: string,
   limit: number,
   afterId: number = 0,
+  schedule?: { weekday: SendDay; weekStartISO: string },
 ): Promise<SubscriberRow[]> {
+  if (schedule) {
+    const res = await db
+      .prepare(
+        `SELECT s.* FROM subscribers s
+         WHERE s.status = 'active'
+           AND s.id > ?
+           AND (
+             s.send_day = ?
+             OR (
+               s.send_day < ?
+               AND substr(COALESCE(s.confirmed_at, s.created_at), 1, 10) <= date(?, '+' || (s.send_day - 1) || ' days')
+               AND substr(s.updated_at, 1, 10) <= date(?, '+' || (s.send_day - 1) || ' days')
+             )
+             OR EXISTS (
+               SELECT 1 FROM digest_sends ds_fail
+               WHERE ds_fail.subscriber_id = s.id
+                 AND ds_fail.week_key = ?
+                 AND ds_fail.status = 'failed'
+             )
+           )
+           AND NOT EXISTS (
+             SELECT 1 FROM digest_sends ds
+             WHERE ds.subscriber_id = s.id
+               AND ds.week_key = ?
+               AND ds.status IN ('sent', 'skipped_empty', 'sending')
+           )
+         ORDER BY s.id ASC
+         LIMIT ?`,
+      )
+      .bind(
+        afterId,
+        schedule.weekday,
+        schedule.weekday,
+        schedule.weekStartISO,
+        schedule.weekStartISO,
+        weekKey,
+        weekKey,
+        limit,
+      )
+      .all<SubscriberRow>();
+    return res.results;
+  }
+
   const res = await db
     .prepare(
       `SELECT s.* FROM subscribers s

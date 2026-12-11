@@ -1,5 +1,10 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createResendSender } from '../src/lib/newsletter/resend';
+import { openSqliteDatabase } from '../src/lib/newsletter/sqlite-db';
 import {
   activateSubscriber,
   deleteSubscriberByManageToken,
@@ -103,6 +108,7 @@ describe('Resend adapter and D1 store layer', () => {
       nowIso: '2026-12-07T08:00:00Z',
     });
     expect(sub.status).toBe('pending');
+    expect(sub.send_day).toBe(3);
     expect((await findSubscriberByConfirmToken(db, 'conf_1'))?.id).toBe(sub.id);
 
     // Not eligible until active
@@ -117,12 +123,24 @@ describe('Resend adapter and D1 store layer', () => {
     const updated = await updateSubscriberPreferences(
       db,
       'mgmt_1',
-      { lang: 'es', role: 'club', filters: { ...FILTERS, originId: 'bilbao', maxKm: 75 } },
+      { lang: 'es', role: 'club', sendDay: 5, filters: { ...FILTERS, originId: 'bilbao', maxKm: 75 } },
       '2026-12-07T09:00:00Z',
     );
     expect(updated?.lang).toBe('es');
     expect(updated?.role).toBe('club');
+    expect(updated?.send_day).toBe(5);
     expect((await findSubscriberByManageToken(db, 'mgmt_1'))?.filters_json).toContain('bilbao');
+
+    // Weekday scheduling filter: send_day=5 is excluded on Thursday (4) and selected on Friday (5) + Saturday catch-up (6)
+    expect(
+      await listUnsentSubscribersForWeek(db, '2026-W50', 90, 0, { weekday: 4, weekStartISO: '2026-12-07' }),
+    ).toHaveLength(0);
+    expect(
+      await listUnsentSubscribersForWeek(db, '2026-W50', 90, 0, { weekday: 5, weekStartISO: '2026-12-07' }),
+    ).toHaveLength(1);
+    expect(
+      await listUnsentSubscribersForWeek(db, '2026-W50', 90, 0, { weekday: 6, weekStartISO: '2026-12-07' }),
+    ).toHaveLength(1);
 
     // Eligible for 2026-W50; failed send keeps subscriber eligible for retry; sent excludes them
     expect(await listUnsentSubscribersForWeek(db, '2026-W50', 90)).toHaveLength(1);
@@ -137,6 +155,9 @@ describe('Resend adapter and D1 store layer', () => {
       sentAt: '2026-12-07T07:00:00Z',
     });
     expect(await listUnsentSubscribersForWeek(db, '2026-W50', 90)).toHaveLength(1);
+    expect(
+      await listUnsentSubscribersForWeek(db, '2026-W50', 90, 0, { weekday: 6, weekStartISO: '2026-12-07' }),
+    ).toHaveLength(1);
 
     await recordDigestSend(db, {
       subscriberId: sub.id,
@@ -179,5 +200,58 @@ describe('Resend adapter and D1 store layer', () => {
     expect(await findSubscriberByEmail(db, 'iker@example.eus')).toBeNull();
     const sendCount = raw.prepare('SELECT COUNT(*) AS n FROM digest_sends').get() as { n: number };
     expect(sendCount.n).toBe(0);
+  });
+
+  it('migrates legacy SQLite subscribers tables without send_day and defaults existing rows to Wednesday (3)', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'xake-nl-mig-'));
+    const dbFile = path.join(tmpDir, 'legacy.sqlite');
+    try {
+      const legacy = new DatabaseSync(dbFile);
+      legacy.exec(`
+        CREATE TABLE subscribers (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          email TEXT NOT NULL UNIQUE,
+          status TEXT NOT NULL DEFAULT 'pending',
+          lang TEXT NOT NULL DEFAULT 'eu',
+          role TEXT,
+          plan TEXT NOT NULL DEFAULT 'free',
+          consent_version TEXT NOT NULL DEFAULT 'v1',
+          filters_json TEXT NOT NULL,
+          confirm_token TEXT UNIQUE,
+          manage_token TEXT NOT NULL UNIQUE,
+          consent_at TEXT NOT NULL,
+          confirmed_at TEXT,
+          last_confirm_sent_at TEXT,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+        INSERT INTO subscribers (
+          email, status, lang, role, plan, consent_version, filters_json,
+          confirm_token, manage_token, consent_at, confirmed_at, last_confirm_sent_at,
+          created_at, updated_at
+        ) VALUES (
+          'legacy@example.eus', 'active', 'eu', 'family', 'free', 'v1', '{"originId":"onati"}',
+          NULL, 'legacy_mgmt', '2026-12-01T08:00:00Z', '2026-12-01T08:05:00Z', '2026-12-01T08:00:00Z',
+          '2026-12-01T08:00:00Z', '2026-12-01T08:05:00Z'
+        );
+      `);
+      legacy.close();
+
+      const migrated = openSqliteDatabase(dbFile);
+      handle = migrated;
+      const row = await findSubscriberByEmail(migrated.db, 'legacy@example.eus');
+      expect(row?.send_day).toBe(3);
+
+      const wed = await listUnsentSubscribersForWeek(migrated.db, '2026-W50', 90, 0, {
+        weekday: 3,
+        weekStartISO: '2026-12-07',
+      });
+      expect(wed).toHaveLength(1);
+      expect(wed[0].email).toBe('legacy@example.eus');
+    } finally {
+      handle?.close();
+      handle = null;
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

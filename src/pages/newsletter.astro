@@ -28,7 +28,7 @@ const jsonLd = buildBreadcrumbJsonLd(
 
 <BaseLayout
   title={`Asteko xake buletina / Boletín semanal de torneos | ${SITE_CONFIG.brandName}`}
-  description="Jaso astelehenero zure herri, distantzia, adin eta FIDE ELO iragazkietara egokitutako xake txapelketak posta elektronikoz. Recibe cada lunes tu boletín personalizado de torneos de ajedrez."
+  description="Jaso astero (zuk aukeratutako egunean) zure herri, distantzia, adin eta FIDE ELO iragazkietara egokitutako xake txapelketak posta elektronikoz. Recibe cada semana, el día que elijas, tu boletín personalizado de torneos de ajedrez."
   canonicalPath="/newsletter"
   jsonLd={jsonLd}
 >
@@ -54,10 +54,10 @@ const jsonLd = buildBreadcrumbJsonLd(
         <p
           class="hub-intro"
           id="nl-intro"
-          data-hub-eu="Astelehenero posta bakarra, zure iragazkiekin bat datozen datozen 6 asteetako txapelketekin (txapelketa berririk ez badago, ez dizugu mezurik bidaliko)."
-          data-hub-es="Un único correo cada lunes con los torneos de las próximas 6 semanas que encajan con tus filtros (si no hay torneos, no enviamos nada)."
+          data-hub-eu="Astero posta bakarra, zuk aukeratutako egunean, zure iragazkiekin bat datozen datozen 6 asteetako txapelketekin (txapelketa berririk ez badago, ez dizugu mezurik bidaliko)."
+          data-hub-es="Un único correo a la semana, el día que elijas, con los torneos de las próximas 6 semanas que encajan con tus filtros (si no hay torneos, no enviamos nada)."
         >
-          Astelehenero posta bakarra, zure iragazkiekin bat datozen datozen 6 asteetako txapelketekin (txapelketa berririk ez badago, ez dizugu mezurik bidaliko).
+          Astero posta bakarra, zuk aukeratutako egunean, zure iragazkiekin bat datozen datozen 6 asteetako txapelketekin (txapelketa berririk ez badago, ez dizugu mezurik bidaliko).
         </p>
       </header>
 
@@ -102,6 +102,21 @@ const jsonLd = buildBreadcrumbJsonLd(
           </div>
 
           <div class="nl-field">
+            <label class="nl-label" for="nl-send-day" data-hub-eu="Bidalketa-eguna" data-hub-es="Día de envío">
+              Bidalketa-eguna
+            </label>
+            <select id="nl-send-day" name="sendDay" class="nl-input">
+              <option value="1" data-hub-eu="Astelehena" data-hub-es="Lunes">Astelehena</option>
+              <option value="2" data-hub-eu="Asteartea" data-hub-es="Martes">Asteartea</option>
+              <option value="3" selected data-hub-eu="Asteazkena" data-hub-es="Miércoles">Asteazkena</option>
+              <option value="4" data-hub-eu="Osteguna" data-hub-es="Jueves">Osteguna</option>
+              <option value="5" data-hub-eu="Ostirala" data-hub-es="Viernes">Ostirala</option>
+              <option value="6" data-hub-eu="Larunbata" data-hub-es="Sábado">Larunbata</option>
+              <option value="7" data-hub-eu="Igandea" data-hub-es="Domingo">Igandea</option>
+            </select>
+          </div>
+
+          <div class="nl-field nl-field-wide">
             <label class="nl-label" for="nl-role" data-hub-eu="Profila (aukerakoa)" data-hub-es="Perfil (opcional)">
               Profila (aukerakoa)
             </label>
@@ -258,9 +273,16 @@ const jsonLd = buildBreadcrumbJsonLd(
 
   <script>
     import { filterTournaments, getMadridTodayISO, parseFilterSearchParams } from '../lib/filter';
-    import { addDaysISO, findNearestTownId, savedFiltersToFilterState } from '../lib/newsletter/validation';
+    import {
+      DEFAULT_SEND_DAY,
+      SEND_DAY_LABELS,
+      addDaysISO,
+      findNearestTownId,
+      normalizeSendDay,
+      savedFiltersToFilterState,
+    } from '../lib/newsletter/validation';
     import { escapeHtml } from '../lib/text';
-    import type { SavedFilters, SubscriberRole } from '../lib/newsletter/types';
+    import type { SavedFilters, SendDay, SubscriberRole } from '../lib/newsletter/types';
     import type { DurationFilter, EligibleCategory, EloType, Lang, Tournament } from '../lib/types';
 
     const payloadEl = document.getElementById('nl-tournaments-payload');
@@ -293,6 +315,7 @@ const jsonLd = buildBreadcrumbJsonLd(
     const maskedWrap = document.getElementById('nl-masked-wrap') as HTMLElement;
     const maskedEmailEl = document.getElementById('nl-masked-email') as HTMLElement;
     const langSelect = document.getElementById('nl-lang') as HTMLSelectElement;
+    const sendDaySelect = document.getElementById('nl-send-day') as HTMLSelectElement;
     const roleSelect = document.getElementById('nl-role') as HTMLSelectElement;
     const townSelect = document.getElementById('nl-town') as HTMLSelectElement;
     const kmSelect = document.getElementById('nl-km') as HTMLSelectElement;
@@ -311,7 +334,11 @@ const jsonLd = buildBreadcrumbJsonLd(
 
     const MESSAGES = {
       eu: {
-        confirmed: 'Harpidetza baieztatuta! Astelehenero jasoko duzu zure xake buletina.',
+        confirmed: (day: SendDay) => {
+          const every = SEND_DAY_LABELS.eu[day].every;
+          const cap = every.charAt(0).toUpperCase() + every.slice(1);
+          return `Harpidetza baieztatuta! ${cap} jasoko duzu zure xake buletina.`;
+        },
         unsubscribed: 'Harpidetza kendu da eta zure datuak ezabatu dira. Edozein unetan harpidetu zaitezke berriro.',
         invalidToken: 'Esteka baliogabea edo iraungia da. Hemen harpidetu zaitezke berriro.',
         sentConfirm: 'Egiaztatu zure posta elektronikoa! Baieztapen-esteka bat bidali dizugu harpidetza aktibatzeko.',
@@ -327,7 +354,8 @@ const jsonLd = buildBreadcrumbJsonLd(
             : `Zure iragazkiekin: ${n} txapelketa datozen 6 asteetan`,
       },
       es: {
-        confirmed: '¡Suscripción confirmada! Recibirás tu boletín personalizado cada lunes.',
+        confirmed: (day: SendDay) =>
+          `¡Suscripción confirmada! Recibirás tu boletín personalizado ${SEND_DAY_LABELS.es[day].every}.`,
         unsubscribed: 'Te has dado de baja y hemos eliminado tus datos. Puedes volver a suscribirte cuando quieras.',
         invalidToken: 'El enlace no es válido o ha caducado. Puedes suscribirte de nuevo aquí.',
         sentConfirm: '¡Revisa tu correo! Te hemos enviado un enlace de confirmación para activar el boletín.',
@@ -345,6 +373,7 @@ const jsonLd = buildBreadcrumbJsonLd(
     } as const;
 
     let uiLang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
+    const confirmedDay: SendDay = normalizeSendDay(params.get('day'));
     let activeBannerKey: keyof (typeof MESSAGES)['eu'] | null = null;
     let activeBannerKind: 'success' | 'error' = 'success';
     let activeBannerPlacement: 'top' | 'inline' = 'top';
@@ -435,7 +464,7 @@ const jsonLd = buildBreadcrumbJsonLd(
 
     // Initial state from query params
     if (params.get('confirmed') === '1') {
-      showBanner(MESSAGES[uiLang].confirmed, 'success', 'confirmed');
+      showBanner(MESSAGES[uiLang].confirmed(confirmedDay), 'success', 'confirmed');
     } else if (params.get('unsubscribed') === '1') {
       showBanner(MESSAGES[uiLang].unsubscribed, 'success', 'unsubscribed');
     } else if (params.get('error') === 'invalid_token') {
@@ -462,6 +491,7 @@ const jsonLd = buildBreadcrumbJsonLd(
 
     async function initForm() {
       langSelect.value = params.get('lang') === 'es' ? 'es' : uiLang;
+      sendDaySelect.value = String(params.get('day') ? normalizeSendDay(params.get('day')) : DEFAULT_SEND_DAY);
 
       if (manageToken) {
         try {
@@ -477,6 +507,7 @@ const jsonLd = buildBreadcrumbJsonLd(
               maskedEmail: string;
               lang: Lang;
               role: SubscriberRole | null;
+              sendDay?: SendDay;
               filters: SavedFilters;
             };
             emailWrap.classList.add('hidden');
@@ -490,6 +521,7 @@ const jsonLd = buildBreadcrumbJsonLd(
             submitBtn.dataset.hubEs = MESSAGES.es.saveBtn;
             maskedEmailEl.textContent = data.maskedEmail;
             langSelect.value = data.lang;
+            sendDaySelect.value = String(normalizeSendDay(data.sendDay));
             roleSelect.value = data.role || '';
             applyFiltersToForm(data.filters);
           }
@@ -512,7 +544,15 @@ const jsonLd = buildBreadcrumbJsonLd(
       const detail = (ev as CustomEvent<{ lang: Lang }>).detail;
       if (detail?.lang) {
         uiLang = detail.lang;
-        if (activeBannerKey) {
+        if (activeBannerKey === 'confirmed') {
+          showBanner(
+            MESSAGES[uiLang].confirmed(confirmedDay),
+            activeBannerKind,
+            activeBannerKey,
+            activeBannerPlacement,
+            false,
+          );
+        } else if (activeBannerKey) {
           const val = MESSAGES[uiLang][activeBannerKey];
           if (typeof val === 'string') {
             showBanner(val, activeBannerKind, activeBannerKey, activeBannerPlacement, false);
@@ -528,6 +568,7 @@ const jsonLd = buildBreadcrumbJsonLd(
       const filters = readFiltersFromForm();
       const role = (roleSelect.value || null) as SubscriberRole | null;
       const lang = (langSelect.value === 'es' ? 'es' : 'eu') as Lang;
+      const sendDay = normalizeSendDay(sendDaySelect.value);
 
       if (!manageToken) {
         if (!emailInput.value.trim() || !emailInput.checkValidity()) {
@@ -549,11 +590,12 @@ const jsonLd = buildBreadcrumbJsonLd(
       try {
         const endpoint = manageToken ? '/api/preferences' : '/api/subscribe';
         const body = manageToken
-          ? { token: manageToken, lang, role, filters }
+          ? { token: manageToken, lang, role, sendDay, filters }
           : {
               email: emailInput.value.trim(),
               lang,
               role,
+              sendDay,
               filters,
               consent: consentCheck.checked,
               website: honeypotInput.value,

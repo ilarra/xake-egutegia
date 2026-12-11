@@ -2,8 +2,8 @@ name: Weekly Digest Newsletter
 
 on:
   schedule:
-    # Mondays & Tuesdays at 07:00 UTC (08:00 CET / 09:00 CEST; Tuesday acts as idempotent catch-up)
-    - cron: '0 7 * * 1,2'
+    # Daily at 07:00 UTC (08:00 CET / 09:00 CEST); serves each subscriber on their chosen weekday (default Wednesday) plus failed-send retries
+    - cron: '0 7 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

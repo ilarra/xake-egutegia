@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import {
+  DEFAULT_SEND_DAY,
   addDaysISO,
   findNearestTownId,
   generateHexToken,
   getIsoWeekKey,
+  getIsoWeekStartISO,
+  getIsoWeekday,
   maskEmail,
   normalizeEmail,
+  normalizeSendDay,
   savedFiltersToFilterState,
+  validatePreferencesPayload,
   validateSavedFilters,
   validateSubscribePayload,
 } from '../src/lib/newsletter/validation';
@@ -88,9 +93,65 @@ describe('newsletter validation & helpers', () => {
       expect(valid.data.email).toBe('familia@example.eus');
       expect(valid.data.lang).toBe('es');
       expect(valid.data.role).toBe('family');
+      expect(valid.data.sendDay).toBe(DEFAULT_SEND_DAY);
       expect(valid.data.filters.originId).toBe('vitoria-gasteiz');
       expect(valid.data.consentVersion).toBe('v1');
     }
+
+    const customDay = validateSubscribePayload({
+      email: 'Familia2@Example.eus',
+      consent: true,
+      lang: 'eu',
+      sendDay: '5',
+      filters: { originId: 'onati' },
+    });
+    expect(customDay.ok).toBe(true);
+    if (customDay.ok) {
+      expect(customDay.data.sendDay).toBe(5);
+    }
+
+    const prefsDefault = validatePreferencesPayload({
+      token: 'a'.repeat(32),
+      lang: 'es',
+      role: 'club',
+      filters: { originId: 'onati' },
+    });
+    expect(prefsDefault.ok).toBe(true);
+    if (prefsDefault.ok) {
+      expect(prefsDefault.data.sendDay).toBe(3);
+    }
+
+    const prefsCustom = validatePreferencesPayload({
+      token: 'a'.repeat(32),
+      lang: 'eu',
+      role: null,
+      sendDay: 6,
+      filters: { originId: 'onati' },
+    });
+    expect(prefsCustom.ok).toBe(true);
+    if (prefsCustom.ok) {
+      expect(prefsCustom.data.sendDay).toBe(6);
+    }
+  });
+
+  it('normalizes delivery weekday defaulting to Wednesday (3) and computes ISO weekday/week-start', () => {
+    expect(DEFAULT_SEND_DAY).toBe(3);
+    expect(normalizeSendDay(undefined)).toBe(3);
+    expect(normalizeSendDay(null)).toBe(3);
+    expect(normalizeSendDay(0)).toBe(3);
+    expect(normalizeSendDay(8)).toBe(3);
+    expect(normalizeSendDay(3.5)).toBe(3);
+    expect(normalizeSendDay('abc')).toBe(3);
+    expect(normalizeSendDay(1)).toBe(1);
+    expect(normalizeSendDay(' 5 ')).toBe(5);
+    expect(normalizeSendDay('7')).toBe(7);
+
+    expect(getIsoWeekday('2026-12-07')).toBe(1);
+    expect(getIsoWeekday('2026-12-09')).toBe(3);
+    expect(getIsoWeekday('2026-12-13')).toBe(7);
+    expect(getIsoWeekStartISO('2026-12-09')).toBe('2026-12-07');
+    expect(getIsoWeekStartISO('2026-12-13')).toBe('2026-12-07');
+    expect(getIsoWeekStartISO('2027-01-01')).toBe('2026-12-28');
   });
 
   it('computes consistent ISO week keys across year boundaries and generates hex tokens', () => {

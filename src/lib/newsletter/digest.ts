@@ -6,8 +6,8 @@ import { escapeHtml, localizedCategories, localizedEloText, localizedTimeControl
 import { formatStatsPlainText } from '../stats';
 import type { EnrichedTournament, Lang, Tournament } from '../types';
 import { formatWeatherCompact, type WeatherMap } from '../weather';
-import type { SavedFilters, SponsorRow, SubscriberRow } from './types';
-import { addDaysISO, savedFiltersToFilterState } from './validation';
+import type { SavedFilters, SendDay, SponsorRow, SubscriberRow } from './types';
+import { SEND_DAY_LABELS, addDaysISO, normalizeSendDay, savedFiltersToFilterState } from './validation';
 
 const DEFAULT_LOOKAHEAD_DAYS = 42;
 const CLOSING_SOON_DAYS = 10;
@@ -323,17 +323,20 @@ export function renderConfirmationEmail(params: {
   lang: Lang;
   confirmUrl: string;
   filters: SavedFilters;
+  sendDay?: SendDay;
   siteUrl: string;
 }): { subject: string; html: string; text: string } {
   const lang: Lang = params.lang === 'es' ? 'es' : 'eu';
   const siteUrl = params.siteUrl.replace(/\/$/, '');
   const summary = formatSavedFilterSummary(params.filters, lang);
+  const day = normalizeSendDay(params.sendDay);
+  const every = SEND_DAY_LABELS[lang][day].every;
   const copy =
     lang === 'eu'
       ? {
           subject: 'Baieztatu zure harpidetza · xake.app',
           heading: 'Baieztatu asteko xake buletina',
-          body: 'Egin klik beheko botoian zure posta elektronikoa baieztatzeko eta astelehenero zure iragazkietara egokitutako xake txapelketak jasotzeko:',
+          body: `Egin klik beheko botoian zure posta elektronikoa baieztatzeko eta ${every} zure iragazkietara egokitutako xake txapelketak jasotzeko:`,
           cta: 'Baieztatu harpidetza',
           ignore: 'Ez baduzu harpidetza hau eskatu, ez ikusiarena egin mezu honi.',
           privacy: 'Pribatutasuna',
@@ -341,7 +344,7 @@ export function renderConfirmationEmail(params: {
       : {
           subject: 'Confirma tu suscripción · xake.app',
           heading: 'Confirma el boletín semanal de ajedrez',
-          body: 'Haz clic en el botón para confirmar tu correo y recibir cada lunes los próximos torneos filtrados a tu medida:',
+          body: `Haz clic en el botón para confirmar tu correo y recibir ${every} los próximos torneos filtrados a tu medida:`,
           cta: 'Confirmar suscripción',
           ignore: 'Si no solicitaste esta suscripción, puedes ignorar este mensaje.',
           privacy: 'Privacidad',

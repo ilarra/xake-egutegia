@@ -205,6 +205,7 @@ describe('xake.app Node production server', () => {
       email: 'vps-test@example.eus',
       consent: true,
       lang: 'eu',
+      sendDay: 5,
       filters: { originId: 'onati', maxKm: 45 },
     });
     const r1 = await sendRawRequest(

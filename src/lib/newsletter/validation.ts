@@ -1,7 +1,7 @@
 import { SITE_CONFIG } from '../config';
 import { TOWNS, defaultFilterState, haversineKm } from '../filter';
 import type { DurationFilter, EligibleCategory, EloType, FilterState, Lang } from '../types';
-import type { PreferencesUpdateInput, SavedFilters, SubscribeInput, SubscriberRole } from './types';
+import type { PreferencesUpdateInput, SavedFilters, SendDay, SubscribeInput, SubscriberRole } from './types';
 
 const EMAIL_RE = /^[^\s@<>,"';\x00-\x1f\x7f]+@[^\s@<>,"';\x00-\x1f\x7f]+\.[^\s@<>,"';\x00-\x1f\x7f]{2,}$/;
 
@@ -20,6 +20,41 @@ const VALID_DURATIONS = new Set<DurationFilter>(['all', 'one-day', 'multi-day'])
 const VALID_ROLES = new Set<SubscriberRole>(['family', 'player', 'club']);
 
 export const CURRENT_CONSENT_VERSION = 'v1';
+export const DEFAULT_SEND_DAY: SendDay = 3;
+
+export const SEND_DAY_LABELS: Record<Lang, Record<SendDay, { name: string; every: string }>> = {
+  eu: {
+    1: { name: 'Astelehena', every: 'astelehenero' },
+    2: { name: 'Asteartea', every: 'asteartero' },
+    3: { name: 'Asteazkena', every: 'asteazkenero' },
+    4: { name: 'Osteguna', every: 'ostegunero' },
+    5: { name: 'Ostirala', every: 'ostiralero' },
+    6: { name: 'Larunbata', every: 'larunbatero' },
+    7: { name: 'Igandea', every: 'igandero' },
+  },
+  es: {
+    1: { name: 'Lunes', every: 'cada lunes' },
+    2: { name: 'Martes', every: 'cada martes' },
+    3: { name: 'Miércoles', every: 'cada miércoles' },
+    4: { name: 'Jueves', every: 'cada jueves' },
+    5: { name: 'Viernes', every: 'cada viernes' },
+    6: { name: 'Sábado', every: 'cada sábado' },
+    7: { name: 'Domingo', every: 'cada domingo' },
+  },
+};
+
+export function normalizeSendDay(raw: unknown): SendDay {
+  if (typeof raw === 'number' && Number.isInteger(raw) && raw >= 1 && raw <= 7) {
+    return raw as SendDay;
+  }
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (/^[1-7]$/.test(trimmed)) {
+      return Number(trimmed) as SendDay;
+    }
+  }
+  return DEFAULT_SEND_DAY;
+}
 
 export function normalizeEmail(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
@@ -176,6 +211,7 @@ export function validateSubscribePayload(
       email,
       lang: normalizeLang(obj.lang),
       role: normalizeRole(obj.role),
+      sendDay: normalizeSendDay(obj.sendDay),
       filters: validateSavedFilters(obj.filters),
       consentVersion: CURRENT_CONSENT_VERSION,
     },
@@ -200,6 +236,7 @@ export function validatePreferencesPayload(
       token,
       lang: normalizeLang(obj.lang),
       role: normalizeRole(obj.role),
+      sendDay: normalizeSendDay(obj.sendDay),
       filters: validateSavedFilters(obj.filters),
     },
   };
@@ -215,6 +252,16 @@ export function addDaysISO(dateISO: string, days: number): string {
   const [y, m, d] = dateISO.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d + days));
   return dt.toISOString().slice(0, 10);
+}
+
+export function getIsoWeekday(dateISO: string): SendDay {
+  const [y, m, d] = dateISO.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return (dt.getUTCDay() || 7) as SendDay;
+}
+
+export function getIsoWeekStartISO(dateISO: string): string {
+  return addDaysISO(dateISO, -(getIsoWeekday(dateISO) - 1));
 }
 
 export function getIsoWeekKey(dateISO: string): string {

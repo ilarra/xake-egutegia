@@ -176,6 +176,26 @@ describe('sponsor selection & weekly digest rendering', () => {
     });
     expect(conf.html).toContain('https://xake.app/api/confirm?token=abc');
     expect(conf.text).toContain('https://xake.app/api/confirm?token=abc');
+    expect(conf.html).toContain('cada miércoles');
+
+    const confEuFri = renderConfirmationEmail({
+      lang: 'eu',
+      confirmUrl: 'https://xake.app/api/confirm?token=abc',
+      filters: BASE_FILTERS,
+      sendDay: 5,
+      siteUrl: 'https://xake.app',
+    });
+    expect(confEuFri.html).toContain('ostiralero');
+    expect(confEuFri.text).toContain('ostiralero');
+
+    const confEsFri = renderConfirmationEmail({
+      lang: 'es',
+      confirmUrl: 'https://xake.app/api/confirm?token=abc',
+      filters: BASE_FILTERS,
+      sendDay: 5,
+      siteUrl: 'https://xake.app',
+    });
+    expect(confEsFri.html).toContain('cada viernes');
 
     const manage = renderManageLinkEmail({
       lang: 'eu',
