@@ -15,6 +15,8 @@ export type EloType = 'fide-standard' | 'fide-rapid' | 'fide-blitz' | 'feda';
 
 export type ParticipantsUnit = 'players' | 'teams';
 
+export type LocationPrecision = 'venue' | 'town';
+
 export interface TopFinisher {
   rank: number;
   name: string;
@@ -66,6 +68,7 @@ export interface Tournament {
   province: string;
   lat: number;
   lng: number;
+  location_precision?: LocationPrecision;
   audience: Audience;
   categories_raw: string[];
   eligible_categories: EligibleCategory[];

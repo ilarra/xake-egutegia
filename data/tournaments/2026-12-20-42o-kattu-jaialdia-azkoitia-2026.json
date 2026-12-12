@@ -60,6 +60,7 @@
   "lat": 43.17816,
   "lng": -2.3115,
   "location": "Kultur Etxea (3. solairua), Kale Nagusia z/g, Azkoitia",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": 2006,
   "organizer": "Anaitasuna-Kakute Xake Taldea",

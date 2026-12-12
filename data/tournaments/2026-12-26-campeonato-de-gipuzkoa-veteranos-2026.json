@@ -33,9 +33,10 @@
     }
   },
   "format": "Clásico, 90'+30\" (liga <9; suizo 5 rondas 9–15; suizo 7 rondas >15)",
-  "lat": 43.36245,
-  "lng": -1.79143,
+  "lat": 43.36152,
+  "lng": -1.79097,
   "location": "Club Hondarribia-Marlaxka, Kasino Zaharra, Damarri kalea, 1, Hondarribia",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Gipuzkoako Xake Federazioa / Hondarribia-Marlaxka X.K.",

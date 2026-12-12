@@ -32,9 +32,10 @@
     }
   },
   "format": "Rápido 15', 10–11 rondas (días 14 y 21 feb)",
-  "lat": 42.84651,
-  "lng": -2.6724,
+  "lat": 42.83706,
+  "lng": -2.68624,
   "location": "Frontones Beti Jai de Mendizorroza, Vitoria-Gasteiz",
+  "location_precision": "venue",
   "max_birth_year": 2018,
   "min_birth_year": 2017,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",

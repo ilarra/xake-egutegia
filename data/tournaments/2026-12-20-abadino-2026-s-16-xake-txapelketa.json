@@ -29,6 +29,7 @@
   "lat": 43.15236,
   "lng": -2.60795,
   "location": "Frontón de Matiena, Plaza de Traña (Matiena-Abadiño)",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": 2010,
   "organizer": "Abadiño Xake Taldea / Abadiñoko Udala",

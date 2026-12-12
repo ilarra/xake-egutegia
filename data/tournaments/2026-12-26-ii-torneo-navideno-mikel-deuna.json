@@ -52,6 +52,7 @@
   "lat": 42.82303,
   "lng": -1.61408,
   "location": "Burlada",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Club Burlada",

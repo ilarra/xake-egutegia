@@ -190,9 +190,10 @@
     ]
   },
   "format": "Suizo 5-6 rondas, 7'+3\"",
-  "lat": 43.33832,
-  "lng": -1.78881,
+  "lat": 43.33922,
+  "lng": -1.78096,
   "location": "Espacio Palmera-Montero Gunea (salas 2, 4 y 5), C/ Leandro Agirretxe 1, 20304 Irun",
+  "location_precision": "venue",
   "max_birth_year": 2013,
   "min_birth_year": 2010,
   "organizer": "Salto Bidasoa Xake Kluba",

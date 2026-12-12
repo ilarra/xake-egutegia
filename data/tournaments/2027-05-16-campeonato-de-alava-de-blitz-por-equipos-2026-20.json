@@ -23,6 +23,7 @@
   "lat": 42.84651,
   "lng": -2.6724,
   "location": "Vitoria-Gasteiz",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",

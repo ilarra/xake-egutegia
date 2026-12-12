@@ -22,6 +22,7 @@
   "lat": 43.21436,
   "lng": -2.41686,
   "location": "Elgoibar",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Zubi Ondo Xake Taldea",

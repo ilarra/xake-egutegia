@@ -42,9 +42,10 @@
     }
   },
   "format": "Suizo 7–9 rondas, 10' finish (entrada a pista 9:45; fin aprox. 15:00)",
-  "lat": 43.32875,
-  "lng": -3.03188,
+  "lat": 43.32788,
+  "lng": -3.02694,
   "location": "Polideportivo I.M.D. Mikel Trueba, Paseo Reina Victoria s/n, 48980 Santurtzi",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Club de Ajedrez Santurtzi",

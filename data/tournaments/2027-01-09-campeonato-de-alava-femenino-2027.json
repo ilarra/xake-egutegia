@@ -39,9 +39,10 @@
     }
   },
   "format": "Clásico 45'+15\", liga o suizo (5–7 rondas según inscritas)",
-  "lat": 42.84651,
-  "lng": -2.6724,
+  "lat": 42.83706,
+  "lng": -2.68624,
   "location": "Frontones Beti Jai de Mendizorroza, Vitoria-Gasteiz",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",

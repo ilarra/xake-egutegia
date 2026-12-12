@@ -23,6 +23,7 @@
   "lat": 43.263,
   "lng": -2.935,
   "location": "Bilbao (local por confirmar según inscritos)",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Federación Vizcaína de Ajedrez (FVDA/BXF)",

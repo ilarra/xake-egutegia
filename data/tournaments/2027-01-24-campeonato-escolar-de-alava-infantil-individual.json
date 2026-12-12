@@ -32,9 +32,10 @@
     }
   },
   "format": "Clásico 45'+15\", 8 rondas (24 y 31 ene; 14 y 21 feb)",
-  "lat": 42.84651,
-  "lng": -2.6724,
+  "lat": 42.83706,
+  "lng": -2.68624,
   "location": "Frontones Beti Jai de Mendizorroza, Vitoria-Gasteiz",
+  "location_precision": "venue",
   "max_birth_year": 2014,
   "min_birth_year": 2013,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",

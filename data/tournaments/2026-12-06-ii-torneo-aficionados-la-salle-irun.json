@@ -54,9 +54,10 @@
     ]
   },
   "format": "Suizo 5 rondas, 7'+3\"",
-  "lat": 43.33832,
-  "lng": -1.78881,
+  "lat": 43.33518,
+  "lng": -1.80069,
   "location": "Sociedad La Salle San Marcial, C/ San Marcial 4 bajo, 20304 Irun",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Salto Bidasoa Xake Kluba / Sociedad La Salle San Marcial",

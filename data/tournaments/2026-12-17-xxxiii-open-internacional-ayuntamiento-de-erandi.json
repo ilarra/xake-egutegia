@@ -41,6 +41,7 @@
   "lat": 43.30282,
   "lng": -2.97576,
   "location": "Antiguo Ambulatorio de Astrabudua (R8: Polideportivo Altzaga), Erandio",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "S.P. Erandio / FVA",

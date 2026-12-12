@@ -22,6 +22,7 @@
   "lat": 43.06568,
   "lng": -2.49008,
   "location": "Arrasate-Mondragón",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Arrasate-San Andrés Xake Elkartea",

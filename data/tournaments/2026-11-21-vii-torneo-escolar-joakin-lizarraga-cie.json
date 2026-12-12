@@ -28,6 +28,7 @@
   "lat": 42.81059,
   "lng": -1.59269,
   "location": "Comedor Colegio Joakin Lizarraga, Sarriguren (Valle de Egüés)",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": 2011,
   "organizer": "FNA / Joakin Lizarraga / Zaldi Zuri",

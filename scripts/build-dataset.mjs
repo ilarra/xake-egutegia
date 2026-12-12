@@ -56,7 +56,8 @@ const ALLOWED_KEYS = new Set([
   'updated',
 ]);
 
-const OPTIONAL_KEYS = new Set(['live_url']);
+const OPTIONAL_KEYS = new Set(['live_url', 'location_precision']);
+const VALID_LOCATION_PRECISIONS = new Set(['venue', 'town']);
 
 const FORBIDDEN_PRIVATE_KEYS = new Set([
   'status',
@@ -189,6 +190,13 @@ function validateRecord(rec, filename) {
   assert(typeof rec.province === 'string' && rec.province.trim().length > 0, `${prefix} province must be non-empty string`, errors);
   assert(typeof rec.lat === 'number' && Number.isFinite(rec.lat) && rec.lat >= 35 && rec.lat <= 50, `${prefix} invalid lat`, errors);
   assert(typeof rec.lng === 'number' && Number.isFinite(rec.lng) && rec.lng >= -10 && rec.lng <= 5, `${prefix} invalid lng`, errors);
+  if (rec.location_precision !== undefined) {
+    assert(
+      VALID_LOCATION_PRECISIONS.has(rec.location_precision),
+      `${prefix} invalid location_precision "${rec.location_precision}"`,
+      errors,
+    );
+  }
   assert(VALID_AUDIENCES.has(rec.audience), `${prefix} invalid audience "${rec.audience}"`, errors);
 
   assert(Array.isArray(rec.categories_raw) && rec.categories_raw.every((x) => typeof x === 'string'), `${prefix} categories_raw must be string[]`, errors);

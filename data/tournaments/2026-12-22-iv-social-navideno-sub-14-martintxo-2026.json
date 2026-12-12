@@ -38,6 +38,7 @@
   "lat": 42.84651,
   "lng": -2.6724,
   "location": "Club de Ajedrez Martintxo, Vitoria-Gasteiz",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Club de Ajedrez Martintxo",

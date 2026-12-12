@@ -44,6 +44,7 @@
   "lat": 43.29414,
   "lng": -2.35393,
   "location": "Ispiluen Gela, Deba",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": 2011,
   "organizer": "San Roke Xake Taldea / Debako Udala / FGA",

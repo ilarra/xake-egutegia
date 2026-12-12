@@ -4,6 +4,7 @@ import tournamentsData from '../../generated/tournaments.json';
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays, getMadridTodayISO } from '../../lib/filter';
 import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../../lib/holidays';
+import { buildTournamentMapData } from '../../lib/map';
 import {
   buildBreadcrumbJsonLd,
   buildTournamentJsonLd,
@@ -101,6 +102,7 @@ const todayIso = getMadridTodayISO();
 const isPast = t.date_end < todayIso;
 const isLiveAtBuild = t.date_start <= todayIso && todayIso <= t.date_end;
 const liveLinks = getLiveTrackingLinks(t);
+const mapData = buildTournamentMapData(t);
 const holidayBadge = getTournamentHolidayBadge(t);
 const showStats = hasVisibleStats(t);
 const showBirthYears = hasBirthYears(t);
@@ -302,6 +304,14 @@ const showSemanticTags =
           <dd>
             {t.location ? `${t.location}, ` : ''}
             {t.town} ({t.province})
+            {mapData && (
+              <>
+                {' '}
+                <a class="inline-map-link" href="#detail-map" data-i18n="viewOnMap">
+                  Mapa
+                </a>
+              </>
+            )}
           </dd>
 
           <dt data-i18n="detailEligibility">Mailak eta adina</dt>
@@ -397,11 +407,64 @@ const showSemanticTags =
         </dl>
       </div>
 
-      {t.poster_path && (
-        <aside class="poster-frame">
-          <a href={t.poster_path} target="_blank" rel="noopener">
-            <img src={t.poster_path} alt={t.title} />
-          </a>
+      {(t.poster_path || mapData) && (
+        <aside class="detail-aside">
+          {t.poster_path && (
+            <div class="poster-frame">
+              <a href={t.poster_path} target="_blank" rel="noopener">
+                <img src={t.poster_path} alt={t.title} />
+              </a>
+            </div>
+          )}
+          {mapData && (
+            <section class="map-card" id="detail-map" aria-labelledby="detail-map-heading">
+              <div class="map-card-head">
+                <svg
+                  class="map-pin-icon"
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <div class="map-card-title-wrap">
+                  <h2 class="map-card-heading" id="detail-map-heading" data-i18n="mapTitle">
+                    Kokapena mapan
+                  </h2>
+                  <p class="map-card-place">{mapData.placeLabel}</p>
+                  {mapData.precision === 'town' && (
+                    <span class="map-precision-note" data-i18n="mapApproxTown">
+                      Herriko kokapena
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div class="map-frame">
+                <iframe
+                  class="map-iframe"
+                  src={mapData.embedUrl}
+                  title={mapData.placeLabel}
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+              <div class="map-card-actions">
+                <a class="fixture-link" href={mapData.osmUrl} target="_blank" rel="noopener" data-i18n="mapOpenOsm">
+                  OpenStreetMap ↗
+                </a>
+                <a class="fixture-link" href={mapData.directionsUrl} target="_blank" rel="noopener" data-i18n="mapDirections">
+                  Nola iritsi →
+                </a>
+              </div>
+            </section>
+          )}
         </aside>
       )}
     </div>

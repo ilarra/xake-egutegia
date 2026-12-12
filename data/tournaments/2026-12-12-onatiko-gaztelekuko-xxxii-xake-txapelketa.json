@@ -52,9 +52,10 @@
     }
   },
   "format": "Suizo, 13'+2\"",
-  "lat": 43.0342,
-  "lng": -2.4136,
+  "lat": 43.03269,
+  "lng": -2.41441,
   "location": "Oñatiko Gaztelekua, Oñati",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Oñatiko Gaztelekua",

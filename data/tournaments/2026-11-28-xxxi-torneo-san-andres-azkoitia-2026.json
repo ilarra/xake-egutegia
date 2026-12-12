@@ -69,9 +69,10 @@
     ]
   },
   "format": "Blitz, suizo 9 rondas, 3'+2\"",
-  "lat": 43.17816,
-  "lng": -2.3115,
+  "lat": 43.17716,
+  "lng": -2.31081,
   "location": "Zubiaurre Elkargunea / Frontón Gurea, Aita Medinabeitia plaza, 20720 Azkoitia",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Anaitasuna Kakute Xake Taldea",

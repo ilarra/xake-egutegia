@@ -26,6 +26,7 @@
   "lat": 43.13861,
   "lng": -2.07236,
   "location": "Tolosa (sede exacta por confirmar)",
+  "location_precision": "town",
   "max_birth_year": 2018,
   "min_birth_year": 2013,
   "organizer": "Federación Guipuzcoana de Ajedrez (FGA/GXF)",

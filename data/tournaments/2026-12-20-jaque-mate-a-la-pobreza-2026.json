@@ -22,6 +22,7 @@
   "lat": 43.31253,
   "lng": -1.89861,
   "location": "Local de Beraun Bera, Errenteria",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Beraun Bera Xake Taldea",

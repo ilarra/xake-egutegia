@@ -60,9 +60,10 @@
     }
   },
   "format": "Clásico, suizo 6 rondas, 60'+30\" (R1 sáb 17:30)",
-  "lat": 42.84651,
-  "lng": -2.6724,
+  "lat": 42.83706,
+  "lng": -2.68624,
   "location": "Frontones Beti Jai de Mendizorroza (gimnasio), Vitoria-Gasteiz",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",

@@ -70,9 +70,10 @@
     }
   },
   "format": "Clásico, suizo 9 rondas, 90'+30\" (R1 sáb 17:30; clausura sáb 13 feb 14:30)",
-  "lat": 42.81569,
-  "lng": -1.65224,
+  "lat": 42.81166,
+  "lng": -1.66382,
   "location": "Salón Roma del Hotel NH Iruña Park, C/ Arcadio María Larraona 1, 31008 Pamplona",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Federación Navarra de Ajedrez (FNA)",

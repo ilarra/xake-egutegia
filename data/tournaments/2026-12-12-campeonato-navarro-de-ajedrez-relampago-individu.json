@@ -63,9 +63,10 @@
     }
   },
   "format": "Suizo 9 rondas, 3'+2\" (Reunión Comité 09:45, 1.ª ronda 10:15)",
-  "lat": 42.81569,
-  "lng": -1.65224,
+  "lat": 42.8072,
+  "lng": -1.64044,
   "location": "Residencia Fuerte del Príncipe, C/ Goroabe 36, Pamplona",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Federación Navarra de Ajedrez (FNA)",

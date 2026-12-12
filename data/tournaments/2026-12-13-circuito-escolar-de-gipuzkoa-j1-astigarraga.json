@@ -56,9 +56,10 @@
     }
   },
   "format": "Suizo 6 rondas, 10'+5\"",
-  "lat": 43.28157,
-  "lng": -1.94748,
+  "lat": 43.27905,
+  "lng": -1.95242,
   "location": "Erribera Kulturgunea, Plaza Kontxa Etxeberria s/n (entrada por Tranbia Ibilbidea), Planta -1, Astigarraga",
+  "location_precision": "venue",
   "max_birth_year": 2018,
   "min_birth_year": 2013,
   "organizer": "Federación Guipuzcoana de Ajedrez (FGA/GXF)",

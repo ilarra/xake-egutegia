@@ -26,6 +26,7 @@
   "lat": 43.13046,
   "lng": -2.54265,
   "location": "Hilario Azkarate Frontoia, Elorrio",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": 2011,
   "organizer": "Zaldi Baltza Elorrioko Xake Taldea / Elorrioko Udala",

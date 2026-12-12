@@ -61,9 +61,10 @@
     }
   },
   "format": "Suizo 7 rondas, 10'+2\"",
-  "lat": 43.31253,
-  "lng": -1.89861,
+  "lat": 43.3117,
+  "lng": -1.89889,
   "location": "Centro Cultural Merkatuzar, Errenteria",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "S.C.D.R. Beraun Bera",

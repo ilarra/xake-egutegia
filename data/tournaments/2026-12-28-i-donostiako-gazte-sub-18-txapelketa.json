@@ -38,6 +38,7 @@
   "lat": 43.32242,
   "lng": -1.98389,
   "location": "Donostia / San Sebastián",
+  "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Donostia",

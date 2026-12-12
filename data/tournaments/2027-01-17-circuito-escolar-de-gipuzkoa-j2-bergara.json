@@ -26,6 +26,7 @@
   "lat": 43.11754,
   "lng": -2.41335,
   "location": "Bergara (sede exacta por confirmar)",
+  "location_precision": "town",
   "max_birth_year": 2018,
   "min_birth_year": 2013,
   "organizer": "Federación Guipuzcoana de Ajedrez (FGA/GXF)",

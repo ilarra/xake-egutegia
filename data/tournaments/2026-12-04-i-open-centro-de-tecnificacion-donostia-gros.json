@@ -78,10 +78,11 @@
     }
   },
   "format": "Clásico, 8 rondas, 60'+30\" (1ª ronda 18:00; 2 rondas/día sáb-lun; hasta 2 byes)",
-  "lat": 43.32242,
+  "lat": 43.3009,
   "live_url": "https://www.grosxake.com/directo/",
-  "lng": -1.98389,
+  "lng": -1.97088,
   "location": "Locales del Club de Gros, Donostia-San Sebastián",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Gros Xake Taldea",
