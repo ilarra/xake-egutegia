@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import tournamentsData from '../../generated/tournaments.json';
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays, getContestPhase, getMadridNow } from '../../lib/filter';
-import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../../lib/holidays';
 import { buildTournamentMapData } from '../../lib/map';
 import {
   buildBreadcrumbJsonLd,
@@ -110,7 +109,6 @@ const isLiveAtBuild = phaseAtBuild === 'live';
 const isFinishedTodayAtBuild = phaseAtBuild === 'likely_finished';
 const liveLinks = getLiveTrackingLinks(t);
 const mapData = buildTournamentMapData(t);
-const holidayBadge = getTournamentHolidayBadge(t);
 const showStats = hasVisibleStats(t);
 const showBirthYears = hasBirthYears(t);
 const showStandings = isPast && hasTopFinishers(t);
@@ -134,7 +132,6 @@ const standingsHtmlEu = showStandings ? renderTopFinishersHtml(t, 'eu', { varian
 const standingsHtmlEs = showStandings ? renderTopFinishersHtml(t, 'es', { variant: 'detail' }) : '';
 
 const detailI18nPayload = {
-  slug: t.slug,
   dateStart: t.date_start,
   dateEnd: t.date_end,
   timeStart: t.time_start,
@@ -148,8 +145,6 @@ const detailI18nPayload = {
     fieldStatsHtml: fieldStatsHtmlEu,
     birthYearsHtml: birthYearsHtmlEu,
     standingsHtml: standingsHtmlEu,
-    holidayLabel: holidayBadge ? getHolidayBadgeText(holidayBadge, 'eu') : '',
-    holidayDetail: holidayBadge ? getHolidayBadgeDetail(holidayBadge, 'eu') : '',
     tc: tcEu,
     format: formatEu,
     elo: eloEu,
@@ -163,8 +158,6 @@ const detailI18nPayload = {
     fieldStatsHtml: fieldStatsHtmlEs,
     birthYearsHtml: birthYearsHtmlEs,
     standingsHtml: standingsHtmlEs,
-    holidayLabel: holidayBadge ? getHolidayBadgeText(holidayBadge, 'es') : '',
-    holidayDetail: holidayBadge ? getHolidayBadgeDetail(holidayBadge, 'es') : '',
     tc: tcEs,
     format: formatEs,
     elo: eloEs,
@@ -216,11 +209,6 @@ const detailI18nPayload = {
           {t.reg_deadline && (
             <span class="tag tag-deadline">
               <span data-i18n="badgeRegDeadline">Izen-ematea</span>: {t.reg_deadline}
-            </span>
-          )}
-          {holidayBadge && (
-            <span class="tag tag-holiday" id="detail-holiday-badge" title={getHolidayBadgeDetail(holidayBadge, 'eu')}>
-              {getHolidayBadgeText(holidayBadge, 'eu')}
             </span>
           )}
           {(!t.age_data_complete || t.elo_rated === null) && (
@@ -311,9 +299,6 @@ const detailI18nPayload = {
             {dateDisplay}
             {timeDisplay ? ` (${timeDisplay})` : ''}
           </dd>
-
-          <dt id="detail-weather-dt" class="hidden" data-i18n="detailWeather">Eguraldia (aurreikuspena)</dt>
-          <dd id="detail-weather-dd" class="hidden"></dd>
 
           <dt data-i18n="detailWhere">Lekua</dt>
           <dd>
@@ -488,14 +473,12 @@ const detailI18nPayload = {
   <script id="detail-i18n-payload" type="application/json" set:html={JSON.stringify(detailI18nPayload)} />
 
   <script>
-    import { getContestPhase, getMadridNow, getMadridTodayISO } from '../../lib/filter';
+    import { getContestPhase, getMadridNow } from '../../lib/filter';
     import { COPY } from '../../lib/i18n';
     import type { Lang } from '../../lib/types';
-    import { formatWeatherDetail, getForecastTargetDate, type TournamentWeather } from '../../lib/weather';
 
     const payloadEl = document.getElementById('detail-i18n-payload');
     const detailData = payloadEl ? JSON.parse(payloadEl.textContent || '{}') : {};
-    let loadedWeather: TournamentWeather | null = null;
 
     const mNow = getMadridNow();
     const phaseNow = detailData.dateStart
@@ -535,11 +518,6 @@ const detailI18nPayload = {
       if (byEl && d.birthYearsHtml) byEl.innerHTML = d.birthYearsHtml;
       const stEl = document.getElementById('detail-standings');
       if (stEl && d.standingsHtml) stEl.innerHTML = d.standingsHtml;
-      const holEl = document.getElementById('detail-holiday-badge');
-      if (holEl && d.holidayLabel) {
-        holEl.textContent = d.holidayLabel;
-        if (d.holidayDetail) holEl.title = d.holidayDetail;
-      }
       const fmtEl = document.getElementById('detail-format');
       if (fmtEl && d.format) fmtEl.textContent = d.format;
       const eloEl = document.getElementById('detail-elo');
@@ -554,45 +532,10 @@ const detailI18nPayload = {
       if (durEl && d.duration) durEl.textContent = d.duration;
       const tcEl = document.getElementById('detail-tc-text');
       if (tcEl && d.tc) tcEl.textContent = d.tc;
-      const weatherDd = document.getElementById('detail-weather-dd');
-      if (weatherDd && loadedWeather) {
-        weatherDd.textContent = formatWeatherDetail(loadedWeather, lang);
-      }
     }
 
     const initialLang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
     applyDetailLang(initialLang);
-
-    async function loadDetailWeather() {
-      const slug = detailData.slug;
-      const dateStart = detailData.dateStart;
-      const dateEnd = detailData.dateEnd;
-      if (!slug || !dateStart) return;
-      const todayISO = getMadridTodayISO();
-      if (!getForecastTargetDate({ date_start: dateStart, date_end: dateEnd || dateStart }, todayISO)) {
-        return;
-      }
-      try {
-        const res = await fetch(`/api/weather?slug=${encodeURIComponent(slug)}`);
-        if (!res.ok) return;
-        const data = (await res.json()) as { forecasts?: Record<string, TournamentWeather> };
-        const w = data?.forecasts?.[slug];
-        if (!w) return;
-        loadedWeather = w;
-        const langNow: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
-        const dt = document.getElementById('detail-weather-dt');
-        const dd = document.getElementById('detail-weather-dd');
-        if (dt && dd) {
-          dd.textContent = formatWeatherDetail(w, langNow);
-          dt.classList.remove('hidden');
-          dd.classList.remove('hidden');
-        }
-      } catch {
-        // Progressive enhancement: ignore weather fetch failures
-      }
-    }
-
-    void loadDetailWeather();
 
     window.addEventListener('xake:langchange', (ev) => {
       const detail = (ev as CustomEvent<{ lang: Lang }>).detail;

@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import tournamentsData from '../generated/tournaments.json';
 import { SITE_CONFIG } from '../lib/config';
 import { computeDurationDays, getContestPhase, getMadridNow } from '../lib/filter';
-import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../lib/holidays';
 import {
   LANDING_HUBS,
   buildBreadcrumbJsonLd,
@@ -143,7 +142,6 @@ function formatDateRange(t: Tournament): string {
             const sumEs = localizedSummary(t, 'es');
             const tcEu = localizedTimeControl(t.time_control, 'eu');
             const tcEs = localizedTimeControl(t.time_control, 'es');
-            const holidayBadge = getTournamentHolidayBadge(t);
             const needsCheck = !t.age_data_complete || t.elo_rated === null;
             const liveLinks = getLiveTrackingLinks(t);
             const cardHasTop = hasTopFinishers(t);
@@ -207,16 +205,6 @@ function formatDateRange(t: Tournament): string {
                         data-hub-es={localizedEloText(t, 'es')}
                       >
                         {localizedEloText(t, 'eu')}
-                      </span>
-                    )}
-                    {holidayBadge && (
-                      <span
-                        class="tag tag-holiday"
-                        data-hub-eu={getHolidayBadgeText(holidayBadge, 'eu')}
-                        data-hub-es={getHolidayBadgeText(holidayBadge, 'es')}
-                        title={getHolidayBadgeDetail(holidayBadge, 'eu')}
-                      >
-                        {getHolidayBadgeText(holidayBadge, 'eu')}
                       </span>
                     )}
                     {needsCheck && (

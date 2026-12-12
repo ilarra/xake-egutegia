@@ -250,29 +250,8 @@ describe('xake.app Node production server', () => {
     expect(previewHtml).toContain('9°–13°');
   });
 
-  it('serves /api/weather with 7-day forecasts and slug filtering without needing newsletter DB', async () => {
-    const allRes = await sendRawRequest(port, '/api/weather');
-    expect(allRes.status).toBe(200);
-    expect(allRes.headers['content-type']).toContain('application/json');
-    expect(allRes.headers['cache-control']).toBe('public, max-age=1800');
-    expect(allRes.headers['x-robots-tag']).toBe('noindex, nofollow');
-    const allJson = JSON.parse(allRes.body.toString('utf8'));
-    expect(allJson.forecasts['2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa']).toEqual({
-      date: '2026-12-12',
-      weatherCode: 51,
-      tempMin: 9,
-      tempMax: 13,
-      precipProb: 40,
-    });
-
-    const oneRes = await sendRawRequest(
-      port,
-      '/api/weather?slug=2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa',
-    );
-    expect(oneRes.status).toBe(200);
-    const oneJson = JSON.parse(oneRes.body.toString('utf8'));
-    expect(Object.keys(oneJson.forecasts)).toEqual([
-      '2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa',
-    ]);
+  it('does not expose /api/weather publicly (weather stays newsletter-only)', async () => {
+    const res = await sendRawRequest(port, '/api/weather');
+    expect(res.status).toBe(404);
   });
 });
