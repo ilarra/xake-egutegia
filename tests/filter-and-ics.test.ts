@@ -3,7 +3,10 @@ import tournamentsData from '../src/generated/tournaments.json';
 import {
   defaultFilterState,
   enrichTournament,
+  estimateContestEndMinutes,
   filterTournaments,
+  getContestPhase,
+  getMadridNow,
   parseFilterSearchParams,
   serializeFilterSearchParams,
 } from '../src/lib/filter';
@@ -135,6 +138,89 @@ describe('xake-egutegia filtering', () => {
     expect(enrichTournament(singleDay, null, '2026-12-11').is_live).toBe(false);
     expect(enrichTournament(singleDay, null, '2026-12-12').is_live).toBe(true);
     expect(enrichTournament(singleDay, null, '2026-12-13').is_live).toBe(false);
+  });
+
+  it('computes getMadridNow and time-aware contest phases accurately across schedules', () => {
+    const winter = getMadridNow(new Date('2026-12-12T18:37:00Z'));
+    expect(winter).toEqual({ dateISO: '2026-12-12', minutesOfDay: 19 * 60 + 37 });
+    const summer = getMadridNow(new Date('2026-07-15T10:15:00Z'));
+    expect(summer).toEqual({ dateISO: '2026-07-15', minutesOfDay: 12 * 60 + 15 });
+
+    const base = TOURNAMENTS[0];
+    const morningExplicit: Tournament = {
+      ...base,
+      date_start: '2026-12-12',
+      date_end: '2026-12-12',
+      time_start: '09:00',
+      time_end: '13:00',
+      time_control: 'rapid',
+      format: 'Suizo 6 rondas',
+      field_stats: null,
+    };
+    expect(estimateContestEndMinutes(morningExplicit)).toBe(13 * 60 + 30);
+    expect(getContestPhase(morningExplicit, '2026-12-12', 8 * 60 + 40)).toBe('upcoming');
+    expect(getContestPhase(morningExplicit, '2026-12-12', 8 * 60 + 50)).toBe('live');
+    expect(getContestPhase(morningExplicit, '2026-12-12', 13 * 60 + 20)).toBe('live');
+    expect(getContestPhase(morningExplicit, '2026-12-12', 13 * 60 + 31)).toBe('likely_finished');
+    expect(getContestPhase(morningExplicit, '2026-12-12', undefined)).toBe('live');
+
+    const lateBlitz: Tournament = {
+      ...base,
+      date_start: '2026-12-12',
+      date_end: '2026-12-12',
+      time_start: '16:45',
+      time_end: null,
+      time_control: 'blitz',
+      format: 'Blitz',
+      field_stats: null,
+    };
+    expect(estimateContestEndMinutes(lateBlitz)).toBe(19 * 60 + 45);
+    expect(getContestPhase(lateBlitz, '2026-12-12', 19 * 60 + 37)).toBe('live');
+    expect(getContestPhase(lateBlitz, '2026-12-12', 19 * 60 + 46)).toBe('likely_finished');
+
+    const afternoonRapid: Tournament = {
+      ...base,
+      date_start: '2026-12-12',
+      date_end: '2026-12-12',
+      time_start: '16:00',
+      time_end: null,
+      time_control: 'rapid',
+      format: 'Suizo 7 rondas',
+      field_stats: null,
+    };
+    expect(estimateContestEndMinutes(afternoonRapid)).toBe(19 * 60 + 30);
+    expect(getContestPhase(afternoonRapid, '2026-12-12', 18 * 60 + 30)).toBe('live');
+    expect(getContestPhase(afternoonRapid, '2026-12-12', 19 * 60 + 37)).toBe('likely_finished');
+
+    const untimedSingleDay: Tournament = {
+      ...base,
+      date_start: '2026-12-12',
+      date_end: '2026-12-12',
+      time_start: null,
+      time_end: null,
+      time_control: 'rapid',
+      format: null,
+      field_stats: null,
+    };
+    expect(getContestPhase(untimedSingleDay, '2026-12-12', 8 * 60 + 30)).toBe('upcoming');
+    expect(getContestPhase(untimedSingleDay, '2026-12-12', 12 * 60)).toBe('live');
+    expect(getContestPhase(untimedSingleDay, '2026-12-12', 19 * 60 + 35)).toBe('likely_finished');
+
+    const multiDay: Tournament = {
+      ...base,
+      date_start: '2026-12-26',
+      date_end: '2026-12-29',
+      time_start: null,
+      time_end: null,
+      time_control: 'classical',
+      format: null,
+      field_stats: null,
+    };
+    expect(getContestPhase(multiDay, '2026-12-27', 22 * 60)).toBe('live');
+    expect(getContestPhase(multiDay, '2026-12-29', 20 * 60 + 5)).toBe('likely_finished');
+    expect(getContestPhase({ ...morningExplicit, has_top_finishers: true }, '2026-12-12', 12 * 60)).toBe(
+      'likely_finished',
+    );
   });
 });
 

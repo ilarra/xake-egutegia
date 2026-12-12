@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import tournamentsData from '../../generated/tournaments.json';
 import { SITE_CONFIG } from '../../lib/config';
-import { computeDurationDays, getMadridTodayISO } from '../../lib/filter';
+import { computeDurationDays, getContestPhase, getMadridNow } from '../../lib/filter';
 import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../../lib/holidays';
 import { buildTournamentMapData } from '../../lib/map';
 import {
@@ -98,9 +98,16 @@ const detailNewsletterHref = provinceHub?.filterHref.startsWith('/?')
   ? `/newsletter${provinceHub.filterHref.slice(1)}`
   : '/newsletter';
 
-const todayIso = getMadridTodayISO();
+const nowAtBuild = getMadridNow();
+const todayIso = nowAtBuild.dateISO;
 const isPast = t.date_end < todayIso;
-const isLiveAtBuild = t.date_start <= todayIso && todayIso <= t.date_end;
+const phaseAtBuild = getContestPhase(
+  { ...t, has_top_finishers: hasTopFinishers(t) },
+  todayIso,
+  nowAtBuild.minutesOfDay,
+);
+const isLiveAtBuild = phaseAtBuild === 'live';
+const isFinishedTodayAtBuild = phaseAtBuild === 'likely_finished';
 const liveLinks = getLiveTrackingLinks(t);
 const mapData = buildTournamentMapData(t);
 const holidayBadge = getTournamentHolidayBadge(t);
@@ -130,6 +137,11 @@ const detailI18nPayload = {
   slug: t.slug,
   dateStart: t.date_start,
   dateEnd: t.date_end,
+  timeStart: t.time_start,
+  timeEnd: t.time_end,
+  timeControl: t.time_control,
+  formatRaw: t.format,
+  hasTopFinishers: showStandings || hasTopFinishers(t),
   eu: {
     summaryHtml: summaryHtmlEu,
     regHtml: regHtmlEu,
@@ -161,14 +173,6 @@ const detailI18nPayload = {
     duration: durEs,
   },
 };
-
-const showSemanticTags =
-  t.elo_rated === true ||
-  !t.age_data_complete ||
-  t.elo_rated === null ||
-  Boolean(t.reg_deadline) ||
-  Boolean(holidayBadge) ||
-  Boolean(liveLinks.standingsUrl || liveLinks.broadcastUrl);
 ---
 
 <BaseLayout
@@ -198,40 +202,39 @@ const showSemanticTags =
 
     <div class="detail-grid">
       <div class="detail-card">
-        {showSemanticTags && (
-          <div class="detail-tags">
-            {(liveLinks.standingsUrl || liveLinks.broadcastUrl) && (
-              <span class={`tag tag-live${isLiveAtBuild ? '' : ' hidden'}`} id="detail-live-badge">
-                <span class="live-dot" aria-hidden="true"></span>
-                <span data-i18n="badgeLiveNow">Zuzenean</span>
+        <div class="detail-tags">
+          <span class={`tag tag-live${isLiveAtBuild ? '' : ' hidden'}`} id="detail-live-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="badgeLiveNow">Zuzenean</span>
+          </span>
+          <span class={`tag tag-finished${isFinishedTodayAtBuild ? '' : ' hidden'}`} id="detail-finished-badge" data-i18n="badgeFinishedToday">
+            Gaur amaituta
+          </span>
+          {t.elo_rated === true && (
+            <span class="tag tag-fide" id="detail-elo-badge">{eloEu}</span>
+          )}
+          {t.reg_deadline && (
+            <span class="tag tag-deadline">
+              <span data-i18n="badgeRegDeadline">Izen-ematea</span>: {t.reg_deadline}
+            </span>
+          )}
+          {holidayBadge && (
+            <span class="tag tag-holiday" id="detail-holiday-badge" title={getHolidayBadgeDetail(holidayBadge, 'eu')}>
+              {getHolidayBadgeText(holidayBadge, 'eu')}
+            </span>
+          )}
+          {(!t.age_data_complete || t.elo_rated === null) && (
+            (t.source_url || t.bases_url || t.chess_results_url) ? (
+              <a class="tag tag-warn tag-link" href="#detail-links" data-i18n="badgeCheckBases">
+                Datuak baieztatzeke
+              </a>
+            ) : (
+              <span class="tag tag-warn" data-i18n="badgeCheckBases">
+                Datuak baieztatzeke
               </span>
-            )}
-            {t.elo_rated === true && (
-              <span class="tag tag-fide" id="detail-elo-badge">{eloEu}</span>
-            )}
-            {t.reg_deadline && (
-              <span class="tag tag-deadline">
-                <span data-i18n="badgeRegDeadline">Izen-ematea</span>: {t.reg_deadline}
-              </span>
-            )}
-            {holidayBadge && (
-              <span class="tag tag-holiday" id="detail-holiday-badge" title={getHolidayBadgeDetail(holidayBadge, 'eu')}>
-                {getHolidayBadgeText(holidayBadge, 'eu')}
-              </span>
-            )}
-            {(!t.age_data_complete || t.elo_rated === null) && (
-              (t.source_url || t.bases_url || t.chess_results_url) ? (
-                <a class="tag tag-warn tag-link" href="#detail-links" data-i18n="badgeCheckBases">
-                  Datuak baieztatzeke
-                </a>
-              ) : (
-                <span class="tag tag-warn" data-i18n="badgeCheckBases">
-                  Datuak baieztatzeke
-                </span>
-              )
-            )}
-          </div>
-        )}
+            )
+          )}
+        </div>
 
         <h1 class="detail-title">{t.title}</h1>
 
@@ -268,6 +271,18 @@ const showSemanticTags =
             >
               <span class="live-dot" aria-hidden="true"></span>
               <span data-i18n="liveBroadcastBtn">Partidak zuzenean →</span>
+            </a>
+          )}
+          {liveLinks.standingsUrl && (
+            <a
+              id="detail-results-btn"
+              class={`btn btn-sm${isFinishedTodayAtBuild ? '' : ' hidden'}`}
+              href={liveLinks.standingsUrl}
+              target="_blank"
+              rel="noopener"
+              data-i18n="resultsBtn"
+            >
+              Sailkapena ikusi →
             </a>
           )}
           <a class="btn btn-amber" href={waHref} target="_blank" rel="noopener" data-i18n="shareWhatsApp">
@@ -473,7 +488,7 @@ const showSemanticTags =
   <script id="detail-i18n-payload" type="application/json" set:html={JSON.stringify(detailI18nPayload)} />
 
   <script>
-    import { getMadridTodayISO } from '../../lib/filter';
+    import { getContestPhase, getMadridNow, getMadridTodayISO } from '../../lib/filter';
     import { COPY } from '../../lib/i18n';
     import type { Lang } from '../../lib/types';
     import { formatWeatherDetail, getForecastTargetDate, type TournamentWeather } from '../../lib/weather';
@@ -482,15 +497,29 @@ const showSemanticTags =
     const detailData = payloadEl ? JSON.parse(payloadEl.textContent || '{}') : {};
     let loadedWeather: TournamentWeather | null = null;
 
-    const todayIso = getMadridTodayISO();
-    const isLiveNow = Boolean(
-      detailData.dateStart &&
-        detailData.dateEnd &&
-        detailData.dateStart <= todayIso &&
-        todayIso <= detailData.dateEnd,
-    );
+    const mNow = getMadridNow();
+    const phaseNow = detailData.dateStart
+      ? getContestPhase(
+          {
+            date_start: detailData.dateStart,
+            date_end: detailData.dateEnd || detailData.dateStart,
+            time_start: detailData.timeStart ?? null,
+            time_end: detailData.timeEnd ?? null,
+            time_control: detailData.timeControl ?? null,
+            format: detailData.formatRaw ?? null,
+            has_top_finishers: Boolean(detailData.hasTopFinishers),
+          },
+          mNow.dateISO,
+          mNow.minutesOfDay,
+        )
+      : 'upcoming';
+    const isLiveNow = phaseNow === 'live';
+    const isFinishedTodayNow = phaseNow === 'likely_finished';
     for (const id of ['detail-live-badge', 'detail-live-tracking-btn', 'detail-live-broadcast-btn']) {
       document.getElementById(id)?.classList.toggle('hidden', !isLiveNow);
+    }
+    for (const id of ['detail-finished-badge', 'detail-results-btn']) {
+      document.getElementById(id)?.classList.toggle('hidden', !isFinishedTodayNow);
     }
 
     function applyDetailLang(lang: Lang) {

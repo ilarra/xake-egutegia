@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import tournamentsData from '../generated/tournaments.json';
 import { SITE_CONFIG } from '../lib/config';
-import { computeDurationDays } from '../lib/filter';
+import { computeDurationDays, getContestPhase, getMadridNow } from '../lib/filter';
 import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../lib/holidays';
 import {
   LANDING_HUBS,
@@ -38,7 +38,8 @@ interface Props {
 
 const { hub } = Astro.props;
 const tournaments = tournamentsData as Tournament[];
-const todayIso = new Date().toISOString().slice(0, 10);
+const nowAtBuild = getMadridNow();
+const todayIso = nowAtBuild.dateISO;
 
 const matched = tournaments.filter(hub.match);
 const upcoming = matched
@@ -135,7 +136,7 @@ function formatDateRange(t: Tournament): string {
           Une honetan ez dago txapelketa berririk argitaratuta. Egunero eguneratzen dugu egutegia.
         </p>
       ) : (
-        <div class="fixture-list">
+        <div class="fixture-list" id="hub-upcoming-list">
           {upcoming.map((t) => {
             const dur = computeDurationDays(t.date_start, t.date_end);
             const sumEu = localizedSummary(t, 'eu');
@@ -145,9 +146,26 @@ function formatDateRange(t: Tournament): string {
             const holidayBadge = getTournamentHolidayBadge(t);
             const needsCheck = !t.age_data_complete || t.elo_rated === null;
             const liveLinks = getLiveTrackingLinks(t);
-            const isLiveAtBuild = t.date_start <= todayIso && todayIso <= t.date_end;
+            const cardHasTop = hasTopFinishers(t);
+            const phaseAtBuild = getContestPhase(
+              { ...t, has_top_finishers: cardHasTop },
+              todayIso,
+              nowAtBuild.minutesOfDay,
+            );
+            const isLiveAtBuild = phaseAtBuild === 'live';
+            const isFinishedAtBuild = phaseAtBuild === 'likely_finished';
             return (
-              <article class={`fixture-card${t.poster_path ? '' : ' no-poster'}`}>
+              <article
+                class={`fixture-card${t.poster_path ? '' : ' no-poster'}${isLiveAtBuild ? ' is-live' : ''}${isFinishedAtBuild ? ' is-finished-today' : ''}`}
+                data-contest-start={t.date_start}
+                data-contest-end={t.date_end}
+                data-contest-time-start={t.time_start || ''}
+                data-contest-time-end={t.time_end || ''}
+                data-contest-tc={t.time_control || ''}
+                data-contest-format={t.format || ''}
+                data-contest-has-top={cardHasTop ? '1' : '0'}
+                data-contest-town={t.town}
+              >
                 <div class="date-block">
                   <span class="date-day">{t.date_start.slice(8, 10)}</span>
                   <span class="date-month">{t.date_start.slice(0, 7)}</span>
@@ -163,6 +181,13 @@ function formatDateRange(t: Tournament): string {
                     <a href={`/t/${t.slug}`}>{t.title}</a>
                   </h3>
                   <div class="fixture-meta">
+                    <span class={`tag tag-live${isLiveAtBuild ? '' : ' hidden'}`}>
+                      <span class="live-dot" aria-hidden="true"></span>
+                      <span data-i18n="badgeLiveNow">Zuzenean</span>
+                    </span>
+                    <span class={`tag tag-finished${isFinishedAtBuild ? '' : ' hidden'}`} data-i18n="badgeFinishedToday">
+                      Gaur amaituta
+                    </span>
                     <span>{t.town} ({t.province})</span>
                     <span>{formatDateRange(t)}</span>
                     {dur > 1 && (
@@ -285,6 +310,17 @@ function formatDateRange(t: Tournament): string {
                         Partidak zuzenean →
                       </a>
                     )}
+                    {liveLinks.standingsUrl && (
+                      <a
+                        class={`fixture-link fixture-link-results${isFinishedAtBuild ? '' : ' hidden'}`}
+                        href={liveLinks.standingsUrl}
+                        target="_blank"
+                        rel="noopener"
+                        data-i18n="resultsBtn"
+                      >
+                        Sailkapena ikusi →
+                      </a>
+                    )}
                     <a class="fixture-link" href={`/t/${t.slug}`} data-i18n="linkDetails">
                       Ikusi fitxa osoa →
                     </a>
@@ -370,14 +406,101 @@ function formatDateRange(t: Tournament): string {
   </section>
 
   <script>
-    import { getMadridTodayISO } from '../lib/filter';
+    import { getContestPhase, getMadridNow } from '../lib/filter';
+    import { COPY } from '../lib/i18n';
+    import type { Lang, TimeControl } from '../lib/types';
 
-    const todayIso = getMadridTodayISO();
-    document.querySelectorAll<HTMLElement>('[data-live-start][data-live-end]').forEach((el) => {
-      const start = el.dataset.liveStart || '';
-      const end = el.dataset.liveEnd || start;
-      const isLive = Boolean(start && start <= todayIso && todayIso <= end);
-      el.classList.toggle('hidden', !isLive);
-    });
+    const mNow = getMadridNow();
+    const upcomingList = document.getElementById('hub-upcoming-list');
+    const liveCards: HTMLElement[] = [];
+    const finishedCards: HTMLElement[] = [];
+
+    if (upcomingList) {
+      const cards = Array.from(upcomingList.querySelectorAll<HTMLElement>('[data-contest-start]'));
+      for (const card of cards) {
+        const start = card.dataset.contestStart || '';
+        const end = card.dataset.contestEnd || start;
+        const tcRaw = card.dataset.contestTc || '';
+        const phase = getContestPhase(
+          {
+            date_start: start,
+            date_end: end,
+            time_start: card.dataset.contestTimeStart || null,
+            time_end: card.dataset.contestTimeEnd || null,
+            time_control: (tcRaw || null) as TimeControl | null,
+            format: card.dataset.contestFormat || null,
+            has_top_finishers: card.dataset.contestHasTop === '1',
+          },
+          mNow.dateISO,
+          mNow.minutesOfDay,
+        );
+        const isLive = phase === 'live';
+        const isFinished = phase === 'likely_finished';
+        card.classList.toggle('is-live', isLive);
+        card.classList.toggle('is-finished-today', isFinished);
+        card.querySelector('.tag-live')?.classList.toggle('hidden', !isLive);
+        card.querySelector('.tag-finished')?.classList.toggle('hidden', !isFinished);
+        card.querySelectorAll<HTMLElement>('.fixture-link-live').forEach((el) => {
+          el.classList.toggle('hidden', !isLive);
+        });
+        card.querySelector('.fixture-link-results')?.classList.toggle('hidden', !isFinished);
+
+        if (isLive) {
+          liveCards.push(card);
+        } else if (isFinished) {
+          finishedCards.push(card);
+        }
+      }
+
+      if (finishedCards.length > 0) {
+        const drawer = document.createElement('details');
+        drawer.className = 'finished-today-drawer';
+
+        const summary = document.createElement('summary');
+        summary.className = 'finished-today-summary';
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'finished-today-title';
+        const updateSummaryLang = (l: Lang) => {
+          titleSpan.textContent = COPY[l].finishedTodaySummary(finishedCards.length);
+        };
+        const initLang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
+        updateSummaryLang(initLang);
+
+        const towns = finishedCards
+          .slice(0, 3)
+          .map((c) => c.dataset.contestTown || '')
+          .filter(Boolean);
+        if (finishedCards.length > 3) towns.push(`+${finishedCards.length - 3}`);
+
+        const teaserSpan = document.createElement('span');
+        teaserSpan.className = 'finished-today-teaser';
+        teaserSpan.textContent = towns.join(' · ');
+
+        summary.append(titleSpan, teaserSpan);
+
+        const innerList = document.createElement('div');
+        innerList.className = 'fixture-list finished-today-list';
+        for (const fc of finishedCards) {
+          innerList.appendChild(fc);
+        }
+
+        drawer.append(summary, innerList);
+
+        for (let i = liveCards.length - 1; i >= 0; i -= 1) {
+          upcomingList.prepend(liveCards[i]);
+        }
+        if (liveCards.length > 0) {
+          liveCards[liveCards.length - 1].insertAdjacentElement('afterend', drawer);
+        } else {
+          upcomingList.prepend(drawer);
+        }
+
+        window.addEventListener('xake:langchange', (ev) => {
+          const detail = (ev as CustomEvent<{ lang: Lang }>).detail;
+          if (detail?.lang) updateSummaryLang(detail.lang);
+        });
+      }
+    }
   </script>
 </BaseLayout>

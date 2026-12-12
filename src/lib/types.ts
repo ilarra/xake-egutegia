@@ -109,6 +109,7 @@ export interface Town {
 export type DurationFilter = 'all' | 'one-day' | 'multi-day';
 export type ViewTab = 'upcoming' | 'past';
 export type Lang = 'eu' | 'es';
+export type ContestPhase = 'upcoming' | 'live' | 'likely_finished' | 'past';
 
 export interface FilterState {
   tab: ViewTab;
@@ -135,5 +136,7 @@ export interface EnrichedTournament extends Tournament {
   is_multi_day: boolean;
   is_past: boolean;
   is_live: boolean;
+  contest_phase: ContestPhase;
+  is_today: boolean;
   needs_bases_check: boolean;
 }

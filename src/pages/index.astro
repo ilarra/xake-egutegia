@@ -554,8 +554,12 @@ const townsByProvince = Array.from(
 
       const metaParts: string[] = [];
 
-      if (t.is_live && (t.chess_results_url || t.live_url)) {
+      if (t.contest_phase === 'live') {
         metaParts.push(`<span class="tag tag-live"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.badgeLiveNow)}</span>`);
+      } else if (t.contest_phase === 'likely_finished') {
+        metaParts.push(`<span class="tag tag-finished">${escapeHtml(c.badgeFinishedToday)}</span>`);
+      } else if (t.is_today && t.contest_phase === 'upcoming') {
+        metaParts.push(`<span class="tag tag-today">${escapeHtml(c.badgeStartsToday(t.time_start))}</span>`);
       }
 
       if (t.elo_rated === true) {
@@ -618,8 +622,8 @@ const townsByProvince = Array.from(
       const standingsHtml = t.is_past ? renderTopFinishersHtml(t, lang, { variant: 'card' }) : '';
 
       const links: string[] = [];
-      if (t.is_live) {
-        const liveLinks = getLiveTrackingLinks(t);
+      const liveLinks = getLiveTrackingLinks(t);
+      if (t.contest_phase === 'live') {
         if (liveLinks.standingsUrl) {
           links.push(
             `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.liveTrackingBtn)}</a>`,
@@ -630,6 +634,10 @@ const townsByProvince = Array.from(
             `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.broadcastUrl)}" target="_blank" rel="noopener">${escapeHtml(c.liveBroadcastBtn)}</a>`,
           );
         }
+      } else if (t.contest_phase === 'likely_finished' && liveLinks.standingsUrl) {
+        links.push(
+          `<a class="fixture-link" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener">${escapeHtml(c.resultsBtn)}</a>`,
+        );
       }
       links.push(`<a class="fixture-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.linkDetails)}</a>`);
 
@@ -641,8 +649,15 @@ const townsByProvince = Array.from(
 
       const summaryText = localizedSummary(t, lang);
 
+      const phaseClass =
+        t.contest_phase === 'live'
+          ? ' is-live'
+          : t.contest_phase === 'likely_finished'
+            ? ' is-finished-today'
+            : '';
+
       return `
-        <article class="fixture-card ${t.poster_path ? '' : 'no-poster'}">
+        <article class="fixture-card ${t.poster_path ? '' : 'no-poster'}${phaseClass}">
           <div class="date-block">
             <span class="date-day ${db.isRange ? 'range' : ''}">${escapeHtml(db.day)}</span>
             <span class="date-month">${escapeHtml(db.month)}</span>
@@ -686,15 +701,55 @@ const townsByProvince = Array.from(
         return;
       }
 
+      const sectionsHtml: string[] = [];
+      let monthSource = matched;
+
+      if (state.tab === 'upcoming') {
+        const liveNow = matched.filter((t) => t.contest_phase === 'live');
+        const finishedToday = matched.filter((t) => t.contest_phase === 'likely_finished');
+        monthSource = matched.filter((t) => t.contest_phase === 'upcoming');
+
+        if (liveNow.length > 0) {
+          sectionsHtml.push(`
+            <section class="month-group live-now-group">
+              <h2 class="month-heading live-now-heading">
+                <span class="live-heading-label"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.liveSectionHeading)}</span>
+                <span class="month-count">${escapeHtml(c.resultsCount(liveNow.length))}</span>
+              </h2>
+              <div class="fixture-list">
+                ${liveNow.map(renderCard).join('')}
+              </div>
+            </section>
+          `);
+        }
+
+        if (finishedToday.length > 0) {
+          const teaserParts = finishedToday.slice(0, 3).map((t) => t.town);
+          if (finishedToday.length > 3) {
+            teaserParts.push(`+${finishedToday.length - 3}`);
+          }
+          sectionsHtml.push(`
+            <details class="finished-today-drawer">
+              <summary class="finished-today-summary">
+                <span class="finished-today-title">${escapeHtml(c.finishedTodaySummary(finishedToday.length))}</span>
+                <span class="finished-today-teaser">${escapeHtml(teaserParts.join(' · '))}</span>
+              </summary>
+              <div class="fixture-list finished-today-list">
+                ${finishedToday.map(renderCard).join('')}
+              </div>
+            </details>
+          `);
+        }
+      }
+
       const groups = new Map<string, EnrichedTournament[]>();
-      for (const t of matched) {
+      for (const t of monthSource) {
         const ym = t.date_start.slice(0, 7);
         const list = groups.get(ym) || [];
         list.push(t);
         groups.set(ym, list);
       }
 
-      const sectionsHtml: string[] = [];
       for (const [ym, items] of groups.entries()) {
         sectionsHtml.push(`
           <section class="month-group">

@@ -1,6 +1,7 @@
 import townsData from '../data/towns.json';
 import { SITE_CONFIG } from './config';
 import type {
+  ContestPhase,
   DurationFilter,
   EligibleCategory,
   EloType,
@@ -95,14 +96,122 @@ export function computeDurationDays(dateStart: string, dateEnd: string): number 
   return Math.floor((e - s) / 86_400_000) + 1;
 }
 
-export function getMadridTodayISO(now: Date = new Date()): string {
-  const fmt = new Intl.DateTimeFormat('en-CA', {
+export interface MadridNow {
+  dateISO: string;
+  minutesOfDay: number;
+}
+
+export function getMadridNow(now: Date = new Date()): MadridNow {
+  const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: SITE_CONFIG.timezone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  });
-  return fmt.format(now);
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(now);
+
+  const byType = new Map<string, string>();
+  for (const p of parts) {
+    byType.set(p.type, p.value);
+  }
+  const year = byType.get('year') || '1970';
+  const month = byType.get('month') || '01';
+  const day = byType.get('day') || '01';
+  let hour = Number(byType.get('hour') || '0');
+  const minute = Number(byType.get('minute') || '0');
+  if (hour === 24) hour = 0;
+
+  return {
+    dateISO: `${year}-${month}-${day}`,
+    minutesOfDay: Math.max(0, Math.min(23 * 60 + 59, hour * 60 + minute)),
+  };
+}
+
+export function getMadridTodayISO(now: Date = new Date()): string {
+  return getMadridNow(now).dateISO;
+}
+
+export function parseTimeToMinutes(hhmm: string | null | undefined): number | null {
+  if (!hhmm) return null;
+  const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm.trim());
+  if (!m) return null;
+  const hh = Number(m[1]);
+  const mm = Number(m[2]);
+  if (!Number.isInteger(hh) || !Number.isInteger(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+    return null;
+  }
+  return hh * 60 + mm;
+}
+
+export function estimateContestEndMinutes(
+  t: Pick<Tournament, 'date_start' | 'date_end' | 'time_start' | 'time_end' | 'time_control' | 'format'>,
+): number {
+  const explicitEnd = parseTimeToMinutes(t.time_end);
+  if (explicitEnd !== null) {
+    return Math.min(23 * 60 + 59, explicitEnd + 30);
+  }
+
+  const startMin = parseTimeToMinutes(t.time_start);
+  if (startMin !== null) {
+    const isBlitz = t.time_control === 'blitz' || /\bblitz\b/i.test(t.format || '');
+    let durationMin: number;
+    if (isBlitz) {
+      durationMin = 180;
+    } else if (t.time_control === 'rapid') {
+      durationMin = startMin >= 14 * 60 ? 210 : 240;
+    } else {
+      durationMin = 240;
+    }
+    return Math.min(23 * 60 + 59, startMin + durationMin);
+  }
+
+  const endDate = t.date_end || t.date_start;
+  if (endDate > t.date_start || t.time_control === 'classical') {
+    return 20 * 60;
+  }
+  return 19 * 60 + 30;
+}
+
+export function getContestPhase(
+  t: Pick<Tournament, 'date_start' | 'date_end' | 'time_start' | 'time_end' | 'time_control' | 'format'> & {
+    has_top_finishers?: boolean;
+    field_stats?: Tournament['field_stats'];
+  },
+  todayISO: string,
+  nowMinutes?: number,
+): ContestPhase {
+  const endDate = t.date_end || t.date_start;
+  if (endDate < todayISO) return 'past';
+  if (t.date_start > todayISO) return 'upcoming';
+
+  // Date-only callers remain backward-compatible and treat active-date events as live.
+  if (nowMinutes === undefined) return 'live';
+
+  const hasResults = Boolean(
+    t.has_top_finishers ||
+      (t.field_stats?.top_finishers && t.field_stats.top_finishers.length > 0) ||
+      t.field_stats?.sections?.some((s) => s.top_finishers && s.top_finishers.length > 0),
+  );
+  if (todayISO === endDate && hasResults) {
+    return 'likely_finished';
+  }
+
+  if (todayISO === t.date_start) {
+    const startMin = parseTimeToMinutes(t.time_start);
+    const liveStartMin = startMin !== null ? Math.max(0, startMin - 15) : 9 * 60;
+    if (nowMinutes < liveStartMin) {
+      return 'upcoming';
+    }
+  }
+
+  if (todayISO < endDate) {
+    return 'live';
+  }
+
+  const cutoffMin = estimateContestEndMinutes(t);
+  return nowMinutes > cutoffMin ? 'likely_finished' : 'live';
 }
 
 export function matchesBirthYear(t: Tournament, birthYear: number, includeOpen: boolean): boolean {
@@ -152,12 +261,15 @@ export function enrichTournament(
   t: Tournament,
   origin: { lat: number; lng: number } | null,
   todayISO: string,
+  nowMinutes?: number,
 ): EnrichedTournament {
   const dist = origin ? estimateRoadDistance(origin.lat, origin.lng, t.lat, t.lng) : null;
   const durationDays = computeDurationDays(t.date_start, t.date_end);
   const endDate = t.date_end || t.date_start;
-  const isPast = endDate < todayISO;
-  const isLive = t.date_start <= todayISO && todayISO <= endDate;
+  const contestPhase = getContestPhase(t, todayISO, nowMinutes);
+  const isPast = contestPhase === 'past';
+  const isLive = contestPhase === 'live';
+  const isToday = t.date_start <= todayISO && todayISO <= endDate;
   const needsBasesCheck = !t.age_data_complete || t.elo_rated === null;
   return {
     ...t,
@@ -167,6 +279,8 @@ export function enrichTournament(
     is_multi_day: durationDays > 1,
     is_past: isPast,
     is_live: isLive,
+    contest_phase: contestPhase,
+    is_today: isToday,
     needs_bases_check: needsBasesCheck,
   };
 }
@@ -174,13 +288,23 @@ export function enrichTournament(
 export function filterTournaments(
   tournaments: Tournament[],
   state: FilterState,
-  todayISO: string = getMadridTodayISO(),
+  todayISO?: string,
+  nowMinutes?: number,
 ): EnrichedTournament[] {
   const origin = getOriginCoords(state);
   const q = state.query.trim().toLowerCase();
+  let resolvedToday = todayISO;
+  let resolvedNowMinutes = nowMinutes;
+  if (resolvedToday === undefined) {
+    const mNow = getMadridNow();
+    resolvedToday = mNow.dateISO;
+    if (resolvedNowMinutes === undefined) {
+      resolvedNowMinutes = mNow.minutesOfDay;
+    }
+  }
 
   const filtered = tournaments
-    .map((t) => enrichTournament(t, origin, todayISO))
+    .map((t) => enrichTournament(t, origin, resolvedToday, resolvedNowMinutes))
     .filter((t) => {
       if (state.tab === 'upcoming' && t.is_past) return false;
       if (state.tab === 'past' && !t.is_past) return false;
