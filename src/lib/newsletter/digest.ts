@@ -166,8 +166,8 @@ export function renderDigestEmail(params: {
       const dist =
         t.approx_km !== null
           ? t.approx_km === 0
-            ? '0 km'
-            : `~${t.approx_km} km · ~${t.approx_drive_min} min`
+            ? '🚗 0 km'
+            : `🚗 ~${t.approx_km} km · ~${t.approx_drive_min} min`
           : '';
       const cats =
         t.categories_raw.length > 0 ? localizedCategories(t.categories_raw, lang).slice(0, 3).join(' · ') : '';

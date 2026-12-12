@@ -205,13 +205,15 @@ describe('sponsor selection & weekly digest rendering', () => {
     expect(manage.html).toContain('https://xake.app/newsletter?token=tok123');
   });
 
-  it('includes regional holiday pills and weather summaries in EU and ES digest emails', () => {
+  it('includes regional holiday pills, weather summaries, and driving indicators in EU and ES digest emails', () => {
     const xmasTournament: Tournament = {
       ...tournaments[0],
       slug: '2026-12-26-xmas-test',
       title: 'Torneo de Navidad',
       town: 'Oñati',
       province: 'Gipuzkoa',
+      lat: 43.0342,
+      lng: -2.4136,
       date_start: '2026-12-26',
       date_end: '2026-12-26',
       reg_deadline: null,
@@ -219,9 +221,24 @@ describe('sponsor selection & weekly digest rendering', () => {
       chess_results_url: 'https://chess-results.com/tnr123.aspx',
       created: '2026-12-01',
     };
+    const awayTournament: Tournament = {
+      ...tournaments[0],
+      slug: '2026-12-27-bergara-test',
+      title: 'Torneo de Bergara',
+      town: 'Bergara',
+      province: 'Gipuzkoa',
+      lat: 43.1175,
+      lng: -2.4133,
+      date_start: '2026-12-27',
+      date_end: '2026-12-27',
+      reg_deadline: null,
+      bases_url: null,
+      chess_results_url: null,
+      created: '2026-12-01',
+    };
     const wideFilters: SavedFilters = { ...BASE_FILTERS, maxKm: null, birthYear: null };
     const { matched, closingSoon, newSlugs } = selectDigestTournaments(
-      [xmasTournament],
+      [xmasTournament, awayTournament],
       wideFilters,
       '2026-12-20',
       42,
@@ -249,6 +266,8 @@ describe('sponsor selection & weekly digest rendering', () => {
     });
     expect(euMail.html).toContain('Gabonak Gipuzkoan');
     expect(euMail.html).toContain('🌧️ 6°–11° · %55');
+    expect(euMail.html).toContain('🚗 0 km');
+    expect(euMail.html).toMatch(/🚗 ~\d+ km · ~\d+ min/);
     expect(euMail.html).toContain('Ikusi fitxa osoa →');
     expect(euMail.html).not.toContain('https://example.com/bases.pdf');
     expect(euMail.html).not.toContain('https://chess-results.com/tnr123.aspx');
@@ -268,6 +287,8 @@ describe('sponsor selection & weekly digest rendering', () => {
     });
     expect(esMail.html).toContain('Navidad en Gipuzkoa');
     expect(esMail.html).toContain('🌧️ 6°–11° · 55%');
+    expect(esMail.html).toContain('🚗 0 km');
+    expect(esMail.html).toMatch(/🚗 ~\d+ km · ~\d+ min/);
     expect(esMail.html).toContain('Ver ficha completa →');
     expect(esMail.html).not.toContain('https://example.com/bases.pdf');
     expect(esMail.text).toContain('Navidad en Gipuzkoa');

@@ -361,6 +361,17 @@ select {
   white-space: nowrap;
 }
 
+.rail-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--baize-muted);
+  flex-shrink: 0;
+}
+
+.rail-control.has-value .rail-icon {
+  color: var(--amber);
+}
+
 .rail-select,
 .rail-input {
   border: 0;
@@ -989,7 +1000,7 @@ select {
 
 .fixture-top {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
 }
@@ -1039,11 +1050,21 @@ select {
 }
 
 .distance-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1px;
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.drive-icon {
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 }
 
@@ -1248,7 +1269,11 @@ select {
 
   .fixture-top {
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
+  }
+
+  .distance-text {
+    margin-top: 0;
   }
 }
 
@@ -2238,6 +2263,16 @@ dialog.lightbox::backdrop {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
+}
+
+.nl-label-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nl-label-inline .drive-icon {
+  color: var(--ink-muted);
 }
 
 .nl-input {

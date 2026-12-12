@@ -81,7 +81,10 @@ const townsByProvince = Array.from(
         </div>
 
         <div class="rail-control" id="km-control">
-          <select id="max-km-select" class="rail-select" aria-label="Distantzia max.">
+          <span class="rail-icon" aria-hidden="true">
+            <svg class="drive-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+          </span>
+          <select id="max-km-select" class="rail-select" aria-label="Auto-distantzia eta denbora max.">
             <option value="" data-i18n="allDistances">Edozein distantzia</option>
             <option value="25">&le; 25 km (~25 min)</option>
             <option value="45">&le; 45 km (~40 min)</option>
@@ -348,6 +351,8 @@ const townsByProvince = Array.from(
 
     let lang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
     let state: FilterState = parseFilterSearchParams(new URLSearchParams(window.location.search));
+    const CAR_ICON_SVG =
+      '<svg class="drive-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>';
 
     // Auto-open the secondary drawer if the incoming shared URL uses any secondary filter
     let drawerOpen =
@@ -460,6 +465,8 @@ const townsByProvince = Array.from(
       el.geoBtn.textContent = state.customLat !== null ? c.myLocationLabel : c.useLocation;
 
       el.maxKmSelect.value = state.maxKm ? String(state.maxKm) : '';
+      el.maxKmSelect.setAttribute('aria-label', c.distanceAriaLabel);
+      el.kmControl.title = c.distanceAriaLabel;
       el.kmControl.classList.toggle('has-value', state.maxKm !== null);
 
       el.birthYearInput.value = state.birthYear ? String(state.birthYear) : '';
@@ -533,8 +540,9 @@ const townsByProvince = Array.from(
         t.approx_km !== null
           ? t.approx_km === 0
             ? '0 km'
-            : `~${t.approx_km} km, ~${t.approx_drive_min} min`
+            : `~${t.approx_km} km · ~${t.approx_drive_min} min`
           : '';
+      const driveTitle = origin && distText ? c.driveEstimateTitle(origin.label, distText) : '';
 
       const metaParts: string[] = [];
 
@@ -638,7 +646,7 @@ const townsByProvince = Array.from(
             <div class="date-inline">${escapeHtml(db.inline)}</div>
             <div class="fixture-top">
               <h3 class="fixture-title"><a href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(t.title)}</a></h3>
-              ${origin && distText ? `<span class="distance-text">${escapeHtml(distText)}</span>` : ''}
+              ${origin && distText ? `<span class="distance-text" title="${escapeHtml(driveTitle)}" aria-label="${escapeHtml(driveTitle)}">${CAR_ICON_SVG}<span>${escapeHtml(distText)}</span></span>` : ''}
             </div>
             <div class="fixture-meta">${metaParts.join('')}</div>
             ${summaryText ? `<p class="fixture-summary">${linkifyToHtml(summaryText)}</p>` : ''}
