@@ -24,7 +24,34 @@
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-08"
+    "checked_at": "2026-12-12",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "GARCIA, Helena",
+        "points": "4.5"
+      },
+      {
+        "rank": 2,
+        "name": "GARCIA, David",
+        "points": "4.5"
+      },
+      {
+        "rank": 3,
+        "name": "OLABERA, Alberto",
+        "points": "4"
+      },
+      {
+        "rank": 4,
+        "name": "CARRETERO, Inhar",
+        "points": "4"
+      },
+      {
+        "rank": 5,
+        "name": "IRASTORZA, Xabier",
+        "points": "4"
+      }
+    ]
   },
   "format": "Suizo 5 rondas, 7'+3\"",
   "lat": 43.33832,
@@ -53,5 +80,5 @@
   "time_start": "10:30",
   "title": "II Torneo de Ajedrez para Aficionados La Salle San Marcial 2026",
   "town": "Irun",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

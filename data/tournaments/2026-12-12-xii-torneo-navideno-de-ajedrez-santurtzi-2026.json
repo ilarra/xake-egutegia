@@ -24,32 +24,32 @@
   "elo_types": [],
   "fee": "Gratuita",
   "field_stats": {
-    "participants_count": 115,
-    "fide_federated_pct": 36.5,
-    "fide_elo_pct": 23.5,
-    "elo_avg": 1679,
+    "participants_count": 176,
+    "fide_federated_pct": 44.3,
+    "fide_elo_pct": 31.2,
+    "elo_avg": 1666,
     "elo_min": 1416,
     "elo_max": 2239,
-    "checked_at": "2026-12-08",
+    "checked_at": "2026-12-12",
     "sections": [
       {
         "label": "Sub 12",
-        "participants_count": 62,
+        "participants_count": 95,
         "chess_results_url": "https://s4.chess-results.com/tnr1560770.aspx?lan=2"
       },
       {
         "label": "Sub 14",
-        "participants_count": 15,
+        "participants_count": 28,
         "chess_results_url": "https://s4.chess-results.com/tnr1560778.aspx?lan=2"
       },
       {
         "label": "Sub 16",
-        "participants_count": 9,
+        "participants_count": 14,
         "chess_results_url": "https://s4.chess-results.com/tnr1560788.aspx?lan=2"
       },
       {
         "label": "Absoluto",
-        "participants_count": 31,
+        "participants_count": 41,
         "chess_results_url": "https://s4.chess-results.com/tnr1560818.aspx?lan=2"
       }
     ]
@@ -81,5 +81,5 @@
   "time_start": "10:00",
   "title": "XII Torneo Navideño de Ajedrez Santurtzi 2026",
   "town": "Santurtzi",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

@@ -75,6 +75,7 @@ const ALLOWED_FIELD_STATS_KEYS = new Set([
   'participants_count',
   'participants_unit',
   'sections',
+  'top_finishers',
   'fide_federated_pct',
   'fide_elo_pct',
   'elo_avg',
@@ -82,7 +83,13 @@ const ALLOWED_FIELD_STATS_KEYS = new Set([
   'elo_max',
   'checked_at',
 ]);
-const ALLOWED_FIELD_STATS_SECTION_KEYS = new Set(['label', 'participants_count', 'chess_results_url']);
+const ALLOWED_FIELD_STATS_SECTION_KEYS = new Set([
+  'label',
+  'participants_count',
+  'chess_results_url',
+  'top_finishers',
+]);
+const ALLOWED_TOP_FINISHER_KEYS = new Set(['rank', 'name', 'title', 'elo', 'club', 'points']);
 const ALLOWED_PREVIOUS_EDITION_KEYS = new Set([
   'year',
   'participants_count',
@@ -103,6 +110,44 @@ function isNullableString(v) {
 
 function isNullableInt(v) {
   return v === null || (typeof v === 'number' && Number.isInteger(v));
+}
+
+function validateTopFinishers(list, contextPath, errors) {
+  assert(
+    Array.isArray(list) && list.length >= 1 && list.length <= 5,
+    `${contextPath} must be array with 1..5 items`,
+    errors,
+  );
+  if (!Array.isArray(list)) return;
+  for (let i = 0; i < list.length; i += 1) {
+    const item = list[i];
+    const itemCtx = `${contextPath}[${i}]`;
+    assert(item && typeof item === 'object' && !Array.isArray(item), `${itemCtx} must be object`, errors);
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    for (const k of Object.keys(item)) {
+      assert(ALLOWED_TOP_FINISHER_KEYS.has(k), `${itemCtx} disallowed key: "${k}"`, errors);
+    }
+    assert(
+      typeof item.rank === 'number' && Number.isInteger(item.rank) && item.rank >= 1 && item.rank <= 50,
+      `${itemCtx}.rank must be integer 1..50`,
+      errors,
+    );
+    assert(typeof item.name === 'string' && item.name.trim().length > 0, `${itemCtx}.name must be non-empty string`, errors);
+    assert(typeof item.points === 'string' && item.points.trim().length > 0, `${itemCtx}.points must be non-empty string`, errors);
+    if (item.title !== undefined) {
+      assert(isNullableString(item.title), `${itemCtx}.title must be string|null`, errors);
+    }
+    if (item.elo !== undefined) {
+      assert(
+        item.elo === null || (typeof item.elo === 'number' && Number.isInteger(item.elo) && item.elo > 0),
+        `${itemCtx}.elo must be positive int|null`,
+        errors,
+      );
+    }
+    if (item.club !== undefined) {
+      assert(isNullableString(item.club), `${itemCtx}.club must be string|null`, errors);
+    }
+  }
 }
 
 function validateRecord(rec, filename) {
@@ -229,8 +274,14 @@ function validateRecord(rec, filename) {
                 errors,
               );
             }
+            if (sec.top_finishers !== undefined) {
+              validateTopFinishers(sec.top_finishers, `${prefix} field_stats.sections[].top_finishers`, errors);
+            }
           }
         }
+      }
+      if (rec.field_stats.top_finishers !== undefined) {
+        validateTopFinishers(rec.field_stats.top_finishers, `${prefix} field_stats.top_finishers`, errors);
       }
     }
   }

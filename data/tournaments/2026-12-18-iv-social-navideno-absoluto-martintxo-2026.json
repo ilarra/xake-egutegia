@@ -18,13 +18,13 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 21,
+    "participants_count": 22,
     "fide_federated_pct": 0.0,
-    "fide_elo_pct": 76.2,
-    "elo_avg": 1718,
-    "elo_min": 1472,
+    "fide_elo_pct": 77.3,
+    "elo_avg": 1703,
+    "elo_min": 1462,
     "elo_max": 2169,
-    "checked_at": "2026-12-08"
+    "checked_at": "2026-12-12"
   },
   "format": "Blitz, suizo 9 rondas, 3'+2\"",
   "lat": 42.84651,
@@ -53,5 +53,5 @@
   "time_start": null,
   "title": "IV Social Navideño Absoluto Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

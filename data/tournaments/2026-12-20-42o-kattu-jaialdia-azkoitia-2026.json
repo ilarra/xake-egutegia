@@ -1,8 +1,8 @@
 {
   "age_data_complete": true,
   "audience": "youth",
-  "bases_url": null,
-  "capacity": null,
+  "bases_url": "https://www.anaitasuna-kakute.com/_files/ugd/a957ff_a857c13333614f54b4abaa52a6a7f9d3.pdf",
+  "capacity": 30,
   "categories_raw": [
     "Sub-12 (2014+)",
     "Sub-14 (2012-2013)",
@@ -19,7 +19,7 @@
   "elo_detail": "No",
   "elo_rated": false,
   "elo_types": [],
-  "fee": null,
+  "fee": "Gratuita",
   "field_stats": {
     "participants_count": 14,
     "fide_federated_pct": 78.6,
@@ -27,7 +27,7 @@
     "elo_avg": 1651,
     "elo_min": 1645,
     "elo_max": 1657,
-    "checked_at": "2026-12-08",
+    "checked_at": "2026-12-12",
     "sections": [
       {
         "label": "Sub-12",
@@ -49,7 +49,7 @@
   "format": "Blitz, suizo 7 rondas, 3'+2\" (3 grupos por edades)",
   "lat": 43.17816,
   "lng": -2.3115,
-  "location": "Azkoitia",
+  "location": "Kultur Etxea (3. solairua), Kale Nagusia z/g, Azkoitia",
   "max_birth_year": null,
   "min_birth_year": 2006,
   "organizer": "Anaitasuna-Kakute Xake Taldea",
@@ -62,7 +62,7 @@
   "province": "Gipuzkoa",
   "public_summary": "Tradicional festival juvenil blitz de Azkoitia (Anaitasuna-Kakute) en tres grupos de edad: 2014+, 2012–2013 y 2006–2011.",
   "public_summary_eu": "Azkoitiko gazteen blitz jaialdi tradizionala (Anaitasuna-Kakute), hiru adin-taldetan: 2014+, 2012–2013 eta 2006–2011.",
-  "reg_deadline": null,
+  "reg_deadline": "2026-12-18",
   "reg_open": null,
   "registration_info": "Consultar inscripción con Anaitasuna-Kakute Xake Taldea (anaitasuna-kakute.com).",
   "registration_info_eu": "Kontsultatu izen-ematea Anaitasuna-Kakute Xake Taldearekin (anaitasuna-kakute.com).",
@@ -70,8 +70,8 @@
   "source_url": "https://torneosdeajedrez.org/torneos/3-42-kattu-jaialdia-s20-2014-azkoitia-2026-cr-1544520/",
   "time_control": "blitz",
   "time_end": null,
-  "time_start": null,
+  "time_start": "10:00",
   "title": "42º Kattu Jaialdia Azkoitia 2026",
   "town": "Azkoitia",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

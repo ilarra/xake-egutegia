@@ -1,0 +1,48 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "https://www.fgajedrez.org/wp-content/uploads/2026/12/Oinarriak-Bases-Femenino-2026-EU-ES.pdf",
+  "capacity": null,
+  "categories_raw": [
+    "Femenino",
+    "Federados Gipuzkoa"
+  ],
+  "chess_results_url": "https://s4.chess-results.com/tnr1561836.aspx?lan=2",
+  "created": "2026-12-10",
+  "date_end": "2026-12-29",
+  "date_start": "2026-12-26",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Standard",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": null,
+  "field_stats": null,
+  "format": "Clásico, 60'+30\" (liga <9; suizo 5 rondas 9–15; suizo 7 rondas >15)",
+  "lat": 43.36245,
+  "lng": -1.79143,
+  "location": "Club Hondarribia-Marlaxka, Kasino Zaharra, Damarri kalea, 1, Hondarribia",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Gipuzkoako Xake Federazioa / Hondarribia-Marlaxka X.K.",
+  "poster_path": null,
+  "previous_edition": null,
+  "province": "Gipuzkoa",
+  "public_summary": "Campeonato oficial femenino de Gipuzkoa de ajedrez clásico (60'+30\", liga <9 o suizo 5–7 rondas), válido para Elo FIDE Standard, en Hondarribia.",
+  "public_summary_eu": "Gipuzkoako Emakumezkoen Xake Txapelketa ofiziala (60'+30\", liga <9 edo suitzarra 5–7 txanda), FIDE Standard Elorako baliagarria, Hondarribian.",
+  "reg_deadline": "2026-12-23",
+  "reg_open": null,
+  "registration_info": "Jugadoras con licencia federativa FGA en vigor. Inscripción hasta el 23 de diciembre a las 15:00 mediante el formulario oficial de la FGA (https://forms.cloud.microsoft/r/tiegKA1qNS). Consultas: inscripciones@fgajedrez.org.",
+  "registration_info_eu": "GXFren lizentzia indarrean duten emakumezko jokalarientzat. Izen-ematea abenduaren 23ko 15:00ak arte GXFren formulario ofizialean (https://forms.cloud.microsoft/r/tiegKA1qNS). Kontsultak: inscripciones@fgajedrez.org.",
+  "slug": "2026-12-26-campeonato-de-gipuzkoa-femenino-2026",
+  "source_url": "https://www.fgajedrez.org/campeonato-de-gipuzkoa-femenino-3/",
+  "time_control": "classical",
+  "time_end": null,
+  "time_start": "10:00",
+  "title": "Campeonato de Gipuzkoa Femenino 2026",
+  "town": "Hondarribia",
+  "updated": "2026-12-12"
+}

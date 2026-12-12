@@ -16,7 +16,9 @@ import {
   formatCurrentParticipants,
   formatPreviousEdition,
   formatSectionsText,
+  hasTopFinishers,
   hasVisibleStats,
+  renderTopFinishersHtml,
 } from '../lib/stats';
 import type { Tournament } from '../lib/types';
 
@@ -321,6 +323,9 @@ function formatDateRange(t: Tournament): string {
                       );
                     })()}
                   </div>
+                )}
+                {hasTopFinishers(t) && (
+                  <Fragment set:html={renderTopFinishersHtml(t, 'eu', { variant: 'card', bilingualHubAttrs: true })} />
                 )}
               </div>
             </article>

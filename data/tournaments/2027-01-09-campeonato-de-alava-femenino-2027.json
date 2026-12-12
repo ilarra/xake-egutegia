@@ -21,13 +21,13 @@
   ],
   "fee": null,
   "field_stats": {
-    "participants_count": 8,
-    "fide_federated_pct": 87.5,
-    "fide_elo_pct": 62.5,
-    "elo_avg": 1635,
-    "elo_min": 1510,
-    "elo_max": 1832,
-    "checked_at": "2026-12-08"
+    "participants_count": 9,
+    "fide_federated_pct": 88.9,
+    "fide_elo_pct": 55.6,
+    "elo_avg": 1631,
+    "elo_min": 1499,
+    "elo_max": 1853,
+    "checked_at": "2026-12-12"
   },
   "format": "Clásico 45'+15\", liga o suizo (5–7 rondas según inscritas)",
   "lat": 42.84651,
@@ -56,5 +56,5 @@
   "time_start": "10:00",
   "title": "Campeonato de Álava Femenino 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

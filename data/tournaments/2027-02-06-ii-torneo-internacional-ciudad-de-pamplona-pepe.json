@@ -20,13 +20,13 @@
   ],
   "fee": null,
   "field_stats": {
-    "participants_count": 61,
+    "participants_count": 66,
     "fide_federated_pct": 100.0,
-    "fide_elo_pct": 95.1,
-    "elo_avg": 2163,
+    "fide_elo_pct": 95.5,
+    "elo_avg": 2158,
     "elo_min": 1463,
     "elo_max": 2604,
-    "checked_at": "2026-12-08"
+    "checked_at": "2026-12-12"
   },
   "format": "Clásico, suizo 9 rondas, 90'+30\" (R1 sáb 17:30; clausura sáb 13 feb 14:30)",
   "lat": 42.81569,
@@ -51,5 +51,5 @@
   "time_start": null,
   "title": "II Torneo Internacional Ciudad de Pamplona – Pepe Leuza in Memoriam",
   "town": "Pamplona",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

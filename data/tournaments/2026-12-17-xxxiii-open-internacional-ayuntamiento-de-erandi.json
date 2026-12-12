@@ -1,7 +1,7 @@
 {
   "age_data_complete": true,
   "audience": "open",
-  "bases_url": null,
+  "bases_url": "http://fvda.org/wp-content/archivos/openerandio2026.pdf",
   "capacity": null,
   "categories_raw": [
     "Absoluto"
@@ -26,7 +26,7 @@
     "elo_avg": 1817,
     "elo_min": 1443,
     "elo_max": 2272,
-    "checked_at": "2026-12-08"
+    "checked_at": "2026-12-12"
   },
   "format": "Clásico, suizo 8 rondas, 60'+30\" (1ª ronda jue 18:00; hasta 3 byes R1-R5)",
   "lat": 43.30282,
@@ -35,7 +35,7 @@
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "S.P. Erandio / FVA",
-  "poster_path": null,
+  "poster_path": "/posters/2026-12-17-xxxiii-open-internacional-ayuntamiento-de-erandi.webp",
   "previous_edition": {
     "year": 2025,
     "participants_count": 69,
@@ -55,5 +55,5 @@
   "time_start": null,
   "title": "XXXIII Open Internacional Ayuntamiento de Erandio",
   "town": "Erandio",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

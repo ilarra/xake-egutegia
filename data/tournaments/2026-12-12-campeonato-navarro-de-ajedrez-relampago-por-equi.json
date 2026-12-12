@@ -1,0 +1,57 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "https://fnajedrez.com/wp-content/uploads/2026/11/Bases-Relampago-equipos-2026-2027.pdf",
+  "capacity": null,
+  "categories_raw": [
+    "Por equipos (4 tableros)",
+    "Federados FNA"
+  ],
+  "chess_results_url": "https://info64.org/team/cto-navarro-de-ajedrez-relampago-por-equipos-2026-2027",
+  "created": "2026-12-10",
+  "date_end": "2026-12-12",
+  "date_start": "2026-12-12",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Blitz",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-blitz"
+  ],
+  "fee": "30 € por equipo (fuera de plazo +50%)",
+  "field_stats": {
+    "participants_count": 28,
+    "fide_federated_pct": null,
+    "fide_elo_pct": null,
+    "elo_avg": null,
+    "elo_min": null,
+    "elo_max": null,
+    "checked_at": "2026-12-12",
+    "participants_unit": "teams"
+  },
+  "format": "Por equipos (4 tableros + máx. 2 reservas), 3'+2\" (Reunión Comité 15:45, 1.ª ronda 16:15)",
+  "lat": 42.81569,
+  "lng": -1.65224,
+  "location": "Residencia Fuerte del Príncipe, C/ Goroabe 36, Pamplona",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Federación Navarra de Ajedrez (FNA)",
+  "poster_path": "/posters/2026-12-12-campeonato-navarro-de-ajedrez-relampago-por-equi.webp",
+  "previous_edition": null,
+  "province": "Nafarroa",
+  "public_summary": "Campeonato oficial de Navarra de ajedrez relámpago por equipos (4 tableros + hasta 2 reservas, 3'+2\"), válido para Elo FIDE Blitz, jornada de tarde en Pamplona.",
+  "public_summary_eu": "Nafarroako Taldekako Tximista Xake Txapelketa ofiziala (4 taula + gehienez 2 ordezko, 3'+2\"), FIDE Blitz Elorako baliagarria, arratsaldeko jardunaldian Iruñean.",
+  "reg_deadline": "2026-12-08",
+  "reg_open": null,
+  "registration_info": "Perfil de delegado en Zona de Federad@s de la FNA (licencia FNA obligatoria). 30 €/equipo hasta martes 8 dic 12:00; fuera de plazo (+50%) hasta jueves 10 dic 12:00 (justificante a info@fnajedrez.com).",
+  "registration_info_eu": "FNAko Federatuen Guneko ordezkari profilaren bidez (FNA lizentzia derrigorrezkoa). 30 €/talde abenduaren 8ko 12:00ak arte; epez kanpo (+%50) abenduaren 10eko 12:00ak arte.",
+  "slug": "2026-12-12-campeonato-navarro-de-ajedrez-relampago-por-equi",
+  "source_url": "https://fnajedrez.com/torneos/cto-navarro-de-ajedrez-relampago-por-equipos-4/",
+  "time_control": "blitz",
+  "time_end": null,
+  "time_start": "16:15",
+  "title": "Campeonato Navarro de Ajedrez Relámpago por Equipos 2026-2027",
+  "town": "Pamplona",
+  "updated": "2026-12-12"
+}

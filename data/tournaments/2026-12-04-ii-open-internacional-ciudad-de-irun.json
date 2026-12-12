@@ -22,24 +22,103 @@
   "fee": null,
   "field_stats": {
     "participants_count": 161,
-    "sections": [
-      {
-        "label": "Grupo A",
-        "participants_count": 53,
-        "chess_results_url": "https://s4.chess-results.com/tnr1460883.aspx?lan=2"
-      },
-      {
-        "label": "Grupo B",
-        "participants_count": 108,
-        "chess_results_url": "https://s4.chess-results.com/tnr1460884.aspx?lan=2"
-      }
-    ],
     "fide_federated_pct": 100.0,
     "fide_elo_pct": 77.6,
     "elo_avg": 1872,
     "elo_min": 1448,
     "elo_max": 2558,
-    "checked_at": "2026-12-08"
+    "checked_at": "2026-12-12",
+    "sections": [
+      {
+        "label": "Grupo A",
+        "participants_count": 53,
+        "chess_results_url": "https://s4.chess-results.com/tnr1460883.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "PETROVSKIY, Vadym",
+            "points": "5.5",
+            "title": "IM",
+            "elo": 2508,
+            "club": "Alemania"
+          },
+          {
+            "rank": 2,
+            "name": "PENG, Li Min",
+            "points": "5.5",
+            "title": "GM",
+            "elo": 2558,
+            "club": "Suiza"
+          },
+          {
+            "rank": 3,
+            "name": "TEJEDOR FUENTE, Enrique",
+            "points": "5.5",
+            "title": "IM",
+            "elo": 2440,
+            "club": "Cantabria - Solvay"
+          },
+          {
+            "rank": 4,
+            "name": "LOPEZ, Jasel",
+            "points": "5.5",
+            "title": "IM",
+            "elo": 2393,
+            "club": "Paises Bajos - Discendo Discimus"
+          },
+          {
+            "rank": 5,
+            "name": "TORRES REBOLLEDO, Alvaro",
+            "points": "5",
+            "title": "FM",
+            "elo": 2410,
+            "club": "Madrid - Jaque Mate"
+          }
+        ]
+      },
+      {
+        "label": "Grupo B",
+        "participants_count": 108,
+        "chess_results_url": "https://s4.chess-results.com/tnr1460884.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "BESGA LOPEZ, Jose Angel",
+            "points": "7",
+            "elo": 1965,
+            "club": "Bizkaia - Santurtzi"
+          },
+          {
+            "rank": 2,
+            "name": "VERNIER URTASUN, Jon",
+            "points": "6",
+            "elo": 1890,
+            "club": "Gipuzkoa - Bidasoa Xake"
+          },
+          {
+            "rank": 3,
+            "name": "ETAYO DELGADO, Asier",
+            "points": "6",
+            "elo": 1844,
+            "club": "Nafarroa - Mikel Gurea"
+          },
+          {
+            "rank": 4,
+            "name": "SANCHEZ HUERTA, Erlantz",
+            "points": "5.5",
+            "elo": 1741,
+            "club": "Gipuzkoa - Tecnificación FGA"
+          },
+          {
+            "rank": 5,
+            "name": "USED ZABALEGUI, Iosu",
+            "points": "5.5",
+            "elo": 1835,
+            "club": "Gipuzkoa - Tecnificación FGA"
+          }
+        ]
+      }
+    ]
   },
   "format": "Clásico, 7 rondas, 90'+30\" (1ª ronda vie 17:30; clausura mar 13:30)",
   "lat": 43.33832,
@@ -68,5 +147,5 @@
   "time_start": null,
   "title": "II Open Internacional Ciudad de Irun",
   "town": "Irun",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

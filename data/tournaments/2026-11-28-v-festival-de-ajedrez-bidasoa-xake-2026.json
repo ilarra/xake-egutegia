@@ -24,34 +24,170 @@
   "fee": "Gratuito",
   "field_stats": {
     "participants_count": 74,
-    "sections": [
-      {
-        "label": "Debutantes",
-        "participants_count": 15,
-        "chess_results_url": "https://s4.chess-results.com/tnr1533946.aspx?lan=2"
-      },
-      {
-        "label": "Sub-12 A",
-        "participants_count": 20,
-        "chess_results_url": "https://s4.chess-results.com/tnr1533944.aspx?lan=2"
-      },
-      {
-        "label": "Sub-12 B",
-        "participants_count": 17,
-        "chess_results_url": "https://s4.chess-results.com/tnr1533945.aspx?lan=2"
-      },
-      {
-        "label": "Sub-16",
-        "participants_count": 22,
-        "chess_results_url": "https://s4.chess-results.com/tnr1533943.aspx?lan=2"
-      }
-    ],
     "fide_federated_pct": 28.4,
     "fide_elo_pct": 20.3,
     "elo_avg": 1628,
     "elo_min": 1456,
     "elo_max": 1924,
-    "checked_at": "2026-12-08"
+    "checked_at": "2026-12-12",
+    "sections": [
+      {
+        "label": "Sub-12 A",
+        "participants_count": 20,
+        "chess_results_url": "https://s4.chess-results.com/tnr1533944.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "MATA BALDO, Erik",
+            "points": "5",
+            "elo": 1546,
+            "club": "Bidasoa Xake"
+          },
+          {
+            "rank": 2,
+            "name": "OLALDE VALLEJO, Hodei",
+            "points": "5",
+            "elo": 1526,
+            "club": "Agustin de Leiza"
+          },
+          {
+            "rank": 3,
+            "name": "LARRANAGA URCELAY, Julen",
+            "points": "4.5",
+            "elo": 1456,
+            "club": "Aloña Mendi X.T."
+          },
+          {
+            "rank": 4,
+            "name": "EIZAGIRRE AZPEITIA, Asier",
+            "points": "4",
+            "club": "Hernani"
+          },
+          {
+            "rank": 5,
+            "name": "LANZ CAMPILLO, Hugo",
+            "points": "4",
+            "club": "Astigarraga X.T."
+          }
+        ]
+      },
+      {
+        "label": "Sub-16",
+        "participants_count": 22,
+        "chess_results_url": "https://s4.chess-results.com/tnr1533943.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "GARCIA GUTIERREZ, Joel",
+            "points": "5",
+            "elo": 1626,
+            "club": "Bidasoa Xake"
+          },
+          {
+            "rank": 2,
+            "name": "RODRIGUEZ LIMA, Axel",
+            "points": "5",
+            "elo": 1924,
+            "club": "Bidasoa Xake"
+          },
+          {
+            "rank": 3,
+            "name": "RODRIGUEZ ALVAREZ, Aian",
+            "points": "4.5",
+            "elo": 1614,
+            "club": "Gros X.T."
+          },
+          {
+            "rank": 4,
+            "name": "RODRIGUEZ ALVAREZ, Hugo",
+            "points": "4",
+            "elo": 1869,
+            "club": "Gros X.T."
+          },
+          {
+            "rank": 5,
+            "name": "GARCIA LOPEZ, Pedro 2015",
+            "points": "4",
+            "elo": 1760,
+            "club": "Taula X.T."
+          }
+        ]
+      },
+      {
+        "label": "Sub-12 B",
+        "participants_count": 17,
+        "chess_results_url": "https://s4.chess-results.com/tnr1533945.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "HERNANDEZ ALONSO, Hugo",
+            "points": "5",
+            "club": "Bidasoa Xake"
+          },
+          {
+            "rank": 2,
+            "name": "NOGALEDO GARCIA, Telmo",
+            "points": "4.5",
+            "club": "Bidasoa Xake"
+          },
+          {
+            "rank": 3,
+            "name": "YARZA BUTSENKO, Alex",
+            "points": "4.5",
+            "club": "Agustin De Leiza"
+          },
+          {
+            "rank": 4,
+            "name": "LLENERA DIAZ, Danel",
+            "points": "4",
+            "club": "Bidasoa Xake"
+          },
+          {
+            "rank": 5,
+            "name": "ROMANOVA, Sasha",
+            "points": "4",
+            "club": "Astigarraga X.T."
+          }
+        ]
+      },
+      {
+        "label": "Debutantes",
+        "participants_count": 15,
+        "chess_results_url": "https://s4.chess-results.com/tnr1533946.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "PRIETO IGLESIAS, Iker",
+            "points": "6",
+            "club": "Gambito Riojano"
+          },
+          {
+            "rank": 2,
+            "name": "MORENO GARCIA, Adriano",
+            "points": "5",
+            "club": "Calahorrano"
+          },
+          {
+            "rank": 3,
+            "name": "PALACIO CHOYA, Alex",
+            "points": "4",
+            "club": "Beraun Bera"
+          },
+          {
+            "rank": 4,
+            "name": "SILVA RAMOS, Lucy Naroha",
+            "points": "4",
+            "club": "Bidasoa Xake"
+          },
+          {
+            "rank": 5,
+            "name": "ESCUDERO LAZKANO, Ander",
+            "points": "4",
+            "club": "Astigarraga Xake"
+          }
+        ]
+      }
+    ]
   },
   "format": "Suizo 5-6 rondas, 7'+3\"",
   "lat": 43.33832,
@@ -80,5 +216,5 @@
   "time_start": "16:20",
   "title": "V Festival de Ajedrez Bidasoa Xake 2026",
   "town": "Irun",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

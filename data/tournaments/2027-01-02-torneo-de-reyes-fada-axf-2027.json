@@ -20,13 +20,13 @@
   ],
   "fee": "20 € (15 € federados alaveses; titulados gratis)",
   "field_stats": {
-    "participants_count": 23,
+    "participants_count": 38,
     "fide_federated_pct": 100.0,
-    "fide_elo_pct": 95.7,
-    "elo_avg": 1731,
+    "fide_elo_pct": 92.1,
+    "elo_avg": 1750,
     "elo_min": 1462,
-    "elo_max": 2109,
-    "checked_at": "2026-12-08"
+    "elo_max": 2330,
+    "checked_at": "2026-12-12"
   },
   "format": "Clásico, suizo 6 rondas, 60'+30\" (R1 sáb 17:30)",
   "lat": 42.84651,
@@ -55,5 +55,5 @@
   "time_start": "17:30",
   "title": "Torneo de Reyes FADA/AXF 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

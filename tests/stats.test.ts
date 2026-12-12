@@ -4,10 +4,13 @@ import {
   formatCurrentParticipants,
   formatPreviousEdition,
   formatStatsPlainText,
+  getTopFinisherGroups,
+  hasTopFinishers,
   hasVisibleStats,
   renderFieldStatsHtml,
+  renderTopFinishersHtml,
 } from '../src/lib/stats';
-import type { FieldStats, PreviousEdition } from '../src/lib/types';
+import type { FieldStats, PreviousEdition, TopFinisher } from '../src/lib/types';
 
 const SAMPLE_FIELD_STATS: FieldStats = {
   participants_count: 117,
@@ -154,5 +157,140 @@ describe('participant stats formatting (current + previous year)', () => {
     expect(formatStatsPlainText({ field_stats: multiSectionStats, previous_edition: null }, 'eu')).toBe(
       '65 izen-emate (Benjamina 22 · Alebina 28 · Infantila 15)',
     );
+  });
+});
+
+describe('top 5 final standings rendering', () => {
+  const singleTop: TopFinisher[] = [
+    { rank: 1, name: 'Suarez Garcia, Carlos', title: 'IM', elo: 2467, club: 'Sestao', points: '8.5' },
+    { rank: 2, name: 'Tejedor Fuente, Enrique', title: 'IM', elo: 2434, club: 'Solvay', points: '7.5' },
+    { rank: 3, name: 'Becerra, Juan David', title: 'FM', elo: 2254, club: 'Deporte <Mental>', points: '7.5' },
+    { rank: 4, name: 'Perez, Amaia', elo: 2010, club: 'Gros X.T.', points: '7' },
+    { rank: 5, name: 'Arana, Iker', club: 'Oñati', points: '6.5' },
+  ];
+
+  const singleStats: FieldStats = {
+    ...SAMPLE_FIELD_STATS,
+    top_finishers: singleTop,
+  };
+
+  it('detects and groups single-section and multi-section top finishers', () => {
+    expect(hasTopFinishers({ field_stats: SAMPLE_FIELD_STATS, chess_results_url: null })).toBe(false);
+    expect(hasTopFinishers({ field_stats: singleStats, chess_results_url: 'https://s4.chess-results.com/tnr1356330.aspx?lan=2' })).toBe(true);
+
+    const groups = getTopFinisherGroups({
+      field_stats: singleStats,
+      chess_results_url: 'https://s4.chess-results.com/tnr1356330.aspx?lan=2',
+    });
+    expect(groups).toHaveLength(1);
+    expect(groups[0].label).toBeNull();
+    expect(groups[0].finishers).toHaveLength(5);
+  });
+
+  it('renders single-section detail standings in EU/ES with titles, ratings, clubs, escaping, and link', () => {
+    const htmlEu = renderTopFinishersHtml(
+      { field_stats: singleStats, chess_results_url: 'https://s4.chess-results.com/tnr1356330.aspx?lan=2' },
+      'eu',
+      { variant: 'detail' },
+    );
+    expect(htmlEu).toContain('Sailkapena (Top 5)');
+    expect(htmlEu).toContain('Sailkapen osoa →');
+    expect(htmlEu).toContain('<span class="standings-rank rank-1">1</span>');
+    expect(htmlEu).toContain('<span class="standings-title">IM</span>');
+    expect(htmlEu).toContain('Suarez Garcia, Carlos');
+    expect(htmlEu).toContain('Sestao · 2467');
+    expect(htmlEu).toContain('Deporte &lt;Mental&gt; · 2254');
+    expect(htmlEu).toContain('8.5 pt');
+
+    const htmlEs = renderTopFinishersHtml(
+      { field_stats: singleStats, chess_results_url: 'https://s4.chess-results.com/tnr1356330.aspx?lan=2' },
+      'es',
+      { variant: 'detail' },
+    );
+    expect(htmlEs).toContain('Clasificación (Top 5)');
+    expect(htmlEs).toContain('Clasificación completa →');
+  });
+
+  it('renders single-section card standings directly without collapsible details', () => {
+    const html = renderTopFinishersHtml(
+      { field_stats: singleStats, chess_results_url: null },
+      'eu',
+      { variant: 'card' },
+    );
+    expect(html).toContain('class="card-standings"');
+    expect(html).not.toContain('<details');
+    expect(html).toContain('Suarez Garcia, Carlos');
+    expect(html).toContain('Arana, Iker');
+  });
+
+  it('renders multi-section detail grid and collapsible card preview with localized section names', () => {
+    const multiStandingsStats: FieldStats = {
+      participants_count: 35,
+      fide_federated_pct: 20,
+      fide_elo_pct: 15,
+      elo_avg: 1550,
+      elo_min: 1456,
+      elo_max: 1700,
+      checked_at: '2026-12-12',
+      sections: [
+        {
+          label: 'Sub-12 A',
+          participants_count: 20,
+          chess_results_url: 'https://s4.chess-results.com/tnr1533944.aspx?lan=2',
+          top_finishers: [
+            { rank: 1, name: 'MATA BALDO, Erik', elo: 1546, club: 'Bidasoa Xake', points: '5' },
+          ],
+        },
+        {
+          label: 'Debutantes',
+          participants_count: 15,
+          chess_results_url: 'https://s4.chess-results.com/tnr1533946.aspx?lan=2',
+          top_finishers: [
+            { rank: 1, name: 'PRIETO IGLESIAS, Iker', club: 'Gambito Riojano', points: '6' },
+          ],
+        },
+      ],
+    };
+
+    const detailEu = renderTopFinishersHtml(
+      { field_stats: multiStandingsStats, chess_results_url: 'https://s4.chess-results.com/tnr1533944.aspx?lan=2' },
+      'eu',
+      { variant: 'detail', bilingualHubAttrs: true },
+    );
+    expect(detailEu).toContain('class="standings-grid"');
+    expect(detailEu).toContain('Hasiberriak</a>');
+    expect(detailEu).toContain('data-hub-es="Debutantes"');
+    expect(detailEu).toContain('MATA BALDO, Erik');
+
+    const cardEs = renderTopFinishersHtml(
+      { field_stats: multiStandingsStats, chess_results_url: null },
+      'es',
+      { variant: 'card', bilingualHubAttrs: true },
+    );
+    expect(cardEs).toContain('<details class="card-standings card-standings-details">');
+    expect(cardEs).toContain('Top 5 (2 categorías)');
+    expect(cardEs).toContain('data-hub-eu="Top 5 (2 maila)"');
+    expect(cardEs).toContain('Sub-12 A: MATA BALDO, Erik · Debutantes: PRIETO IGLESIAS, Iker');
+  });
+
+  it('handles team standings cleanly without optional player metadata', () => {
+    const teamStats: FieldStats = {
+      participants_count: 20,
+      participants_unit: 'teams',
+      fide_federated_pct: null,
+      fide_elo_pct: null,
+      elo_avg: null,
+      elo_min: null,
+      elo_max: null,
+      checked_at: '2026-12-12',
+      top_finishers: [
+        { rank: 1, name: 'San Viator', elo: 2064, points: '46.5' },
+        { rank: 2, name: 'Martintxo A', elo: 2078, points: '44' },
+      ],
+    };
+    const html = renderTopFinishersHtml({ field_stats: teamStats, chess_results_url: null }, 'eu', { variant: 'detail' });
+    expect(html).toContain('San Viator');
+    expect(html).toContain('46.5 pt');
+    expect(html).not.toContain('standings-title');
   });
 });

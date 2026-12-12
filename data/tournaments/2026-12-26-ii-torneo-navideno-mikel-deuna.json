@@ -20,13 +20,13 @@
   ],
   "fee": null,
   "field_stats": {
-    "participants_count": 10,
-    "fide_federated_pct": 70.0,
-    "fide_elo_pct": 70.0,
-    "elo_avg": 1629,
-    "elo_min": 1418,
-    "elo_max": 1852,
-    "checked_at": "2026-12-08"
+    "participants_count": 26,
+    "fide_federated_pct": 84.6,
+    "fide_elo_pct": 57.7,
+    "elo_avg": 1647,
+    "elo_min": 1414,
+    "elo_max": 2182,
+    "checked_at": "2026-12-12"
   },
   "format": "6 rondas, 45'+30\" (1ª ronda 16:30; computa estándar FIDE)",
   "lat": 42.82303,
@@ -51,5 +51,5 @@
   "time_start": null,
   "title": "II Torneo Navideño Mikel Deuna",
   "town": "Burlada",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

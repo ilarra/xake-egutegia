@@ -1,0 +1,57 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "https://fnajedrez.com/wp-content/uploads/2026/11/Bases-Relampago-individual-2026-2027.pdf",
+  "capacity": null,
+  "categories_raw": [
+    "Individual",
+    "Absoluto",
+    "Federados FNA"
+  ],
+  "chess_results_url": "https://info64.org/cto-navarro-de-ajedrez-relampago-individual-2026-2027",
+  "created": "2026-12-10",
+  "date_end": "2026-12-12",
+  "date_start": "2026-12-12",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Blitz",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-blitz"
+  ],
+  "fee": "12 € (mayores de 18) / 10 € (menores de 18); fuera de plazo +50%",
+  "field_stats": {
+    "participants_count": 61,
+    "fide_federated_pct": 100.0,
+    "fide_elo_pct": 82.0,
+    "elo_avg": 1705,
+    "elo_min": 1415,
+    "elo_max": 2213,
+    "checked_at": "2026-12-12"
+  },
+  "format": "Suizo 9 rondas, 3'+2\" (Reunión Comité 09:45, 1.ª ronda 10:15)",
+  "lat": 42.81569,
+  "lng": -1.65224,
+  "location": "Residencia Fuerte del Príncipe, C/ Goroabe 36, Pamplona",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Federación Navarra de Ajedrez (FNA)",
+  "poster_path": "/posters/2026-12-12-campeonato-navarro-de-ajedrez-relampago-individu.webp",
+  "previous_edition": null,
+  "province": "Nafarroa",
+  "public_summary": "Campeonato oficial de Navarra de ajedrez relámpago individual (3'+2\"), válido para Elo FIDE Blitz, en la Residencia Fuerte del Príncipe de Pamplona.",
+  "public_summary_eu": "Nafarroako Banakako Tximista Xake Txapelketa ofiziala (3'+2\"), FIDE Blitz Elorako baliagarria, Iruñeko Fuerte del Príncipe egoitzan.",
+  "reg_deadline": "2026-12-08",
+  "reg_open": null,
+  "registration_info": "Web de la FNA (Zona de Federad@s). Plazo ordinario hasta martes 8 dic 12:00 (12 € mayores / 10 € menores de 18); fuera de plazo (+50%) hasta jueves 10 dic 12:00.",
+  "registration_info_eu": "FNAren webgunean (Federatuen Gunea). Ohiko epea abenduaren 8ko 12:00ak arte (12 € nagusiak / 10 € 18 urtez azpikoak); epez kanpo (+%50) abenduaren 10eko 12:00ak arte.",
+  "slug": "2026-12-12-campeonato-navarro-de-ajedrez-relampago-individu",
+  "source_url": "https://fnajedrez.com/torneos/cto-navarro-de-ajedrez-relampago-individual-4/",
+  "time_control": "blitz",
+  "time_end": null,
+  "time_start": "10:15",
+  "title": "Campeonato Navarro de Ajedrez Relámpago Individual 2026-2027",
+  "town": "Pamplona",
+  "updated": "2026-12-12"
+}

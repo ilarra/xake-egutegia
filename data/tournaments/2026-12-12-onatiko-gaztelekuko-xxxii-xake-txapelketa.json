@@ -7,7 +7,7 @@
     "Absoluto",
     "Gazte (<=18)"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://s4.chess-results.com/tnr1562104.aspx?lan=2",
   "created": "2026-11-20",
   "date_end": "2026-12-12",
   "date_start": "2026-12-12",
@@ -19,7 +19,15 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": "5 € (Oñatiarrak doan / gratis Oñati)",
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 48,
+    "fide_federated_pct": 52.1,
+    "fide_elo_pct": 41.7,
+    "elo_avg": 1844,
+    "elo_min": 1457,
+    "elo_max": 2440,
+    "checked_at": "2026-12-12"
+  },
   "format": "Suizo, 13'+2\"",
   "lat": 43.0342,
   "lng": -2.4136,
@@ -47,5 +55,5 @@
   "time_start": "09:00",
   "title": "Oñatiko Gaztelekuko XXXII. Xake Txapelketa",
   "town": "Oñati",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

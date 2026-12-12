@@ -1301,6 +1301,236 @@ select {
   margin-top: 2px;
 }
 
+/* ===========================
+   Top 5 Standings (Detail + Past Cards)
+   =========================== */
+.standings-block {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+}
+
+.standings-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+}
+
+.standings-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.standings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.standings-grid-compact {
+  margin-top: 8px;
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .standings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.standings-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.standings-group-title {
+  margin: 0 0 8px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.standings-group-link {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+}
+
+.standings-group-link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.standings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.standings-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.standings-row:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.standings-row:last-child {
+  padding-bottom: 2px;
+}
+
+.standings-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 20px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+.standings-rank.rank-1 {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  border-color: var(--amber-border);
+}
+
+.standings-rank.rank-2 {
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.standings-rank.rank-3 {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--border);
+}
+
+.standings-player {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+}
+
+.standings-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  line-height: 1.5;
+}
+
+.standings-name {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.standings-meta {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+
+.standings-pts {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.card-standings {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+}
+
+.card-standings-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.standings-list-compact .standings-row {
+  padding: 3px 0;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 520px) {
+  .standings-list-compact .standings-meta {
+    display: none;
+  }
+}
+
+.card-standings-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: var(--text-xs, 0.78rem);
+  color: var(--ink-secondary);
+}
+
+.card-standings-summary::-webkit-details-marker {
+  display: none;
+}
+
+.card-standings-summary::before {
+  content: '▸';
+  font-size: 0.72rem;
+  color: var(--accent-ink);
+  transition: transform 150ms var(--ease-out);
+}
+
+.card-standings-details[open] .card-standings-summary::before {
+  transform: rotate(90deg);
+}
+
+.card-standings-summary-title {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.standings-summary-winners {
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+}
+
 .poster-frame {
   background: var(--surface);
   border: 1px solid var(--border);

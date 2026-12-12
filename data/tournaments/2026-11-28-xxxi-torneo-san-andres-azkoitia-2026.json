@@ -24,7 +24,49 @@
     "elo_avg": 1821,
     "elo_min": 1438,
     "elo_max": 2467,
-    "checked_at": "2026-12-08"
+    "checked_at": "2026-12-12",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Suarez Garcia, Carlos 1996",
+        "points": "8.5",
+        "title": "IM",
+        "elo": 2467,
+        "club": "Sestao"
+      },
+      {
+        "rank": 2,
+        "name": "Tejedor Fuente, Enrique",
+        "points": "7.5",
+        "title": "IM",
+        "elo": 2434,
+        "club": "Solvay"
+      },
+      {
+        "rank": 3,
+        "name": "Becerra, Juan David",
+        "points": "7.5",
+        "title": "FM",
+        "elo": 2254,
+        "club": "Deporte mental"
+      },
+      {
+        "rank": 4,
+        "name": "Fernandez Garcia, Juan Carlos",
+        "points": "7.5",
+        "title": "CM",
+        "elo": 2151,
+        "club": "Santurtzi"
+      },
+      {
+        "rank": 5,
+        "name": "Moreno Ibanez, Miguel",
+        "points": "7",
+        "title": "FM",
+        "elo": 2188,
+        "club": "Alcala de Henares"
+      }
+    ]
   },
   "format": "Blitz, suizo 9 rondas, 3'+2\"",
   "lat": 43.17816,
@@ -53,5 +95,5 @@
   "time_start": "10:00",
   "title": "XXXI Torneo San Andrés Azkoitia 2026",
   "town": "Azkoitia",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

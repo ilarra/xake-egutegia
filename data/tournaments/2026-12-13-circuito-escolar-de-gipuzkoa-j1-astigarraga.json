@@ -8,7 +8,7 @@
     "Alevín (2015-2016)",
     "Infantil (2013-2014)"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1557357.aspx?lan=2",
+  "chess_results_url": "https://s4.chess-results.com/tnr1557358.aspx?lan=2",
   "created": "2026-11-24",
   "date_end": "2026-12-13",
   "date_start": "2026-12-13",
@@ -22,27 +22,27 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 65,
+    "participants_count": 83,
     "fide_federated_pct": 0.0,
     "fide_elo_pct": 0.0,
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-08",
+    "checked_at": "2026-12-12",
     "sections": [
       {
         "label": "Benjamín",
-        "participants_count": 22,
+        "participants_count": 29,
         "chess_results_url": "https://s4.chess-results.com/tnr1557357.aspx?lan=2"
       },
       {
         "label": "Alevín",
-        "participants_count": 28,
+        "participants_count": 32,
         "chess_results_url": "https://s4.chess-results.com/tnr1557358.aspx?lan=2"
       },
       {
         "label": "Infantil",
-        "participants_count": 15,
+        "participants_count": 22,
         "chess_results_url": "https://s4.chess-results.com/tnr1557360.aspx?lan=2"
       }
     ]
@@ -70,5 +70,5 @@
   "time_start": "10:00",
   "title": "Circuito Escolar de Gipuzkoa J1 – Astigarraga",
   "town": "Astigarraga",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

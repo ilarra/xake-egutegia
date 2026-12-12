@@ -339,7 +339,7 @@ const townsByProvince = Array.from(
       localizedSummary,
       localizedTimeControl,
     } from '../lib/text';
-    import { renderFieldStatsHtml } from '../lib/stats';
+    import { renderFieldStatsHtml, renderTopFinishersHtml } from '../lib/stats';
     import type {
       DurationFilter,
       EligibleCategory,
@@ -600,6 +600,7 @@ const townsByProvince = Array.from(
 
       const statsInner = renderFieldStatsHtml(t, lang, { isPast: t.is_past });
       const statsHtml = statsInner ? `<div class="field-stats-inline">${statsInner}</div>` : '';
+      const standingsHtml = t.is_past ? renderTopFinishersHtml(t, lang, { variant: 'card' }) : '';
 
       const links: string[] = [
         `<a class="fixture-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.linkDetails)}</a>`,
@@ -630,6 +631,7 @@ const townsByProvince = Array.from(
             <div class="fixture-meta">${metaParts.join('')}</div>
             ${summaryText ? `<p class="fixture-summary">${linkifyToHtml(summaryText)}</p>` : ''}
             ${statsHtml}
+            ${standingsHtml}
             <div class="fixture-links">${links.join('')}</div>
           </div>
         </article>

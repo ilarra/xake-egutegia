@@ -19,7 +19,7 @@ import {
   localizedSummary,
   localizedTimeControl,
 } from '../../lib/text';
-import { hasVisibleStats, renderFieldStatsHtml } from '../../lib/stats';
+import { hasTopFinishers, hasVisibleStats, renderFieldStatsHtml, renderTopFinishersHtml } from '../../lib/stats';
 import type { Tournament } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -92,6 +92,7 @@ const detailNewsletterHref = provinceHub?.filterHref.startsWith('/?')
 const isPast = t.date_end < new Date().toISOString().slice(0, 10);
 const holidayBadge = getTournamentHolidayBadge(t);
 const showStats = hasVisibleStats(t);
+const showStandings = isPast && hasTopFinishers(t);
 const fieldStatsHtmlEu = renderFieldStatsHtml(t, 'eu', {
   isPast,
   includeAvg: true,
@@ -104,6 +105,8 @@ const fieldStatsHtmlEs = renderFieldStatsHtml(t, 'es', {
   linkPrevious: true,
   sectionsStyle: 'chips',
 });
+const standingsHtmlEu = showStandings ? renderTopFinishersHtml(t, 'eu', { variant: 'detail' }) : '';
+const standingsHtmlEs = showStandings ? renderTopFinishersHtml(t, 'es', { variant: 'detail' }) : '';
 
 const detailI18nPayload = {
   slug: t.slug,
@@ -113,6 +116,7 @@ const detailI18nPayload = {
     summaryHtml: summaryHtmlEu,
     regHtml: regHtmlEu,
     fieldStatsHtml: fieldStatsHtmlEu,
+    standingsHtml: standingsHtmlEu,
     holidayLabel: holidayBadge ? getHolidayBadgeText(holidayBadge, 'eu') : '',
     holidayDetail: holidayBadge ? getHolidayBadgeDetail(holidayBadge, 'eu') : '',
     tc: tcEu,
@@ -126,6 +130,7 @@ const detailI18nPayload = {
     summaryHtml: summaryHtmlEs,
     regHtml: regHtmlEs,
     fieldStatsHtml: fieldStatsHtmlEs,
+    standingsHtml: standingsHtmlEs,
     holidayLabel: holidayBadge ? getHolidayBadgeText(holidayBadge, 'es') : '',
     holidayDetail: holidayBadge ? getHolidayBadgeDetail(holidayBadge, 'es') : '',
     tc: tcEs,
@@ -231,6 +236,8 @@ const showSemanticTags =
             .ics
           </a>
         </div>
+
+        {showStandings && <div id="detail-standings" set:html={standingsHtmlEu} />}
 
         <dl class="detail-dl">
           <dt data-i18n="detailWhen">Data eta ordua</dt>
@@ -360,6 +367,8 @@ const showSemanticTags =
       if (regEl && d.regHtml) regEl.innerHTML = d.regHtml;
       const fsEl = document.getElementById('detail-field-stats');
       if (fsEl && d.fieldStatsHtml) fsEl.innerHTML = d.fieldStatsHtml;
+      const stEl = document.getElementById('detail-standings');
+      if (stEl && d.standingsHtml) stEl.innerHTML = d.standingsHtml;
       const holEl = document.getElementById('detail-holiday-badge');
       if (holEl && d.holidayLabel) {
         holEl.textContent = d.holidayLabel;

@@ -19,13 +19,13 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 11,
+    "participants_count": 12,
     "fide_federated_pct": 0.0,
-    "fide_elo_pct": 81.8,
-    "elo_avg": 1620,
-    "elo_min": 1486,
+    "fide_elo_pct": 83.3,
+    "elo_avg": 1604,
+    "elo_min": 1462,
     "elo_max": 1850,
-    "checked_at": "2026-12-08"
+    "checked_at": "2026-12-12"
   },
   "format": "Suizo 7 rondas, 10'+0\"",
   "lat": 42.84651,
@@ -50,5 +50,5 @@
   "time_start": null,
   "title": "IV Social Navideño Sub-18 Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }

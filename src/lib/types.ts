@@ -15,16 +15,27 @@ export type EloType = 'fide-standard' | 'fide-rapid' | 'fide-blitz' | 'feda';
 
 export type ParticipantsUnit = 'players' | 'teams';
 
+export interface TopFinisher {
+  rank: number;
+  name: string;
+  title?: string | null;
+  elo?: number | null;
+  club?: string | null;
+  points: string;
+}
+
 export interface FieldStatsSection {
   label: string;
   participants_count: number;
   chess_results_url: string | null;
+  top_finishers?: TopFinisher[];
 }
 
 export interface FieldStats {
   participants_count: number;
   participants_unit?: ParticipantsUnit;
   sections?: FieldStatsSection[];
+  top_finishers?: TopFinisher[];
   fide_federated_pct: number | null;
   fide_elo_pct: number | null;
   elo_avg: number | null;

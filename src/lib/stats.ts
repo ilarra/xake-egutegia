@@ -6,6 +6,7 @@ import type {
   Lang,
   ParticipantsUnit,
   PreviousEdition,
+  TopFinisher,
   Tournament,
 } from './types';
 
@@ -185,4 +186,157 @@ export function formatStatsPlainText(
     bits.push(formatPreviousEdition(prev, lang, compact));
   }
   return bits.join(' · ');
+}
+
+export interface TopFinisherGroup {
+  label: string | null;
+  chess_results_url: string | null;
+  finishers: TopFinisher[];
+}
+
+export function getTopFinisherGroups(
+  t: Pick<Tournament, 'field_stats' | 'chess_results_url'>,
+): TopFinisherGroup[] {
+  const fs = t.field_stats;
+  if (!fs) return [];
+  if (fs.sections && fs.sections.length >= 2) {
+    return fs.sections
+      .filter((sec) => Array.isArray(sec.top_finishers) && sec.top_finishers.length > 0)
+      .map((sec) => ({
+        label: sec.label,
+        chess_results_url: sec.chess_results_url ?? t.chess_results_url,
+        finishers: (sec.top_finishers || []).slice(0, 5),
+      }));
+  }
+  if (Array.isArray(fs.top_finishers) && fs.top_finishers.length > 0) {
+    return [
+      {
+        label: null,
+        chess_results_url: t.chess_results_url,
+        finishers: fs.top_finishers.slice(0, 5),
+      },
+    ];
+  }
+  return [];
+}
+
+export function hasTopFinishers(
+  t: Pick<Tournament, 'field_stats' | 'chess_results_url'>,
+): boolean {
+  return getTopFinisherGroups(t).length > 0;
+}
+
+export interface RenderTopFinishersOptions {
+  variant: 'detail' | 'card';
+  bilingualHubAttrs?: boolean;
+}
+
+function hubTextAttrs(euVal: string, esVal: string, enabled?: boolean): string {
+  if (!enabled) return '';
+  return ` data-hub-eu="${escapeHtml(euVal)}" data-hub-es="${escapeHtml(esVal)}"`;
+}
+
+function renderFinishersListHtml(finishers: TopFinisher[], lang: Lang, compact: boolean): string {
+  const c = COPY[lang];
+  const rows = finishers.slice(0, 5).map((f) => {
+    const rankClass = f.rank >= 1 && f.rank <= 3 ? `rank-${f.rank}` : 'rank-other';
+    const titleHtml = f.title ? `<span class="standings-title">${escapeHtml(f.title)}</span>` : '';
+    const metaBits: string[] = [];
+    if (f.club) metaBits.push(f.club);
+    if (f.elo && f.elo > 0) metaBits.push(String(f.elo));
+    const metaHtml =
+      metaBits.length > 0 ? `<span class="standings-meta">${escapeHtml(metaBits.join(' · '))}</span>` : '';
+    return `<li class="standings-row"><span class="standings-rank ${rankClass}">${escapeHtml(String(f.rank))}</span><span class="standings-player">${titleHtml}<span class="standings-name">${escapeHtml(f.name)}</span>${metaHtml}</span><span class="standings-pts">${escapeHtml(c.topFinishersPts(f.points))}</span></li>`;
+  });
+  return `<ol class="standings-list${compact ? ' standings-list-compact' : ''}">${rows.join('')}</ol>`;
+}
+
+function renderSectionHeadingHtml(
+  group: TopFinisherGroup,
+  lang: Lang,
+  bilingualHubAttrs?: boolean,
+): string {
+  if (!group.label) return '';
+  const lbl = formatSectionLabel(group.label, lang);
+  const attrs = hubTextAttrs(
+    formatSectionLabel(group.label, 'eu'),
+    formatSectionLabel(group.label, 'es'),
+    bilingualHubAttrs,
+  );
+  if (group.chess_results_url) {
+    return `<h4 class="standings-group-title"><a class="standings-group-link" href="${escapeHtml(group.chess_results_url)}" target="_blank" rel="noopener"${attrs}>${escapeHtml(lbl)}</a></h4>`;
+  }
+  return `<h4 class="standings-group-title"><span${attrs}>${escapeHtml(lbl)}</span></h4>`;
+}
+
+export function renderTopFinishersHtml(
+  t: Pick<Tournament, 'field_stats' | 'chess_results_url'>,
+  lang: Lang,
+  opts: RenderTopFinishersOptions,
+): string {
+  const groups = getTopFinisherGroups(t);
+  if (groups.length === 0) return '';
+
+  const c = COPY[lang];
+  const isMulti = groups.length >= 2 || groups[0].label !== null;
+
+  if (opts.variant === 'detail') {
+    const singleUrl = !isMulti ? groups[0].chess_results_url : null;
+    const fullLinkHtml = singleUrl
+      ? `<a class="fixture-link" href="${escapeHtml(singleUrl)}" target="_blank" rel="noopener">${escapeHtml(c.topFinishersFullLink)}</a>`
+      : '';
+    const bodyHtml = isMulti
+      ? `<div class="standings-grid">${groups
+          .map(
+            (g) =>
+              `<div class="standings-group">${renderSectionHeadingHtml(g, lang, opts.bilingualHubAttrs)}${renderFinishersListHtml(g.finishers, lang, false)}</div>`,
+          )
+          .join('')}</div>`
+      : renderFinishersListHtml(groups[0].finishers, lang, false);
+
+    return `<section class="standings-block" aria-label="${escapeHtml(c.topFinishersHeading)}"><div class="standings-head"><h3 class="standings-heading">${escapeHtml(c.topFinishersHeading)}</h3>${fullLinkHtml}</div>${bodyHtml}</section>`;
+  }
+
+  // Card variant (compact)
+  if (!isMulti) {
+    return `<div class="card-standings"><div class="card-standings-label">${escapeHtml(c.topFinishersCardLabel)}</div>${renderFinishersListHtml(groups[0].finishers, lang, true)}</div>`;
+  }
+
+  const countLabelEu = COPY.eu.topFinishersSectionsCount(groups.length);
+  const countLabelEs = COPY.es.topFinishersSectionsCount(groups.length);
+  const countLabel = c.topFinishersSectionsCount(groups.length);
+  const teaserParts = groups
+    .slice(0, 3)
+    .map((g) => {
+      const winner = g.finishers[0];
+      if (!winner || !g.label) return '';
+      return `${formatSectionLabel(g.label, lang)}: ${winner.name}`;
+    })
+    .filter(Boolean);
+  const teaserEu = groups
+    .slice(0, 3)
+    .map((g) => (g.finishers[0] && g.label ? `${formatSectionLabel(g.label, 'eu')}: ${g.finishers[0].name}` : ''))
+    .filter(Boolean)
+    .join(' · ');
+  const teaserEs = groups
+    .slice(0, 3)
+    .map((g) => (g.finishers[0] && g.label ? `${formatSectionLabel(g.label, 'es')}: ${g.finishers[0].name}` : ''))
+    .filter(Boolean)
+    .join(' · ');
+
+  const summaryAttrs = hubTextAttrs(countLabelEu, countLabelEs, opts.bilingualHubAttrs);
+  const teaserAttrs = hubTextAttrs(teaserEu, teaserEs, opts.bilingualHubAttrs);
+  const teaserHtml =
+    teaserParts.length > 0
+      ? `<span class="standings-summary-winners"${teaserAttrs}>${escapeHtml(teaserParts.join(' · '))}</span>`
+      : '';
+
+  const gridHtml = `<div class="standings-grid standings-grid-compact">${groups
+    .map(
+      (g) =>
+        `<div class="standings-group">${renderSectionHeadingHtml(g, lang, opts.bilingualHubAttrs)}${renderFinishersListHtml(g.finishers, lang, true)}</div>`,
+    )
+    .join('')}</div>`;
+
+  return `<details class="card-standings card-standings-details"><summary class="card-standings-summary"><span class="card-standings-summary-title"${summaryAttrs}>${escapeHtml(countLabel)}</span>${teaserHtml}</summary>${gridHtml}</details>`;
 }

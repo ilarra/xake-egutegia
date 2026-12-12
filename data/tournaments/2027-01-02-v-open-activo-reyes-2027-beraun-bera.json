@@ -20,13 +20,13 @@
   "elo_types": [],
   "fee": "20 € (15 € Sub-18 y socios Beraun; gratis >2300)",
   "field_stats": {
-    "participants_count": 38,
-    "fide_federated_pct": 78.9,
-    "fide_elo_pct": 63.2,
-    "elo_avg": 1815,
-    "elo_min": 1458,
-    "elo_max": 2406,
-    "checked_at": "2026-12-08"
+    "participants_count": 50,
+    "fide_federated_pct": 76.0,
+    "fide_elo_pct": 64.0,
+    "elo_avg": 1881,
+    "elo_min": 1414,
+    "elo_max": 2607,
+    "checked_at": "2026-12-12"
   },
   "format": "Suizo 7 rondas, 10'+2\"",
   "lat": 43.31253,
@@ -55,5 +55,5 @@
   "time_start": "09:45",
   "title": "V Open Activo Reyes 2027 (Beraun Bera)",
   "town": "Errenteria",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }
