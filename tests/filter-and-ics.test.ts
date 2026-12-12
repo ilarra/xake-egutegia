@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import tournamentsData from '../src/generated/tournaments.json';
 import {
   defaultFilterState,
+  enrichTournament,
   filterTournaments,
   parseFilterSearchParams,
   serializeFilterSearchParams,
@@ -110,6 +111,30 @@ describe('xake-egutegia filtering', () => {
     const qs = serializeFilterSearchParams(input);
     const parsed = parseFilterSearchParams(qs);
     expect(parsed).toEqual(input);
+  });
+
+  it('computes is_live accurately before, during, and after an event window', () => {
+    const base = TOURNAMENTS[0];
+    const multiDay: Tournament = {
+      ...base,
+      date_start: '2026-12-04',
+      date_end: '2026-12-08',
+    };
+    const singleDay: Tournament = {
+      ...base,
+      date_start: '2026-12-12',
+      date_end: '',
+    };
+
+    expect(enrichTournament(multiDay, null, '2026-12-03').is_live).toBe(false);
+    expect(enrichTournament(multiDay, null, '2026-12-04').is_live).toBe(true);
+    expect(enrichTournament(multiDay, null, '2026-12-06').is_live).toBe(true);
+    expect(enrichTournament(multiDay, null, '2026-12-08').is_live).toBe(true);
+    expect(enrichTournament(multiDay, null, '2026-12-09').is_live).toBe(false);
+
+    expect(enrichTournament(singleDay, null, '2026-12-11').is_live).toBe(false);
+    expect(enrichTournament(singleDay, null, '2026-12-12').is_live).toBe(true);
+    expect(enrichTournament(singleDay, null, '2026-12-13').is_live).toBe(false);
   });
 });
 

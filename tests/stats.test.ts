@@ -1,14 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildLiveTrackingUrl,
   formatBasqueYearInessive,
   formatCurrentParticipants,
   formatPreviousEdition,
   formatStatsPlainText,
+  getLiveTrackingLinks,
   getTopFinisherGroups,
+  hasBirthYears,
   hasTopFinishers,
   hasVisibleStats,
+  renderBirthYearsCardHtml,
+  renderBirthYearsDetailHtml,
   renderFieldStatsHtml,
   renderTopFinishersHtml,
+  summarizeBirthYears,
 } from '../src/lib/stats';
 import type { FieldStats, PreviousEdition, TopFinisher } from '../src/lib/types';
 
@@ -292,5 +298,211 @@ describe('top 5 final standings rendering', () => {
     expect(html).toContain('San Viator');
     expect(html).toContain('46.5 pt');
     expect(html).not.toContain('standings-title');
+  });
+});
+
+describe('birth year breakdowns', () => {
+  const baseStats = (overrides: Partial<FieldStats>): FieldStats => ({
+    participants_count: 0,
+    fide_federated_pct: null,
+    fide_elo_pct: null,
+    elo_avg: null,
+    elo_min: null,
+    elo_max: null,
+    checked_at: '2026-12-12T10:00:00Z',
+    ...overrides,
+  });
+
+  const youthStats = baseStats({
+    participants_count: 20,
+    birth_years: { '2014': 2, '2015': 5, '2016': 8, '2017': 3 },
+  });
+
+  it('detects available birth years and keeps exact buckets for <= 10 years', () => {
+    expect(hasBirthYears({ field_stats: null })).toBe(false);
+    expect(hasBirthYears({ field_stats: baseStats({ participants_count: 10, birth_years: {} }) })).toBe(false);
+    expect(hasBirthYears({ field_stats: youthStats })).toBe(true);
+
+    const summary = summarizeBirthYears(youthStats.birth_years!, 2026);
+    expect(summary.knownTotal).toBe(18);
+    expect(summary.maxBucketCount).toBe(8);
+    expect(summary.buckets.map((b) => [b.label, b.count])).toEqual([
+      ['2014', 2],
+      ['2015', 5],
+      ['2016', 8],
+      ['2017', 3],
+    ]);
+  });
+
+  it('groups adult cohorts into decades while keeping exact youth years when > 10 years', () => {
+    const openYears: Record<string, number> = {
+      '1965': 2,
+      '1978': 3,
+      '1984': 4,
+      '1995': 5,
+      '2003': 2,
+      '2008': 1,
+      '2010': 3,
+      '2012': 4,
+      '2014': 2,
+      '2016': 6,
+      '2017': 1,
+    };
+    const summary = summarizeBirthYears(openYears, 2026);
+    expect(summary.knownTotal).toBe(33);
+    expect(summary.buckets.map((b) => [b.label, b.count])).toEqual([
+      ['≤1979', 5],
+      ['1980–89', 4],
+      ['1990–99', 5],
+      ['2000–2008', 3],
+      ['2010', 3],
+      ['2012', 4],
+      ['2014', 2],
+      ['2016', 6],
+      ['2017', 1],
+    ]);
+  });
+
+  it('renders detail histogram and partial coverage note only when incomplete', () => {
+    const partialEu = renderBirthYearsDetailHtml(
+      { field_stats: youthStats, date_start: '2026-12-20' },
+      'eu',
+    );
+    expect(partialEu).toContain('birth-years-panel');
+    expect(partialEu).toContain('18/20');
+
+    const fullEs = renderBirthYearsDetailHtml(
+      { field_stats: { ...youthStats, participants_count: 18 }, date_start: '2026-12-20' },
+      'es',
+    );
+    expect(fullEs).toContain('birth-years-panel');
+    expect(fullEs).not.toContain('detail-subnote');
+  });
+
+  it('renders compact card chips, hub bilingual attributes, and cohort highlighting', () => {
+    const plainEu = renderBirthYearsCardHtml(
+      { field_stats: youthStats, date_start: '2026-12-20' },
+      'eu',
+      { bilingualHubAttrs: true },
+    );
+    expect(plainEu).toContain('data-hub-eu="Jaiotze-urteak:"');
+    expect(plainEu).toContain('data-hub-es="Nacidos:"');
+    expect(plainEu).toContain('2016 <strong>8</strong>');
+
+    const matchPeers = renderBirthYearsCardHtml(
+      { field_stats: youthStats, date_start: '2026-12-20' },
+      'es',
+      { highlightYear: 2016 },
+    );
+    expect(matchPeers).toContain('birth-year-match has-peers');
+    expect(matchPeers).toContain('<strong>2016: 8</strong>');
+    expect(matchPeers).toContain('2015–2017: 16');
+    expect(matchPeers).toContain('birth-year-chip is-match');
+
+    const matchNearby = renderBirthYearsCardHtml(
+      { field_stats: youthStats, date_start: '2026-12-20' },
+      'es',
+      { highlightYear: 2018 },
+    );
+    expect(matchNearby).toContain('birth-year-match has-nearby');
+    expect(matchNearby).toContain('<strong>2018: 0</strong>');
+
+    const matchEmpty = renderBirthYearsCardHtml(
+      { field_stats: youthStats, date_start: '2026-12-20' },
+      'es',
+      { highlightYear: 2010 },
+    );
+    expect(matchEmpty).toContain('birth-year-match is-empty');
+
+    const mixedStats = baseStats({
+      participants_count: 50,
+      birth_years: {
+        '1975': 2,
+        '1985': 3,
+        '2011': 4,
+        '2012': 6,
+        '2013': 7,
+        '2014': 5,
+        '2015': 8,
+        '2016': 9,
+      },
+    });
+    const collapsedEu = renderBirthYearsCardHtml(
+      { field_stats: mixedStats, date_start: '2026-12-20' },
+      'eu',
+    );
+    expect(collapsedEu).toContain('&lt;18: 39');
+    expect(collapsedEu).toContain('≤1985 <strong>5</strong>');
+    expect(collapsedEu).toContain('2016 <strong>9</strong>');
+    expect(collapsedEu).not.toContain('2011 <strong>4</strong>');
+  });
+});
+
+describe('live tracking links', () => {
+  it('converts Chess-Results and Info64 URLs to standings deep links', () => {
+    expect(buildLiveTrackingUrl('https://s2.chess-results.com/tnr123456.aspx?lan=2')).toBe(
+      'https://s2.chess-results.com/tnr123456.aspx?lan=2&art=1',
+    );
+    expect(buildLiveTrackingUrl('https://s2.chess-results.com/tnr123456.aspx?lan=2&art=0')).toBe(
+      'https://s2.chess-results.com/tnr123456.aspx?lan=2&art=1',
+    );
+    expect(buildLiveTrackingUrl('https://s2.chess-results.com/tnr123456.aspx?lan=2&art=0', 'teams')).toBe(
+      'https://s2.chess-results.com/tnr123456.aspx?lan=2&art=46',
+    );
+    expect(buildLiveTrackingUrl('https://info64.org/torneo-ejemplo')).toBe(
+      'https://info64.org/torneo-ejemplo/standings',
+    );
+    expect(buildLiveTrackingUrl('https://info64.org/torneo-ejemplo/standings')).toBe(
+      'https://info64.org/torneo-ejemplo/standings',
+    );
+    expect(buildLiveTrackingUrl('https://info64.org/team/torneo-ejemplo')).toBe(
+      'https://info64.org/team/torneo-ejemplo/standings',
+    );
+    expect(buildLiveTrackingUrl('https://example.com/torneo')).toBe('https://example.com/torneo');
+    expect(buildLiveTrackingUrl('https://drive.google.com/file/d/abc')).toBeNull();
+    expect(buildLiveTrackingUrl(null)).toBeNull();
+  });
+
+  it('collects standings, broadcast, and live section links and rewrites field_stats links when live', () => {
+    const multiSectionStats: FieldStats = {
+      participants_count: 60,
+      fide_federated_pct: null,
+      fide_elo_pct: null,
+      elo_avg: null,
+      elo_min: null,
+      elo_max: null,
+      checked_at: '2026-12-12T10:00:00Z',
+      sections: [
+        { label: 'Sub-10', participants_count: 30, chess_results_url: 'https://s1.chess-results.com/tnr111.aspx?lan=2&art=0' },
+        { label: 'Sub-14', participants_count: 30, chess_results_url: 'https://s1.chess-results.com/tnr222.aspx?lan=2&art=0' },
+      ],
+    };
+
+    const links = getLiveTrackingLinks({
+      chess_results_url: 'https://s1.chess-results.com/tnr111.aspx?lan=2',
+      live_url: 'https://www.chess.com/es/events/open-ejemplo',
+      field_stats: multiSectionStats,
+    });
+    expect(links.standingsUrl).toBe('https://s1.chess-results.com/tnr111.aspx?lan=2&art=1');
+    expect(links.broadcastUrl).toBe('https://www.chess.com/es/events/open-ejemplo');
+    expect(links.sections).toEqual([
+      { label: 'Sub-10', url: 'https://s1.chess-results.com/tnr111.aspx?lan=2&art=1' },
+      { label: 'Sub-14', url: 'https://s1.chess-results.com/tnr222.aspx?lan=2&art=1' },
+    ]);
+
+    const liveHtml = renderFieldStatsHtml(
+      { field_stats: multiSectionStats, previous_edition: null },
+      'es',
+      { sectionsStyle: 'chips', isLive: true },
+    );
+    expect(liveHtml).toContain('art=1');
+    expect(liveHtml).not.toContain('art=0');
+
+    const preEventHtml = renderFieldStatsHtml(
+      { field_stats: multiSectionStats, previous_edition: null },
+      'es',
+      { sectionsStyle: 'inline', isLive: false },
+    );
+    expect(preEventHtml).toContain('art=0');
   });
 });

@@ -157,6 +157,7 @@ export function enrichTournament(
   const durationDays = computeDurationDays(t.date_start, t.date_end);
   const endDate = t.date_end || t.date_start;
   const isPast = endDate < todayISO;
+  const isLive = t.date_start <= todayISO && todayISO <= endDate;
   const needsBasesCheck = !t.age_data_complete || t.elo_rated === null;
   return {
     ...t,
@@ -165,6 +166,7 @@ export function enrichTournament(
     duration_days: durationDays,
     is_multi_day: durationDays > 1,
     is_past: isPast,
+    is_live: isLive,
     needs_bases_check: needsBasesCheck,
   };
 }

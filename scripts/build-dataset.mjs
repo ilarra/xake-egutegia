@@ -56,6 +56,8 @@ const ALLOWED_KEYS = new Set([
   'updated',
 ]);
 
+const OPTIONAL_KEYS = new Set(['live_url']);
+
 const FORBIDDEN_PRIVATE_KEYS = new Set([
   'status',
   'drive_url',
@@ -76,6 +78,7 @@ const ALLOWED_FIELD_STATS_KEYS = new Set([
   'participants_unit',
   'sections',
   'top_finishers',
+  'birth_years',
   'fide_federated_pct',
   'fide_elo_pct',
   'elo_avg',
@@ -161,7 +164,7 @@ function validateRecord(rec, filename) {
   for (const key of Object.keys(rec)) {
     if (FORBIDDEN_PRIVATE_KEYS.has(key)) {
       errors.push(`${prefix} Forbidden private key detected: "${key}"`);
-    } else if (!ALLOWED_KEYS.has(key)) {
+    } else if (!ALLOWED_KEYS.has(key) && !OPTIONAL_KEYS.has(key)) {
       errors.push(`${prefix} Unknown key not in strict allowlist: "${key}"`);
     }
   }
@@ -219,6 +222,12 @@ function validateRecord(rec, filename) {
     assert(isNullableString(val), `${prefix} ${urlField} must be string|null`, errors);
     if (typeof val === 'string') {
       assert(!val.includes('drive.google.com'), `${prefix} ${urlField} must never expose private Google Drive links`, errors);
+    }
+  }
+  if (rec.live_url !== undefined) {
+    assert(isNullableString(rec.live_url), `${prefix} live_url must be string|null`, errors);
+    if (typeof rec.live_url === 'string') {
+      assert(!rec.live_url.includes('drive.google.com'), `${prefix} live_url must never expose private Google Drive links`, errors);
     }
   }
 
@@ -282,6 +291,31 @@ function validateRecord(rec, filename) {
       }
       if (rec.field_stats.top_finishers !== undefined) {
         validateTopFinishers(rec.field_stats.top_finishers, `${prefix} field_stats.top_finishers`, errors);
+      }
+      if (rec.field_stats.birth_years !== undefined) {
+        const by = rec.field_stats.birth_years;
+        assert(
+          by && typeof by === 'object' && !Array.isArray(by) && Object.keys(by).length > 0,
+          `${prefix} field_stats.birth_years must be a non-empty object`,
+          errors,
+        );
+        if (by && typeof by === 'object' && !Array.isArray(by)) {
+          let sum = 0;
+          for (const [yr, cnt] of Object.entries(by)) {
+            assert(/^(19\d{2}|20[0-2]\d)$/.test(yr), `${prefix} invalid year key "${yr}" in field_stats.birth_years`, errors);
+            assert(
+              typeof cnt === 'number' && Number.isInteger(cnt) && cnt >= 1,
+              `${prefix} field_stats.birth_years["${yr}"] must be positive int`,
+              errors,
+            );
+            if (typeof cnt === 'number' && Number.isInteger(cnt)) sum += cnt;
+          }
+          assert(
+            sum <= rec.field_stats.participants_count,
+            `${prefix} field_stats.birth_years sum (${sum}) exceeds participants_count (${rec.field_stats.participants_count})`,
+            errors,
+          );
+        }
       }
     }
   }

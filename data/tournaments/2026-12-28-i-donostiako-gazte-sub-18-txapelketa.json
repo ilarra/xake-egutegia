@@ -24,7 +24,15 @@
     "elo_avg": 1702,
     "elo_min": 1488,
     "elo_max": 1974,
-    "checked_at": "2026-12-12"
+    "checked_at": "2026-12-12",
+    "birth_years": {
+      "2008": 1,
+      "2013": 1,
+      "2014": 5,
+      "2016": 2,
+      "2017": 1,
+      "2018": 1
+    }
   },
   "format": "Clásico (3 días; consultar bases en info64)",
   "lat": 43.32242,

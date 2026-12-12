@@ -19,13 +19,17 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 24,
+    "participants_count": 26,
     "fide_federated_pct": 0.0,
-    "fide_elo_pct": 20.8,
+    "fide_elo_pct": 19.2,
     "elo_avg": 1615,
     "elo_min": 1506,
     "elo_max": 1832,
-    "checked_at": "2026-12-12"
+    "checked_at": "2026-12-12",
+    "birth_years": {
+      "2013": 13,
+      "2014": 12
+    }
   },
   "format": "Clásico 45'+15\", 8 rondas (24 y 31 ene; 14 y 21 feb)",
   "lat": 42.84651,

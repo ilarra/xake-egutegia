@@ -36,6 +36,7 @@ export interface FieldStats {
   participants_unit?: ParticipantsUnit;
   sections?: FieldStatsSection[];
   top_finishers?: TopFinisher[];
+  birth_years?: Record<string, number>;
   fide_federated_pct: number | null;
   fide_elo_pct: number | null;
   elo_avg: number | null;
@@ -86,6 +87,7 @@ export interface Tournament {
   source_url: string | null;
   bases_url: string | null;
   chess_results_url: string | null;
+  live_url?: string | null;
   poster_path: string | null;
   field_stats: FieldStats | null;
   previous_edition: PreviousEdition | null;
@@ -129,5 +131,6 @@ export interface EnrichedTournament extends Tournament {
   duration_days: number;
   is_multi_day: boolean;
   is_past: boolean;
+  is_live: boolean;
   needs_bases_check: boolean;
 }

@@ -6,7 +6,7 @@ import { TOWNS } from '../lib/filter';
 import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../lib/holidays';
 import { buildCollectionJsonLd, buildWebsiteJsonLd, normalizeSiteUrl } from '../lib/seo';
 import { localizedCategories } from '../lib/text';
-import { hasVisibleStats, renderFieldStatsHtml } from '../lib/stats';
+import { hasBirthYears, hasVisibleStats, renderBirthYearsCardHtml, renderFieldStatsHtml } from '../lib/stats';
 import type { Tournament } from '../lib/types';
 
 const tournaments = tournamentsData as Tournament[];
@@ -254,6 +254,9 @@ const townsByProvince = Array.from(
             {hasVisibleStats(t) && (
               <div class="field-stats-inline" set:html={renderFieldStatsHtml(t, 'eu', { isPast: false })} />
             )}
+            {hasBirthYears(t) && (
+              <Fragment set:html={renderBirthYearsCardHtml(t, 'eu')} />
+            )}
             <div class="fixture-links">
               <a class="fixture-link" href={`/t/${t.slug}`}>
                 Ikusi fitxa osoa →
@@ -339,7 +342,12 @@ const townsByProvince = Array.from(
       localizedSummary,
       localizedTimeControl,
     } from '../lib/text';
-    import { renderFieldStatsHtml, renderTopFinishersHtml } from '../lib/stats';
+    import {
+      getLiveTrackingLinks,
+      renderBirthYearsCardHtml,
+      renderFieldStatsHtml,
+      renderTopFinishersHtml,
+    } from '../lib/stats';
     import type {
       DurationFilter,
       EligibleCategory,
@@ -546,6 +554,10 @@ const townsByProvince = Array.from(
 
       const metaParts: string[] = [];
 
+      if (t.is_live && (t.chess_results_url || t.live_url)) {
+        metaParts.push(`<span class="tag tag-live"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.badgeLiveNow)}</span>`);
+      }
+
       if (t.elo_rated === true) {
         const fideText = localizedEloText(t, lang);
         metaParts.push(`<span class="tag tag-fide">${escapeHtml(fideText)}</span>`);
@@ -598,13 +610,28 @@ const townsByProvince = Array.from(
         );
       }
 
-      const statsInner = renderFieldStatsHtml(t, lang, { isPast: t.is_past });
+      const statsInner = renderFieldStatsHtml(t, lang, { isPast: t.is_past, isLive: t.is_live });
       const statsHtml = statsInner ? `<div class="field-stats-inline">${statsInner}</div>` : '';
+      const birthYearsHtml = !t.is_past
+        ? renderBirthYearsCardHtml(t, lang, { highlightYear: state.birthYear })
+        : '';
       const standingsHtml = t.is_past ? renderTopFinishersHtml(t, lang, { variant: 'card' }) : '';
 
-      const links: string[] = [
-        `<a class="fixture-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.linkDetails)}</a>`,
-      ];
+      const links: string[] = [];
+      if (t.is_live) {
+        const liveLinks = getLiveTrackingLinks(t);
+        if (liveLinks.standingsUrl) {
+          links.push(
+            `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.liveTrackingBtn)}</a>`,
+          );
+        }
+        if (liveLinks.broadcastUrl) {
+          links.push(
+            `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.broadcastUrl)}" target="_blank" rel="noopener">${escapeHtml(c.liveBroadcastBtn)}</a>`,
+          );
+        }
+      }
+      links.push(`<a class="fixture-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.linkDetails)}</a>`);
 
       const posterHtml = t.poster_path
         ? `<button type="button" class="fixture-poster-btn" data-poster-src="${escapeHtml(t.poster_path)}" data-poster-title="${escapeHtml(t.title)}" aria-label="${escapeHtml(c.viewPoster)}: ${escapeHtml(t.title)}">
@@ -631,6 +658,7 @@ const townsByProvince = Array.from(
             <div class="fixture-meta">${metaParts.join('')}</div>
             ${summaryText ? `<p class="fixture-summary">${linkifyToHtml(summaryText)}</p>` : ''}
             ${statsHtml}
+            ${birthYearsHtml}
             ${standingsHtml}
             <div class="fixture-links">${links.join('')}</div>
           </div>

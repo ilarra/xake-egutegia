@@ -24,35 +24,22 @@
   "elo_types": [],
   "fee": "Gratuita",
   "field_stats": {
-    "participants_count": 176,
-    "fide_federated_pct": 44.3,
-    "fide_elo_pct": 31.2,
-    "elo_avg": 1666,
+    "participants_count": 96,
+    "fide_federated_pct": 24.0,
+    "fide_elo_pct": 11.5,
+    "elo_avg": 1553,
     "elo_min": 1416,
-    "elo_max": 2239,
+    "elo_max": 1690,
     "checked_at": "2026-12-12",
-    "sections": [
-      {
-        "label": "Sub 12",
-        "participants_count": 95,
-        "chess_results_url": "https://s4.chess-results.com/tnr1560770.aspx?lan=2"
-      },
-      {
-        "label": "Sub 14",
-        "participants_count": 28,
-        "chess_results_url": "https://s4.chess-results.com/tnr1560778.aspx?lan=2"
-      },
-      {
-        "label": "Sub 16",
-        "participants_count": 14,
-        "chess_results_url": "https://s4.chess-results.com/tnr1560788.aspx?lan=2"
-      },
-      {
-        "label": "Absoluto",
-        "participants_count": 41,
-        "chess_results_url": "https://s4.chess-results.com/tnr1560818.aspx?lan=2"
-      }
-    ]
+    "birth_years": {
+      "2014": 18,
+      "2015": 18,
+      "2016": 30,
+      "2017": 13,
+      "2018": 6,
+      "2019": 7,
+      "2020": 4
+    }
   },
   "format": "Suizo 7–9 rondas, 10' finish (entrada a pista 9:45; fin aprox. 15:00)",
   "lat": 43.32875,

@@ -44,7 +44,17 @@
         "participants_count": 4,
         "chess_results_url": "https://s4.chess-results.com/tnr1544519.aspx?lan=2"
       }
-    ]
+    ],
+    "birth_years": {
+      "2010": 1,
+      "2011": 1,
+      "2012": 1,
+      "2013": 3,
+      "2014": 2,
+      "2015": 2,
+      "2016": 1,
+      "2018": 3
+    }
   },
   "format": "Blitz, suizo 7 rondas, 3'+2\" (3 grupos por edades)",
   "lat": 43.17816,

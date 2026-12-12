@@ -62,10 +62,24 @@
         "title": "FM",
         "elo": 2252
       }
-    ]
+    ],
+    "birth_years": {
+      "1972": 1,
+      "1975": 2,
+      "2005": 1,
+      "2006": 1,
+      "2008": 1,
+      "2011": 3,
+      "2012": 1,
+      "2013": 1,
+      "2014": 2,
+      "2016": 1,
+      "2017": 1
+    }
   },
   "format": "Clásico, 8 rondas, 60'+30\" (1ª ronda 18:00; 2 rondas/día sáb-lun; hasta 2 byes)",
   "lat": 43.32242,
+  "live_url": "https://www.grosxake.com/directo/",
   "lng": -1.98389,
   "location": "Locales del Club de Gros, Donostia-San Sebastián",
   "max_birth_year": null,

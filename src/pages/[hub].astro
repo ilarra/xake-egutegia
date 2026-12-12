@@ -16,8 +16,11 @@ import {
   formatCurrentParticipants,
   formatPreviousEdition,
   formatSectionsText,
+  getLiveTrackingLinks,
+  hasBirthYears,
   hasTopFinishers,
   hasVisibleStats,
+  renderBirthYearsCardHtml,
   renderTopFinishersHtml,
 } from '../lib/stats';
 import type { Tournament } from '../lib/types';
@@ -141,6 +144,8 @@ function formatDateRange(t: Tournament): string {
             const tcEs = localizedTimeControl(t.time_control, 'es');
             const holidayBadge = getTournamentHolidayBadge(t);
             const needsCheck = !t.age_data_complete || t.elo_rated === null;
+            const liveLinks = getLiveTrackingLinks(t);
+            const isLiveAtBuild = t.date_start <= todayIso && todayIso <= t.date_end;
             return (
               <article class={`fixture-card${t.poster_path ? '' : ' no-poster'}`}>
                 <div class="date-block">
@@ -250,7 +255,36 @@ function formatDateRange(t: Tournament): string {
                       })()}
                     </div>
                   )}
+                  {hasBirthYears(t) && (
+                    <Fragment set:html={renderBirthYearsCardHtml(t, 'eu', { bilingualHubAttrs: true })} />
+                  )}
                   <div class="fixture-links">
+                    {liveLinks.standingsUrl && (
+                      <a
+                        class={`fixture-link fixture-link-live${isLiveAtBuild ? '' : ' hidden'}`}
+                        data-live-start={t.date_start}
+                        data-live-end={t.date_end}
+                        href={liveLinks.standingsUrl}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span data-i18n="liveTrackingBtn">Zuzenean jarraitu →</span>
+                      </a>
+                    )}
+                    {liveLinks.broadcastUrl && (
+                      <a
+                        class={`fixture-link fixture-link-live${isLiveAtBuild ? '' : ' hidden'}`}
+                        data-live-start={t.date_start}
+                        data-live-end={t.date_end}
+                        href={liveLinks.broadcastUrl}
+                        target="_blank"
+                        rel="noopener"
+                        data-i18n="liveBroadcastBtn"
+                      >
+                        Partidak zuzenean →
+                      </a>
+                    )}
                     <a class="fixture-link" href={`/t/${t.slug}`} data-i18n="linkDetails">
                       Ikusi fitxa osoa →
                     </a>
@@ -334,4 +368,16 @@ function formatDateRange(t: Tournament): string {
       </section>
     )}
   </section>
+
+  <script>
+    import { getMadridTodayISO } from '../lib/filter';
+
+    const todayIso = getMadridTodayISO();
+    document.querySelectorAll<HTMLElement>('[data-live-start][data-live-end]').forEach((el) => {
+      const start = el.dataset.liveStart || '';
+      const end = el.dataset.liveEnd || start;
+      const isLive = Boolean(start && start <= todayIso && todayIso <= end);
+      el.classList.toggle('hidden', !isLive);
+    });
+  </script>
 </BaseLayout>

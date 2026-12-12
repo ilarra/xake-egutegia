@@ -27,7 +27,16 @@
     "elo_avg": 1631,
     "elo_min": 1499,
     "elo_max": 1853,
-    "checked_at": "2026-12-12"
+    "checked_at": "2026-12-12",
+    "birth_years": {
+      "1978": 2,
+      "1994": 1,
+      "2000": 1,
+      "2010": 2,
+      "2012": 1,
+      "2013": 1,
+      "2014": 1
+    }
   },
   "format": "Clásico 45'+15\", liga o suizo (5–7 rondas según inscritas)",
   "lat": 42.84651,

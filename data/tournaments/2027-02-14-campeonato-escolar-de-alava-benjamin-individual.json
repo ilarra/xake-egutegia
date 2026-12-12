@@ -19,13 +19,17 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 27,
+    "participants_count": 39,
     "fide_federated_pct": 0.0,
     "fide_elo_pct": 0.0,
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-12"
+    "checked_at": "2026-12-12",
+    "birth_years": {
+      "2017": 12,
+      "2018": 8
+    }
   },
   "format": "Rápido 15', 10–11 rondas (días 14 y 21 feb)",
   "lat": 42.84651,

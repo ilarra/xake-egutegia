@@ -26,7 +26,16 @@
     "elo_avg": 1817,
     "elo_min": 1443,
     "elo_max": 2272,
-    "checked_at": "2026-12-12"
+    "checked_at": "2026-12-12",
+    "birth_years": {
+      "1961": 1,
+      "1968": 2,
+      "1986": 1,
+      "1991": 2,
+      "1997": 1,
+      "1999": 1,
+      "2008": 1
+    }
   },
   "format": "Clásico, suizo 8 rondas, 60'+30\" (1ª ronda jue 18:00; hasta 3 byes R1-R5)",
   "lat": 43.30282,

@@ -31,21 +31,29 @@
     "checked_at": "2026-12-12",
     "sections": [
       {
-        "label": "Benjamín",
-        "participants_count": 29,
-        "chess_results_url": "https://s4.chess-results.com/tnr1557357.aspx?lan=2"
-      },
-      {
         "label": "Alevín",
         "participants_count": 32,
         "chess_results_url": "https://s4.chess-results.com/tnr1557358.aspx?lan=2"
+      },
+      {
+        "label": "Benjamín",
+        "participants_count": 29,
+        "chess_results_url": "https://s4.chess-results.com/tnr1557357.aspx?lan=2"
       },
       {
         "label": "Infantil",
         "participants_count": 22,
         "chess_results_url": "https://s4.chess-results.com/tnr1557360.aspx?lan=2"
       }
-    ]
+    ],
+    "birth_years": {
+      "2013": 10,
+      "2014": 12,
+      "2015": 11,
+      "2016": 21,
+      "2017": 20,
+      "2018": 9
+    }
   },
   "format": "Suizo 6 rondas, 10'+5\"",
   "lat": 43.28157,

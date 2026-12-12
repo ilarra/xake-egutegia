@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import tournamentsData from '../../generated/tournaments.json';
 import { SITE_CONFIG } from '../../lib/config';
-import { computeDurationDays } from '../../lib/filter';
+import { computeDurationDays, getMadridTodayISO } from '../../lib/filter';
 import { getHolidayBadgeDetail, getHolidayBadgeText, getTournamentHolidayBadge } from '../../lib/holidays';
 import {
   buildBreadcrumbJsonLd,
@@ -19,7 +19,15 @@ import {
   localizedSummary,
   localizedTimeControl,
 } from '../../lib/text';
-import { hasTopFinishers, hasVisibleStats, renderFieldStatsHtml, renderTopFinishersHtml } from '../../lib/stats';
+import {
+  getLiveTrackingLinks,
+  hasBirthYears,
+  hasTopFinishers,
+  hasVisibleStats,
+  renderBirthYearsDetailHtml,
+  renderFieldStatsHtml,
+  renderTopFinishersHtml,
+} from '../../lib/stats';
 import type { Tournament } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -89,22 +97,30 @@ const detailNewsletterHref = provinceHub?.filterHref.startsWith('/?')
   ? `/newsletter${provinceHub.filterHref.slice(1)}`
   : '/newsletter';
 
-const isPast = t.date_end < new Date().toISOString().slice(0, 10);
+const todayIso = getMadridTodayISO();
+const isPast = t.date_end < todayIso;
+const isLiveAtBuild = t.date_start <= todayIso && todayIso <= t.date_end;
+const liveLinks = getLiveTrackingLinks(t);
 const holidayBadge = getTournamentHolidayBadge(t);
 const showStats = hasVisibleStats(t);
+const showBirthYears = hasBirthYears(t);
 const showStandings = isPast && hasTopFinishers(t);
 const fieldStatsHtmlEu = renderFieldStatsHtml(t, 'eu', {
   isPast,
+  isLive: isLiveAtBuild,
   includeAvg: true,
   linkPrevious: true,
   sectionsStyle: 'chips',
 });
 const fieldStatsHtmlEs = renderFieldStatsHtml(t, 'es', {
   isPast,
+  isLive: isLiveAtBuild,
   includeAvg: true,
   linkPrevious: true,
   sectionsStyle: 'chips',
 });
+const birthYearsHtmlEu = showBirthYears ? renderBirthYearsDetailHtml(t, 'eu') : '';
+const birthYearsHtmlEs = showBirthYears ? renderBirthYearsDetailHtml(t, 'es') : '';
 const standingsHtmlEu = showStandings ? renderTopFinishersHtml(t, 'eu', { variant: 'detail' }) : '';
 const standingsHtmlEs = showStandings ? renderTopFinishersHtml(t, 'es', { variant: 'detail' }) : '';
 
@@ -116,6 +132,7 @@ const detailI18nPayload = {
     summaryHtml: summaryHtmlEu,
     regHtml: regHtmlEu,
     fieldStatsHtml: fieldStatsHtmlEu,
+    birthYearsHtml: birthYearsHtmlEu,
     standingsHtml: standingsHtmlEu,
     holidayLabel: holidayBadge ? getHolidayBadgeText(holidayBadge, 'eu') : '',
     holidayDetail: holidayBadge ? getHolidayBadgeDetail(holidayBadge, 'eu') : '',
@@ -130,6 +147,7 @@ const detailI18nPayload = {
     summaryHtml: summaryHtmlEs,
     regHtml: regHtmlEs,
     fieldStatsHtml: fieldStatsHtmlEs,
+    birthYearsHtml: birthYearsHtmlEs,
     standingsHtml: standingsHtmlEs,
     holidayLabel: holidayBadge ? getHolidayBadgeText(holidayBadge, 'es') : '',
     holidayDetail: holidayBadge ? getHolidayBadgeDetail(holidayBadge, 'es') : '',
@@ -147,7 +165,8 @@ const showSemanticTags =
   !t.age_data_complete ||
   t.elo_rated === null ||
   Boolean(t.reg_deadline) ||
-  Boolean(holidayBadge);
+  Boolean(holidayBadge) ||
+  Boolean(liveLinks.standingsUrl || liveLinks.broadcastUrl);
 ---
 
 <BaseLayout
@@ -179,6 +198,12 @@ const showSemanticTags =
       <div class="detail-card">
         {showSemanticTags && (
           <div class="detail-tags">
+            {(liveLinks.standingsUrl || liveLinks.broadcastUrl) && (
+              <span class={`tag tag-live${isLiveAtBuild ? '' : ' hidden'}`} id="detail-live-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-i18n="badgeLiveNow">Zuzenean</span>
+              </span>
+            )}
             {t.elo_rated === true && (
               <span class="tag tag-fide" id="detail-elo-badge">{eloEu}</span>
             )}
@@ -219,6 +244,30 @@ const showSemanticTags =
         )}
 
         <div class="detail-actions">
+          {liveLinks.standingsUrl && (
+            <a
+              id="detail-live-tracking-btn"
+              class={`btn btn-sm btn-live${isLiveAtBuild ? '' : ' hidden'}`}
+              href={liveLinks.standingsUrl}
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-i18n="liveTrackingBtn">Zuzenean jarraitu →</span>
+            </a>
+          )}
+          {liveLinks.broadcastUrl && (
+            <a
+              id="detail-live-broadcast-btn"
+              class={`btn btn-sm btn-live${isLiveAtBuild ? '' : ' hidden'}`}
+              href={liveLinks.broadcastUrl}
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-i18n="liveBroadcastBtn">Partidak zuzenean →</span>
+            </a>
+          )}
           <a class="btn btn-amber" href={waHref} target="_blank" rel="noopener" data-i18n="shareWhatsApp">
             Partekatu WhatsApp-en
           </a>
@@ -309,7 +358,14 @@ const showSemanticTags =
             </>
           )}
 
-          {(t.source_url || t.bases_url || t.chess_results_url) && (
+          {showBirthYears && (
+            <>
+              <dt data-i18n="detailBirthYears">Jaiotze-urteak</dt>
+              <dd id="detail-birth-years" set:html={birthYearsHtmlEu} />
+            </>
+          )}
+
+          {(t.source_url || t.bases_url || t.chess_results_url || t.live_url) && (
             <>
               <dt id="detail-links" data-i18n="detailLinks">Esteka ofizialak</dt>
               <dd>
@@ -327,6 +383,11 @@ const showSemanticTags =
                   {t.chess_results_url && (
                     <a class="fixture-link" href={t.chess_results_url} target="_blank" rel="noopener" data-i18n="linkPlayers">
                       Chess-Results
+                    </a>
+                  )}
+                  {t.live_url && (
+                    <a class="fixture-link" href={t.live_url} target="_blank" rel="noopener" data-i18n="linkLiveBroadcast">
+                      Partidak zuzenean
                     </a>
                   )}
                 </div>
@@ -358,6 +419,17 @@ const showSemanticTags =
     const detailData = payloadEl ? JSON.parse(payloadEl.textContent || '{}') : {};
     let loadedWeather: TournamentWeather | null = null;
 
+    const todayIso = getMadridTodayISO();
+    const isLiveNow = Boolean(
+      detailData.dateStart &&
+        detailData.dateEnd &&
+        detailData.dateStart <= todayIso &&
+        todayIso <= detailData.dateEnd,
+    );
+    for (const id of ['detail-live-badge', 'detail-live-tracking-btn', 'detail-live-broadcast-btn']) {
+      document.getElementById(id)?.classList.toggle('hidden', !isLiveNow);
+    }
+
     function applyDetailLang(lang: Lang) {
       const d = detailData[lang] || detailData.eu;
       if (!d) return;
@@ -367,6 +439,8 @@ const showSemanticTags =
       if (regEl && d.regHtml) regEl.innerHTML = d.regHtml;
       const fsEl = document.getElementById('detail-field-stats');
       if (fsEl && d.fieldStatsHtml) fsEl.innerHTML = d.fieldStatsHtml;
+      const byEl = document.getElementById('detail-birth-years');
+      if (byEl && d.birthYearsHtml) byEl.innerHTML = d.birthYearsHtml;
       const stEl = document.getElementById('detail-standings');
       if (stEl && d.standingsHtml) stEl.innerHTML = d.standingsHtml;
       const holEl = document.getElementById('detail-holiday-badge');

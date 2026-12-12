@@ -72,23 +72,75 @@ export function hasVisibleStats(
 
 export interface RenderStatsOptions {
   isPast?: boolean;
+  isLive?: boolean;
   includeAvg?: boolean;
   linkPrevious?: boolean;
   sectionsStyle?: 'inline' | 'chips';
+}
+
+export function buildLiveTrackingUrl(
+  chessResultsUrl: string | null | undefined,
+  unit?: ParticipantsUnit,
+): string | null {
+  const raw = (chessResultsUrl || '').trim();
+  if (!raw || raw.includes('drive.google.com')) return null;
+  try {
+    const u = new URL(raw);
+    const host = u.hostname.toLowerCase();
+    if (host.includes('chess-results.com') && /\/tnr\d+\.aspx$/i.test(u.pathname)) {
+      u.searchParams.set('art', unit === 'teams' ? '46' : '1');
+      return u.toString();
+    }
+    if (host === 'info64.org' || host.endsWith('.info64.org')) {
+      const cleanPath = u.pathname.replace(/\/+$/, '');
+      if (cleanPath && !cleanPath.toLowerCase().endsWith('/standings')) {
+        u.pathname = `${cleanPath}/standings`;
+      }
+      return u.toString();
+    }
+    return u.toString();
+  } catch {
+    return raw;
+  }
+}
+
+export interface LiveTrackingLinks {
+  standingsUrl: string | null;
+  broadcastUrl: string | null;
+  sections: Array<{ label: string; url: string }>;
+}
+
+export function getLiveTrackingLinks(
+  t: Pick<Tournament, 'chess_results_url' | 'live_url' | 'field_stats'>,
+): LiveTrackingLinks {
+  const unit = t.field_stats?.participants_unit;
+  const standingsUrl = buildLiveTrackingUrl(t.chess_results_url, unit);
+  const rawBroadcast = (t.live_url || '').trim();
+  const broadcastUrl = rawBroadcast && !rawBroadcast.includes('drive.google.com') ? rawBroadcast : null;
+  const sections: Array<{ label: string; url: string }> = [];
+  for (const sec of t.field_stats?.sections || []) {
+    const url = buildLiveTrackingUrl(sec.chess_results_url, unit);
+    if (url) {
+      sections.push({ label: sec.label, url });
+    }
+  }
+  return { standingsUrl, broadcastUrl, sections };
 }
 
 function renderSectionsHtml(
   sections: FieldStatsSection[],
   lang: Lang,
   style: 'inline' | 'chips',
+  opts: { isLive?: boolean; unit?: ParticipantsUnit } = {},
 ): string {
   if (sections.length < 2) return '';
   if (style === 'chips') {
     const chips = sections.map((sec) => {
       const lbl = escapeHtml(formatSectionLabel(sec.label, lang));
       const cnt = escapeHtml(String(sec.participants_count));
-      if (sec.chess_results_url) {
-        return `<a class="section-stat-chip section-stat-link" href="${escapeHtml(sec.chess_results_url)}" target="_blank" rel="noopener">${lbl} <strong>${cnt}</strong></a>`;
+      const href = opts.isLive ? buildLiveTrackingUrl(sec.chess_results_url, opts.unit) : sec.chess_results_url;
+      if (href) {
+        return `<a class="section-stat-chip section-stat-link" href="${escapeHtml(href)}" target="_blank" rel="noopener">${lbl} <strong>${cnt}</strong></a>`;
       }
       return `<span class="section-stat-chip">${lbl} <strong>${cnt}</strong></span>`;
     });
@@ -97,8 +149,9 @@ function renderSectionsHtml(
 
   const items = sections.map((sec) => {
     const text = escapeHtml(`${formatSectionLabel(sec.label, lang)} ${sec.participants_count}`);
-    if (sec.chess_results_url) {
-      return `<a class="field-section-link" href="${escapeHtml(sec.chess_results_url)}" target="_blank" rel="noopener">${text}</a>`;
+    const href = opts.isLive ? buildLiveTrackingUrl(sec.chess_results_url, opts.unit) : sec.chess_results_url;
+    if (href) {
+      return `<a class="field-section-link" href="${escapeHtml(href)}" target="_blank" rel="noopener">${text}</a>`;
     }
     return `<span>${text}</span>`;
   });
@@ -125,7 +178,7 @@ export function renderFieldStatsHtml(
     const currentLabel = formatCurrentParticipants(fs.participants_count, fs.participants_unit, lang, opts.isPast);
     parts.push(`<strong>${escapeHtml(currentLabel)}</strong>`);
     if (multiSections && sectionsStyle === 'inline') {
-      parts.push(renderSectionsHtml(multiSections, lang, 'inline'));
+      parts.push(renderSectionsHtml(multiSections, lang, 'inline', { isLive: opts.isLive, unit: fs.participants_unit }));
     }
   }
 
@@ -161,7 +214,7 @@ export function renderFieldStatsHtml(
   }
 
   if (multiSections && sectionsStyle === 'chips') {
-    parts.push(renderSectionsHtml(multiSections, lang, 'chips'));
+    parts.push(renderSectionsHtml(multiSections, lang, 'chips', { isLive: opts.isLive, unit: fs?.participants_unit }));
   }
 
   return parts.join('');
@@ -339,4 +392,185 @@ export function renderTopFinishersHtml(
     .join('')}</div>`;
 
   return `<details class="card-standings card-standings-details"><summary class="card-standings-summary"><span class="card-standings-summary-title"${summaryAttrs}>${escapeHtml(countLabel)}</span>${teaserHtml}</summary>${gridHtml}</details>`;
+}
+
+export interface BirthYearBucket {
+  label: string;
+  minYear: number;
+  maxYear: number;
+  count: number;
+  exactYear: number | null;
+}
+
+export function hasBirthYears(t: Pick<Tournament, 'field_stats'>): boolean {
+  const by = t.field_stats?.birth_years;
+  return Boolean(by && Object.values(by).some((v) => typeof v === 'number' && v > 0));
+}
+
+export function summarizeBirthYears(
+  birthYears: Record<string, number>,
+  refYear: number,
+): {
+  knownTotal: number;
+  entries: Array<[number, number]>;
+  buckets: BirthYearBucket[];
+  maxBucketCount: number;
+} {
+  const entries = Object.entries(birthYears)
+    .map(([yr, cnt]) => [Number(yr), cnt] as [number, number])
+    .filter(([yr, cnt]) => Number.isInteger(yr) && yr >= 1900 && yr <= 2030 && Number.isInteger(cnt) && cnt > 0)
+    .sort((a, b) => a[0] - b[0]);
+
+  const knownTotal = entries.reduce((acc, [, cnt]) => acc + cnt, 0);
+  if (entries.length === 0) {
+    return { knownTotal: 0, entries: [], buckets: [], maxBucketCount: 0 };
+  }
+
+  let buckets: BirthYearBucket[];
+  if (entries.length <= 10) {
+    buckets = entries.map(([yr, cnt]) => ({
+      label: String(yr),
+      minYear: yr,
+      maxYear: yr,
+      count: cnt,
+      exactYear: yr,
+    }));
+  } else {
+    const youthCutoff = refYear - 17;
+    const youngMinYear = youthCutoff;
+    const adultMax = youthCutoff - 1;
+    const bands: Array<{ label: string; minYear: number; maxYear: number; count: number }> = [
+      { label: '≤1979', minYear: 1900, maxYear: 1979, count: 0 },
+      { label: '1980–89', minYear: 1980, maxYear: 1989, count: 0 },
+      { label: '1990–99', minYear: 1990, maxYear: 1999, count: 0 },
+      ...(adultMax >= 2000
+        ? [{ label: `2000–${adultMax}`, minYear: 2000, maxYear: adultMax, count: 0 }]
+        : []),
+    ];
+    const youthBuckets: BirthYearBucket[] = [];
+    for (const [yr, cnt] of entries) {
+      if (yr >= youngMinYear) {
+        youthBuckets.push({ label: String(yr), minYear: yr, maxYear: yr, count: cnt, exactYear: yr });
+      } else {
+        const band = bands.find((b) => yr >= b.minYear && yr <= b.maxYear);
+        if (band) band.count += cnt;
+      }
+    }
+    buckets = [
+      ...bands
+        .filter((b) => b.count > 0)
+        .map((b) => ({
+          label: b.label,
+          minYear: b.minYear,
+          maxYear: b.maxYear,
+          count: b.count,
+          exactYear: null,
+        })),
+      ...youthBuckets,
+    ];
+  }
+
+  const maxBucketCount = buckets.reduce((mx, b) => Math.max(mx, b.count), 0);
+  return { knownTotal, entries, buckets, maxBucketCount };
+}
+
+export function renderBirthYearsDetailHtml(
+  t: Pick<Tournament, 'field_stats' | 'date_start'>,
+  lang: Lang,
+): string {
+  const fs = t.field_stats;
+  if (!fs?.birth_years) return '';
+  const refYear = Number((t.date_start || '').slice(0, 4)) || new Date().getFullYear();
+  const { knownTotal, buckets, maxBucketCount } = summarizeBirthYears(fs.birth_years, refYear);
+  if (buckets.length === 0 || maxBucketCount === 0) return '';
+
+  const c = COPY[lang];
+  const rowsHtml = buckets
+    .map((b) => {
+      const pct = Math.max(4, Math.round((b.count / maxBucketCount) * 100));
+      return `<div class="birth-year-row"><span class="birth-year-label">${escapeHtml(b.label)}</span><span class="birth-year-bar-track" aria-hidden="true"><span class="birth-year-bar-fill" style="width:${pct}%"></span></span><span class="birth-year-count">${b.count}</span></div>`;
+    })
+    .join('');
+
+  const covHtml =
+    fs.participants_count > 0 && knownTotal < fs.participants_count
+      ? `<div class="detail-subnote">${escapeHtml(c.birthYearsCoverage(knownTotal, fs.participants_count))}</div>`
+      : '';
+
+  return `<div class="birth-years-panel"><div class="birth-years-bars">${rowsHtml}</div>${covHtml}</div>`;
+}
+
+export function renderBirthYearsCardHtml(
+  t: Pick<Tournament, 'field_stats' | 'date_start'>,
+  lang: Lang,
+  opts: { highlightYear?: number | null; bilingualHubAttrs?: boolean } = {},
+): string {
+  const fs = t.field_stats;
+  if (!fs?.birth_years) return '';
+  const refYear = Number((t.date_start || '').slice(0, 4)) || new Date().getFullYear();
+  const { entries } = summarizeBirthYears(fs.birth_years, refYear);
+  if (entries.length === 0) return '';
+
+  const c = COPY[lang];
+  const byMap = new Map<number, number>(entries);
+  const hl = typeof opts.highlightYear === 'number' && Number.isInteger(opts.highlightYear) ? opts.highlightYear : null;
+  const chips: string[] = [];
+
+  if (hl !== null) {
+    const exact = byMap.get(hl) || 0;
+    const nearby = (byMap.get(hl - 1) || 0) + exact + (byMap.get(hl + 1) || 0);
+    const matchClass = exact > 0 ? 'has-peers' : nearby > 0 ? 'has-nearby' : 'is-empty';
+    const cohortExtra = nearby > exact ? ` <span class="birth-year-cohort">(${hl - 1}–${hl + 1}: ${nearby})</span>` : '';
+    chips.push(
+      `<span class="birth-year-match ${matchClass}"><strong>${hl}: ${exact}</strong>${cohortExtra}</span>`,
+    );
+
+    const surrounding =
+      entries.length <= 8
+        ? entries
+        : entries.filter(([yr]) => yr >= refYear - 17 || Math.abs(yr - hl) <= 2).slice(0, 6);
+    for (const [yr, cnt] of surrounding) {
+      chips.push(
+        `<span class="birth-year-chip${yr === hl ? ' is-match' : ''}">${yr} <strong>${cnt}</strong></span>`,
+      );
+    }
+    return `<div class="birth-years-inline">${chips.join('')}</div>`;
+  }
+
+  const prefixAttrs = hubTextAttrs(COPY.eu.birthYearsCardPrefix, COPY.es.birthYearsCardPrefix, opts.bilingualHubAttrs);
+  chips.push(`<span class="birth-years-prefix"${prefixAttrs}>${escapeHtml(c.birthYearsCardPrefix)}</span>`);
+
+  if (entries.length <= 6) {
+    for (const [yr, cnt] of entries) {
+      chips.push(`<span class="birth-year-chip">${yr} <strong>${cnt}</strong></span>`);
+    }
+  } else {
+    const youthCutoff = refYear - 17;
+    const adultEntries = entries.filter(([yr]) => yr < youthCutoff);
+    const youthEntries = entries.filter(([yr]) => yr >= youthCutoff);
+    if (adultEntries.length > 0) {
+      const adultSum = adultEntries.reduce((acc, [, cnt]) => acc + cnt, 0);
+      const adultMax = adultEntries[adultEntries.length - 1][0];
+      chips.push(`<span class="birth-year-chip">${escapeHtml(c.birthYearsAdults(adultMax))} <strong>${adultSum}</strong></span>`);
+    }
+    if (youthEntries.length > 0) {
+      if (youthEntries.length <= 5) {
+        for (const [yr, cnt] of youthEntries) {
+          chips.push(`<span class="birth-year-chip">${yr} <strong>${cnt}</strong></span>`);
+        }
+      } else {
+        const youthTotal = youthEntries.reduce((acc, [, cnt]) => acc + cnt, 0);
+        chips.push(`<span class="birth-year-chip">${escapeHtml(c.birthYearsYouthTotal(youthTotal))}</span>`);
+        const topYouth = [...youthEntries]
+          .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+          .slice(0, 5)
+          .sort((a, b) => a[0] - b[0]);
+        for (const [yr, cnt] of topYouth) {
+          chips.push(`<span class="birth-year-chip">${yr} <strong>${cnt}</strong></span>`);
+        }
+      }
+    }
+  }
+
+  return `<div class="birth-years-inline">${chips.join('')}</div>`;
 }

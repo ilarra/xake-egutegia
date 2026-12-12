@@ -1531,6 +1531,191 @@ select {
   font-size: 0.76rem;
 }
 
+/* ===========================
+   Birth-Year Breakdown & Live Tracking
+   =========================== */
+.birth-years-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.birth-years-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 420px;
+}
+
+.birth-year-row {
+  display: grid;
+  grid-template-columns: 74px minmax(60px, 1fr) 32px;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.birth-year-label {
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.birth-year-bar-track {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.birth-year-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.birth-year-count {
+  text-align: right;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.birth-years-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.birth-years-prefix {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.birth-year-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.birth-year-chip strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.birth-year-chip.is-match,
+.birth-year-match {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  line-height: 1.5;
+}
+
+.birth-year-chip.is-match,
+.birth-year-match.has-peers {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber-text);
+}
+
+.birth-year-chip.is-match strong,
+.birth-year-match.has-peers strong {
+  color: var(--amber-text);
+  font-weight: 700;
+}
+
+.birth-year-match.has-nearby {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+  color: var(--accent-ink);
+}
+
+.birth-year-match.has-nearby strong {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.birth-year-match.is-empty {
+  background: var(--surface-subtle);
+  border-style: dashed;
+  color: var(--ink-muted);
+}
+
+.birth-year-cohort {
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.tag-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.btn-live:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+:root[data-theme='dark'] .btn-live {
+  color: #062116;
+}
+
+.fixture-link-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: currentColor;
+  flex-shrink: 0;
+  animation: xake-live-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes xake-live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
 .poster-frame {
   background: var(--surface);
   border: 1px solid var(--border);
