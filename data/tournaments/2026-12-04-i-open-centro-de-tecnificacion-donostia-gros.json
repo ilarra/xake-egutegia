@@ -6,7 +6,7 @@
   "categories_raw": [
     "Absoluto"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://info64.org/i-open-centro-tecnificacion-donostia-gros-teknifikazio-zentru-irekia",
   "created": "2026-11-20",
   "date_end": "2026-12-08",
   "date_start": "2026-12-04",
@@ -19,7 +19,51 @@
     "fide-standard"
   ],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 53,
+    "fide_federated_pct": 100.0,
+    "fide_elo_pct": 90.6,
+    "elo_avg": 1882,
+    "elo_min": 1405,
+    "elo_max": 2479,
+    "checked_at": "2026-12-12",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Durand-Benmoussa, Roman",
+        "points": "6.5",
+        "elo": 2127
+      },
+      {
+        "rank": 2,
+        "name": "Browning, Alex",
+        "points": "6.5",
+        "title": "FM",
+        "elo": 2320
+      },
+      {
+        "rank": 3,
+        "name": "Pichon, Ewen",
+        "points": "6",
+        "title": "FM",
+        "elo": 2345
+      },
+      {
+        "rank": 4,
+        "name": "Odriozola Coscolin, Alex",
+        "points": "5.5",
+        "elo": 2233,
+        "club": "Gros"
+      },
+      {
+        "rank": 5,
+        "name": "Morais, Thomas",
+        "points": "5.5",
+        "title": "FM",
+        "elo": 2252
+      }
+    ]
+  },
   "format": "Clásico, 8 rondas, 60'+30\" (1ª ronda 18:00; 2 rondas/día sáb-lun; hasta 2 byes)",
   "lat": 43.32242,
   "lng": -1.98389,
@@ -43,5 +87,5 @@
   "time_start": null,
   "title": "I Open Centro de Tecnificación Donostia - Gros",
   "town": "Donostia-San Sebastián",
-  "updated": "2026-12-08"
+  "updated": "2026-12-12"
 }
