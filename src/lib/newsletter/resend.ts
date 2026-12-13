@@ -4,7 +4,11 @@ const RESEND_SINGLE_URL = 'https://api.resend.com/emails';
 const RESEND_BATCH_URL = 'https://api.resend.com/emails/batch';
 const RESEND_USER_AGENT = 'xake-app-newsletter/1.0';
 
-function toResendPayload(from: string, msg: EmailMessage): Record<string, unknown> {
+function toResendPayload(
+  from: string,
+  msg: EmailMessage,
+  defaultReplyTo?: string,
+): Record<string, unknown> {
   const payload: Record<string, unknown> = {
     from,
     to: [msg.to],
@@ -12,6 +16,10 @@ function toResendPayload(from: string, msg: EmailMessage): Record<string, unknow
     html: msg.html,
     text: msg.text,
   };
+  const replyTo = (msg.replyTo ?? defaultReplyTo ?? '').trim();
+  if (replyTo) {
+    payload.reply_to = replyTo;
+  }
   if (msg.headers && Object.keys(msg.headers).length > 0) {
     payload.headers = msg.headers;
   }
@@ -22,6 +30,7 @@ export function createResendSender(
   apiKey: string,
   from: string,
   fetchImpl: typeof fetch = fetch,
+  defaultReplyTo?: string,
 ): EmailSender {
   return {
     async sendOne(message: EmailMessage): Promise<EmailSendResult> {
@@ -36,7 +45,7 @@ export function createResendSender(
             'Content-Type': 'application/json',
             'User-Agent': RESEND_USER_AGENT,
           },
-          body: JSON.stringify(toResendPayload(from, message)),
+          body: JSON.stringify(toResendPayload(from, message, defaultReplyTo)),
         });
         if (!res.ok) {
           const errText = await res.text().catch(() => '');
@@ -69,7 +78,7 @@ export function createResendSender(
         const res = await fetchImpl(RESEND_BATCH_URL, {
           method: 'POST',
           headers,
-          body: JSON.stringify(messages.map((m) => toResendPayload(from, m))),
+          body: JSON.stringify(messages.map((m) => toResendPayload(from, m, defaultReplyTo))),
         });
         if (!res.ok) {
           const errText = await res.text().catch(() => '');

@@ -91,6 +91,7 @@ export interface EmailMessage {
   subject: string;
   html: string;
   text: string;
+  replyTo?: string;
   headers?: Record<string, string>;
 }
 
@@ -142,6 +143,7 @@ export interface NewsletterEnv {
   RESEND_API_KEY?: string;
   ADMIN_SECRET?: string;
   MAIL_FROM?: string;
+  MAIL_REPLY_TO?: string;
   MAX_DAILY_SENDS?: string;
   SITE_URL?: string;
 }

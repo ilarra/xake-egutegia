@@ -91,6 +91,53 @@ describe('Resend adapter and D1 store layer', () => {
     ]);
     expect(failedBatch.results[0].ok).toBe(false);
     expect(failedBatch.results[0].error).toContain('429');
+
+    const singleBody = JSON.parse(String(mockFetch.mock.calls[0][1]?.body));
+    expect(singleBody.reply_to).toBeUndefined();
+  });
+
+  it('includes reply_to in single and batch Resend payloads when default or per-message replyTo is set', async () => {
+    const mockFetch = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: 'msg_rt1' }), { status: 200 }))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            data: [{ id: 'b_rt0' }, { id: 'b_rt1' }],
+          }),
+          { status: 200 },
+        ),
+      );
+
+    const sender = createResendSender(
+      're_test_key',
+      'xake.app <egutegia@xake.app>',
+      mockFetch,
+      'xakeegutegia@gmail.com',
+    );
+
+    await sender.sendOne({
+      to: 'user@example.com',
+      subject: 'Hello',
+      html: '<p>Hi</p>',
+      text: 'Hi',
+    });
+    const singlePayload = JSON.parse(String(mockFetch.mock.calls[0][1]?.body));
+    expect(singlePayload.reply_to).toBe('xakeegutegia@gmail.com');
+
+    await sender.sendBatch([
+      { to: 'a@example.com', subject: 'A', html: '<p>A</p>', text: 'A' },
+      {
+        to: 'b@example.com',
+        subject: 'B',
+        html: '<p>B</p>',
+        text: 'B',
+        replyTo: 'override@example.com',
+      },
+    ]);
+    const batchPayload = JSON.parse(String(mockFetch.mock.calls[1][1]?.body));
+    expect(batchPayload[0].reply_to).toBe('xakeegutegia@gmail.com');
+    expect(batchPayload[1].reply_to).toBe('override@example.com');
   });
 
   it('persists subscribers, tracks weekly send idempotency, cascades hard-delete, and purges stale pending rows', async () => {

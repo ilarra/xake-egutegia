@@ -38,7 +38,7 @@ The personalized weekly digest runs inside `src/server.ts` backed by a local SQL
 2. **Dokploy environment variables:**
    - `RESEND_API_KEY` — Resend sending key (with `xake.app` verified in Resend DNS)
    - `ADMIN_SECRET` — random 64-char hex secret for `/api/admin/*`
-   - *(Optional)* `MAIL_FROM="xake.app <egutegia@xake.app>"`, `SITE_URL="https://xake.app"`, `MAX_DAILY_SENDS="90"`
+   - *(Optional)* `MAIL_FROM="xake.app <egutegia@xake.app>"`, `MAIL_REPLY_TO="xakeegutegia@gmail.com"`, `SITE_URL="https://xake.app"`, `MAX_DAILY_SENDS="90"`
 3. **GitHub Actions secret:** Add the same `ADMIN_SECRET` under repo Settings → Secrets → Actions so `.github/workflows/weekly-digest.yml` can invoke `POST https://xake.app/api/admin/run-digest`.
 
 Preview a digest email anytime (requires `ADMIN_SECRET`):

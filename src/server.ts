@@ -21,6 +21,7 @@ export interface NewsletterServerOptions {
   resendApiKey?: string;
   adminSecret?: string;
   mailFrom?: string;
+  mailReplyTo?: string;
   siteUrl?: string;
   maxDailySends?: number;
   subscribeRateLimit?: { maxRequests: number; windowMs: number };
@@ -219,6 +220,8 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
 
     const resendApiKey = nlOpts.resendApiKey ?? process.env.RESEND_API_KEY ?? '';
     const mailFrom = nlOpts.mailFrom ?? process.env.MAIL_FROM ?? 'xake.app <egutegia@xake.app>';
+    const mailReplyTo =
+      (nlOpts.mailReplyTo ?? process.env.MAIL_REPLY_TO ?? SITE_CONFIG.submissionEmail).trim() || undefined;
     const siteUrl = (nlOpts.siteUrl ?? process.env.SITE_URL ?? SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
     const adminSecret = nlOpts.adminSecret ?? process.env.ADMIN_SECRET;
     const rawMax = nlOpts.maxDailySends ?? Number(process.env.MAX_DAILY_SENDS || 90);
@@ -226,7 +229,7 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
 
     return {
       db: resolvedDb,
-      sender: nlOpts.sender || createResendSender(resendApiKey, mailFrom),
+      sender: nlOpts.sender || createResendSender(resendApiKey, mailFrom, fetch, mailReplyTo),
       tournaments: tournamentsData as Tournament[],
       siteUrl,
       adminSecret,

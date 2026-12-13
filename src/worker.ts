@@ -18,11 +18,12 @@ import { getWeatherForTournaments } from './lib/weather';
 function buildNewsletterDeps(env: NewsletterEnv): NewsletterDeps | null {
   if (!env.DB) return null;
   const mailFrom = env.MAIL_FROM || 'xake.app <egutegia@xake.app>';
+  const mailReplyTo = (env.MAIL_REPLY_TO ?? SITE_CONFIG.submissionEmail).trim() || undefined;
   const siteUrl = (env.SITE_URL || SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
   const maxDailySends = Number(env.MAX_DAILY_SENDS || 90);
   return {
     db: env.DB,
-    sender: createResendSender(env.RESEND_API_KEY || '', mailFrom),
+    sender: createResendSender(env.RESEND_API_KEY || '', mailFrom, fetch, mailReplyTo),
     tournaments: tournamentsData as Tournament[],
     siteUrl,
     adminSecret: env.ADMIN_SECRET,

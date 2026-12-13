@@ -23,6 +23,7 @@
   "vars": {
     "SITE_URL": "https://xake.app",
     "MAIL_FROM": "xake.app <egutegia@xake.app>",
+    "MAIL_REPLY_TO": "xakeegutegia@gmail.com",
     "MAX_DAILY_SENDS": "90"
   }
 }
