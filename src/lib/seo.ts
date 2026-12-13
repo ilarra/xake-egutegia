@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from './config';
+import { normalizeChessResultsUrl } from './stats';
 import type { Tournament } from './types';
 
 export interface LandingHub {
@@ -220,7 +221,8 @@ export function buildTournamentJsonLd(t: Tournament, siteUrl: string): Record<st
   const startDate = t.time_start ? `${t.date_start}T${t.time_start}:00` : t.date_start;
   const endDate = t.time_end ? `${t.date_end}T${t.time_end}:00` : t.date_end;
   const eventUrl = `${siteUrl}/t/${t.slug}`;
-  const primaryInfoUrl = t.source_url || t.bases_url || t.chess_results_url || eventUrl;
+  const primaryInfoUrl =
+    t.source_url || t.bases_url || normalizeChessResultsUrl(t.chess_results_url) || eventUrl;
   const imageUrl = t.poster_path
     ? t.poster_path.startsWith('http')
       ? t.poster_path

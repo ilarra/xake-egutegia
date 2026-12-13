@@ -78,16 +78,40 @@ export interface RenderStatsOptions {
   sectionsStyle?: 'inline' | 'chips';
 }
 
-export function buildLiveTrackingUrl(
-  chessResultsUrl: string | null | undefined,
-  unit?: ParticipantsUnit,
+export function normalizeChessResultsUrl(
+  rawUrl: string | null | undefined,
 ): string | null {
-  const raw = (chessResultsUrl || '').trim();
+  const raw = (rawUrl || '').trim();
   if (!raw || raw.includes('drive.google.com')) return null;
   try {
     const u = new URL(raw);
     const host = u.hostname.toLowerCase();
-    if (host.includes('chess-results.com') && /\/tnr\d+\.aspx$/i.test(u.pathname)) {
+    if (host === 'chess-results.com' || /^s\d+\.chess-results\.com$/.test(host)) {
+      u.protocol = 'https:';
+      u.hostname = 'chess-results.com';
+      for (const k of Array.from(u.searchParams.keys())) {
+        if (k.toLowerCase() === 'snode') {
+          u.searchParams.delete(k);
+        }
+      }
+      return u.toString();
+    }
+    return raw;
+  } catch {
+    return raw;
+  }
+}
+
+export function buildLiveTrackingUrl(
+  chessResultsUrl: string | null | undefined,
+  unit?: ParticipantsUnit,
+): string | null {
+  const normalized = normalizeChessResultsUrl(chessResultsUrl);
+  if (!normalized) return null;
+  try {
+    const u = new URL(normalized);
+    const host = u.hostname.toLowerCase();
+    if ((host === 'chess-results.com' || host.endsWith('.chess-results.com')) && /\/tnr\d+\.aspx$/i.test(u.pathname)) {
       u.searchParams.set('art', unit === 'teams' ? '46' : '1');
       return u.toString();
     }
@@ -100,7 +124,7 @@ export function buildLiveTrackingUrl(
     }
     return u.toString();
   } catch {
-    return raw;
+    return normalized;
   }
 }
 
@@ -138,7 +162,9 @@ function renderSectionsHtml(
     const chips = sections.map((sec) => {
       const lbl = escapeHtml(formatSectionLabel(sec.label, lang));
       const cnt = escapeHtml(String(sec.participants_count));
-      const href = opts.isLive ? buildLiveTrackingUrl(sec.chess_results_url, opts.unit) : sec.chess_results_url;
+      const href = opts.isLive
+        ? buildLiveTrackingUrl(sec.chess_results_url, opts.unit)
+        : normalizeChessResultsUrl(sec.chess_results_url);
       if (href) {
         return `<a class="section-stat-chip section-stat-link" href="${escapeHtml(href)}" target="_blank" rel="noopener">${lbl} <strong>${cnt}</strong></a>`;
       }
@@ -149,7 +175,9 @@ function renderSectionsHtml(
 
   const items = sections.map((sec) => {
     const text = escapeHtml(`${formatSectionLabel(sec.label, lang)} ${sec.participants_count}`);
-    const href = opts.isLive ? buildLiveTrackingUrl(sec.chess_results_url, opts.unit) : sec.chess_results_url;
+    const href = opts.isLive
+      ? buildLiveTrackingUrl(sec.chess_results_url, opts.unit)
+      : normalizeChessResultsUrl(sec.chess_results_url);
     if (href) {
       return `<a class="field-section-link" href="${escapeHtml(href)}" target="_blank" rel="noopener">${text}</a>`;
     }
@@ -185,9 +213,10 @@ export function renderFieldStatsHtml(
   if (prev) {
     const compact = Boolean(fs) && prev.participants_unit === fs?.participants_unit;
     const prevLabel = formatPreviousEdition(prev, lang, compact);
-    if (opts.linkPrevious && prev.chess_results_url) {
+    const prevUrl = normalizeChessResultsUrl(prev.chess_results_url);
+    if (opts.linkPrevious && prevUrl) {
       parts.push(
-        `<a class="prev-edition-stat prev-edition-link" href="${escapeHtml(prev.chess_results_url)}" target="_blank" rel="noopener">${escapeHtml(prevLabel)}</a>`,
+        `<a class="prev-edition-stat prev-edition-link" href="${escapeHtml(prevUrl)}" target="_blank" rel="noopener">${escapeHtml(prevLabel)}</a>`,
       );
     } else {
       parts.push(`<span class="prev-edition-stat">${escapeHtml(prevLabel)}</span>`);
@@ -257,7 +286,7 @@ export function getTopFinisherGroups(
       .filter((sec) => Array.isArray(sec.top_finishers) && sec.top_finishers.length > 0)
       .map((sec) => ({
         label: sec.label,
-        chess_results_url: sec.chess_results_url ?? t.chess_results_url,
+        chess_results_url: normalizeChessResultsUrl(sec.chess_results_url ?? t.chess_results_url),
         finishers: (sec.top_finishers || []).slice(0, 5),
       }));
   }
@@ -265,7 +294,7 @@ export function getTopFinisherGroups(
     return [
       {
         label: null,
-        chess_results_url: t.chess_results_url,
+        chess_results_url: normalizeChessResultsUrl(t.chess_results_url),
         finishers: fs.top_finishers.slice(0, 5),
       },
     ];

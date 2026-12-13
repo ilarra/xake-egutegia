@@ -7,7 +7,7 @@
     "Femenino",
     "Federados Álava"
   ],
-  "chess_results_url": "https://s1.chess-results.com/tnr1541684.aspx?lan=2",
+  "chess_results_url": "https://chess-results.com/tnr1541684.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2027-01-10",
   "date_start": "2027-01-09",
@@ -50,7 +50,7 @@
   "previous_edition": {
     "year": 2026,
     "participants_count": 12,
-    "chess_results_url": "https://s4.chess-results.com/tnr1328564.aspx?lan=2"
+    "chess_results_url": "https://chess-results.com/tnr1328564.aspx?lan=2"
   },
   "province": "Araba",
   "public_summary": "Campeonato oficial de Álava Femenino 2027 en Vitoria-Gasteiz, valedero para ELO FIDE Standard (45'+15\").",

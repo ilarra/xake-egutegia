@@ -6,7 +6,7 @@
   "categories_raw": [
     "Open"
   ],
-  "chess_results_url": "https://s1.chess-results.com/tnr1529963.aspx?lan=2",
+  "chess_results_url": "https://chess-results.com/tnr1529963.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2026-12-18",
   "date_start": "2026-12-18",
@@ -56,7 +56,7 @@
   "previous_edition": {
     "year": 2025,
     "participants_count": 33,
-    "chess_results_url": "https://s4.chess-results.com/tnr1302448.aspx?lan=2"
+    "chess_results_url": "https://chess-results.com/tnr1302448.aspx?lan=2"
   },
   "province": "Araba",
   "public_summary": "Torneo blitz navideño absoluto organizado por el Club de Ajedrez Martintxo en Vitoria-Gasteiz (9 rondas, 3'+2\").",

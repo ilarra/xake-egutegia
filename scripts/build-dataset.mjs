@@ -116,6 +116,29 @@ function isNullableInt(v) {
   return v === null || (typeof v === 'number' && Number.isInteger(v));
 }
 
+function normalizeChessResultsUrl(val) {
+  if (typeof val !== 'string') return val;
+  const raw = val.trim();
+  if (!raw) return raw;
+  try {
+    const u = new URL(raw);
+    const host = u.hostname.toLowerCase();
+    if (host === 'chess-results.com' || /^s\d+\.chess-results\.com$/.test(host)) {
+      u.protocol = 'https:';
+      u.hostname = 'chess-results.com';
+      for (const k of Array.from(u.searchParams.keys())) {
+        if (k.toLowerCase() === 'snode') {
+          u.searchParams.delete(k);
+        }
+      }
+      return u.toString();
+    }
+    return raw;
+  } catch {
+    return raw;
+  }
+}
+
 function validateTopFinishers(list, contextPath, errors) {
   assert(
     Array.isArray(list) && list.length >= 1 && list.length <= 5,
@@ -403,6 +426,21 @@ for (const file of files) {
   if (errs.length > 0) {
     allErrors.push(...errs);
   } else {
+    for (const urlField of ['source_url', 'bases_url', 'chess_results_url']) {
+      if (typeof parsed[urlField] === 'string') {
+        parsed[urlField] = normalizeChessResultsUrl(parsed[urlField]);
+      }
+    }
+    if (parsed.field_stats && Array.isArray(parsed.field_stats.sections)) {
+      for (const sec of parsed.field_stats.sections) {
+        if (sec && typeof sec.chess_results_url === 'string') {
+          sec.chess_results_url = normalizeChessResultsUrl(sec.chess_results_url);
+        }
+      }
+    }
+    if (parsed.previous_edition && typeof parsed.previous_edition.chess_results_url === 'string') {
+      parsed.previous_edition.chess_results_url = normalizeChessResultsUrl(parsed.previous_edition.chess_results_url);
+    }
     records.push(parsed);
   }
 }

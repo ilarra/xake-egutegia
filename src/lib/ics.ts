@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from './config';
+import { normalizeChessResultsUrl } from './stats';
 import { localizedRegistration, localizedSummary } from './text';
 import type { EnrichedTournament, Lang } from './types';
 
@@ -107,8 +108,9 @@ export function generateIcs(
       descLines.push('', regText);
     }
     descLines.push('', `${lang === 'eu' ? 'Fitxa osoa' : 'Ficha completa'}: ${detailUrl}`);
-    if (t.chess_results_url) {
-      descLines.push(`Chess-Results: ${t.chess_results_url}`);
+    const canonicalChessResults = normalizeChessResultsUrl(t.chess_results_url);
+    if (canonicalChessResults) {
+      descLines.push(`Chess-Results: ${canonicalChessResults}`);
     }
 
     lines.push('BEGIN:VEVENT');

@@ -6,7 +6,7 @@
   "categories_raw": [
     "Categoría única (todas las edades)"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1538788.aspx?lan=2",
+  "chess_results_url": "https://chess-results.com/tnr1538788.aspx?lan=2",
   "created": "2026-11-24",
   "date_end": "2026-12-06",
   "date_start": "2026-12-06",
@@ -65,7 +65,7 @@
   "previous_edition": {
     "year": 2025,
     "participants_count": 53,
-    "chess_results_url": "https://s4.chess-results.com/tnr1285830.aspx?lan=2"
+    "chess_results_url": "https://chess-results.com/tnr1285830.aspx?lan=2"
   },
   "province": "Gipuzkoa",
   "public_summary": "Torneo blitz de categoría única para todas las edades en La Salle Irun (50 plazas).",

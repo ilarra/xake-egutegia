@@ -9,7 +9,7 @@
     "Sub-12 B",
     "Debutantes"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1533944.aspx?lan=2",
+  "chess_results_url": "https://chess-results.com/tnr1533944.aspx?lan=2",
   "created": "2026-11-20",
   "date_end": "2026-11-28",
   "date_start": "2026-11-28",
@@ -34,7 +34,7 @@
       {
         "label": "Sub-12 A",
         "participants_count": 20,
-        "chess_results_url": "https://s4.chess-results.com/tnr1533944.aspx?lan=2",
+        "chess_results_url": "https://chess-results.com/tnr1533944.aspx?lan=2",
         "top_finishers": [
           {
             "rank": 1,
@@ -74,7 +74,7 @@
       {
         "label": "Sub-16",
         "participants_count": 22,
-        "chess_results_url": "https://s4.chess-results.com/tnr1533943.aspx?lan=2",
+        "chess_results_url": "https://chess-results.com/tnr1533943.aspx?lan=2",
         "top_finishers": [
           {
             "rank": 1,
@@ -116,7 +116,7 @@
       {
         "label": "Sub-12 B",
         "participants_count": 17,
-        "chess_results_url": "https://s4.chess-results.com/tnr1533945.aspx?lan=2",
+        "chess_results_url": "https://chess-results.com/tnr1533945.aspx?lan=2",
         "top_finishers": [
           {
             "rank": 1,
@@ -153,7 +153,7 @@
       {
         "label": "Debutantes",
         "participants_count": 15,
-        "chess_results_url": "https://s4.chess-results.com/tnr1533946.aspx?lan=2",
+        "chess_results_url": "https://chess-results.com/tnr1533946.aspx?lan=2",
         "top_finishers": [
           {
             "rank": 1,
@@ -201,7 +201,7 @@
   "previous_edition": {
     "year": 2025,
     "participants_count": 87,
-    "chess_results_url": "https://s4.chess-results.com/tnr1285846.aspx?lan=2"
+    "chess_results_url": "https://chess-results.com/tnr1285846.aspx?lan=2"
   },
   "province": "Gipuzkoa",
   "public_summary": "V Festival infantil y juvenil organizado por Bidasoa Xake en Irun con categorías Debutantes, Sub-12 A/B y Sub-16.",

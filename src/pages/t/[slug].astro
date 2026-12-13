@@ -24,6 +24,7 @@ import {
   hasBirthYears,
   hasTopFinishers,
   hasVisibleStats,
+  normalizeChessResultsUrl,
   renderBirthYearsDetailHtml,
   renderFieldStatsHtml,
   renderTopFinishersHtml,
@@ -43,6 +44,7 @@ interface Props {
 }
 
 const { tournament: t } = Astro.props;
+const canonicalChessResultsUrl = normalizeChessResultsUrl(t.chess_results_url);
 const durationDays = computeDurationDays(t.date_start, t.date_end);
 const dateDisplay = t.date_end !== t.date_start ? `${t.date_start} / ${t.date_end}` : t.date_start;
 const timeDisplay = t.time_start ? (t.time_end ? `${t.time_start}–${t.time_end}` : t.time_start) : null;
@@ -212,7 +214,7 @@ const detailI18nPayload = {
             </span>
           )}
           {(!t.age_data_complete || t.elo_rated === null) && (
-            (t.source_url || t.bases_url || t.chess_results_url) ? (
+            (t.source_url || t.bases_url || canonicalChessResultsUrl) ? (
               <a class="tag tag-warn tag-link" href="#detail-links" data-i18n="badgeCheckBases">
                 Datuak baieztatzeke
               </a>
@@ -375,7 +377,7 @@ const detailI18nPayload = {
             </>
           )}
 
-          {(t.source_url || t.bases_url || t.chess_results_url || t.live_url) && (
+          {(t.source_url || t.bases_url || canonicalChessResultsUrl || t.live_url) && (
             <>
               <dt id="detail-links" data-i18n="detailLinks">Esteka ofizialak</dt>
               <dd>
@@ -390,8 +392,8 @@ const detailI18nPayload = {
                       Oinarriak
                     </a>
                   )}
-                  {t.chess_results_url && (
-                    <a class="fixture-link" href={t.chess_results_url} target="_blank" rel="noopener" data-i18n="linkPlayers">
+                  {canonicalChessResultsUrl && (
+                    <a class="fixture-link" href={canonicalChessResultsUrl} target="_blank" rel="noopener" data-i18n="linkPlayers">
                       Chess-Results
                     </a>
                   )}

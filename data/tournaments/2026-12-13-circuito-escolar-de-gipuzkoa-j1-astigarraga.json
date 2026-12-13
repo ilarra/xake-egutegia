@@ -8,7 +8,7 @@
     "Alevín (2015-2016)",
     "Infantil (2013-2014)"
   ],
-  "chess_results_url": "https://s1.chess-results.com/tnr1557358.aspx?lan=2",
+  "chess_results_url": "https://chess-results.com/tnr1557358.aspx?lan=2",
   "created": "2026-11-24",
   "date_end": "2026-12-13",
   "date_start": "2026-12-13",
@@ -22,16 +22,37 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 32,
+    "participants_count": 82,
     "fide_federated_pct": 0.0,
     "fide_elo_pct": 0.0,
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
     "checked_at": "2026-12-13",
+    "sections": [
+      {
+        "label": "Alevín",
+        "participants_count": 32,
+        "chess_results_url": "https://chess-results.com/tnr1557358.aspx?lan=2"
+      },
+      {
+        "label": "Benjamín",
+        "participants_count": 29,
+        "chess_results_url": "https://chess-results.com/tnr1557357.aspx?lan=2"
+      },
+      {
+        "label": "Infantil",
+        "participants_count": 21,
+        "chess_results_url": "https://chess-results.com/tnr1557360.aspx?lan=2"
+      }
+    ],
     "birth_years": {
+      "2013": 10,
+      "2014": 11,
       "2015": 11,
-      "2016": 21
+      "2016": 21,
+      "2017": 20,
+      "2018": 9
     }
   },
   "format": "Suizo 6 rondas, 10'+5\"",

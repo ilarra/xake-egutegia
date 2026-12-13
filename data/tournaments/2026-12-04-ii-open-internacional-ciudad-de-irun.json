@@ -7,7 +7,7 @@
     "Grupo A",
     "Grupo B"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1460883.aspx?lan=2",
+  "chess_results_url": "https://chess-results.com/tnr1460883.aspx?lan=2",
   "created": "2026-11-20",
   "date_end": "2026-12-08",
   "date_start": "2026-12-04",
@@ -32,7 +32,7 @@
       {
         "label": "Grupo A",
         "participants_count": 53,
-        "chess_results_url": "https://s4.chess-results.com/tnr1460883.aspx?lan=2",
+        "chess_results_url": "https://chess-results.com/tnr1460883.aspx?lan=2",
         "top_finishers": [
           {
             "rank": 1,
@@ -79,7 +79,7 @@
       {
         "label": "Grupo B",
         "participants_count": 108,
-        "chess_results_url": "https://s4.chess-results.com/tnr1460884.aspx?lan=2",
+        "chess_results_url": "https://chess-results.com/tnr1460884.aspx?lan=2",
         "top_finishers": [
           {
             "rank": 1,
@@ -185,7 +185,7 @@
   "previous_edition": {
     "year": 2025,
     "participants_count": 104,
-    "chess_results_url": "https://s4.chess-results.com/tnr1226304.aspx?lan=2"
+    "chess_results_url": "https://chess-results.com/tnr1226304.aspx?lan=2"
   },
   "province": "Gipuzkoa",
   "public_summary": "Open internacional clásico a 5 días en Irun (Grupo A y Grupo B), valedero para ELO FIDE Standard.",

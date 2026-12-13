@@ -10,6 +10,7 @@ import {
   hasBirthYears,
   hasTopFinishers,
   hasVisibleStats,
+  normalizeChessResultsUrl,
   renderBirthYearsCardHtml,
   renderBirthYearsDetailHtml,
   renderFieldStatsHtml,
@@ -81,7 +82,7 @@ describe('participant stats formatting (current + previous year)', () => {
       { isPast: false, includeAvg: true, linkPrevious: true },
     );
     expect(htmlEu).toContain('<strong>117 izen-emate</strong>');
-    expect(htmlEu).toContain('<a class="prev-edition-stat prev-edition-link" href="https://s4.chess-results.com/tnr1319935.aspx?lan=2"');
+    expect(htmlEu).toContain('<a class="prev-edition-stat prev-edition-link" href="https://chess-results.com/tnr1319935.aspx?lan=2"');
     expect(htmlEu).toContain('2025ean: 172</a>');
     expect(htmlEu).toContain('%35 federatuta');
     expect(htmlEu).toContain('%23 ELO FIDE');
@@ -145,7 +146,7 @@ describe('participant stats formatting (current + previous year)', () => {
     );
     expect(inlineEu).toContain('<strong>65 izen-emate</strong>');
     expect(inlineEu).toContain('<span class="field-sections-inline">');
-    expect(inlineEu).toContain('Benjamina 22</a> · <a class="field-section-link" href="https://s4.chess-results.com/tnr1557358.aspx?lan=2"');
+    expect(inlineEu).toContain('Benjamina 22</a> · <a class="field-section-link" href="https://chess-results.com/tnr1557358.aspx?lan=2"');
     expect(inlineEu).toContain('Alebina 28</a>');
     expect(inlineEu).toContain('Infantila 15</a>');
 
@@ -439,15 +440,29 @@ describe('birth year breakdowns', () => {
 });
 
 describe('live tracking links', () => {
-  it('converts Chess-Results and Info64 URLs to standings deep links', () => {
+  it('normalizes shard-pinned Chess-Results URLs to canonical chess-results.com', () => {
+    expect(normalizeChessResultsUrl('https://s4.chess-results.com/tnr1557358.aspx?lan=2')).toBe(
+      'https://chess-results.com/tnr1557358.aspx?lan=2',
+    );
+    expect(normalizeChessResultsUrl('http://S2.chess-results.com/tnr1557358.aspx?lan=2&SNode=S0&art=1')).toBe(
+      'https://chess-results.com/tnr1557358.aspx?lan=2&art=1',
+    );
+    expect(normalizeChessResultsUrl('https://info64.org/torneo-ejemplo')).toBe(
+      'https://info64.org/torneo-ejemplo',
+    );
+    expect(normalizeChessResultsUrl('https://drive.google.com/file/d/abc')).toBeNull();
+    expect(normalizeChessResultsUrl(null)).toBeNull();
+  });
+
+  it('converts Chess-Results and Info64 URLs to canonical standings deep links', () => {
     expect(buildLiveTrackingUrl('https://s2.chess-results.com/tnr123456.aspx?lan=2')).toBe(
-      'https://s2.chess-results.com/tnr123456.aspx?lan=2&art=1',
+      'https://chess-results.com/tnr123456.aspx?lan=2&art=1',
     );
     expect(buildLiveTrackingUrl('https://s2.chess-results.com/tnr123456.aspx?lan=2&art=0')).toBe(
-      'https://s2.chess-results.com/tnr123456.aspx?lan=2&art=1',
+      'https://chess-results.com/tnr123456.aspx?lan=2&art=1',
     );
     expect(buildLiveTrackingUrl('https://s2.chess-results.com/tnr123456.aspx?lan=2&art=0', 'teams')).toBe(
-      'https://s2.chess-results.com/tnr123456.aspx?lan=2&art=46',
+      'https://chess-results.com/tnr123456.aspx?lan=2&art=46',
     );
     expect(buildLiveTrackingUrl('https://info64.org/torneo-ejemplo')).toBe(
       'https://info64.org/torneo-ejemplo/standings',
@@ -483,11 +498,11 @@ describe('live tracking links', () => {
       live_url: 'https://www.chess.com/es/events/open-ejemplo',
       field_stats: multiSectionStats,
     });
-    expect(links.standingsUrl).toBe('https://s1.chess-results.com/tnr111.aspx?lan=2&art=1');
+    expect(links.standingsUrl).toBe('https://chess-results.com/tnr111.aspx?lan=2&art=1');
     expect(links.broadcastUrl).toBe('https://www.chess.com/es/events/open-ejemplo');
     expect(links.sections).toEqual([
-      { label: 'Sub-10', url: 'https://s1.chess-results.com/tnr111.aspx?lan=2&art=1' },
-      { label: 'Sub-14', url: 'https://s1.chess-results.com/tnr222.aspx?lan=2&art=1' },
+      { label: 'Sub-10', url: 'https://chess-results.com/tnr111.aspx?lan=2&art=1' },
+      { label: 'Sub-14', url: 'https://chess-results.com/tnr222.aspx?lan=2&art=1' },
     ]);
 
     const liveHtml = renderFieldStatsHtml(
