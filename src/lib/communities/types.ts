@@ -46,6 +46,7 @@ export interface CommunityPublishLogRow {
   post_key: string;
   post_kind: CommunityPostKind;
   slug: string | null;
+  included_slugs_json: string | null;
   message_text: string;
   status: 'published' | 'skipped';
   transport: string;
@@ -67,6 +68,8 @@ export interface CommunityQueuePost {
   detailUrl: string;
   messageText: string;
   whatsappUrl: string;
+  includedSlugs: string[];
+  alreadyPublishedVia: string | null;
   status: CommunityPublishStatus;
   publishedAt: string | null;
   transport: string | null;

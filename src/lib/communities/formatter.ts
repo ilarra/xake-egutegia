@@ -9,12 +9,15 @@ import {
 } from '../text';
 import type { EnrichedTournament, Lang } from '../types';
 import { buildChannelCalendarUrl, formatChannelFilterSummary, getOriginTown } from './matcher';
+import { extractSlugsFromLogRow } from './store';
 import type {
   CommunityChannel,
   CommunityLang,
   CommunityPublishLogRow,
   CommunityQueuePost,
 } from './types';
+
+export const MAX_DIGEST_ITEMS = 10;
 
 function primaryLang(lang: CommunityLang): Lang {
   return lang === 'es' ? 'es' : 'eu';
@@ -94,7 +97,7 @@ export function renderWeeklyDigestPost(
   }
   lines.push('');
 
-  const shown = matched.slice(0, 10);
+  const shown = matched.slice(0, MAX_DIGEST_ITEMS);
   for (const t of shown) {
     const dateStr = formatDateShort(t.date_start, l);
     const distStr = formatDistanceFromOrigin(t, originName, channel.lang);
@@ -242,6 +245,31 @@ export function buildChannelPosts(
   const closingHorizonISO = addDaysISO(todayISO, channel.closingSoonDays);
   const posts: CommunityQueuePost[] = [];
 
+  const publishedSlugSource = new Map<
+    string,
+    { postKey: string; publishedAt: string; transport: string }
+  >();
+  const skippedContestSlugs = new Set<string>();
+  for (const row of logByPostKey.values()) {
+    if (row.status === 'published') {
+      for (const s of extractSlugsFromLogRow(row)) {
+        if (!publishedSlugSource.has(s)) {
+          publishedSlugSource.set(s, {
+            postKey: row.post_key,
+            publishedAt: row.published_at,
+            transport: row.transport,
+          });
+        }
+      }
+    } else if (row.status === 'skipped' && row.post_kind === 'contest' && row.slug) {
+      skippedContestSlugs.add(row.slug);
+    }
+  }
+
+  const unseen = matched.filter(
+    (t) => !publishedSlugSource.has(t.slug) && !skippedContestSlugs.has(t.slug),
+  );
+
   const toPost = (opts: {
     postKey: string;
     postKind: CommunityQueuePost['postKind'];
@@ -255,6 +283,8 @@ export function buildChannelPosts(
     posterPath: string | null;
     detailUrl: string;
     renderedText: string;
+    includedSlugs: string[];
+    alreadyPublishedVia?: string | null;
   }): CommunityQueuePost => {
     const existing = logByPostKey.get(opts.postKey);
     const messageText = existing ? existing.message_text : opts.renderedText;
@@ -272,61 +302,121 @@ export function buildChannelPosts(
       detailUrl: opts.detailUrl,
       messageText,
       whatsappUrl: buildWhatsappShareUrl(messageText),
+      includedSlugs: existing ? extractSlugsFromLogRow(existing) : opts.includedSlugs,
+      alreadyPublishedVia: opts.alreadyPublishedVia ?? null,
       status: existing ? existing.status : 'pending',
       publishedAt: existing ? existing.published_at : null,
       transport: existing ? existing.transport : null,
     };
   };
 
-  // 1. Weekly digest post
+  // 1. Weekly digest post (strictly unseen contests; omit pending digest if everything was already sent/skipped)
   const digestKey = `digest:${weekKey}`;
-  posts.push(
-    toPost({
-      postKey: digestKey,
-      postKind: 'digest',
-      slug: null,
-      title:
-        channel.lang === 'es'
-          ? `Resumen semanal (${weekKey})`
-          : `Asteko laburpena (${weekKey})`,
-      subtitle: `${matched.length} txapelketa datozen ${channel.lookaheadDays} egunetan`,
-      tournamentCount: matched.length,
-      dateStart: matched[0]?.date_start || null,
-      approxKm: null,
-      approxDriveMin: null,
-      posterPath: null,
-      detailUrl: buildChannelCalendarUrl(channel, baseUrl),
-      renderedText: renderWeeklyDigestPost(channel, matched, todayISO, weekKey, baseUrl),
-    }),
-  );
+  const existingDigest = logByPostKey.get(digestKey);
+  if (existingDigest) {
+    const digestSlugs = extractSlugsFromLogRow(existingDigest);
+    posts.push(
+      toPost({
+        postKey: digestKey,
+        postKind: 'digest',
+        slug: null,
+        title:
+          channel.lang === 'es'
+            ? `Resumen semanal (${weekKey})`
+            : `Asteko laburpena (${weekKey})`,
+        subtitle: `${digestSlugs.length || matched.length} txapelketa datozen ${channel.lookaheadDays} egunetan`,
+        tournamentCount: digestSlugs.length || matched.length,
+        dateStart: matched[0]?.date_start || null,
+        approxKm: null,
+        approxDriveMin: null,
+        posterPath: null,
+        detailUrl: buildChannelCalendarUrl(channel, baseUrl),
+        renderedText: existingDigest.message_text,
+        includedSlugs: digestSlugs,
+      }),
+    );
+  } else if (unseen.length > 0) {
+    posts.push(
+      toPost({
+        postKey: digestKey,
+        postKind: 'digest',
+        slug: null,
+        title:
+          channel.lang === 'es'
+            ? `Resumen semanal (${weekKey})`
+            : `Asteko laburpena (${weekKey})`,
+        subtitle: `${unseen.length} txapelketa datozen ${channel.lookaheadDays} egunetan`,
+        tournamentCount: unseen.length,
+        dateStart: unseen[0]?.date_start || null,
+        approxKm: null,
+        approxDriveMin: null,
+        posterPath: null,
+        detailUrl: buildChannelCalendarUrl(channel, baseUrl),
+        renderedText: renderWeeklyDigestPost(channel, unseen, todayISO, weekKey, baseUrl),
+        includedSlugs: unseen.slice(0, MAX_DIGEST_ITEMS).map((t) => t.slug),
+      }),
+    );
+  }
 
-  // 2. Closing-soon deadline reminders
+  // 2. Closing-soon deadline reminders (only unseen contests unless already logged directly)
   for (const t of matched) {
     if (t.reg_deadline && t.reg_deadline >= todayISO && t.reg_deadline <= closingHorizonISO) {
-      posts.push(
-        toPost({
-          postKey: `closing:${t.slug}:${t.reg_deadline}`,
-          postKind: 'closing_soon',
-          slug: t.slug,
-          title: t.title,
-          subtitle: `Izen-ematea: ${t.reg_deadline} · ${t.town}`,
-          tournamentCount: 1,
-          dateStart: t.date_start,
-          approxKm: t.approx_km,
-          approxDriveMin: t.approx_drive_min,
-          posterPath: t.poster_path,
-          detailUrl: `${baseUrl}/t/${t.slug}`,
-          renderedText: renderClosingSoonPost(channel, t, originName, baseUrl),
-        }),
-      );
+      const closeKey = `closing:${t.slug}:${t.reg_deadline}`;
+      if (logByPostKey.has(closeKey) || (!publishedSlugSource.has(t.slug) && !skippedContestSlugs.has(t.slug))) {
+        posts.push(
+          toPost({
+            postKey: closeKey,
+            postKind: 'closing_soon',
+            slug: t.slug,
+            title: t.title,
+            subtitle: `Izen-ematea: ${t.reg_deadline} · ${t.town}`,
+            tournamentCount: 1,
+            dateStart: t.date_start,
+            approxKm: t.approx_km,
+            approxDriveMin: t.approx_drive_min,
+            posterPath: t.poster_path,
+            detailUrl: `${baseUrl}/t/${t.slug}`,
+            renderedText: renderClosingSoonPost(channel, t, originName, baseUrl),
+            includedSlugs: [t.slug],
+          }),
+        );
+      }
     }
   }
 
   // 3. Individual contest spotlights
   for (const t of matched) {
+    const contestKey = `contest:${t.slug}`;
+    const existingContest = logByPostKey.get(contestKey);
+    const via = publishedSlugSource.get(t.slug);
+    if (!existingContest && via) {
+      const text = renderContestSpotlightPost(channel, t, originName, baseUrl);
+      posts.push({
+        postKey: contestKey,
+        postKind: 'contest',
+        slug: t.slug,
+        title: t.title,
+        subtitle: `${t.date_start} · ${t.town} · Jada bidalia (${via.postKey})`,
+        tournamentCount: 1,
+        dateStart: t.date_start,
+        approxKm: t.approx_km,
+        approxDriveMin: t.approx_drive_min,
+        posterPath: t.poster_path,
+        detailUrl: `${baseUrl}/t/${t.slug}`,
+        messageText: text,
+        whatsappUrl: buildWhatsappShareUrl(text),
+        includedSlugs: [t.slug],
+        alreadyPublishedVia: via.postKey,
+        status: 'published',
+        publishedAt: via.publishedAt,
+        transport: via.transport,
+      });
+      continue;
+    }
+
     posts.push(
       toPost({
-        postKey: `contest:${t.slug}`,
+        postKey: contestKey,
         postKind: 'contest',
         slug: t.slug,
         title: t.title,
@@ -338,6 +428,7 @@ export function buildChannelPosts(
         posterPath: t.poster_path,
         detailUrl: `${baseUrl}/t/${t.slug}`,
         renderedText: renderContestSpotlightPost(channel, t, originName, baseUrl),
+        includedSlugs: [t.slug],
       }),
     );
   }

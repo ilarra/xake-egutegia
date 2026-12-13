@@ -20,7 +20,7 @@
       "duration": "all",
       "timeControl": null
     },
-    "lookaheadDays": 35,
+    "lookaheadDays": 21,
     "closingSoonDays": 5,
     "enabled": true,
     "sortOrder": 5,
@@ -47,7 +47,7 @@
       "duration": "all",
       "timeControl": null
     },
-    "lookaheadDays": 42,
+    "lookaheadDays": 21,
     "closingSoonDays": 5,
     "enabled": true,
     "sortOrder": 10,
@@ -74,7 +74,7 @@
       "duration": "all",
       "timeControl": null
     },
-    "lookaheadDays": 42,
+    "lookaheadDays": 21,
     "closingSoonDays": 5,
     "enabled": true,
     "sortOrder": 20,
@@ -101,7 +101,7 @@
       "duration": "all",
       "timeControl": null
     },
-    "lookaheadDays": 42,
+    "lookaheadDays": 21,
     "closingSoonDays": 5,
     "enabled": true,
     "sortOrder": 30,
@@ -128,7 +128,7 @@
       "duration": "all",
       "timeControl": null
     },
-    "lookaheadDays": 42,
+    "lookaheadDays": 21,
     "closingSoonDays": 5,
     "enabled": true,
     "sortOrder": 40,

@@ -1,3 +1,7 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
 import {
   buildChannelPosts,
@@ -7,10 +11,17 @@ import {
   renderWeeklyDigestPost,
 } from '../src/lib/communities/formatter';
 import { handleCommunitiesApi } from '../src/lib/communities/handlers';
-import { getOriginTown, matchChannelTournaments } from '../src/lib/communities/matcher';
+import {
+  DEFAULT_LOOKAHEAD_DAYS,
+  getOriginTown,
+  matchChannelTournaments,
+  validateChannelInput,
+} from '../src/lib/communities/matcher';
+import { listCommunityChannels } from '../src/lib/communities/store';
 import type { CommunityChannel, CommunityPublishLogRow } from '../src/lib/communities/types';
 import { enrichTournament } from '../src/lib/filter';
 import type { NewsletterDeps } from '../src/lib/newsletter/handlers';
+import { openSqliteDatabase } from '../src/lib/newsletter/sqlite-db';
 import type { Tournament } from '../src/lib/types';
 import { createMockD1 } from './helpers/mock-d1';
 
@@ -81,7 +92,7 @@ function makeChannel(overrides: Partial<CommunityChannel> = {}): CommunityChanne
       duration: 'all',
       timeControl: null,
     },
-    lookaheadDays: 42,
+    lookaheadDays: DEFAULT_LOOKAHEAD_DAYS,
     closingSoonDays: 5,
     enabled: true,
     sortOrder: 10,
@@ -191,15 +202,45 @@ const SAMPLE_TOURNAMENTS: Tournament[] = [
       top_finishers: [{ rank: 1, name: 'Winner', points: '6' }],
     },
   }),
+  // Beyond 21-day (3-week) lookahead from 2026-12-13 (horizon 2027-01-03)
+  makeTournament({
+    slug: '2027-01-10-beyond-3-weeks',
+    title: 'Oñati Beyond 3 Weeks Sub-8',
+    date_start: '2027-01-10',
+    date_end: '2027-01-10',
+    reg_deadline: '2027-01-08',
+    town: 'Oñati',
+    lat: 43.0342,
+    lng: -2.4136,
+    eligible_categories: ['sub-8'],
+  }),
 ];
 
 describe('Community matcher, formatter, and API', () => {
-  it('filters strictly for onati-sub-8 and respects strictAgeMatch, multi-category, past, and likely_finished', () => {
+  it('filters strictly for onati-sub-8 and respects 21-day default window, strictAgeMatch, multi-category, past, and likely_finished', () => {
+    expect(DEFAULT_LOOKAHEAD_DAYS).toBe(21);
+    const validatedDefault = validateChannelInput({
+      communityId: 'test',
+      communityName: 'Test',
+      name: 'Sub-8',
+    });
+    expect(validatedDefault.ok).toBe(true);
+    if (validatedDefault.ok) {
+      expect(validatedDefault.data.lookaheadDays).toBe(21);
+    }
+
     const strictSub8 = makeChannel();
     const matchedStrict = matchChannelTournaments(SAMPLE_TOURNAMENTS, strictSub8, '2026-12-13', 10 * 60);
     expect(matchedStrict.map((t) => t.slug)).toEqual(['2026-12-20-abadino-s16']);
     expect(matchedStrict[0].approx_km).toBeGreaterThan(20);
     expect(matchedStrict[0].approx_km).toBeLessThan(35);
+
+    const widerSub8 = makeChannel({ lookaheadDays: 35 });
+    const matchedWider = matchChannelTournaments(SAMPLE_TOURNAMENTS, widerSub8, '2026-12-13', 10 * 60);
+    expect(matchedWider.map((t) => t.slug)).toEqual([
+      '2026-12-20-abadino-s16',
+      '2027-01-10-beyond-3-weeks',
+    ]);
 
     const nonStrictSub8 = makeChannel({
       filters: {
@@ -319,14 +360,23 @@ describe('Community matcher, formatter, and API', () => {
           communityId: string;
           pendingCount: number;
           channels: Array<{
-            channel: { id: string };
+            channel: { id: string; lookaheadDays: number };
             pendingCount: number;
-            posts: Array<{ postKey: string; postKind: string; slug: string | null; messageText: string; status: string }>;
+            posts: Array<{
+              postKey: string;
+              postKind: string;
+              slug: string | null;
+              includedSlugs: string[];
+              alreadyPublishedVia: string | null;
+              messageText: string;
+              status: string;
+            }>;
           }>;
         }>;
       };
       expect(qJson1.communities).toHaveLength(1);
       expect(qJson1.communities[0].communityId).toBe('onati');
+      expect(qJson1.communities[0].channels.every((c) => c.channel.lookaheadDays === 21)).toBe(true);
       expect(qJson1.communities[0].channels.map((c) => c.channel.id)).toEqual([
         'onati-announcements',
         'onati-sub-8',
@@ -337,10 +387,10 @@ describe('Community matcher, formatter, and API', () => {
 
       const sub8 = qJson1.communities[0].channels.find((c) => c.channel.id === 'onati-sub-8')!;
       const initialPending = sub8.pendingCount;
-      expect(initialPending).toBeGreaterThanOrEqual(2);
-      const firstPost = sub8.posts[0];
+      expect(initialPending).toBe(3); // digest + closing_soon + contest
+      const firstPost = sub8.posts[0]; // digest:2026-W50
 
-      // Mark published
+      // Mark published -> automatically deduplicates closing_soon and contest spotlight for that slug
       const pubRes = await handleCommunitiesApi(
         new Request('https://xake.app/api/admin/communities/publish', {
           method: 'POST',
@@ -350,6 +400,7 @@ describe('Community matcher, formatter, and API', () => {
             postKey: firstPost.postKey,
             postKind: firstPost.postKind,
             slug: firstPost.slug,
+            includedSlugs: firstPost.includedSlugs,
             messageText: `${firstPost.messageText}\n(edited)`,
             status: 'published',
           }),
@@ -358,18 +409,22 @@ describe('Community matcher, formatter, and API', () => {
       );
       expect(pubRes?.status).toBe(200);
 
-      // Re-fetch queue: post is published and pendingCount dropped by 1
+      // Re-fetch queue: digest is published, contest is marked published via digest, closing_soon is omitted, pendingCount === 0
       const qRes2 = await handleCommunitiesApi(
         new Request('https://xake.app/api/admin/communities/queue?channelId=onati-sub-8', { headers: authHeaders }),
         deps,
       );
       const qJson2 = (await qRes2!.json()) as typeof qJson1;
       const updatedSub8 = qJson2.communities[0].channels[0];
-      expect(updatedSub8.pendingCount).toBe(initialPending - 1);
+      expect(updatedSub8.pendingCount).toBe(0);
       expect(updatedSub8.posts[0].status).toBe('published');
       expect(updatedSub8.posts[0].messageText).toContain('(edited)');
+      const coveredSpotlight = updatedSub8.posts.find((p) => p.postKind === 'contest');
+      expect(coveredSpotlight?.status).toBe('published');
+      expect(coveredSpotlight?.alreadyPublishedVia).toBe(firstPost.postKey);
+      expect(updatedSub8.posts.some((p) => p.postKind === 'closing_soon')).toBe(false);
 
-      // Switch to skipped, then undo
+      // Switch to skipped, then undo -> restores all 3 pending posts
       const skipRes = await handleCommunitiesApi(
         new Request('https://xake.app/api/admin/communities/publish', {
           method: 'POST',
@@ -379,6 +434,7 @@ describe('Community matcher, formatter, and API', () => {
             postKey: firstPost.postKey,
             postKind: firstPost.postKind,
             slug: firstPost.slug,
+            includedSlugs: firstPost.includedSlugs,
             messageText: firstPost.messageText,
             status: 'skipped',
           }),
@@ -458,6 +514,374 @@ describe('Community matcher, formatter, and API', () => {
       expect(await delRes!.json()).toEqual({ ok: true, deleted: true });
     } finally {
       handle.close();
+    }
+  });
+
+  it('prevents sending the same contest twice within a channel across digests, spotlights, weeks, and 409 server guard', async () => {
+    const handle = createMockD1();
+    try {
+      const slugA = '2026-12-20-abadino-sub8-a';
+      const slugB = '2026-12-27-onati-sub8-b';
+      const twoContests: Tournament[] = [
+        makeTournament({
+          slug: slugA,
+          title: 'Abadiño Sub-8 A',
+          date_start: '2026-12-20',
+          date_end: '2026-12-20',
+          reg_deadline: '2026-12-17',
+          eligible_categories: ['sub-8'],
+        }),
+        makeTournament({
+          slug: slugB,
+          title: 'Oñati Sub-8 B',
+          date_start: '2026-12-27',
+          date_end: '2026-12-27',
+          reg_deadline: '2026-12-24',
+          town: 'Oñati',
+          lat: 43.0342,
+          lng: -2.4136,
+          eligible_categories: ['sub-8'],
+        }),
+      ];
+
+      let fakeNow = new Date('2026-12-13T10:00:00Z');
+      const deps: NewsletterDeps = {
+        db: handle.db,
+        sender: {
+          async sendOne() {
+            return { ok: true, id: '1' };
+          },
+          async sendBatch(m) {
+            return { results: m.map(() => ({ ok: true })) };
+          },
+        },
+        tournaments: [twoContests[0]],
+        siteUrl: 'https://xake.app',
+        adminSecret: 'secret-dedupe',
+        now: () => fakeNow,
+      };
+      const authHeaders = {
+        Authorization: 'Bearer secret-dedupe',
+        'Content-Type': 'application/json',
+      };
+
+      type QueuePayload = {
+        weekKey: string;
+        communities: Array<{
+          channels: Array<{
+            channel: { id: string };
+            pendingCount: number;
+            posts: Array<{
+              postKey: string;
+              postKind: string;
+              slug: string | null;
+              includedSlugs: string[];
+              alreadyPublishedVia: string | null;
+              messageText: string;
+              status: string;
+            }>;
+          }>;
+        }>;
+      };
+
+      // 1. Publish digest:2026-W50 covering [slugA]
+      const q1 = (await (
+        await handleCommunitiesApi(
+          new Request('https://xake.app/api/admin/communities/queue?channelId=onati-sub-8', {
+            headers: authHeaders,
+          }),
+          deps,
+        )
+      )!.json()) as QueuePayload;
+      const digestW50 = q1.communities[0].channels[0].posts.find((p) => p.postKey === 'digest:2026-W50')!;
+      expect(digestW50.includedSlugs).toEqual([slugA]);
+
+      const pubDigest = await handleCommunitiesApi(
+        new Request('https://xake.app/api/admin/communities/publish', {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify({
+            channelId: 'onati-sub-8',
+            postKey: digestW50.postKey,
+            postKind: digestW50.postKind,
+            slug: digestW50.slug,
+            includedSlugs: digestW50.includedSlugs,
+            messageText: digestW50.messageText,
+            status: 'published',
+          }),
+        }),
+        deps,
+      );
+      expect(pubDigest?.status).toBe(200);
+
+      // 2. Attempting to publish contest:slugA on the SAME channel returns 409 Conflict
+      const dupAttempt = await handleCommunitiesApi(
+        new Request('https://xake.app/api/admin/communities/publish', {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify({
+            channelId: 'onati-sub-8',
+            postKey: `contest:${slugA}`,
+            postKind: 'contest',
+            slug: slugA,
+            includedSlugs: [slugA],
+            messageText: `Spotlight ${slugA}`,
+            status: 'published',
+          }),
+        }),
+        deps,
+      );
+      expect(dupAttempt?.status).toBe(409);
+      const dupJson = (await dupAttempt!.json()) as { duplicateSlugs: string[] };
+      expect(dupJson.duplicateSlugs).toEqual([slugA]);
+
+      // 3. Same slugA on DIFFERENT channel (onati-announcements) succeeds (per-channel dedupe)
+      const otherChannelPub = await handleCommunitiesApi(
+        new Request('https://xake.app/api/admin/communities/publish', {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify({
+            channelId: 'onati-announcements',
+            postKey: `contest:${slugA}`,
+            postKind: 'contest',
+            slug: slugA,
+            includedSlugs: [slugA],
+            messageText: `Announcement ${slugA}`,
+            status: 'published',
+          }),
+        }),
+        deps,
+      );
+      expect(otherChannelPub?.status).toBe(200);
+
+      // 4. Advance to next week (2026-W51 = 2026-12-14): no unseen contest -> no pending digest emitted
+      fakeNow = new Date('2026-12-14T10:00:00Z');
+      const qNextWeekEmpty = (await (
+        await handleCommunitiesApi(
+          new Request('https://xake.app/api/admin/communities/queue?channelId=onati-sub-8', {
+            headers: authHeaders,
+          }),
+          deps,
+        )
+      )!.json()) as QueuePayload;
+      expect(qNextWeekEmpty.weekKey).toBe('2026-W51');
+      expect(qNextWeekEmpty.communities[0].channels[0].pendingCount).toBe(0);
+      expect(qNextWeekEmpty.communities[0].channels[0].posts.some((p) => p.postKey === 'digest:2026-W51')).toBe(
+        false,
+      );
+
+      // 5. Add new contest slugB: digest:2026-W51 contains ONLY unseen slugB (never repeats slugA)
+      deps.tournaments = twoContests;
+      const qNextWeekWithB = (await (
+        await handleCommunitiesApi(
+          new Request('https://xake.app/api/admin/communities/queue?channelId=onati-sub-8', {
+            headers: authHeaders,
+          }),
+          deps,
+        )
+      )!.json()) as QueuePayload;
+      const digestW51 = qNextWeekWithB.communities[0].channels[0].posts.find(
+        (p) => p.postKey === 'digest:2026-W51',
+      )!;
+      expect(digestW51).toBeTruthy();
+      expect(digestW51.includedSlugs).toEqual([slugB]);
+      expect(digestW51.messageText).toContain(slugB);
+      expect(digestW51.messageText).not.toContain(slugA);
+
+      // 6. Publish contest:slugB individually -> omits digest:2026-W51 and closing:slugB from pending
+      await handleCommunitiesApi(
+        new Request('https://xake.app/api/admin/communities/publish', {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify({
+            channelId: 'onati-sub-8',
+            postKey: `contest:${slugB}`,
+            postKind: 'contest',
+            slug: slugB,
+            includedSlugs: [slugB],
+            messageText: `Spotlight ${slugB}`,
+            status: 'published',
+          }),
+        }),
+        deps,
+      );
+      const qAfterB = (await (
+        await handleCommunitiesApi(
+          new Request('https://xake.app/api/admin/communities/queue?channelId=onati-sub-8', {
+            headers: authHeaders,
+          }),
+          deps,
+        )
+      )!.json()) as QueuePayload;
+      expect(qAfterB.communities[0].channels[0].pendingCount).toBe(0);
+
+      // 7. Undo contest:slugB & digest:2026-W50; verify skipping digest leaves contest pending, while skipping contest excludes it from digest
+      await handleCommunitiesApi(
+        new Request('https://xake.app/api/admin/communities/publish', {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify({ channelId: 'onati-sub-8', postKey: `contest:${slugB}`, action: 'undo' }),
+        }),
+        deps,
+      );
+      await handleCommunitiesApi(
+        new Request('https://xake.app/api/admin/communities/publish', {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify({ channelId: 'onati-sub-8', postKey: 'digest:2026-W50', action: 'undo' }),
+        }),
+        deps,
+      );
+
+      // Skip digest:2026-W51 -> contest:slugA & contest:slugB remain pending
+      await handleCommunitiesApi(
+        new Request('https://xake.app/api/admin/communities/publish', {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify({
+            channelId: 'onati-sub-8',
+            postKey: 'digest:2026-W51',
+            postKind: 'digest',
+            slug: null,
+            messageText: 'skipped digest',
+            status: 'skipped',
+          }),
+        }),
+        deps,
+      );
+      const qAfterSkipDigest = (await (
+        await handleCommunitiesApi(
+          new Request('https://xake.app/api/admin/communities/queue?channelId=onati-sub-8', {
+            headers: authHeaders,
+          }),
+          deps,
+        )
+      )!.json()) as QueuePayload;
+      expect(
+        qAfterSkipDigest.communities[0].channels[0].posts
+          .filter((p) => p.postKind === 'contest' && p.status === 'pending')
+          .map((p) => p.slug),
+      ).toEqual([slugA, slugB]);
+
+      // Undo skipped digest, skip contest:slugA, check next week digest:2026-W52 includes ONLY slugB
+      await handleCommunitiesApi(
+        new Request('https://xake.app/api/admin/communities/publish', {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify({ channelId: 'onati-sub-8', postKey: 'digest:2026-W51', action: 'undo' }),
+        }),
+        deps,
+      );
+      await handleCommunitiesApi(
+        new Request('https://xake.app/api/admin/communities/publish', {
+          method: 'POST',
+          headers: authHeaders,
+          body: JSON.stringify({
+            channelId: 'onati-sub-8',
+            postKey: `contest:${slugA}`,
+            postKind: 'contest',
+            slug: slugA,
+            messageText: `Skipped ${slugA}`,
+            status: 'skipped',
+          }),
+        }),
+        deps,
+      );
+      fakeNow = new Date('2026-12-19T10:00:00Z');
+      const qAfterSkipA = (await (
+        await handleCommunitiesApi(
+          new Request('https://xake.app/api/admin/communities/queue?channelId=onati-sub-8', {
+            headers: authHeaders,
+          }),
+          deps,
+        )
+      )!.json()) as QueuePayload;
+      const digestW51OnlyB = qAfterSkipA.communities[0].channels[0].posts.find(
+        (p) => p.postKey === 'digest:2026-W51',
+      )!;
+      expect(digestW51OnlyB.includedSlugs).toEqual([slugB]);
+      expect(digestW51OnlyB.messageText).not.toContain(slugA);
+    } finally {
+      handle.close();
+    }
+  });
+
+  it('migrates legacy community_publish_log (without included_slugs_json) and 35/42 lookahead_days once in SQLite', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'xake-comm-migrate-'));
+    const dbFile = path.join(tmpDir, 'legacy.sqlite');
+    try {
+      const legacy = new DatabaseSync(dbFile);
+      legacy.exec(`
+        CREATE TABLE subscribers (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          email TEXT NOT NULL UNIQUE,
+          status TEXT NOT NULL DEFAULT 'pending',
+          lang TEXT NOT NULL DEFAULT 'eu',
+          role TEXT,
+          plan TEXT NOT NULL DEFAULT 'free',
+          send_day INTEGER NOT NULL DEFAULT 3,
+          consent_version TEXT NOT NULL DEFAULT 'v1',
+          filters_json TEXT NOT NULL,
+          confirm_token TEXT UNIQUE,
+          manage_token TEXT NOT NULL UNIQUE,
+          consent_at TEXT NOT NULL,
+          confirmed_at TEXT,
+          last_confirm_sent_at TEXT,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+        CREATE TABLE community_channels (
+          id TEXT PRIMARY KEY,
+          community_id TEXT NOT NULL,
+          community_name TEXT NOT NULL,
+          name TEXT NOT NULL,
+          description TEXT NOT NULL DEFAULT '',
+          role TEXT NOT NULL DEFAULT 'subgroup',
+          lang TEXT NOT NULL DEFAULT 'eu',
+          filters_json TEXT NOT NULL,
+          lookahead_days INTEGER NOT NULL DEFAULT 42,
+          closing_soon_days INTEGER NOT NULL DEFAULT 5,
+          enabled INTEGER NOT NULL DEFAULT 1,
+          sort_order INTEGER NOT NULL DEFAULT 100,
+          external_target TEXT,
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+        CREATE TABLE community_publish_log (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          channel_id TEXT NOT NULL REFERENCES community_channels(id) ON DELETE CASCADE,
+          post_key TEXT NOT NULL,
+          post_kind TEXT NOT NULL,
+          slug TEXT,
+          message_text TEXT NOT NULL,
+          status TEXT NOT NULL DEFAULT 'published',
+          transport TEXT NOT NULL DEFAULT 'manual_whatsapp',
+          external_message_id TEXT,
+          published_at TEXT NOT NULL,
+          UNIQUE(channel_id, post_key)
+        );
+        INSERT INTO community_channels VALUES
+          ('onati-announcements', 'onati', 'Oñati Xake', 'Oñati · Iragarkiak', '', 'announcement', 'eu', '{}', 35, 5, 1, 5, NULL, '2026-12-13T00:00:00Z', '2026-12-13T00:00:00Z'),
+          ('onati-sub-8', 'onati', 'Oñati Xake', 'Oñati · Sub-8', '', 'subgroup', 'eu', '{}', 42, 5, 1, 10, NULL, '2026-12-13T00:00:00Z', '2026-12-13T00:00:00Z'),
+          ('onati-custom', 'onati', 'Oñati Xake', 'Oñati · Custom 14d', '', 'subgroup', 'eu', '{}', 14, 5, 1, 20, NULL, '2026-12-13T00:00:00Z', '2026-12-13T00:00:00Z');
+      `);
+      legacy.close();
+
+      const migrated1 = openSqliteDatabase(dbFile);
+      const channels1 = await listCommunityChannels(migrated1.db, '2026-12-13T10:00:00Z', true);
+      expect(channels1.find((c) => c.id === 'onati-announcements')?.lookaheadDays).toBe(21);
+      expect(channels1.find((c) => c.id === 'onati-sub-8')?.lookaheadDays).toBe(21);
+      expect(channels1.find((c) => c.id === 'onati-custom')?.lookaheadDays).toBe(14);
+      // Verify included_slugs_json column exists and manual subsequent 35-day override isn't clobbered on restart
+      migrated1.raw.exec("UPDATE community_channels SET lookahead_days = 35 WHERE id = 'onati-sub-8'");
+      migrated1.close();
+
+      const migrated2 = openSqliteDatabase(dbFile);
+      const channels2 = await listCommunityChannels(migrated2.db, '2026-12-13T10:00:00Z', true);
+      expect(channels2.find((c) => c.id === 'onati-sub-8')?.lookaheadDays).toBe(35);
+      migrated2.close();
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
 });

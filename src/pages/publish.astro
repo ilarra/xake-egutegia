@@ -180,7 +180,7 @@ import { TOWNS } from '../lib/filter';
             </div>
             <div class="nl-field">
               <label class="nl-label" for="ed-lookahead">Ikuspegi-egunak (lookahead)</label>
-              <input id="ed-lookahead" name="lookaheadDays" type="number" min="1" max="180" value="42" class="nl-input" />
+              <input id="ed-lookahead" name="lookaheadDays" type="number" min="1" max="180" value="21" class="nl-input" />
             </div>
             <div class="nl-field">
               <label class="nl-label" for="ed-closing">Ixtear abisua (egunak)</label>
@@ -295,6 +295,8 @@ import { TOWNS } from '../lib/filter';
       detailUrl: string;
       messageText: string;
       whatsappUrl: string;
+      includedSlugs: string[];
+      alreadyPublishedVia: string | null;
       status: 'pending' | 'published' | 'skipped';
       publishedAt: string | null;
       transport: string | null;
@@ -483,7 +485,7 @@ import { TOWNS } from '../lib/filter';
         eloTypeInput.value = '';
         tcInput.value = '';
         durInput.value = 'all';
-        lookInput.value = '42';
+        lookInput.value = '21';
         closeInput.value = '5';
         sortInput.value = '100';
         extInput.value = '';
@@ -787,6 +789,11 @@ import { TOWNS } from '../lib/filter';
           skipBtn.textContent = 'Baztertu';
           skipBtn.addEventListener('click', () => mutatePublish(chq.channel.id, post, textarea.value, 'skipped'));
           actions.appendChild(skipBtn);
+        } else if (post.alreadyPublishedVia) {
+          const viaNote = document.createElement('span');
+          viaNote.className = 'publish-meta-pill';
+          viaNote.textContent = `Jada bidalia (${post.alreadyPublishedVia})`;
+          actions.appendChild(viaNote);
         } else {
           const undoBtn = document.createElement('button');
           undoBtn.type = 'button';
@@ -828,6 +835,7 @@ import { TOWNS } from '../lib/filter';
             postKey: post.postKey,
             postKind: post.postKind,
             slug: post.slug,
+            includedSlugs: post.includedSlugs,
             messageText: messageText.trim() || post.messageText,
             status,
             transport: 'manual_whatsapp',
@@ -836,6 +844,9 @@ import { TOWNS } from '../lib/filter';
         await loadQueue();
       } catch (err) {
         showBanner(err instanceof Error ? err.message : 'Errorea egoera gordetzean', 'error');
+        if (adminSecret) {
+          await loadQueue().catch(() => {});
+        }
       }
     }
 
@@ -921,7 +932,7 @@ import { TOWNS } from '../lib/filter';
         description: (document.getElementById('ed-description') as HTMLInputElement).value.trim(),
         role: (document.getElementById('ed-role') as HTMLSelectElement).value,
         lang: (document.getElementById('ed-lang') as HTMLSelectElement).value,
-        lookaheadDays: Number((document.getElementById('ed-lookahead') as HTMLInputElement).value || 42),
+        lookaheadDays: Number((document.getElementById('ed-lookahead') as HTMLInputElement).value || 21),
         closingSoonDays: Number((document.getElementById('ed-closing') as HTMLInputElement).value || 5),
         sortOrder: Number((document.getElementById('ed-sort') as HTMLInputElement).value || 100),
         externalTarget: (document.getElementById('ed-ext-target') as HTMLInputElement).value.trim() || null,

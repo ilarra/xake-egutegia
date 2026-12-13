@@ -33,6 +33,12 @@ export function openSqliteDatabase(filePath: string): SqliteDbHandle {
   }
   raw.exec('CREATE INDEX IF NOT EXISTS idx_subscribers_status_send_day ON subscribers(status, send_day);');
 
+  const pubCols = raw.prepare('PRAGMA table_info(community_publish_log)').all() as Array<{ name: string }>;
+  if (!pubCols.some((c) => c.name === 'included_slugs_json')) {
+    raw.exec('ALTER TABLE community_publish_log ADD COLUMN included_slugs_json TEXT;');
+    raw.exec('UPDATE community_channels SET lookahead_days = 21 WHERE lookahead_days IN (35, 42);');
+  }
+
   const db: D1LikeDatabase = {
     prepare(sql: string): D1LikePreparedStatement {
       let bound: SQLInputValue[] = [];

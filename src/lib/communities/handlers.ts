@@ -9,10 +9,13 @@ import { getIsoWeekKey } from '../newsletter/validation';
 import { buildChannelPosts } from './formatter';
 import { formatChannelFilterSummary, matchChannelTournaments, validateChannelInput } from './matcher';
 import {
+  dedupeSlugList,
   deleteCommunityChannel,
   deleteCommunityPublish,
+  extractSlugsFromMessageText,
   findCommunityChannelById,
   listCommunityChannels,
+  listPublishedSlugsForChannel,
   listPublishLogsForChannels,
   recordCommunityPublish,
   upsertCommunityChannel,
@@ -171,6 +174,26 @@ async function handlePublishMutation(request: Request, deps: NewsletterDeps): Pr
   const rawSlug = typeof raw.slug === 'string' ? raw.slug.trim() : '';
   const slug = rawSlug ? rawSlug.slice(0, 140) : null;
 
+  const includedSlugs = Array.isArray(raw.includedSlugs)
+    ? dedupeSlugList(raw.includedSlugs)
+    : slug
+      ? [slug]
+      : extractSlugsFromMessageText(messageText);
+
+  if (status === 'published' && includedSlugs.length > 0) {
+    const publishedBySlug = await listPublishedSlugsForChannel(deps.db, channelId, postKey);
+    const duplicateSlugs = includedSlugs.filter((s) => publishedBySlug.has(s));
+    if (duplicateSlugs.length > 0) {
+      return jsonResponse(
+        {
+          error: `Txapelketa hau(ek) jada argitaratuta daude talde honetan: ${duplicateSlugs.join(', ')}`,
+          duplicateSlugs,
+        },
+        409,
+      );
+    }
+  }
+
   const rawTransport = typeof raw.transport === 'string' ? raw.transport.trim() : '';
   const transport = rawTransport ? rawTransport.slice(0, 64) : 'manual_whatsapp';
 
@@ -184,6 +207,7 @@ async function handlePublishMutation(request: Request, deps: NewsletterDeps): Pr
     postKey,
     postKind: postKind as CommunityPostKind,
     slug,
+    includedSlugs,
     messageText,
     status,
     transport,

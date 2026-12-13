@@ -357,6 +357,7 @@ describe('xake.app Node production server', () => {
           postKey: target.postKey,
           postKind: target.postKind,
           slug: target.slug,
+          includedSlugs: target.includedSlugs,
           messageText: target.messageText,
           status: 'published',
         }),
@@ -371,6 +372,27 @@ describe('xake.app Node production server', () => {
       expect(queueRes2.status).toBe(200);
       const queueJson2 = JSON.parse(queueRes2.body.toString('utf8'));
       expect(queueJson2.communities[0].channels[0].posts[0].status).toBe('published');
+      expect(queueJson2.communities[0].channels[0].pendingCount).toBe(0);
+
+      if (target.includedSlugs.length > 0) {
+        const dupSlug = target.includedSlugs[0];
+        const dupRes = await sendRawRequest(
+          port,
+          '/api/admin/communities/publish',
+          authHeaders,
+          'POST',
+          JSON.stringify({
+            channelId: 'onati-sub-8',
+            postKey: `contest:${dupSlug}`,
+            postKind: 'contest',
+            slug: dupSlug,
+            includedSlugs: [dupSlug],
+            messageText: 'Duplicate spotlight',
+            status: 'published',
+          }),
+        );
+        expect(dupRes.status).toBe(409);
+      }
     }
   });
 });

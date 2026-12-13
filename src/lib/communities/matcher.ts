@@ -41,6 +41,7 @@ const VALID_ROLES = new Set<ChannelRole>(['announcement', 'subgroup']);
 const VALID_LANGS = new Set<CommunityLang>(['eu', 'es', 'bilingual']);
 const SLUG_ID_RE = /^[a-z0-9][a-z0-9-]{1,63}$/;
 const COMMUNITY_ID_RE = /^[a-z0-9][a-z0-9-]{1,48}$/;
+export const DEFAULT_LOOKAHEAD_DAYS = 21;
 
 function slugifyId(raw: string, maxLen: number): string {
   const ascii = raw
@@ -183,7 +184,7 @@ export function validateChannelInput(
   const lookaheadDays =
     Number.isFinite(rawLookahead) && rawLookahead >= 1 && rawLookahead <= 180
       ? Math.round(rawLookahead)
-      : 42;
+      : DEFAULT_LOOKAHEAD_DAYS;
 
   const rawClosing = Number(obj.closingSoonDays);
   const closingSoonDays =

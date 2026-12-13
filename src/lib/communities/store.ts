@@ -48,7 +48,7 @@ function mapChannelRow(row: RawChannelRow): CommunityChannel {
     role,
     lang,
     filters: validateChannelFilters(rawFilters),
-    lookaheadDays: Number(row.lookahead_days) || 42,
+    lookaheadDays: Number(row.lookahead_days) || 21,
     closingSoonDays: Number(row.closing_soon_days) || 5,
     enabled: Boolean(row.enabled),
     sortOrder: Number(row.sort_order ?? 100),
@@ -202,6 +202,73 @@ export async function listPublishLogsForChannels(
   return out;
 }
 
+export function dedupeSlugList(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  for (const item of raw) {
+    if (typeof item === 'string') {
+      const s = item.trim();
+      if (s && s.length <= 140) seen.add(s);
+    }
+  }
+  return Array.from(seen);
+}
+
+export function extractSlugsFromMessageText(messageText: string): string[] {
+  const seen = new Set<string>();
+  const re = /\/t\/([a-z0-9-]+)/gi;
+  for (const match of messageText.matchAll(re)) {
+    const slug = (match[1] || '').trim().toLowerCase();
+    if (slug && slug.length <= 140) {
+      seen.add(slug);
+    }
+  }
+  return Array.from(seen);
+}
+
+export function extractSlugsFromLogRow(
+  row: Pick<CommunityPublishLogRow, 'slug' | 'included_slugs_json' | 'message_text'>,
+): string[] {
+  if (row.included_slugs_json) {
+    try {
+      const parsed = dedupeSlugList(JSON.parse(row.included_slugs_json));
+      if (parsed.length > 0) return parsed;
+    } catch {
+      // fall through
+    }
+  }
+  if (row.slug && row.slug.trim()) {
+    return [row.slug.trim()];
+  }
+  return extractSlugsFromMessageText(row.message_text || '');
+}
+
+export async function listPublishedSlugsForChannel(
+  db: D1LikeDatabase,
+  channelId: string,
+  excludePostKey?: string,
+): Promise<Map<string, string>> {
+  const res = await db
+    .prepare(
+      `SELECT post_key, slug, included_slugs_json, message_text
+       FROM community_publish_log
+       WHERE channel_id = ? AND status = 'published'`,
+    )
+    .bind(channelId)
+    .all<Pick<CommunityPublishLogRow, 'post_key' | 'slug' | 'included_slugs_json' | 'message_text'>>();
+
+  const out = new Map<string, string>();
+  for (const row of res.results) {
+    if (excludePostKey && row.post_key === excludePostKey) continue;
+    for (const s of extractSlugsFromLogRow(row)) {
+      if (!out.has(s)) {
+        out.set(s, row.post_key);
+      }
+    }
+  }
+  return out;
+}
+
 export async function recordCommunityPublish(
   db: D1LikeDatabase,
   input: {
@@ -209,6 +276,7 @@ export async function recordCommunityPublish(
     postKey: string;
     postKind: CommunityPostKind;
     slug: string | null;
+    includedSlugs?: string[];
     messageText: string;
     status: 'published' | 'skipped';
     transport: string;
@@ -216,15 +284,19 @@ export async function recordCommunityPublish(
     nowIso: string;
   },
 ): Promise<CommunityPublishLogRow> {
+  const dedupedSlugs = dedupeSlugList(input.includedSlugs);
+  const includedSlugsJson = dedupedSlugs.length > 0 ? JSON.stringify(dedupedSlugs) : null;
+
   await db
     .prepare(
       `INSERT INTO community_publish_log (
-        channel_id, post_key, post_kind, slug, message_text,
+        channel_id, post_key, post_kind, slug, included_slugs_json, message_text,
         status, transport, external_message_id, published_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(channel_id, post_key) DO UPDATE SET
         post_kind = excluded.post_kind,
         slug = excluded.slug,
+        included_slugs_json = excluded.included_slugs_json,
         message_text = excluded.message_text,
         status = excluded.status,
         transport = excluded.transport,
@@ -236,6 +308,7 @@ export async function recordCommunityPublish(
       input.postKey,
       input.postKind,
       input.slug,
+      includedSlugsJson,
       input.messageText,
       input.status,
       input.transport,
