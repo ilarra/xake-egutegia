@@ -28,7 +28,46 @@
     "elo_avg": 1707,
     "elo_min": 1415,
     "elo_max": 2213,
-    "checked_at": "2026-12-12",
+    "checked_at": "2026-12-13",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Antonanzas Fernandez, Mario",
+        "points": "8.5",
+        "title": "CM",
+        "elo": 2140,
+        "club": "Orvina"
+      },
+      {
+        "rank": 2,
+        "name": "Pascual Garcia, Martin",
+        "points": "8.5",
+        "elo": 2213,
+        "club": "Oberena"
+      },
+      {
+        "rank": 3,
+        "name": "Sevilla Subiza, Javier",
+        "points": "8",
+        "elo": 2028,
+        "club": "Orvina"
+      },
+      {
+        "rank": 4,
+        "name": "Navarrete Delgado, Sergio",
+        "points": "7.5",
+        "title": "CM",
+        "elo": 2160,
+        "club": "Orvina"
+      },
+      {
+        "rank": 5,
+        "name": "Oroz Carrasco, Adrian",
+        "points": "7",
+        "elo": 2179,
+        "club": "Mikel Gurea"
+      }
+    ],
     "birth_years": {
       "1961": 1,
       "1963": 1,
@@ -55,7 +94,7 @@
       "2011": 4,
       "2012": 2,
       "2013": 4,
-      "2014": 7,
+      "2014": 8,
       "2015": 5,
       "2016": 5,
       "2017": 2,
@@ -86,5 +125,5 @@
   "time_start": "10:15",
   "title": "Campeonato Navarro de Ajedrez Relámpago Individual 2026-2027",
   "town": "Pamplona",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

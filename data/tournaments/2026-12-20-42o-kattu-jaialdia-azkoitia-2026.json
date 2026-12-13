@@ -8,7 +8,7 @@
     "Sub-14 (2012-2013)",
     "Sub-20 (2006-2011)"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1544520.aspx?lan=2",
+  "chess_results_url": "https://s1.chess-results.com/tnr1544520.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2026-12-20",
   "date_start": "2026-12-20",
@@ -21,35 +21,14 @@
   "elo_types": [],
   "fee": "Gratuita",
   "field_stats": {
-    "participants_count": 14,
-    "fide_federated_pct": 78.6,
-    "fide_elo_pct": 14.3,
-    "elo_avg": 1651,
+    "participants_count": 8,
+    "fide_federated_pct": 62.5,
+    "fide_elo_pct": 12.5,
+    "elo_avg": 1645,
     "elo_min": 1645,
-    "elo_max": 1657,
-    "checked_at": "2026-12-12",
-    "sections": [
-      {
-        "label": "Sub-12",
-        "participants_count": 8,
-        "chess_results_url": "https://s4.chess-results.com/tnr1544520.aspx?lan=2"
-      },
-      {
-        "label": "Sub-20",
-        "participants_count": 2,
-        "chess_results_url": "https://s4.chess-results.com/tnr1461823.aspx?lan=2"
-      },
-      {
-        "label": "Sub-14",
-        "participants_count": 4,
-        "chess_results_url": "https://s4.chess-results.com/tnr1544519.aspx?lan=2"
-      }
-    ],
+    "elo_max": 1645,
+    "checked_at": "2026-12-13",
     "birth_years": {
-      "2010": 1,
-      "2011": 1,
-      "2012": 1,
-      "2013": 3,
       "2014": 2,
       "2015": 2,
       "2016": 1,
@@ -84,5 +63,5 @@
   "time_start": "10:00",
   "title": "42º Kattu Jaialdia Azkoitia 2026",
   "town": "Azkoitia",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

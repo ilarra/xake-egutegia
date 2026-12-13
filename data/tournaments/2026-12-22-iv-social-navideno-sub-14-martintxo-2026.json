@@ -7,7 +7,7 @@
     "Sub-14",
     "Infantil"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1529960.aspx?lan=2",
+  "chess_results_url": "https://s1.chess-results.com/tnr1529960.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2026-12-22",
   "date_start": "2026-12-22",
@@ -25,7 +25,7 @@
     "elo_avg": 1577,
     "elo_min": 1483,
     "elo_max": 1691,
-    "checked_at": "2026-12-12",
+    "checked_at": "2026-12-13",
     "birth_years": {
       "2012": 2,
       "2013": 3,
@@ -62,5 +62,5 @@
   "time_start": null,
   "title": "IV Social Navideño Sub-14 Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

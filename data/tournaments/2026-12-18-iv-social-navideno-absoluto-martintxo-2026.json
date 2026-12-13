@@ -6,7 +6,7 @@
   "categories_raw": [
     "Open"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1529963.aspx?lan=2",
+  "chess_results_url": "https://s1.chess-results.com/tnr1529963.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2026-12-18",
   "date_start": "2026-12-18",
@@ -24,7 +24,7 @@
     "elo_avg": 1703,
     "elo_min": 1462,
     "elo_max": 2169,
-    "checked_at": "2026-12-12",
+    "checked_at": "2026-12-13",
     "birth_years": {
       "1971": 1,
       "1983": 1,
@@ -72,5 +72,5 @@
   "time_start": null,
   "title": "IV Social Navideño Absoluto Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

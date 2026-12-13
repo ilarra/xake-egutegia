@@ -9,7 +9,7 @@
     "Sub-16",
     "Absoluto"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1560770.aspx?lan=2",
+  "chess_results_url": "https://s1.chess-results.com/tnr1560770.aspx?lan=2",
   "created": "2026-12-05",
   "date_end": "2026-12-12",
   "date_start": "2026-12-12",
@@ -30,7 +30,43 @@
     "elo_avg": 1553,
     "elo_min": 1416,
     "elo_max": 1690,
-    "checked_at": "2026-12-12",
+    "checked_at": "2026-12-13",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Garcia Amelibia, Luis",
+        "points": "7",
+        "elo": 1690,
+        "club": "Torres Blancas"
+      },
+      {
+        "rank": 2,
+        "name": "Birdu Ursachi, Alexandre",
+        "points": "6",
+        "elo": 1641,
+        "club": "Sestao"
+      },
+      {
+        "rank": 3,
+        "name": "Palie, Sheila Martina",
+        "points": "6",
+        "elo": 1620,
+        "club": "Torres Blancas"
+      },
+      {
+        "rank": 4,
+        "name": "Pascual Aranguren, Luken",
+        "points": "6",
+        "club": "Anaitasuna-Kakute"
+      },
+      {
+        "rank": 5,
+        "name": "Lamborena Valderrama, Inigo",
+        "points": "6",
+        "elo": 1472,
+        "club": "Santurtzi"
+      }
+    ],
     "birth_years": {
       "2014": 18,
       "2015": 18,
@@ -69,5 +105,5 @@
   "time_start": "10:00",
   "title": "XII Torneo Navideño de Ajedrez Santurtzi 2026",
   "town": "Santurtzi",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

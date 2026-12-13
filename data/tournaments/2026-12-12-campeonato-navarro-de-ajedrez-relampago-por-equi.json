@@ -27,8 +27,40 @@
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-12",
-    "participants_unit": "teams"
+    "checked_at": "2026-12-13",
+    "participants_unit": "teams",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Mikel Gurea A",
+        "points": "22",
+        "elo": 2088
+      },
+      {
+        "rank": 2,
+        "name": "Oberena A",
+        "points": "18",
+        "elo": 2029
+      },
+      {
+        "rank": 3,
+        "name": "Mikel Gurea B",
+        "points": "15",
+        "elo": 1888
+      },
+      {
+        "rank": 4,
+        "name": "San Juan A",
+        "points": "15",
+        "elo": 2024
+      },
+      {
+        "rank": 5,
+        "name": "Orvina A",
+        "points": "15",
+        "elo": 2049
+      }
+    ]
   },
   "format": "Por equipos (4 tableros + máx. 2 reservas), 3'+2\" (Reunión Comité 15:45, 1.ª ronda 16:15)",
   "lat": 42.8072,
@@ -54,5 +86,5 @@
   "time_start": "16:15",
   "title": "Campeonato Navarro de Ajedrez Relámpago por Equipos 2026-2027",
   "town": "Pamplona",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

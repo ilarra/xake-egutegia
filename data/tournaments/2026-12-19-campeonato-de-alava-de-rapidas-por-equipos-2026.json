@@ -7,7 +7,7 @@
     "Open",
     "Por equipos (4 tableros)"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1541685.aspx?lan=2",
+  "chess_results_url": "https://s1.chess-results.com/tnr1541685.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2026-12-19",
   "date_start": "2026-12-19",
@@ -27,7 +27,7 @@
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-12",
+    "checked_at": "2026-12-13",
     "participants_unit": "teams"
   },
   "format": "Por equipos (4 tableros), suizo 6 rondas, 10'+3\"",
@@ -54,5 +54,5 @@
   "time_start": "16:00",
   "title": "Campeonato de Álava de Rápidas por Equipos 2026 - 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

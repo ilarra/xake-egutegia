@@ -7,7 +7,7 @@
     "Absoluto",
     "Gazte (<=18)"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1562104.aspx?lan=2",
+  "chess_results_url": "https://s1.chess-results.com/tnr1562104.aspx?lan=2",
   "created": "2026-11-20",
   "date_end": "2026-12-12",
   "date_start": "2026-12-12",
@@ -26,7 +26,46 @@
     "elo_avg": 1836,
     "elo_min": 1428,
     "elo_max": 2440,
-    "checked_at": "2026-12-12",
+    "checked_at": "2026-12-13",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Tejedor Fuente, Enrique",
+        "points": "6",
+        "title": "IM",
+        "elo": 2440,
+        "club": "Santander"
+      },
+      {
+        "rank": 2,
+        "name": "Reguillaga Elias, Manex",
+        "points": "5",
+        "elo": 2126,
+        "club": "Abadiño"
+      },
+      {
+        "rank": 3,
+        "name": "Miguel Quintero, Francisco",
+        "points": "5",
+        "title": "FM",
+        "elo": 2216,
+        "club": "Aretxabaleta"
+      },
+      {
+        "rank": 4,
+        "name": "De La Cruz Esteibarlanda, Ametz",
+        "points": "4.5",
+        "elo": 1891,
+        "club": "Elorrio"
+      },
+      {
+        "rank": 5,
+        "name": "Padilla Cabero, Pablo",
+        "points": "4",
+        "elo": 2005,
+        "club": "Zornotza"
+      }
+    ],
     "birth_years": {
       "1967": 1,
       "1970": 2,
@@ -39,6 +78,7 @@
       "1994": 1,
       "1995": 1,
       "1996": 1,
+      "1997": 1,
       "2003": 1,
       "2004": 1,
       "2005": 2,
@@ -79,5 +119,5 @@
   "time_start": "09:00",
   "title": "Oñatiko Gaztelekuko XXXII. Xake Txapelketa",
   "town": "Oñati",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

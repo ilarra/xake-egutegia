@@ -6,7 +6,7 @@
   "categories_raw": [
     "Femenino (nacidas <= 2014)"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://info64.org/ii-memorial-miriam-sarmiento-de-ajedrez-femenino",
   "created": "2026-12-01",
   "date_end": "2026-12-12",
   "date_start": "2026-12-12",
@@ -17,7 +17,67 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": "Gratuito",
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 22,
+    "fide_federated_pct": 72.7,
+    "fide_elo_pct": 50.0,
+    "elo_avg": 1656,
+    "elo_min": 1441,
+    "elo_max": 1996,
+    "checked_at": "2026-12-13",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Varas Lopez de Echezarreta, Mait",
+        "points": "6",
+        "elo": 1803,
+        "club": "EUS - Larrasoloeta"
+      },
+      {
+        "rank": 2,
+        "name": "Ibarra Whittecar, Siena",
+        "points": "4.5",
+        "elo": 1759,
+        "club": "EUS - Bidasoa"
+      },
+      {
+        "rank": 3,
+        "name": "Lamborena Valderrama, Garazi",
+        "points": "4",
+        "elo": 1729,
+        "club": "EUS - Santurtzi"
+      },
+      {
+        "rank": 4,
+        "name": "Palie, Sheila Martina",
+        "points": "4",
+        "elo": 1498,
+        "club": "CNT - Torres Blancas"
+      },
+      {
+        "rank": 5,
+        "name": "Pose Segura, Karla",
+        "points": "4",
+        "club": "EUS - Sestao"
+      }
+    ],
+    "birth_years": {
+      "1965": 1,
+      "1968": 1,
+      "1974": 1,
+      "1977": 1,
+      "1981": 1,
+      "1984": 1,
+      "1987": 1,
+      "1992": 1,
+      "1997": 1,
+      "2009": 1,
+      "2010": 2,
+      "2012": 1,
+      "2014": 1,
+      "2015": 2
+    }
+  },
   "format": "Suizo 6 o 7 rondas, 10'+5\"",
   "lat": 43.17071,
   "lng": -2.63349,
@@ -42,5 +102,5 @@
   "time_start": "16:00",
   "title": "II Memorial Miriam Sarmiento",
   "town": "Durango",
-  "updated": "2026-12-01"
+  "updated": "2026-12-13"
 }

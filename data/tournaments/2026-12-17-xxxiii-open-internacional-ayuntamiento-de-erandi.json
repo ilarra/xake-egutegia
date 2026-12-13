@@ -26,15 +26,28 @@
     "elo_avg": 1817,
     "elo_min": 1443,
     "elo_max": 2272,
-    "checked_at": "2026-12-12",
+    "checked_at": "2026-12-13",
     "birth_years": {
+      "1941": 1,
+      "1953": 1,
+      "1954": 1,
+      "1955": 1,
+      "1957": 1,
+      "1958": 1,
       "1961": 1,
+      "1963": 2,
+      "1965": 1,
       "1968": 2,
+      "1971": 1,
+      "1973": 1,
+      "1974": 1,
+      "1976": 1,
+      "1978": 2,
       "1986": 1,
       "1991": 2,
       "1997": 1,
       "1999": 1,
-      "2008": 1
+      "2008": 3
     }
   },
   "format": "Clásico, suizo 8 rondas, 60'+30\" (1ª ronda jue 18:00; hasta 3 byes R1-R5)",
@@ -65,5 +78,5 @@
   "time_start": null,
   "title": "XXXIII Open Internacional Ayuntamiento de Erandio",
   "town": "Erandio",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

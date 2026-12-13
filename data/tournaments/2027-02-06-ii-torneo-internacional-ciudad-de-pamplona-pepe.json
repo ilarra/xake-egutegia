@@ -6,7 +6,7 @@
   "categories_raw": [
     "Absoluto"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1452731.aspx?lan=2",
+  "chess_results_url": "https://s1.chess-results.com/tnr1452731.aspx?lan=2",
   "created": "2026-11-20",
   "date_end": "2027-02-13",
   "date_start": "2027-02-06",
@@ -26,7 +26,7 @@
     "elo_avg": 2158,
     "elo_min": 1463,
     "elo_max": 2604,
-    "checked_at": "2026-12-12",
+    "checked_at": "2026-12-13",
     "birth_years": {
       "1943": 1,
       "1949": 1,
@@ -93,5 +93,5 @@
   "time_start": null,
   "title": "II Torneo Internacional Ciudad de Pamplona – Pepe Leuza in Memoriam",
   "town": "Pamplona",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

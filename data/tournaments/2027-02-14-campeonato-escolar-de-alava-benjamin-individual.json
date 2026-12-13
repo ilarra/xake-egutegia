@@ -7,7 +7,7 @@
     "Benjamín (2017-2018)",
     "Sub-10"
   ],
-  "chess_results_url": "https://s4.chess-results.com/tnr1543938.aspx?lan=2",
+  "chess_results_url": "https://s1.chess-results.com/tnr1543938.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2027-02-21",
   "date_start": "2027-02-14",
@@ -25,7 +25,7 @@
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-12",
+    "checked_at": "2026-12-13",
     "birth_years": {
       "2017": 12,
       "2018": 8
@@ -55,5 +55,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Benjamín Individual 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }
