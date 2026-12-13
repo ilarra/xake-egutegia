@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import tournamentsData from '../generated/tournaments.json';
 import { SITE_CONFIG } from '../lib/config';
 import { computeDurationDays, getContestPhase, getMadridNow } from '../lib/filter';
+import { COPY } from '../lib/i18n';
 import {
   LANDING_HUBS,
   buildBreadcrumbJsonLd,
@@ -12,14 +13,8 @@ import {
 } from '../lib/seo';
 import { localizedCategories, localizedEloText, localizedSummary, localizedTimeControl } from '../lib/text';
 import {
-  formatCurrentParticipants,
-  formatPreviousEdition,
-  formatSectionsText,
   getLiveTrackingLinks,
-  hasBirthYears,
   hasTopFinishers,
-  hasVisibleStats,
-  renderBirthYearsCardHtml,
   renderTopFinishersHtml,
 } from '../lib/stats';
 import type { Tournament } from '../lib/types';
@@ -33,6 +28,22 @@ export function getStaticPaths() {
 
 interface Props {
   hub: LandingHub;
+}
+
+function categoryLabels(t: Tournament): { eu: string; es: string } | null {
+  if (t.categories_raw.length > 0) {
+    return {
+      eu: localizedCategories(t.categories_raw, 'eu').join(', '),
+      es: localizedCategories(t.categories_raw, 'es').join(', '),
+    };
+  }
+  if (t.audience === 'youth') {
+    return { eu: COPY.eu.audienceYouth, es: COPY.es.audienceYouth };
+  }
+  if (t.audience === 'open') {
+    return { eu: COPY.eu.badgeOpen, es: COPY.es.badgeOpen };
+  }
+  return null;
 }
 
 const { hub } = Astro.props;
@@ -145,6 +156,7 @@ function formatDateRange(t: Tournament): string {
             const needsCheck = !t.age_data_complete || t.elo_rated === null;
             const liveLinks = getLiveTrackingLinks(t);
             const cardHasTop = hasTopFinishers(t);
+            const cats = categoryLabels(t);
             const phaseAtBuild = getContestPhase(
               { ...t, has_top_finishers: cardHasTop },
               todayIso,
@@ -217,12 +229,9 @@ function formatDateRange(t: Tournament): string {
                         Datuak baieztatzeke
                       </a>
                     )}
-                    {t.categories_raw.length > 0 && (
-                      <span
-                        data-hub-eu={localizedCategories(t.categories_raw, 'eu').slice(0, 3).join(' · ')}
-                        data-hub-es={localizedCategories(t.categories_raw, 'es').slice(0, 3).join(' · ')}
-                      >
-                        {localizedCategories(t.categories_raw, 'eu').slice(0, 3).join(' · ')}
+                    {cats && (
+                      <span data-hub-eu={cats.eu} data-hub-es={cats.es}>
+                        {cats.eu}
                       </span>
                     )}
                   </div>
@@ -230,46 +239,6 @@ function formatDateRange(t: Tournament): string {
                     <p class="fixture-summary" data-hub-eu={sumEu || sumEs || ''} data-hub-es={sumEs || sumEu || ''}>
                       {sumEu || sumEs}
                     </p>
-                  )}
-                  {hasVisibleStats(t) && (
-                    <div class="field-stats-inline">
-                      {t.field_stats && t.field_stats.participants_count > 0 && (
-                        <>
-                          <strong
-                            data-hub-eu={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', false)}
-                            data-hub-es={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'es', false)}
-                          >
-                            {formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', false)}
-                          </strong>
-                          {t.field_stats.sections && t.field_stats.sections.length >= 2 && (
-                            <span
-                              class="field-sections-inline"
-                              data-hub-eu={`(${formatSectionsText(t.field_stats.sections, 'eu')})`}
-                              data-hub-es={`(${formatSectionsText(t.field_stats.sections, 'es')})`}
-                            >
-                              ({formatSectionsText(t.field_stats.sections, 'eu')})
-                            </span>
-                          )}
-                        </>
-                      )}
-                      {t.previous_edition && t.previous_edition.participants_count > 0 && (() => {
-                        const compact = Boolean(
-                          t.field_stats &&
-                            t.field_stats.participants_count > 0 &&
-                            t.previous_edition.participants_unit === t.field_stats.participants_unit,
-                        );
-                        const prevEu = formatPreviousEdition(t.previous_edition, 'eu', compact);
-                        const prevEs = formatPreviousEdition(t.previous_edition, 'es', compact);
-                        return (
-                          <span class="prev-edition-stat" data-hub-eu={prevEu} data-hub-es={prevEs}>
-                            {prevEu}
-                          </span>
-                        );
-                      })()}
-                    </div>
-                  )}
-                  {hasBirthYears(t) && (
-                    <Fragment set:html={renderBirthYearsCardHtml(t, 'eu', { bilingualHubAttrs: true })} />
                   )}
                   <div class="fixture-links">
                     {liveLinks.standingsUrl && (
@@ -331,7 +300,9 @@ function formatDateRange(t: Tournament): string {
           Amaitutako txapelketak ({past.length})
         </h2>
         <div class="fixture-list">
-          {past.map((t) => (
+          {past.map((t) => {
+            const cats = categoryLabels(t);
+            return (
             <article class="fixture-card no-poster">
               <div class="date-block">
                 <span class="date-day">{t.date_start.slice(8, 10)}</span>
@@ -344,50 +315,19 @@ function formatDateRange(t: Tournament): string {
                 <div class="fixture-meta">
                   <span>{t.town} ({t.province})</span>
                   <span>{formatDateRange(t)}</span>
+                  {cats && (
+                    <span data-hub-eu={cats.eu} data-hub-es={cats.es}>
+                      {cats.eu}
+                    </span>
+                  )}
                 </div>
-                {hasVisibleStats(t) && (
-                  <div class="field-stats-inline">
-                    {t.field_stats && t.field_stats.participants_count > 0 && (
-                      <>
-                        <strong
-                          data-hub-eu={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', true)}
-                          data-hub-es={formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'es', true)}
-                        >
-                          {formatCurrentParticipants(t.field_stats.participants_count, t.field_stats.participants_unit, 'eu', true)}
-                        </strong>
-                        {t.field_stats.sections && t.field_stats.sections.length >= 2 && (
-                          <span
-                            class="field-sections-inline"
-                            data-hub-eu={`(${formatSectionsText(t.field_stats.sections, 'eu')})`}
-                            data-hub-es={`(${formatSectionsText(t.field_stats.sections, 'es')})`}
-                          >
-                            ({formatSectionsText(t.field_stats.sections, 'eu')})
-                          </span>
-                        )}
-                      </>
-                    )}
-                    {t.previous_edition && t.previous_edition.participants_count > 0 && (() => {
-                      const compact = Boolean(
-                        t.field_stats &&
-                          t.field_stats.participants_count > 0 &&
-                          t.previous_edition.participants_unit === t.field_stats.participants_unit,
-                      );
-                      const prevEu = formatPreviousEdition(t.previous_edition, 'eu', compact);
-                      const prevEs = formatPreviousEdition(t.previous_edition, 'es', compact);
-                      return (
-                        <span class="prev-edition-stat" data-hub-eu={prevEu} data-hub-es={prevEs}>
-                          {prevEu}
-                        </span>
-                      );
-                    })()}
-                  </div>
-                )}
                 {hasTopFinishers(t) && (
                   <Fragment set:html={renderTopFinishersHtml(t, 'eu', { variant: 'card', bilingualHubAttrs: true })} />
                 )}
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
     )}

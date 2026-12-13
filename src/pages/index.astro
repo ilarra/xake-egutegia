@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import tournamentsData from '../generated/tournaments.json';
 import { SITE_CONFIG } from '../lib/config';
 import { TOWNS } from '../lib/filter';
+import { COPY } from '../lib/i18n';
 import { buildCollectionJsonLd, buildWebsiteJsonLd, normalizeSiteUrl } from '../lib/seo';
 import { localizedCategories } from '../lib/text';
-import { hasBirthYears, hasVisibleStats, renderBirthYearsCardHtml, renderFieldStatsHtml } from '../lib/stats';
 import type { Tournament } from '../lib/types';
 
 const tournaments = tournamentsData as Tournament[];
@@ -240,18 +240,16 @@ const townsByProvince = Array.from(
                   Datuak baieztatzeke
                 </a>
               )}
-              {t.categories_raw.length > 0 && (
-                <span>{localizedCategories(t.categories_raw, 'eu').slice(0, 3).join(' · ')}</span>
-              )}
+              {t.categories_raw.length > 0 ? (
+                <span>{localizedCategories(t.categories_raw, 'eu').join(', ')}</span>
+              ) : t.audience === 'youth' ? (
+                <span>{COPY.eu.audienceYouth}</span>
+              ) : t.audience === 'open' ? (
+                <span>{COPY.eu.badgeOpen}</span>
+              ) : null}
             </div>
             {(t.public_summary_eu || t.public_summary) && (
               <p class="fixture-summary">{t.public_summary_eu || t.public_summary}</p>
-            )}
-            {hasVisibleStats(t) && (
-              <div class="field-stats-inline" set:html={renderFieldStatsHtml(t, 'eu', { isPast: false })} />
-            )}
-            {hasBirthYears(t) && (
-              <Fragment set:html={renderBirthYearsCardHtml(t, 'eu')} />
             )}
             <div class="fixture-links">
               <a class="fixture-link" href={`/t/${t.slug}`}>
@@ -332,8 +330,6 @@ const townsByProvince = Array.from(
     } from '../lib/text';
     import {
       getLiveTrackingLinks,
-      renderBirthYearsCardHtml,
-      renderFieldStatsHtml,
       renderTopFinishersHtml,
     } from '../lib/stats';
     import type {
@@ -592,11 +588,6 @@ const townsByProvince = Array.from(
         );
       }
 
-      const statsInner = renderFieldStatsHtml(t, lang, { isPast: t.is_past, isLive: t.is_live });
-      const statsHtml = statsInner ? `<div class="field-stats-inline">${statsInner}</div>` : '';
-      const birthYearsHtml = !t.is_past
-        ? renderBirthYearsCardHtml(t, lang, { highlightYear: state.birthYear })
-        : '';
       const standingsHtml = t.is_past ? renderTopFinishersHtml(t, lang, { variant: 'card' }) : '';
 
       const links: string[] = [];
@@ -650,8 +641,6 @@ const townsByProvince = Array.from(
             </div>
             <div class="fixture-meta">${metaParts.join('')}</div>
             ${summaryText ? `<p class="fixture-summary">${linkifyToHtml(summaryText)}</p>` : ''}
-            ${statsHtml}
-            ${birthYearsHtml}
             ${standingsHtml}
             <div class="fixture-links">${links.join('')}</div>
           </div>
