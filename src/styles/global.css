@@ -1078,6 +1078,22 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
+.meta-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.meta-time-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
 .tag {
   display: inline-flex;
   align-items: center;
