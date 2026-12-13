@@ -2,6 +2,10 @@ import { onRequestGet as handleCalendarIcs } from '../functions/calendar.ics';
 import tournamentsData from './generated/tournaments.json';
 import { SITE_CONFIG } from './lib/config';
 import {
+  handleContestAlertsApi,
+  runContestAlertsBatch,
+} from './lib/alerts/handlers';
+import {
   handleNewsletterApi,
   runWeeklyDigestBatch,
   type NewsletterDeps,
@@ -55,7 +59,9 @@ export default {
           },
         });
       }
-      const apiResponse = await handleNewsletterApi(request, deps);
+      const apiResponse =
+        (await handleNewsletterApi(request, deps)) ||
+        (await handleContestAlertsApi(request, deps));
       if (apiResponse) {
         return apiResponse;
       }
@@ -70,7 +76,15 @@ export default {
     }
 
     const assetRes = await env.ASSETS.fetch(request);
-    if ((url.pathname === '/newsletter' || url.pathname === '/newsletter/') && url.search) {
+    const isPrivateQueryPage =
+      ((url.pathname === '/newsletter' || url.pathname === '/newsletter/') && Boolean(url.search)) ||
+      (url.pathname.startsWith('/t/') &&
+        (url.searchParams.has('alert_token') ||
+          url.searchParams.has('alert_confirmed') ||
+          url.searchParams.has('alert_unsubscribed') ||
+          url.searchParams.has('alert_expired') ||
+          url.searchParams.has('alert_error')));
+    if (isPrivateQueryPage) {
       const headers = new Headers(assetRes.headers);
       headers.set('X-Robots-Tag', 'noindex, nofollow');
       return new Response(assetRes.body, {
@@ -92,13 +106,22 @@ export default {
       return;
     }
     ctx.waitUntil(
-      runWeeklyDigestBatch(deps)
-        .then((summary) => {
-          console.log('Weekly digest run complete:', JSON.stringify(summary));
-        })
-        .catch((err) => {
-          console.error('Weekly digest run failed:', err);
-        }),
+      Promise.allSettled([
+        runWeeklyDigestBatch(deps)
+          .then((summary) => {
+            console.log('Weekly digest run complete:', JSON.stringify(summary));
+          })
+          .catch((err) => {
+            console.error('Weekly digest run failed:', err);
+          }),
+        runContestAlertsBatch(deps)
+          .then((summary) => {
+            console.log('Contest alerts run complete:', JSON.stringify(summary));
+          })
+          .catch((err) => {
+            console.error('Contest alerts run failed:', err);
+          }),
+      ]),
     );
   },
 };

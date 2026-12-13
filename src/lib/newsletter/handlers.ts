@@ -39,8 +39,8 @@ import {
   validateSubscribePayload,
 } from './validation';
 
-const CONFIRM_COOLDOWN_MS = 10 * 60 * 1000;
-const PENDING_TTL_DAYS = 30;
+export const CONFIRM_COOLDOWN_MS = 10 * 60 * 1000;
+export const PENDING_TTL_DAYS = 30;
 
 export interface NewsletterDeps {
   db: D1LikeDatabase;
@@ -65,12 +65,12 @@ export interface DigestRunSummary {
   dryRun: boolean;
 }
 
-const API_HEADERS: Record<string, string> = {
+export const API_HEADERS: Record<string, string> = {
   'Cache-Control': 'no-store',
   'X-Robots-Tag': 'noindex, nofollow',
 };
 
-function jsonResponse(body: unknown, status: number = 200): Response {
+export function jsonResponse(body: unknown, status: number = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -80,7 +80,7 @@ function jsonResponse(body: unknown, status: number = 200): Response {
   });
 }
 
-function redirectResponse(location: string, status: number = 302): Response {
+export function redirectResponse(location: string, status: number = 302): Response {
   return new Response(null, {
     status,
     headers: {
@@ -90,7 +90,7 @@ function redirectResponse(location: string, status: number = 302): Response {
   });
 }
 
-function safeEqual(a: string, b: string): boolean {
+export function safeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
   for (let i = 0; i < a.length; i += 1) {
@@ -99,14 +99,14 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-function isAdminAuthorized(request: Request, adminSecret?: string): boolean {
+export function isAdminAuthorized(request: Request, adminSecret?: string): boolean {
   if (!adminSecret) return false;
   const auth = request.headers.get('authorization') || '';
   if (!auth.startsWith('Bearer ')) return false;
   return safeEqual(auth.slice(7).trim(), adminSecret);
 }
 
-function withinCooldown(lastSentIso: string | null, nowDate: Date): boolean {
+export function withinCooldown(lastSentIso: string | null, nowDate: Date): boolean {
   if (!lastSentIso) return false;
   const ts = Date.parse(lastSentIso);
   if (Number.isNaN(ts)) return false;
@@ -121,7 +121,7 @@ function parseStoredFilters(rawJson: string): SavedFilters {
   }
 }
 
-async function readJsonBody(request: Request): Promise<unknown | null> {
+export async function readJsonBody(request: Request): Promise<unknown | null> {
   try {
     return await request.json();
   } catch {

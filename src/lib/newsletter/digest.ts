@@ -13,7 +13,7 @@ const DEFAULT_LOOKAHEAD_DAYS = 42;
 const CLOSING_SOON_DAYS = 10;
 const NEW_TOURNAMENT_DAYS = 7;
 
-function safeHttpUrl(url: string | null | undefined, fallback: string): string {
+export function safeHttpUrl(url: string | null | undefined, fallback: string): string {
   if (!url) return fallback;
   const trimmed = url.trim();
   if (/^https?:\/\//i.test(trimmed)) return trimmed;

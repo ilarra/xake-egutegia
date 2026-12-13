@@ -32,3 +32,8 @@ jobs:
             -H "Content-Type: application/json" \
             -d "$BODY"
           echo ""
+          curl -fsS -X POST "https://xake.app/api/admin/run-contest-alerts" \
+            -H "Authorization: Bearer ${ADMIN_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d "$BODY"
+          echo ""

@@ -114,6 +114,17 @@ const mapData = buildTournamentMapData(t);
 const showStats = hasVisibleStats(t);
 const showBirthYears = hasBirthYears(t);
 const showStandings = isPast && hasTopFinishers(t);
+const showAlertBox = t.date_start > todayIso;
+const hasRosterAtBuild = Boolean(t.field_stats && t.field_stats.participants_count > 0);
+const regPendingAtBuild =
+  !t.bases_url ||
+  (!t.registration_info && !t.registration_info_eu) ||
+  Boolean(t.reg_open && t.reg_open > todayIso) ||
+  Boolean(t.reg_deadline && t.reg_deadline > todayIso);
+const detailsPendingAtBuild = !t.age_data_complete || t.elo_rated === null || !t.time_start || !t.location;
+const defaultAlertRegChecked = regPendingAtBuild || (hasRosterAtBuild && !detailsPendingAtBuild);
+const defaultAlertRosterChecked = !hasRosterAtBuild;
+const defaultAlertDetailsChecked = detailsPendingAtBuild;
 const fieldStatsHtmlEu = renderFieldStatsHtml(t, 'eu', {
   isPast,
   isLive: isLiveAtBuild,
@@ -134,6 +145,7 @@ const standingsHtmlEu = showStandings ? renderTopFinishersHtml(t, 'eu', { varian
 const standingsHtmlEs = showStandings ? renderTopFinishersHtml(t, 'es', { variant: 'detail' }) : '';
 
 const detailI18nPayload = {
+  slug: t.slug,
   dateStart: t.date_start,
   dateEnd: t.date_end,
   timeStart: t.time_start,
@@ -141,6 +153,7 @@ const detailI18nPayload = {
   timeControl: t.time_control,
   formatRaw: t.format,
   hasTopFinishers: showStandings || hasTopFinishers(t),
+  hasRoster: hasRosterAtBuild,
   eu: {
     summaryHtml: summaryHtmlEu,
     regHtml: regHtmlEu,
@@ -407,6 +420,156 @@ const detailI18nPayload = {
             </>
           )}
         </dl>
+
+        {showAlertBox && (
+          <section class="contest-alert-card" id="detail-alerts" aria-labelledby="detail-alerts-heading">
+            <div class="alert-card-head">
+              <svg
+                class="alert-bell-icon"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              </svg>
+              <div>
+                <h2 class="alert-card-heading" id="detail-alerts-heading" data-i18n="alertHeading">
+                  Abisatu nobedadeak daudenean
+                </h2>
+                <p class="alert-card-sub" data-i18n="alertSub">
+                  Mezu elektroniko bat jasoko duzu aukeratutako informazioa argitaratzen denean. Txapelketa hastean automatikoki etengo da.
+                </p>
+              </div>
+            </div>
+
+            <div id="alert-banner" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+            <div id="alert-manage-bar" class="alert-manage-bar hidden">
+              <span id="alert-manage-status-label" data-i18n="alertManageActive">Abisu aktiboak:</span>
+              <strong id="alert-manage-email"></strong>
+            </div>
+
+            <form id="contest-alert-form" class="alert-form" novalidate>
+              <div class="honeypot-field" aria-hidden="true">
+                <label for="alert-website">Website</label>
+                <input id="alert-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="alert-triggers" role="group" aria-labelledby="detail-alerts-heading">
+                <label class="alert-trigger-item" for="alert-trig-registration">
+                  <input
+                    id="alert-trig-registration"
+                    name="trigger"
+                    type="checkbox"
+                    value="registration"
+                    checked={defaultAlertRegChecked}
+                  />
+                  <span class="alert-trigger-copy">
+                    <span class="alert-trigger-title" data-i18n="alertTriggerReg">
+                      Izen-ematea eta oinarriak
+                    </span>
+                    <span class="alert-trigger-hint" data-i18n="alertTriggerRegHint">
+                      Irekiera-eguna, oinarrien PDFa edo izena emateko epea ixtear dagoenean.
+                    </span>
+                  </span>
+                </label>
+
+                <label
+                  class={`alert-trigger-item${hasRosterAtBuild ? ' is-disabled' : ''}`}
+                  for="alert-trig-roster"
+                >
+                  <input
+                    id="alert-trig-roster"
+                    name="trigger"
+                    type="checkbox"
+                    value="roster"
+                    checked={defaultAlertRosterChecked}
+                    disabled={hasRosterAtBuild}
+                  />
+                  <span class="alert-trigger-copy">
+                    <span class="alert-trigger-title">
+                      <span data-i18n="alertTriggerRoster">Parte-hartzaileen zerrenda</span>
+                      {hasRosterAtBuild && (
+                        <span class="alert-pill-done" data-i18n="alertDoneBadge">
+                          Argitaratuta
+                        </span>
+                      )}
+                    </span>
+                    <span class="alert-trigger-hint" data-i18n="alertTriggerRosterHint">
+                      Izena emandakoen zerrenda edo Chess-Results lotura argitaratzen denean.
+                    </span>
+                  </span>
+                </label>
+
+                <label class="alert-trigger-item" for="alert-trig-details">
+                  <input
+                    id="alert-trig-details"
+                    name="trigger"
+                    type="checkbox"
+                    value="details"
+                    checked={defaultAlertDetailsChecked}
+                  />
+                  <span class="alert-trigger-copy">
+                    <span class="alert-trigger-title" data-i18n="alertTriggerDetails">
+                      Datu garrantzitsuak
+                    </span>
+                    <span class="alert-trigger-hint" data-i18n="alertTriggerDetailsHint">
+                      Mailak, ELOa, ordutegia, tokia edo zuzeneko partiden esteka.
+                    </span>
+                  </span>
+                </label>
+              </div>
+
+              <div id="alert-subscribe-fields" class="alert-subscribe-fields">
+                <div class="alert-email-row">
+                  <label class="sr-only" for="alert-email" data-i18n="alertEmailLabel">
+                    Posta elektronikoa
+                  </label>
+                  <input
+                    id="alert-email"
+                    name="email"
+                    type="email"
+                    class="nl-input alert-email-input"
+                    autocomplete="email"
+                    placeholder="zure@posta.eus"
+                    required
+                  />
+                  <button type="submit" class="btn btn-amber" id="alert-submit-btn" data-i18n="alertSubmitBtn">
+                    Aktibatu abisuak
+                  </button>
+                </div>
+
+                <label class="nl-check nl-consent" for="alert-consent">
+                  <input id="alert-consent" name="consent" type="checkbox" required />
+                  <span>
+                    <span data-i18n="alertConsentPrefix">
+                      Onartzen dut txapelketa honen nobedadeei buruzko mezuak jasotzea (txapelketa hastean automatikoki etengo dira; ez da asteko buletinerako harpidetza).
+                    </span>{' '}
+                    <a class="inline-link" href="/privacy" target="_blank" rel="noopener" data-i18n="privacyLink">
+                      Pribatutasuna
+                    </a>
+                  </span>
+                </label>
+              </div>
+
+              <div id="alert-manage-actions" class="nl-actions hidden">
+                <button type="submit" class="btn btn-amber" id="alert-save-btn" data-i18n="alertSaveBtn">
+                  Gorde aldaketak
+                </button>
+                <button type="button" class="btn btn-ghost" id="alert-unsub-btn" data-i18n="alertUnsubBtn">
+                  Utzi abisuak jasotzeari
+                </button>
+              </div>
+            </form>
+          </section>
+        )}
       </div>
 
       {(t.poster_path || mapData) && (
@@ -534,6 +697,10 @@ const detailI18nPayload = {
       if (durEl && d.duration) durEl.textContent = d.duration;
       const tcEl = document.getElementById('detail-tc-text');
       if (tcEl && d.tc) tcEl.textContent = d.tc;
+      const alertEmailInput = document.getElementById('alert-email') as HTMLInputElement | null;
+      if (alertEmailInput) {
+        alertEmailInput.placeholder = COPY[lang].alertEmailPlaceholder;
+      }
     }
 
     const initialLang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
@@ -543,6 +710,325 @@ const detailI18nPayload = {
       const detail = (ev as CustomEvent<{ lang: Lang }>).detail;
       if (detail?.lang) applyDetailLang(detail.lang);
     });
+
+    // Contest update alert box ("stop at start" + multi-trigger preferences)
+    const alertSection = document.getElementById('detail-alerts');
+    if (alertSection && detailData.dateStart && mNow.dateISO >= detailData.dateStart) {
+      alertSection.classList.add('hidden');
+    } else if (alertSection && detailData.slug) {
+      const TOKENS_KEY = 'xake_contest_alert_tokens';
+      const VERIFIED_TOKEN_KEY = 'xake_contest_alert_verified_token';
+      const slug: string = detailData.slug;
+      const alertForm = document.getElementById('contest-alert-form') as HTMLFormElement | null;
+      const alertBanner = document.getElementById('alert-banner');
+      const manageBar = document.getElementById('alert-manage-bar');
+      const manageEmail = document.getElementById('alert-manage-email');
+      const manageStatusLbl = document.getElementById('alert-manage-status-label');
+      const subscribeFields = document.getElementById('alert-subscribe-fields');
+      const manageActions = document.getElementById('alert-manage-actions');
+      const emailInput = document.getElementById('alert-email') as HTMLInputElement | null;
+      const consentInput = document.getElementById('alert-consent') as HTMLInputElement | null;
+      const submitBtn = document.getElementById('alert-submit-btn') as HTMLButtonElement | null;
+      const saveBtn = document.getElementById('alert-save-btn') as HTMLButtonElement | null;
+      const unsubBtn = document.getElementById('alert-unsub-btn') as HTMLButtonElement | null;
+      const honeypotInput = document.getElementById('alert-website') as HTMLInputElement | null;
+      const trigCheckboxes = Array.from(
+        document.querySelectorAll<HTMLInputElement>('#contest-alert-form input[name="trigger"]'),
+      );
+
+      let activeManageToken: string | null = null;
+      type AlertBannerCopyKey =
+        | 'alertSelectOne'
+        | 'alertInvalidEmail'
+        | 'alertNeedConsent'
+        | 'alertSentConfirm'
+        | 'alertActivatedInstant'
+        | 'alertConfirmedBanner'
+        | 'alertSavedBanner'
+        | 'alertUnsubscribedBanner'
+        | 'alertExpiredBanner'
+        | 'alertErrorBanner';
+      let currentBannerState: { kind: 'success' | 'error' | 'info'; key: AlertBannerCopyKey } | null = null;
+
+      function getCurrentLang(): Lang {
+        return document.documentElement.lang === 'es' ? 'es' : 'eu';
+      }
+
+      function readStoredTokens(): Record<string, string> {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(TOKENS_KEY) || '{}');
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function saveSlugToken(token: string) {
+        try {
+          const map = readStoredTokens();
+          map[slug] = token;
+          localStorage.setItem(TOKENS_KEY, JSON.stringify(map));
+          localStorage.setItem(VERIFIED_TOKEN_KEY, token);
+        } catch {}
+      }
+
+      function clearSlugToken() {
+        try {
+          const map = readStoredTokens();
+          delete map[slug];
+          localStorage.setItem(TOKENS_KEY, JSON.stringify(map));
+        } catch {}
+      }
+
+      function readVerifiedToken(): string | null {
+        try {
+          return localStorage.getItem(VERIFIED_TOKEN_KEY);
+        } catch {
+          return null;
+        }
+      }
+
+      function renderAlertBanner(kind: 'success' | 'error' | 'info', key: AlertBannerCopyKey) {
+        currentBannerState = { kind, key };
+        if (!alertBanner) return;
+        const c = COPY[getCurrentLang()];
+        alertBanner.textContent = c[key];
+        alertBanner.className = `alert-banner is-${kind}`;
+      }
+
+      function clearAlertBanner() {
+        currentBannerState = null;
+        if (!alertBanner) return;
+        alertBanner.textContent = '';
+        alertBanner.className = 'alert-banner hidden';
+      }
+
+      function setManageMode(opts: {
+        token: string;
+        maskedEmail: string;
+        status: string;
+        triggers: string[];
+      }) {
+        activeManageToken = opts.token;
+        subscribeFields?.classList.add('hidden');
+        manageActions?.classList.remove('hidden');
+        manageBar?.classList.remove('hidden');
+        if (manageEmail) manageEmail.textContent = opts.maskedEmail;
+        if (manageStatusLbl) {
+          manageStatusLbl.dataset.i18n =
+            opts.status === 'pending' ? 'alertManagePending' : 'alertManageActive';
+          manageStatusLbl.textContent =
+            COPY[getCurrentLang()][opts.status === 'pending' ? 'alertManagePending' : 'alertManageActive'];
+        }
+        const chosen = new Set(opts.triggers);
+        for (const cb of trigCheckboxes) {
+          if (!cb.disabled) {
+            cb.checked = chosen.has(cb.value);
+          }
+        }
+      }
+
+      function setSubscribeMode() {
+        activeManageToken = null;
+        manageBar?.classList.add('hidden');
+        manageActions?.classList.add('hidden');
+        subscribeFields?.classList.remove('hidden');
+      }
+
+      function selectedTriggers(): string[] {
+        return trigCheckboxes.filter((cb) => !cb.disabled && cb.checked).map((cb) => cb.value);
+      }
+
+      window.addEventListener('xake:langchange', () => {
+        if (currentBannerState) {
+          renderAlertBanner(currentBannerState.kind, currentBannerState.key);
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const urlToken = (params.get('alert_token') || '').trim();
+      const wasConfirmed = params.get('alert_confirmed') === '1';
+      const wasUnsubscribed = params.get('alert_unsubscribed') === '1';
+      const wasExpired = params.get('alert_expired') === '1';
+
+      if (urlToken) {
+        saveSlugToken(urlToken);
+      }
+      if (wasUnsubscribed) {
+        clearSlugToken();
+        renderAlertBanner('info', 'alertUnsubscribedBanner');
+      } else if (wasExpired) {
+        clearSlugToken();
+        renderAlertBanner('info', 'alertExpiredBanner');
+      } else if (wasConfirmed) {
+        renderAlertBanner('success', 'alertConfirmedBanner');
+      }
+
+      if (urlToken || wasConfirmed || wasUnsubscribed || wasExpired) {
+        for (const k of ['alert_token', 'alert_confirmed', 'alert_unsubscribed', 'alert_expired', 'alert_error']) {
+          params.delete(k);
+        }
+        const nextQuery = params.toString();
+        const cleanUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash}`;
+        try {
+          window.history.replaceState({}, '', cleanUrl);
+        } catch {}
+      }
+
+      const storedToken = urlToken || readStoredTokens()[slug] || null;
+      if (storedToken && !wasUnsubscribed && !wasExpired) {
+        fetch(`/api/contest-alerts/preferences?token=${encodeURIComponent(storedToken)}`)
+          .then(async (res) => {
+            if (!res.ok) {
+              if (res.status === 404) clearSlugToken();
+              return;
+            }
+            const data = (await res.json()) as {
+              maskedEmail: string;
+              slug: string;
+              status: string;
+              triggers: string[];
+            };
+            if (data.slug === slug) {
+              setManageMode({
+                token: storedToken,
+                maskedEmail: data.maskedEmail,
+                status: data.status,
+                triggers: data.triggers,
+              });
+            }
+          })
+          .catch(() => {});
+      }
+
+      alertForm?.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const langNow = getCurrentLang();
+        const c = COPY[langNow];
+        const triggers = selectedTriggers();
+        if (triggers.length === 0) {
+          renderAlertBanner('error', 'alertSelectOne');
+          return;
+        }
+
+        if (activeManageToken) {
+          if (saveBtn) {
+            saveBtn.disabled = true;
+            saveBtn.textContent = c.alertSaving;
+          }
+          try {
+            const res = await fetch('/api/contest-alerts/preferences', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ token: activeManageToken, lang: langNow, triggers }),
+            });
+            if (!res.ok) {
+              renderAlertBanner('error', 'alertErrorBanner');
+              return;
+            }
+            renderAlertBanner('success', 'alertSavedBanner');
+          } catch {
+            renderAlertBanner('error', 'alertErrorBanner');
+          } finally {
+            if (saveBtn) {
+              saveBtn.disabled = false;
+              saveBtn.textContent = COPY[getCurrentLang()].alertSaveBtn;
+            }
+          }
+          return;
+        }
+
+        const email = (emailInput?.value || '').trim();
+        if (!email || !email.includes('@')) {
+          renderAlertBanner('error', 'alertInvalidEmail');
+          emailInput?.focus();
+          return;
+        }
+        if (!consentInput?.checked) {
+          renderAlertBanner('error', 'alertNeedConsent');
+          consentInput?.focus();
+          return;
+        }
+
+        clearAlertBanner();
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = c.alertSaving;
+        }
+        try {
+          const res = await fetch('/api/contest-alerts/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              slug,
+              lang: langNow,
+              triggers,
+              consent: true,
+              website: honeypotInput?.value || '',
+              manageToken: readVerifiedToken(),
+            }),
+          });
+          if (!res.ok) {
+            renderAlertBanner('error', 'alertErrorBanner');
+            return;
+          }
+          const data = (await res.json()) as {
+            ok?: boolean;
+            instant?: boolean;
+            manageToken?: string;
+            maskedEmail?: string;
+            triggers?: string[];
+          };
+          if (data.instant && data.manageToken && data.maskedEmail) {
+            saveSlugToken(data.manageToken);
+            setManageMode({
+              token: data.manageToken,
+              maskedEmail: data.maskedEmail,
+              status: 'active',
+              triggers: data.triggers || triggers,
+            });
+            renderAlertBanner('success', 'alertActivatedInstant');
+          } else {
+            renderAlertBanner('success', 'alertSentConfirm');
+            alertForm.reset();
+            for (const cb of trigCheckboxes) {
+              if (!cb.disabled) cb.checked = triggers.includes(cb.value);
+            }
+          }
+        } catch {
+          renderAlertBanner('error', 'alertErrorBanner');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = COPY[getCurrentLang()].alertSubmitBtn;
+          }
+        }
+      });
+
+      unsubBtn?.addEventListener('click', async () => {
+        if (!activeManageToken) return;
+        unsubBtn.disabled = true;
+        try {
+          const res = await fetch('/api/contest-alerts/unsubscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: activeManageToken }),
+          });
+          if (res.ok) {
+            clearSlugToken();
+            setSubscribeMode();
+            renderAlertBanner('info', 'alertUnsubscribedBanner');
+          } else {
+            renderAlertBanner('error', 'alertErrorBanner');
+          }
+        } catch {
+          renderAlertBanner('error', 'alertErrorBanner');
+        } finally {
+          unsubBtn.disabled = false;
+        }
+      });
+    }
 
     const btn = document.getElementById('copy-page-link');
     btn?.addEventListener('click', async () => {

@@ -95,3 +95,18 @@ jobs:
           done
           echo "::error::https://xake.app/healthz check failed."
           exit 1
+
+      - name: Trigger contest alerts check
+        env:
+          ADMIN_SECRET: ${{ secrets.ADMIN_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ADMIN_SECRET:-}" ]; then
+            echo "ADMIN_SECRET not set; skipping contest alerts trigger."
+            exit 0
+          fi
+          curl -fsS -X POST "https://xake.app/api/admin/run-contest-alerts" \
+            -H "Authorization: Bearer ${ADMIN_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d '{"dryRun":false}'
+          echo ""

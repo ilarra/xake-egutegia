@@ -55,6 +55,7 @@ describe('xake.app Node production server', () => {
   let distDir: string;
   let server: http.Server;
   let port: number;
+  const sentOneUrls: string[] = [];
 
   beforeAll(async () => {
     tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'xake-app-server-'));
@@ -106,7 +107,9 @@ describe('xake.app Node production server', () => {
         dbPath: path.join(tmpRoot, 'newsletter.sqlite'),
         adminSecret: 'test-admin-secret',
         sender: {
-          async sendOne() {
+          async sendOne(msg) {
+            const match = msg.text.match(/https?:\/\/\S+/);
+            if (match) sentOneUrls.push(match[0]);
             return { ok: true, id: 'mock_1' };
           },
           async sendBatch(msgs) {
@@ -253,5 +256,71 @@ describe('xake.app Node production server', () => {
   it('does not expose /api/weather publicly (weather stays newsletter-only)', async () => {
     const res = await sendRawRequest(port, '/api/weather');
     expect(res.status).toBe(404);
+  });
+
+  it('serves contest alert API routes, sets noindex on /t/*?alert_* URLs, rate-limits subscribe, and runs admin alert batch', async () => {
+    const slug = '2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa';
+    const noindexPage = await sendRawRequest(port, `/t/${slug}?alert_confirmed=1`);
+    expect(noindexPage.status).toBe(200);
+    expect(noindexPage.headers['x-robots-tag']).toBe('noindex, nofollow');
+
+    const alertPayload = JSON.stringify({
+      email: 'onati-family@example.eus',
+      slug,
+      lang: 'eu',
+      triggers: ['roster', 'details'],
+      consent: true,
+    });
+
+    const s1 = await sendRawRequest(
+      port,
+      '/api/contest-alerts/subscribe',
+      { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.20' },
+      'POST',
+      alertPayload,
+    );
+    expect(s1.status).toBe(200);
+    expect(s1.headers['x-robots-tag']).toBe('noindex, nofollow');
+
+    const confirmUrl = sentOneUrls.find((u) => u.includes('/api/contest-alerts/confirm?token='));
+    expect(confirmUrl).toBeTruthy();
+    const parsedConfirm = new URL(confirmUrl!);
+    const confirmRes = await sendRawRequest(port, parsedConfirm.pathname + parsedConfirm.search);
+    expect(confirmRes.status).toBe(302);
+    expect(confirmRes.headers.location).toContain(`/t/${slug}?alert_confirmed=1&alert_token=`);
+
+    // Rate limit check for /api/contest-alerts/subscribe (2nd and 3rd calls from same IP)
+    const s2 = await sendRawRequest(
+      port,
+      '/api/contest-alerts/subscribe',
+      { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.20' },
+      'POST',
+      alertPayload,
+    );
+    expect(s2.status).toBe(200);
+    const s3 = await sendRawRequest(
+      port,
+      '/api/contest-alerts/subscribe',
+      { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.20' },
+      'POST',
+      alertPayload,
+    );
+    expect(s3.status).toBe(429);
+
+    const unauth = await sendRawRequest(port, '/api/admin/run-contest-alerts', {}, 'POST', '{}');
+    expect(unauth.status).toBe(401);
+
+    const adminRun = await sendRawRequest(
+      port,
+      '/api/admin/run-contest-alerts',
+      { authorization: 'Bearer test-admin-secret', 'content-type': 'application/json' },
+      'POST',
+      JSON.stringify({ dryRun: true }),
+    );
+    expect(adminRun.status).toBe(200);
+    const adminJson = JSON.parse(adminRun.body.toString('utf8'));
+    expect(adminJson.todayISO).toBe('2026-12-10');
+    expect(adminJson.dryRun).toBe(true);
+    expect(adminJson.checked).toBe(1);
   });
 });

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { onRequestGet as handleCalendarIcs } from '../functions/calendar.ics';
 import tournamentsData from './generated/tournaments.json';
 import { SITE_CONFIG } from './lib/config';
+import { handleContestAlertsApi } from './lib/alerts/handlers';
 import { handleNewsletterApi, type NewsletterDeps } from './lib/newsletter/handlers';
 import { createResendSender } from './lib/newsletter/resend';
 import { openSqliteDatabase, type SqliteDbHandle } from './lib/newsletter/sqlite-db';
@@ -303,7 +304,10 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
     }
 
     if (url.pathname.startsWith('/api/')) {
-      if (url.pathname === '/api/subscribe' && method === 'POST') {
+      if (
+        (url.pathname === '/api/subscribe' || url.pathname === '/api/contest-alerts/subscribe') &&
+        method === 'POST'
+      ) {
         const clientIp =
           firstHeaderValue(req.headers['cf-connecting-ip']) ||
           firstHeaderValue(req.headers['x-forwarded-for']) ||
@@ -347,7 +351,9 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
           body: bodyBuf && bodyBuf.byteLength > 0 ? new Uint8Array(bodyBuf) : undefined,
         });
 
-        const webRes = await handleNewsletterApi(webReq, deps);
+        const webRes =
+          (await handleNewsletterApi(webReq, deps)) ||
+          (await handleContestAlertsApi(webReq, deps));
         if (!webRes) {
           sendJson(res, 404, { error: 'Not Found' }, isHead);
           return;
@@ -404,7 +410,15 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
       'Cache-Control': cacheControl,
     };
 
-    if ((url.pathname === '/newsletter' || url.pathname === '/newsletter/') && url.search) {
+    const isPrivateQueryPage =
+      ((url.pathname === '/newsletter' || url.pathname === '/newsletter/') && Boolean(url.search)) ||
+      (url.pathname.startsWith('/t/') &&
+        (url.searchParams.has('alert_token') ||
+          url.searchParams.has('alert_confirmed') ||
+          url.searchParams.has('alert_unsubscribed') ||
+          url.searchParams.has('alert_expired') ||
+          url.searchParams.has('alert_error')));
+    if (isPrivateQueryPage) {
       respHeaders['X-Robots-Tag'] = 'noindex, nofollow';
     }
 
