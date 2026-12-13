@@ -5,6 +5,7 @@ import {
   handleContestAlertsApi,
   runContestAlertsBatch,
 } from './lib/alerts/handlers';
+import { handleCommunitiesApi } from './lib/communities/handlers';
 import {
   handleNewsletterApi,
   runWeeklyDigestBatch,
@@ -62,7 +63,8 @@ export default {
       }
       const apiResponse =
         (await handleNewsletterApi(request, deps)) ||
-        (await handleContestAlertsApi(request, deps));
+        (await handleContestAlertsApi(request, deps)) ||
+        (await handleCommunitiesApi(request, deps));
       if (apiResponse) {
         return apiResponse;
       }
@@ -78,6 +80,8 @@ export default {
 
     const assetRes = await env.ASSETS.fetch(request);
     const isPrivateQueryPage =
+      url.pathname === '/publish' ||
+      url.pathname === '/publish/' ||
       ((url.pathname === '/newsletter' || url.pathname === '/newsletter/') && Boolean(url.search)) ||
       (url.pathname.startsWith('/t/') &&
         (url.searchParams.has('alert_token') ||

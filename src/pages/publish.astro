@@ -1,0 +1,997 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TOWNS } from '../lib/filter';
+---
+
+<BaseLayout
+  title="WhatsApp Komunitateak | xake.app"
+  description="Komunitateetarako argitalpen-ilara pribatua."
+  canonicalPath="/publish"
+  noindex={true}
+>
+  <section class="publish-shell">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <a class="back-link" href="/">Egutegira itzuli</a>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <span class="crumb-current">WhatsApp argitalpenak</span>
+    </nav>
+
+    <div id="pub-banner" class="newsletter-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Unlock Card -->
+    <div id="pub-unlock-card" class="newsletter-card publish-unlock-card">
+      <header class="newsletter-head">
+        <h1 class="hub-title">WhatsApp Komunitateak</h1>
+        <p class="hub-intro">
+          Sartu administratzaile gakoa komunitateen eta azpitaldeen argitalpen-ilara ikusteko.
+        </p>
+      </header>
+      <form id="pub-unlock-form" class="publish-unlock-form">
+        <label class="nl-label" for="pub-secret-input">Admin secret</label>
+        <div class="alert-email-row">
+          <input
+            id="pub-secret-input"
+            type="password"
+            autocomplete="current-password"
+            class="nl-input alert-email-input"
+            placeholder="Bearer token…"
+            required
+          />
+          <button type="submit" class="btn btn-amber" id="pub-unlock-btn">Desblokeatu</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Main Queue App -->
+    <div id="pub-app" class="publish-app hidden">
+      <div class="publish-topbar">
+        <div class="publish-topbar-info">
+          <h1 class="hub-title publish-main-title">WhatsApp Argitalpenak</h1>
+          <p class="publish-summary-line" id="pub-global-summary"></p>
+        </div>
+        <div class="publish-topbar-actions">
+          <button type="button" class="btn btn-sm" id="pub-refresh-btn">Eguneratu</button>
+          <button type="button" class="btn btn-sm btn-primary" id="pub-new-channel-btn">+ Talde berria</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="pub-lock-btn">Itxi saioa</button>
+        </div>
+      </div>
+
+      <!-- Community switcher -->
+      <div class="publish-section-block">
+        <div class="publish-chip-row" id="pub-communities-row" role="tablist" aria-label="Komunitateak"></div>
+      </div>
+
+      <!-- Subgroup tabs -->
+      <div class="publish-section-block">
+        <div class="publish-chip-row" id="pub-channels-row" role="tablist" aria-label="Azpitaldeak"></div>
+      </div>
+
+      <!-- Active subgroup header -->
+      <div class="publish-channel-card" id="pub-channel-header">
+        <div class="publish-channel-head">
+          <div>
+            <div class="publish-channel-title-row">
+              <h2 class="publish-channel-title" id="pub-ch-name"></h2>
+              <span class="publish-badge is-neutral" id="pub-ch-role-badge"></span>
+              <span class="publish-badge is-neutral" id="pub-ch-lang-badge"></span>
+              <span class="publish-badge is-warn hidden" id="pub-ch-disabled-badge">Ezgaituta</span>
+            </div>
+            <p class="publish-channel-desc" id="pub-ch-desc"></p>
+            <div class="publish-filter-chip" id="pub-ch-filter-summary"></div>
+          </div>
+          <button type="button" class="btn btn-sm" id="pub-edit-channel-btn">Editatu / Iragazkiak</button>
+        </div>
+
+        <!-- Inline Channel Editor -->
+        <form id="pub-editor-form" class="publish-editor hidden">
+          <div class="nl-grid">
+            <div class="nl-field">
+              <label class="nl-label" for="ed-community-name">Komunitate izena</label>
+              <input id="ed-community-name" name="communityName" type="text" class="nl-input" required maxlength="80" />
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-community-id">Komunitate ID (slug)</label>
+              <input id="ed-community-id" name="communityId" type="text" class="nl-input" maxlength="48" placeholder="adib. onati" />
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-name">Azpitaldearen izena</label>
+              <input id="ed-name" name="name" type="text" class="nl-input" required maxlength="80" />
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-id">Kanal ID (aukerakoa berrietan)</label>
+              <input id="ed-id" name="id" type="text" class="nl-input" maxlength="64" placeholder="onati-sub-8" />
+            </div>
+            <div class="nl-field nl-field-wide">
+              <label class="nl-label" for="ed-description">Deskribapena</label>
+              <input id="ed-description" name="description" type="text" class="nl-input" maxlength="200" />
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-role">Mota</label>
+              <select id="ed-role" name="role" class="nl-input">
+                <option value="subgroup">Azpitaldea (subgroup)</option>
+                <option value="announcement">Iragarkiak (announcement)</option>
+              </select>
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-lang">Hizkuntza</label>
+              <select id="ed-lang" name="lang" class="nl-input">
+                <option value="eu">Euskara (eu)</option>
+                <option value="es">Castellano (es)</option>
+                <option value="bilingual">Elebiduna (eu + es)</option>
+              </select>
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-origin">Herria (distantzia)</label>
+              <select id="ed-origin" name="originId" class="nl-input"></select>
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-max-km">Gehienezko km</label>
+              <input id="ed-max-km" name="maxKm" type="number" min="1" max="500" class="nl-input" placeholder="Mugarik gabe" />
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-audience">Publikoa</label>
+              <select id="ed-audience" name="audience" class="nl-input">
+                <option value="all">Guztiak</option>
+                <option value="youth">Eskolarra / Gazteak</option>
+                <option value="open">Open / Helduak</option>
+              </select>
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-birth-year">Jaiotze-urte zehatza (aukerakoa)</label>
+              <input id="ed-birth-year" name="birthYear" type="number" min="1930" max="2025" class="nl-input" placeholder="adib. 2018" />
+            </div>
+            <div class="nl-field nl-field-wide">
+              <span class="nl-label">Mailak (bat edo gehiago; hutsik = guztiak)</span>
+              <div class="publish-cat-checks" id="ed-categories">
+                {['sub-8', 'sub-10', 'sub-12', 'sub-14', 'sub-16', 'sub-18', 'open'].map((cat) => (
+                  <label class="publish-inline-check">
+                    <input type="checkbox" name="categories" value={cat} />
+                    <span>{cat.toUpperCase()}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-elo-type">ELO mota (aukerakoa)</label>
+              <select id="ed-elo-type" name="eloType" class="nl-input">
+                <option value="">Edozein</option>
+                <option value="fide-standard">FIDE Standard</option>
+                <option value="fide-rapid">FIDE Rapid</option>
+                <option value="fide-blitz">FIDE Blitz</option>
+                <option value="feda">FEDA</option>
+              </select>
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-time-control">Erritmoa</label>
+              <select id="ed-time-control" name="timeControl" class="nl-input">
+                <option value="">Edozein</option>
+                <option value="classical">Klasikoa</option>
+                <option value="rapid">Azkarra</option>
+                <option value="blitz">Blitz</option>
+              </select>
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-duration">Iraupena</label>
+              <select id="ed-duration" name="duration" class="nl-input">
+                <option value="all">Guztiak</option>
+                <option value="one-day">Egun 1</option>
+                <option value="multi-day">Egun anitz</option>
+              </select>
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-lookahead">Ikuspegi-egunak (lookahead)</label>
+              <input id="ed-lookahead" name="lookaheadDays" type="number" min="1" max="180" value="42" class="nl-input" />
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-closing">Ixtear abisua (egunak)</label>
+              <input id="ed-closing" name="closingSoonDays" type="number" min="1" max="30" value="5" class="nl-input" />
+            </div>
+            <div class="nl-field">
+              <label class="nl-label" for="ed-sort">Ordena</label>
+              <input id="ed-sort" name="sortOrder" type="number" min="0" max="9999" value="100" class="nl-input" />
+            </div>
+            <div class="nl-field nl-field-wide">
+              <label class="nl-label" for="ed-ext-target">WhatsApp talde JID (etorkizunerako aukerakoa)</label>
+              <input id="ed-ext-target" name="externalTarget" type="text" class="nl-input" maxlength="120" placeholder="adib. 1203630...@g.us" />
+            </div>
+            <div class="nl-field nl-field-wide publish-editor-checks">
+              <label class="nl-check">
+                <input id="ed-include-open" type="checkbox" name="includeOpen" />
+                <span>Open txapelketak ere sartu</span>
+              </label>
+              <label class="nl-check">
+                <input id="ed-strict-age" type="checkbox" name="strictAgeMatch" />
+                <span>Adin-muga zehatza (ez sartu baieztatu gabeko eskolarrak)</span>
+              </label>
+              <label class="nl-check">
+                <input id="ed-elo-only" type="checkbox" name="eloOnly" />
+                <span>FIDE ELO puntuagarriak bakarrik</span>
+              </label>
+              <label class="nl-check">
+                <input id="ed-enabled" type="checkbox" name="enabled" checked />
+                <span>Aktibatuta</span>
+              </label>
+            </div>
+          </div>
+          <div class="publish-editor-actions">
+            <button type="submit" class="btn btn-amber" id="ed-save-btn">Gorde taldea</button>
+            <button type="button" class="btn btn-sm" id="ed-cancel-btn">Utzi</button>
+            <button type="button" class="btn btn-sm btn-ghost publish-danger-btn hidden" id="ed-delete-btn">Ezabatu taldea</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Queue Filter Bar -->
+      <div class="publish-queue-controls">
+        <div class="publish-chip-row" id="pub-status-filter">
+          <button type="button" class="publish-pill active" data-status-filter="pending">Zain (<span id="pub-count-pending">0</span>)</button>
+          <button type="button" class="publish-pill" data-status-filter="all">Guztiak / Historiala (<span id="pub-count-all">0</span>)</button>
+        </div>
+        <div class="publish-chip-row" id="pub-kind-filter">
+          <button type="button" class="publish-pill active" data-kind-filter="all">Guztiak</button>
+          <button type="button" class="publish-pill" data-kind-filter="digest">Astekoa</button>
+          <button type="button" class="publish-pill" data-kind-filter="contest">Txapelketak</button>
+          <button type="button" class="publish-pill" data-kind-filter="closing_soon">Ixtear</button>
+        </div>
+      </div>
+
+      <!-- Posts list -->
+      <div id="pub-posts-list" class="publish-posts-list"></div>
+    </div>
+  </section>
+
+  <script id="publish-towns-data" type="application/json" set:html={JSON.stringify(TOWNS)} />
+
+  <script>
+    const STORAGE_KEY = 'xake-admin-secret';
+
+    interface TownItem {
+      id: string;
+      name: string;
+      province: string;
+    }
+
+    interface ChannelFilters {
+      originId: string;
+      maxKm: number | null;
+      audience: 'all' | 'youth' | 'open';
+      categories: string[];
+      birthYear: number | null;
+      includeOpen: boolean;
+      strictAgeMatch: boolean;
+      eloOnly: boolean;
+      eloType: string | null;
+      duration: 'all' | 'one-day' | 'multi-day';
+      timeControl: string | null;
+    }
+
+    interface ChannelItem {
+      id: string;
+      communityId: string;
+      communityName: string;
+      name: string;
+      description: string;
+      role: 'announcement' | 'subgroup';
+      lang: 'eu' | 'es' | 'bilingual';
+      filters: ChannelFilters;
+      lookaheadDays: number;
+      closingSoonDays: number;
+      enabled: boolean;
+      sortOrder: number;
+      externalTarget: string | null;
+    }
+
+    interface QueuePost {
+      postKey: string;
+      postKind: 'digest' | 'contest' | 'closing_soon';
+      slug: string | null;
+      title: string;
+      subtitle: string;
+      tournamentCount: number;
+      dateStart: string | null;
+      approxKm: number | null;
+      approxDriveMin: number | null;
+      posterPath: string | null;
+      detailUrl: string;
+      messageText: string;
+      whatsappUrl: string;
+      status: 'pending' | 'published' | 'skipped';
+      publishedAt: string | null;
+      transport: string | null;
+    }
+
+    interface ChannelQueue {
+      channel: ChannelItem;
+      filterSummary: string;
+      matchedCount: number;
+      pendingCount: number;
+      posts: QueuePost[];
+    }
+
+    interface CommunityGroup {
+      communityId: string;
+      communityName: string;
+      pendingCount: number;
+      channels: ChannelQueue[];
+    }
+
+    const townsRaw = document.getElementById('publish-towns-data')?.textContent || '[]';
+    const towns: TownItem[] = JSON.parse(townsRaw);
+
+    const banner = document.getElementById('pub-banner') as HTMLDivElement;
+    const unlockCard = document.getElementById('pub-unlock-card') as HTMLDivElement;
+    const unlockForm = document.getElementById('pub-unlock-form') as HTMLFormElement;
+    const secretInput = document.getElementById('pub-secret-input') as HTMLInputElement;
+    const appShell = document.getElementById('pub-app') as HTMLDivElement;
+    const globalSummary = document.getElementById('pub-global-summary') as HTMLParagraphElement;
+    const communitiesRow = document.getElementById('pub-communities-row') as HTMLDivElement;
+    const channelsRow = document.getElementById('pub-channels-row') as HTMLDivElement;
+    const chNameEl = document.getElementById('pub-ch-name') as HTMLHeadingElement;
+    const chRoleBadge = document.getElementById('pub-ch-role-badge') as HTMLSpanElement;
+    const chLangBadge = document.getElementById('pub-ch-lang-badge') as HTMLSpanElement;
+    const chDisabledBadge = document.getElementById('pub-ch-disabled-badge') as HTMLSpanElement;
+    const chDescEl = document.getElementById('pub-ch-desc') as HTMLParagraphElement;
+    const chFilterSummaryEl = document.getElementById('pub-ch-filter-summary') as HTMLDivElement;
+    const editorForm = document.getElementById('pub-editor-form') as HTMLFormElement;
+    const editChannelBtn = document.getElementById('pub-edit-channel-btn') as HTMLButtonElement;
+    const newChannelBtn = document.getElementById('pub-new-channel-btn') as HTMLButtonElement;
+    const refreshBtn = document.getElementById('pub-refresh-btn') as HTMLButtonElement;
+    const lockBtn = document.getElementById('pub-lock-btn') as HTMLButtonElement;
+    const deleteBtn = document.getElementById('ed-delete-btn') as HTMLButtonElement;
+    const cancelBtn = document.getElementById('ed-cancel-btn') as HTMLButtonElement;
+    const originSelect = document.getElementById('ed-origin') as HTMLSelectElement;
+    const postsList = document.getElementById('pub-posts-list') as HTMLDivElement;
+    const countPendingEl = document.getElementById('pub-count-pending') as HTMLSpanElement;
+    const countAllEl = document.getElementById('pub-count-all') as HTMLSpanElement;
+
+    for (const town of towns) {
+      const opt = document.createElement('option');
+      opt.value = town.id;
+      opt.textContent = `${town.name} (${town.province})`;
+      originSelect.appendChild(opt);
+    }
+
+    let adminSecret = '';
+    try {
+      adminSecret = localStorage.getItem(STORAGE_KEY) || '';
+    } catch {}
+
+    let communities: CommunityGroup[] = [];
+    let todayISO = '';
+    let weekKey = '';
+    let activeCommunityId = '';
+    let activeChannelId = '';
+    let statusFilter: 'pending' | 'all' = 'pending';
+    let kindFilter: 'all' | 'digest' | 'contest' | 'closing_soon' = 'all';
+    let editorMode: 'closed' | 'edit' | 'create' = 'closed';
+
+    function showBanner(msg: string, kind: 'success' | 'error') {
+      banner.textContent = msg;
+      banner.className = `newsletter-banner is-${kind}`;
+    }
+
+    function hideBanner() {
+      banner.className = 'newsletter-banner hidden';
+      banner.textContent = '';
+    }
+
+    function setUnlocked(unlocked: boolean) {
+      unlockCard.classList.toggle('hidden', unlocked);
+      appShell.classList.toggle('hidden', !unlocked);
+    }
+
+    async function apiFetch(path: string, init: RequestInit = {}) {
+      const headers = new Headers(init.headers);
+      headers.set('Authorization', `Bearer ${adminSecret}`);
+      if (init.body && !headers.has('Content-Type')) {
+        headers.set('Content-Type', 'application/json');
+      }
+      const res = await fetch(path, { ...init, headers });
+      if (res.status === 401) {
+        adminSecret = '';
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {}
+        setUnlocked(false);
+        showBanner('Sarbidea ukatua (401). Egiaztatu administratzaile gakoa.', 'error');
+        throw new Error('Unauthorized');
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function getActiveCommunity(): CommunityGroup | undefined {
+      return communities.find((c) => c.communityId === activeCommunityId) || communities[0];
+    }
+
+    function getActiveChannelQueue(): ChannelQueue | undefined {
+      const comm = getActiveCommunity();
+      if (!comm) return undefined;
+      return comm.channels.find((ch) => ch.channel.id === activeChannelId) || comm.channels[0];
+    }
+
+    function populateEditor(channel: ChannelItem | null) {
+      const formEl = editorForm;
+      const comm = getActiveCommunity();
+      const chIdInput = document.getElementById('ed-id') as HTMLInputElement;
+      const commNameInput = document.getElementById('ed-community-name') as HTMLInputElement;
+      const commIdInput = document.getElementById('ed-community-id') as HTMLInputElement;
+      const nameInput = document.getElementById('ed-name') as HTMLInputElement;
+      const descInput = document.getElementById('ed-description') as HTMLInputElement;
+      const roleInput = document.getElementById('ed-role') as HTMLSelectElement;
+      const langInput = document.getElementById('ed-lang') as HTMLSelectElement;
+      const maxKmInput = document.getElementById('ed-max-km') as HTMLInputElement;
+      const audInput = document.getElementById('ed-audience') as HTMLSelectElement;
+      const byInput = document.getElementById('ed-birth-year') as HTMLInputElement;
+      const eloTypeInput = document.getElementById('ed-elo-type') as HTMLSelectElement;
+      const tcInput = document.getElementById('ed-time-control') as HTMLSelectElement;
+      const durInput = document.getElementById('ed-duration') as HTMLSelectElement;
+      const lookInput = document.getElementById('ed-lookahead') as HTMLInputElement;
+      const closeInput = document.getElementById('ed-closing') as HTMLInputElement;
+      const sortInput = document.getElementById('ed-sort') as HTMLInputElement;
+      const extInput = document.getElementById('ed-ext-target') as HTMLInputElement;
+      const incOpenInput = document.getElementById('ed-include-open') as HTMLInputElement;
+      const strictAgeInput = document.getElementById('ed-strict-age') as HTMLInputElement;
+      const eloOnlyInput = document.getElementById('ed-elo-only') as HTMLInputElement;
+      const enabledInput = document.getElementById('ed-enabled') as HTMLInputElement;
+
+      if (channel) {
+        chIdInput.value = channel.id;
+        chIdInput.readOnly = true;
+        commNameInput.value = channel.communityName;
+        commIdInput.value = channel.communityId;
+        nameInput.value = channel.name;
+        descInput.value = channel.description || '';
+        roleInput.value = channel.role;
+        langInput.value = channel.lang;
+        originSelect.value = channel.filters.originId;
+        maxKmInput.value = channel.filters.maxKm !== null ? String(channel.filters.maxKm) : '';
+        audInput.value = channel.filters.audience;
+        byInput.value = channel.filters.birthYear !== null ? String(channel.filters.birthYear) : '';
+        eloTypeInput.value = channel.filters.eloType || '';
+        tcInput.value = channel.filters.timeControl || '';
+        durInput.value = channel.filters.duration;
+        lookInput.value = String(channel.lookaheadDays);
+        closeInput.value = String(channel.closingSoonDays);
+        sortInput.value = String(channel.sortOrder);
+        extInput.value = channel.externalTarget || '';
+        incOpenInput.checked = channel.filters.includeOpen;
+        strictAgeInput.checked = channel.filters.strictAgeMatch;
+        eloOnlyInput.checked = channel.filters.eloOnly;
+        enabledInput.checked = channel.enabled;
+        deleteBtn.classList.remove('hidden');
+        const chosen = new Set(channel.filters.categories);
+        formEl.querySelectorAll<HTMLInputElement>('input[name="categories"]').forEach((cb) => {
+          cb.checked = chosen.has(cb.value);
+        });
+      } else {
+        chIdInput.value = '';
+        chIdInput.readOnly = false;
+        commNameInput.value = comm ? comm.communityName : '';
+        commIdInput.value = comm ? comm.communityId : '';
+        nameInput.value = '';
+        descInput.value = '';
+        roleInput.value = 'subgroup';
+        langInput.value = 'eu';
+        originSelect.value = 'onati';
+        maxKmInput.value = '45';
+        audInput.value = 'youth';
+        byInput.value = '';
+        eloTypeInput.value = '';
+        tcInput.value = '';
+        durInput.value = 'all';
+        lookInput.value = '42';
+        closeInput.value = '5';
+        sortInput.value = '100';
+        extInput.value = '';
+        incOpenInput.checked = false;
+        strictAgeInput.checked = false;
+        eloOnlyInput.checked = false;
+        enabledInput.checked = true;
+        deleteBtn.classList.add('hidden');
+        formEl.querySelectorAll<HTMLInputElement>('input[name="categories"]').forEach((cb) => {
+          cb.checked = false;
+        });
+      }
+    }
+
+    function syncEditorVisibility() {
+      editorForm.classList.toggle('hidden', editorMode === 'closed');
+      if (editorMode === 'edit') {
+        const chq = getActiveChannelQueue();
+        populateEditor(chq ? chq.channel : null);
+      } else if (editorMode === 'create') {
+        populateEditor(null);
+      }
+    }
+
+    async function imageUrlToJpegFile(url: string, filenameBase: string): Promise<File> {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const safeName = `${filenameBase.replace(/[^a-z0-9_-]+/gi, '-') || 'kartela'}.jpg`;
+
+      if (typeof createImageBitmap === 'function' && typeof document !== 'undefined') {
+        try {
+          const bitmap = await createImageBitmap(blob);
+          const canvas = document.createElement('canvas');
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(bitmap, 0, 0);
+            const jpgBlob = await new Promise<Blob | null>((resolve) =>
+              canvas.toBlob(resolve, 'image/jpeg', 0.9),
+            );
+            bitmap.close?.();
+            if (jpgBlob) {
+              return new File([jpgBlob], safeName, { type: 'image/jpeg' });
+            }
+          }
+          bitmap.close?.();
+        } catch {}
+      }
+
+      return new File([blob], safeName, { type: blob.type || 'image/webp' });
+    }
+
+    function kindLabel(kind: QueuePost['postKind']): string {
+      if (kind === 'digest') return 'Asteko laburpena';
+      if (kind === 'closing_soon') return 'Izen-ematea ixtear';
+      return 'Txapelketa';
+    }
+
+    function statusLabel(status: QueuePost['status']): string {
+      if (status === 'published') return 'Argitaratuta';
+      if (status === 'skipped') return 'Baztertuta';
+      return 'Zain';
+    }
+
+    function renderApp() {
+      const totalPending = communities.reduce((sum, c) => sum + c.pendingCount, 0);
+      globalSummary.textContent = `${todayISO} (${weekKey}) · ${totalPending} argitaratzeko zain`;
+
+      communitiesRow.innerHTML = '';
+      for (const comm of communities) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `publish-pill${comm.communityId === getActiveCommunity()?.communityId ? ' active' : ''}`;
+        btn.textContent = `${comm.communityName} (${comm.pendingCount})`;
+        btn.addEventListener('click', () => {
+          activeCommunityId = comm.communityId;
+          activeChannelId = comm.channels[0]?.channel.id || '';
+          editorMode = 'closed';
+          renderApp();
+        });
+        communitiesRow.appendChild(btn);
+      }
+
+      const activeComm = getActiveCommunity();
+      if (activeComm) activeCommunityId = activeComm.communityId;
+
+      channelsRow.innerHTML = '';
+      if (activeComm) {
+        for (const chq of activeComm.channels) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive = chq.channel.id === getActiveChannelQueue()?.channel.id;
+          btn.className = `publish-pill${isActive ? ' active' : ''}`;
+          btn.textContent = `${chq.channel.name} (${chq.pendingCount})`;
+          btn.addEventListener('click', () => {
+            activeChannelId = chq.channel.id;
+            editorMode = 'closed';
+            renderApp();
+          });
+          channelsRow.appendChild(btn);
+        }
+      }
+
+      const chq = getActiveChannelQueue();
+      if (!chq) {
+        chNameEl.textContent = 'Ez dago talderik';
+        chRoleBadge.textContent = '—';
+        chLangBadge.textContent = '—';
+        chDisabledBadge.classList.add('hidden');
+        chDescEl.textContent = 'Sortu talde berria goiko botoiarekin.';
+        chFilterSummaryEl.textContent = '';
+        countPendingEl.textContent = '0';
+        countAllEl.textContent = '0';
+        postsList.innerHTML = '';
+        syncEditorVisibility();
+        return;
+      }
+
+      activeChannelId = chq.channel.id;
+      chNameEl.textContent = chq.channel.name;
+      chRoleBadge.textContent = chq.channel.role === 'announcement' ? 'Iragarkiak' : 'Azpitaldea';
+      chLangBadge.textContent = chq.channel.lang.toUpperCase();
+      chDisabledBadge.classList.toggle('hidden', chq.channel.enabled);
+      chDescEl.textContent = chq.channel.description || '';
+      chFilterSummaryEl.textContent = `${chq.filterSummary} · ${chq.matchedCount} txapelketa datozen ${chq.channel.lookaheadDays} egunetan`;
+
+      syncEditorVisibility();
+
+      countPendingEl.textContent = String(chq.pendingCount);
+      countAllEl.textContent = String(chq.posts.length);
+
+      document.querySelectorAll<HTMLButtonElement>('[data-status-filter]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.statusFilter === statusFilter);
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-kind-filter]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.kindFilter === kindFilter);
+      });
+
+      const visiblePosts = chq.posts.filter((p) => {
+        if (statusFilter === 'pending' && p.status !== 'pending') return false;
+        if (kindFilter !== 'all' && p.postKind !== kindFilter) return false;
+        return true;
+      });
+
+      postsList.innerHTML = '';
+      if (visiblePosts.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'publish-empty-card';
+        empty.textContent =
+          chq.posts.length === 0
+            ? 'Ez dago datozen txapelketarik azpitalde honen iragazkiekin.'
+            : 'Ez dago mezu gehiagorik aukeratutako iragazkietan.';
+        postsList.appendChild(empty);
+        return;
+      }
+
+      for (const post of visiblePosts) {
+        const card = document.createElement('article');
+        card.className = `publish-post-card is-${post.status}`;
+
+        const head = document.createElement('div');
+        head.className = 'publish-post-head';
+
+        const badges = document.createElement('div');
+        badges.className = 'publish-post-badges';
+
+        const kBadge = document.createElement('span');
+        kBadge.className = `publish-badge ${post.postKind === 'closing_soon' ? 'is-warn' : post.postKind === 'digest' ? 'is-accent' : 'is-neutral'}`;
+        kBadge.textContent = kindLabel(post.postKind);
+        badges.appendChild(kBadge);
+
+        const sBadge = document.createElement('span');
+        sBadge.className = `publish-badge ${post.status === 'published' ? 'is-accent' : 'is-neutral'}`;
+        sBadge.textContent = statusLabel(post.status);
+        badges.appendChild(sBadge);
+
+        if (post.dateStart) {
+          const dBadge = document.createElement('span');
+          dBadge.className = 'publish-meta-pill';
+          dBadge.textContent = post.approxKm !== null ? `${post.dateStart} · ~${post.approxKm} km` : post.dateStart;
+          badges.appendChild(dBadge);
+        }
+
+        head.appendChild(badges);
+
+        const titleRow = document.createElement('div');
+        titleRow.className = 'publish-post-title-row';
+
+        const titleWrap = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.className = 'publish-post-title';
+        h3.textContent = post.title;
+        titleWrap.appendChild(h3);
+
+        const sub = document.createElement('p');
+        sub.className = 'publish-post-sub';
+        sub.textContent = post.subtitle;
+        titleWrap.appendChild(sub);
+        titleRow.appendChild(titleWrap);
+
+        if (post.posterPath) {
+          const thumbLink = document.createElement('a');
+          thumbLink.href = post.posterPath;
+          thumbLink.target = '_blank';
+          thumbLink.rel = 'noopener';
+          thumbLink.className = 'publish-poster-thumb-link';
+          const img = document.createElement('img');
+          img.src = post.posterPath;
+          img.alt = post.title;
+          img.loading = 'lazy';
+          img.className = 'publish-poster-thumb';
+          thumbLink.appendChild(img);
+          titleRow.appendChild(thumbLink);
+        }
+
+        const textarea = document.createElement('textarea');
+        textarea.className = 'nl-input publish-textarea';
+        textarea.rows = Math.min(12, Math.max(4, post.messageText.split('\n').length + 1));
+        textarea.value = post.messageText;
+
+        const actions = document.createElement('div');
+        actions.className = 'publish-post-actions';
+
+        const waBtn = document.createElement('button');
+        waBtn.type = 'button';
+        waBtn.className = 'btn btn-amber';
+        waBtn.textContent = post.posterPath ? 'WhatsApp / Partekatu' : 'Ireki WhatsApp-en';
+        waBtn.addEventListener('click', async () => {
+          const currentText = textarea.value.trim();
+          if (!currentText) return;
+          if (post.posterPath && typeof navigator.share === 'function') {
+            try {
+              const file = await imageUrlToJpegFile(post.posterPath, post.slug || 'kartela');
+              if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+                await navigator.share({ text: currentText, files: [file] });
+                return;
+              }
+            } catch (err) {
+              if (err instanceof Error && err.name === 'AbortError') return;
+            }
+          }
+          window.open(`https://wa.me/?text=${encodeURIComponent(currentText)}`, '_blank', 'noopener');
+        });
+        actions.appendChild(waBtn);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-sm';
+        copyBtn.textContent = 'Kopiatu';
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(textarea.value);
+            copyBtn.textContent = 'Kopiatuta ✓';
+            setTimeout(() => {
+              copyBtn.textContent = 'Kopiatu';
+            }, 1800);
+          } catch {
+            textarea.select();
+          }
+        });
+        actions.appendChild(copyBtn);
+
+        if (post.posterPath) {
+          const dlBtn = document.createElement('button');
+          dlBtn.type = 'button';
+          dlBtn.className = 'btn btn-sm';
+          dlBtn.textContent = 'Kartela ↓';
+          dlBtn.addEventListener('click', async () => {
+            try {
+              const file = await imageUrlToJpegFile(post.posterPath!, post.slug || 'kartela');
+              const blobUrl = URL.createObjectURL(file);
+              const a = document.createElement('a');
+              a.href = blobUrl;
+              a.download = file.name;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+            } catch (err) {
+              showBanner(err instanceof Error ? err.message : 'Ezin izan da kartela deskargatu', 'error');
+            }
+          });
+          actions.appendChild(dlBtn);
+        }
+
+        if (post.status === 'pending') {
+          const markBtn = document.createElement('button');
+          markBtn.type = 'button';
+          markBtn.className = 'btn btn-sm btn-primary';
+          markBtn.textContent = 'Argitaratuta ✓';
+          markBtn.addEventListener('click', () => mutatePublish(chq.channel.id, post, textarea.value, 'published'));
+          actions.appendChild(markBtn);
+
+          const skipBtn = document.createElement('button');
+          skipBtn.type = 'button';
+          skipBtn.className = 'btn btn-sm btn-ghost';
+          skipBtn.textContent = 'Baztertu';
+          skipBtn.addEventListener('click', () => mutatePublish(chq.channel.id, post, textarea.value, 'skipped'));
+          actions.appendChild(skipBtn);
+        } else {
+          const undoBtn = document.createElement('button');
+          undoBtn.type = 'button';
+          undoBtn.className = 'btn btn-sm';
+          undoBtn.textContent = 'Desegin';
+          undoBtn.addEventListener('click', () => undoPublish(chq.channel.id, post.postKey));
+          actions.appendChild(undoBtn);
+        }
+
+        card.appendChild(head);
+        card.appendChild(titleRow);
+        card.appendChild(textarea);
+        card.appendChild(actions);
+        postsList.appendChild(card);
+      }
+    }
+
+    async function loadQueue() {
+      const data = await apiFetch('/api/admin/communities/queue?includeDisabled=1');
+      communities = data.communities || [];
+      todayISO = data.todayISO || '';
+      weekKey = data.weekKey || '';
+      setUnlocked(true);
+      renderApp();
+    }
+
+    async function mutatePublish(
+      channelId: string,
+      post: QueuePost,
+      messageText: string,
+      status: 'published' | 'skipped',
+    ) {
+      hideBanner();
+      try {
+        await apiFetch('/api/admin/communities/publish', {
+          method: 'POST',
+          body: JSON.stringify({
+            channelId,
+            postKey: post.postKey,
+            postKind: post.postKind,
+            slug: post.slug,
+            messageText: messageText.trim() || post.messageText,
+            status,
+            transport: 'manual_whatsapp',
+          }),
+        });
+        await loadQueue();
+      } catch (err) {
+        showBanner(err instanceof Error ? err.message : 'Errorea egoera gordetzean', 'error');
+      }
+    }
+
+    async function undoPublish(channelId: string, postKey: string) {
+      hideBanner();
+      try {
+        await apiFetch('/api/admin/communities/publish', {
+          method: 'POST',
+          body: JSON.stringify({
+            channelId,
+            postKey,
+            action: 'undo',
+          }),
+        });
+        await loadQueue();
+      } catch (err) {
+        showBanner(err instanceof Error ? err.message : 'Errorea desegitean', 'error');
+      }
+    }
+
+    unlockForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      hideBanner();
+      const val = secretInput.value.trim();
+      if (!val) return;
+      adminSecret = val;
+      try {
+        localStorage.setItem(STORAGE_KEY, val);
+      } catch {}
+      try {
+        await loadQueue();
+        secretInput.value = '';
+      } catch {}
+    });
+
+    lockBtn.addEventListener('click', () => {
+      adminSecret = '';
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      setUnlocked(false);
+      hideBanner();
+    });
+
+    refreshBtn.addEventListener('click', async () => {
+      hideBanner();
+      try {
+        await loadQueue();
+      } catch (err) {
+        showBanner(err instanceof Error ? err.message : 'Errorea eguneratzean', 'error');
+      }
+    });
+
+    editChannelBtn.addEventListener('click', () => {
+      editorMode = editorMode === 'edit' ? 'closed' : 'edit';
+      syncEditorVisibility();
+    });
+
+    newChannelBtn.addEventListener('click', () => {
+      editorMode = editorMode === 'create' ? 'closed' : 'create';
+      syncEditorVisibility();
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      editorMode = 'closed';
+      syncEditorVisibility();
+    });
+
+    editorForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      hideBanner();
+      const categories: string[] = [];
+      editorForm.querySelectorAll<HTMLInputElement>('input[name="categories"]:checked').forEach((cb) => {
+        categories.push(cb.value);
+      });
+      const maxKmRaw = (document.getElementById('ed-max-km') as HTMLInputElement).value.trim();
+      const byRaw = (document.getElementById('ed-birth-year') as HTMLInputElement).value.trim();
+      const payload = {
+        id: (document.getElementById('ed-id') as HTMLInputElement).value.trim(),
+        communityId: (document.getElementById('ed-community-id') as HTMLInputElement).value.trim(),
+        communityName: (document.getElementById('ed-community-name') as HTMLInputElement).value.trim(),
+        name: (document.getElementById('ed-name') as HTMLInputElement).value.trim(),
+        description: (document.getElementById('ed-description') as HTMLInputElement).value.trim(),
+        role: (document.getElementById('ed-role') as HTMLSelectElement).value,
+        lang: (document.getElementById('ed-lang') as HTMLSelectElement).value,
+        lookaheadDays: Number((document.getElementById('ed-lookahead') as HTMLInputElement).value || 42),
+        closingSoonDays: Number((document.getElementById('ed-closing') as HTMLInputElement).value || 5),
+        sortOrder: Number((document.getElementById('ed-sort') as HTMLInputElement).value || 100),
+        externalTarget: (document.getElementById('ed-ext-target') as HTMLInputElement).value.trim() || null,
+        enabled: (document.getElementById('ed-enabled') as HTMLInputElement).checked,
+        filters: {
+          originId: originSelect.value,
+          maxKm: maxKmRaw ? Number(maxKmRaw) : null,
+          audience: (document.getElementById('ed-audience') as HTMLSelectElement).value,
+          categories,
+          birthYear: byRaw ? Number(byRaw) : null,
+          includeOpen: (document.getElementById('ed-include-open') as HTMLInputElement).checked,
+          strictAgeMatch: (document.getElementById('ed-strict-age') as HTMLInputElement).checked,
+          eloOnly: (document.getElementById('ed-elo-only') as HTMLInputElement).checked,
+          eloType: (document.getElementById('ed-elo-type') as HTMLSelectElement).value || null,
+          duration: (document.getElementById('ed-duration') as HTMLSelectElement).value,
+          timeControl: (document.getElementById('ed-time-control') as HTMLSelectElement).value || null,
+        },
+      };
+      try {
+        const res = await apiFetch('/api/admin/communities/channels', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        if (res.channel) {
+          activeCommunityId = res.channel.communityId;
+          activeChannelId = res.channel.id;
+        }
+        editorMode = 'closed';
+        showBanner('Taldea gorde da.', 'success');
+        await loadQueue();
+      } catch (err) {
+        showBanner(err instanceof Error ? err.message : 'Errorea taldea gordetzean', 'error');
+      }
+    });
+
+    deleteBtn.addEventListener('click', async () => {
+      const chq = getActiveChannelQueue();
+      if (!chq) return;
+      hideBanner();
+      try {
+        await apiFetch(`/api/admin/communities/channels?id=${encodeURIComponent(chq.channel.id)}`, {
+          method: 'DELETE',
+        });
+        editorMode = 'closed';
+        activeChannelId = '';
+        showBanner(`"${chq.channel.name}" ezabatu da.`, 'success');
+        await loadQueue();
+      } catch (err) {
+        showBanner(err instanceof Error ? err.message : 'Errorea taldea ezabatzean', 'error');
+      }
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-status-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        statusFilter = btn.dataset.statusFilter === 'all' ? 'all' : 'pending';
+        renderApp();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-kind-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.kindFilter;
+        kindFilter =
+          val === 'digest' || val === 'contest' || val === 'closing_soon' ? val : 'all';
+        renderApp();
+      });
+    });
+
+    if (adminSecret) {
+      loadQueue().catch(() => {});
+    }
+  </script>
+</BaseLayout>

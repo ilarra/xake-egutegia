@@ -76,6 +76,8 @@ describe('xake.app Node production server', () => {
     );
     fs.mkdirSync(path.join(distDir, 'newsletter'), { recursive: true });
     fs.writeFileSync(path.join(distDir, 'newsletter', 'index.html'), '<!doctype html><h1>Newsletter</h1>', 'utf8');
+    fs.mkdirSync(path.join(distDir, 'publish'), { recursive: true });
+    fs.writeFileSync(path.join(distDir, 'publish', 'index.html'), '<!doctype html><h1>Publish</h1>', 'utf8');
     fs.writeFileSync(path.join(distDir, '_astro', 'app.css'), 'body{margin:0}', 'utf8');
 
     clearWeatherCache();
@@ -322,5 +324,53 @@ describe('xake.app Node production server', () => {
     expect(adminJson.todayISO).toBe('2026-12-10');
     expect(adminJson.dryRun).toBe(true);
     expect(adminJson.checked).toBe(1);
+  });
+
+  it('serves /publish with noindex and exposes auth-gated community queue and publish persistence', async () => {
+    const pubPage = await sendRawRequest(port, '/publish');
+    expect(pubPage.status).toBe(200);
+    expect(pubPage.headers['x-robots-tag']).toBe('noindex, nofollow');
+
+    const unauthQueue = await sendRawRequest(port, '/api/admin/communities/queue');
+    expect(unauthQueue.status).toBe(401);
+
+    const authHeaders = {
+      authorization: 'Bearer test-admin-secret',
+      'content-type': 'application/json',
+    };
+    const queueRes1 = await sendRawRequest(port, '/api/admin/communities/queue', authHeaders);
+    expect(queueRes1.status).toBe(200);
+    const queueJson1 = JSON.parse(queueRes1.body.toString('utf8'));
+    expect(queueJson1.communities[0].communityId).toBe('onati');
+    const sub8 = queueJson1.communities[0].channels.find((c: { channel: { id: string } }) => c.channel.id === 'onati-sub-8');
+    expect(sub8).toBeTruthy();
+
+    if (sub8.posts.length > 0) {
+      const target = sub8.posts[0];
+      const markRes = await sendRawRequest(
+        port,
+        '/api/admin/communities/publish',
+        authHeaders,
+        'POST',
+        JSON.stringify({
+          channelId: 'onati-sub-8',
+          postKey: target.postKey,
+          postKind: target.postKind,
+          slug: target.slug,
+          messageText: target.messageText,
+          status: 'published',
+        }),
+      );
+      expect(markRes.status).toBe(200);
+
+      const queueRes2 = await sendRawRequest(
+        port,
+        '/api/admin/communities/queue?channelId=onati-sub-8',
+        authHeaders,
+      );
+      expect(queueRes2.status).toBe(200);
+      const queueJson2 = JSON.parse(queueRes2.body.toString('utf8'));
+      expect(queueJson2.communities[0].channels[0].posts[0].status).toBe('published');
+    }
   });
 });

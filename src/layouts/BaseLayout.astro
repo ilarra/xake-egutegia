@@ -9,9 +9,10 @@ interface Props {
   ogImage?: string | null;
   canonicalPath?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
-const { title, description, ogImage = null, canonicalPath = '/', jsonLd } = Astro.props;
+const { title, description, ogImage = null, canonicalPath = '/', jsonLd, noindex = false } = Astro.props;
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const siteUrl = (Astro.site?.toString() || SITE_CONFIG.defaultSiteUrl).replace(/\/$/, '');
 const canonicalUrl = `${siteUrl}${canonicalPath === '/' ? '' : canonicalPath}`;
@@ -29,7 +30,10 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
     <meta name="theme-color" content="#0B3B2A" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+    />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

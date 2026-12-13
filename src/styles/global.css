@@ -2589,6 +2589,349 @@ dialog.lightbox::backdrop {
   color: var(--ink) !important;
 }
 
+/* ===========================
+   Private Community Publish Queue (/publish)
+   =========================== */
+.publish-shell {
+  padding: 20px 0 44px;
+}
+
+.publish-unlock-card {
+  max-width: 560px;
+}
+
+.publish-unlock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.publish-app {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.publish-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.publish-main-title {
+  margin-bottom: 4px;
+}
+
+.publish-summary-line {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.publish-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.publish-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.publish-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.publish-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.publish-pill:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.publish-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+:root[data-theme='dark'] .publish-pill.active {
+  color: #081811;
+}
+
+.publish-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.publish-badge.is-neutral {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.publish-badge.is-accent {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.publish-badge.is-warn {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+
+.publish-channel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.publish-channel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.publish-channel-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.publish-channel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.publish-channel-desc {
+  margin: 4px 0 6px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.publish-filter-chip {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.publish-editor {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.publish-cat-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.publish-inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.publish-editor-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.publish-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.publish-danger-btn {
+  color: var(--warn);
+}
+
+.publish-queue-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.publish-posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.publish-empty-card {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.publish-post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.publish-post-card.is-published,
+.publish-post-card.is-skipped {
+  opacity: 0.8;
+}
+
+.publish-post-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.publish-post-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.publish-meta-pill {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.publish-post-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.publish-post-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.publish-post-sub {
+  margin: 3px 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.publish-poster-thumb-link {
+  flex-shrink: 0;
+}
+
+.publish-poster-thumb {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.publish-textarea {
+  width: 100%;
+  resize: vertical;
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.publish-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .publish-topbar,
+  .publish-channel-card,
+  .publish-post-card {
+    padding: 14px;
+  }
+
+  .publish-post-actions .btn-amber {
+    flex: 1 1 100%;
+  }
+
+  .publish-post-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
 .site-footer {
   margin-top: auto;
   border-top: 1px solid var(--border);

@@ -7,6 +7,7 @@ import { onRequestGet as handleCalendarIcs } from '../functions/calendar.ics';
 import tournamentsData from './generated/tournaments.json';
 import { SITE_CONFIG } from './lib/config';
 import { handleContestAlertsApi } from './lib/alerts/handlers';
+import { handleCommunitiesApi } from './lib/communities/handlers';
 import { handleNewsletterApi, type NewsletterDeps } from './lib/newsletter/handlers';
 import { createResendSender } from './lib/newsletter/resend';
 import { openSqliteDatabase, type SqliteDbHandle } from './lib/newsletter/sqlite-db';
@@ -356,7 +357,8 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
 
         const webRes =
           (await handleNewsletterApi(webReq, deps)) ||
-          (await handleContestAlertsApi(webReq, deps));
+          (await handleContestAlertsApi(webReq, deps)) ||
+          (await handleCommunitiesApi(webReq, deps));
         if (!webRes) {
           sendJson(res, 404, { error: 'Not Found' }, isHead);
           return;
@@ -414,6 +416,8 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
     };
 
     const isPrivateQueryPage =
+      url.pathname === '/publish' ||
+      url.pathname === '/publish/' ||
       ((url.pathname === '/newsletter' || url.pathname === '/newsletter/') && Boolean(url.search)) ||
       (url.pathname.startsWith('/t/') &&
         (url.searchParams.has('alert_token') ||
