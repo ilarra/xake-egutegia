@@ -19,15 +19,15 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 11,
+    "participants_count": 12,
     "fide_federated_pct": 0.0,
-    "fide_elo_pct": 63.6,
-    "elo_avg": 1577,
+    "fide_elo_pct": 66.7,
+    "elo_avg": 1571,
     "elo_min": 1483,
     "elo_max": 1691,
-    "checked_at": "2026-12-13",
+    "checked_at": "2026-12-14",
     "birth_years": {
-      "2012": 2,
+      "2012": 3,
       "2013": 3,
       "2014": 2,
       "2015": 1,
@@ -62,5 +62,5 @@
   "time_start": null,
   "title": "IV Social Navideño Sub-14 Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }

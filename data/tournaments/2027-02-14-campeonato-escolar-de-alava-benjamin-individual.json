@@ -25,7 +25,7 @@
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-13",
+    "checked_at": "2026-12-14",
     "birth_years": {
       "2017": 12,
       "2018": 8
@@ -55,5 +55,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Benjamín Individual 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }

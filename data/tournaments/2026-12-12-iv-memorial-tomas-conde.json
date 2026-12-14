@@ -6,7 +6,7 @@
   "categories_raw": [
     "Equipos (Circuito de la Amistad / CVR)"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://chess-results.com/tnr1565254.aspx?lan=2",
   "created": "2026-12-10",
   "date_end": "2026-12-12",
   "date_start": "2026-12-12",
@@ -17,7 +17,43 @@
   "elo_rated": null,
   "elo_types": [],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 12,
+    "fide_federated_pct": null,
+    "fide_elo_pct": null,
+    "elo_avg": null,
+    "elo_min": null,
+    "elo_max": null,
+    "checked_at": "2026-12-14",
+    "participants_unit": "teams",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Santurtzi",
+        "points": "31"
+      },
+      {
+        "rank": 2,
+        "name": "Abadiño",
+        "points": "26"
+      },
+      {
+        "rank": 3,
+        "name": "Barakaldo",
+        "points": "22"
+      },
+      {
+        "rank": 4,
+        "name": "Mikel Inmobiliaria",
+        "points": "18.5"
+      },
+      {
+        "rank": 5,
+        "name": "Zaldi Baltza",
+        "points": "17"
+      }
+    ]
+  },
   "format": "Rápidas/Blitz por equipos (Circuito de la Amistad / CVR)",
   "lat": 43.21436,
   "lng": -2.41686,
@@ -42,5 +78,5 @@
   "time_start": "16:45",
   "title": "IV Memorial Tomás Conde",
   "town": "Elgoibar",
-  "updated": "2026-12-10"
+  "updated": "2026-12-14"
 }

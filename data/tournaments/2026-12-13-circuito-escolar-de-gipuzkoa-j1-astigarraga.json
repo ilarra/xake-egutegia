@@ -22,36 +22,117 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 82,
+    "participants_count": 84,
     "fide_federated_pct": 0.0,
     "fide_elo_pct": 0.0,
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-13",
+    "checked_at": "2026-12-14",
     "sections": [
       {
         "label": "Alevín",
-        "participants_count": 32,
-        "chess_results_url": "https://chess-results.com/tnr1557358.aspx?lan=2"
+        "participants_count": 33,
+        "chess_results_url": "https://chess-results.com/tnr1557358.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "Rodríguez Álvarez, Aian",
+            "points": "5.5"
+          },
+          {
+            "rank": 2,
+            "name": "Nogaledo Travieso, Enzo",
+            "points": "5.5"
+          },
+          {
+            "rank": 3,
+            "name": "Apraiz Arietaleanizbeascoa, Ekaitz",
+            "points": "4.5"
+          },
+          {
+            "rank": 4,
+            "name": "Larrañaga Urzelai, Julen",
+            "points": "4"
+          },
+          {
+            "rank": 5,
+            "name": "Caballero Vicente, Irai",
+            "points": "4"
+          }
+        ]
       },
       {
         "label": "Benjamín",
-        "participants_count": 29,
-        "chess_results_url": "https://chess-results.com/tnr1557357.aspx?lan=2"
+        "participants_count": 30,
+        "chess_results_url": "https://chess-results.com/tnr1557357.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "Lanz Campillo, Hugo",
+            "points": "5.5"
+          },
+          {
+            "rank": 2,
+            "name": "Chamba Cuyo, Pablo Aritz",
+            "points": "4.5"
+          },
+          {
+            "rank": 3,
+            "name": "Andreasyan, Ararat",
+            "points": "4"
+          },
+          {
+            "rank": 4,
+            "name": "Manrique Compains, Danel",
+            "points": "4"
+          },
+          {
+            "rank": 5,
+            "name": "Hurtado Pajares, Lier",
+            "points": "3.5"
+          }
+        ]
       },
       {
         "label": "Infantil",
         "participants_count": 21,
-        "chess_results_url": "https://chess-results.com/tnr1557360.aspx?lan=2"
+        "chess_results_url": "https://chess-results.com/tnr1557360.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "Vegas García, Dani",
+            "points": "5.5"
+          },
+          {
+            "rank": 2,
+            "name": "Rodríguez Álvarez, Hugo",
+            "points": "5"
+          },
+          {
+            "rank": 3,
+            "name": "Saenz Gil, Mikel",
+            "points": "4.5"
+          },
+          {
+            "rank": 4,
+            "name": "Used Zabalegui, Iosu",
+            "points": "4.5"
+          },
+          {
+            "rank": 5,
+            "name": "Fernández Juaristi, Yeray",
+            "points": "4"
+          }
+        ]
       }
     ],
     "birth_years": {
       "2013": 10,
       "2014": 11,
-      "2015": 11,
+      "2015": 12,
       "2016": 21,
-      "2017": 20,
+      "2017": 21,
       "2018": 9
     }
   },
@@ -79,5 +160,5 @@
   "time_start": "10:00",
   "title": "Circuito Escolar de Gipuzkoa J1 – Astigarraga",
   "town": "Astigarraga",
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }

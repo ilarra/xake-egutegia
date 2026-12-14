@@ -9,7 +9,7 @@
     "Sub-14",
     "Escolar (2012-2016)"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://chess-results.com/tnr1565851.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2026-12-13",
   "date_start": "2026-12-13",
@@ -22,7 +22,16 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 19,
+    "fide_federated_pct": null,
+    "fide_elo_pct": null,
+    "elo_avg": null,
+    "elo_min": null,
+    "elo_max": null,
+    "checked_at": "2026-12-14",
+    "participants_unit": "teams"
+  },
   "format": "Equipos escolares (4 tableros), suizo 5 rondas, 20' finish",
   "lat": 42.85461,
   "lng": -2.68287,
@@ -47,5 +56,5 @@
   "time_start": "16:00",
   "title": "Torneo de Promesas Infantiles Escolares 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-14"
 }

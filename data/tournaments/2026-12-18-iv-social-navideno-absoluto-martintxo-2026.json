@@ -18,25 +18,25 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 22,
+    "participants_count": 24,
     "fide_federated_pct": 0.0,
-    "fide_elo_pct": 77.3,
-    "elo_avg": 1703,
+    "fide_elo_pct": 79.2,
+    "elo_avg": 1705,
     "elo_min": 1462,
     "elo_max": 2169,
-    "checked_at": "2026-12-13",
+    "checked_at": "2026-12-14",
     "birth_years": {
       "1971": 1,
       "1983": 1,
       "1993": 1,
       "1996": 1,
       "1997": 1,
-      "2000": 2,
+      "2000": 3,
       "2001": 1,
       "2004": 1,
       "2006": 1,
       "2008": 1,
-      "2009": 2,
+      "2009": 3,
       "2010": 2,
       "2011": 2,
       "2012": 1,
@@ -72,5 +72,5 @@
   "time_start": null,
   "title": "IV Social Navideño Absoluto Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }
