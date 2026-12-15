@@ -3,9 +3,12 @@ import type { Lang } from '../types';
 export type AlertTrigger = 'registration' | 'roster' | 'details';
 export type ContestWatchStatus = 'pending' | 'active' | 'expired';
 export type ContestAlertSendStatus = 'sending' | 'sent' | 'failed';
+export type RegistrationSnapshotStatus = 'missing' | 'pending' | 'available' | 'open';
 
 export type ContestAlertEventKind =
   | 'reg_open_reached'
+  | 'reg_opened'
+  | 'reg_link_published'
   | 'reg_info_published'
   | 'bases_published'
   | 'reg_deadline_published'
@@ -17,9 +20,13 @@ export type ContestAlertEventKind =
   | 'live_url_published';
 
 export interface TournamentSnapshot {
+  snapshotVersion?: number;
   regOpen: string | null;
   regDeadline: string | null;
   hasRegInfo: boolean;
+  regStatus?: RegistrationSnapshotStatus;
+  regOpenSignal?: boolean;
+  regUrls?: string[];
   hasBases: boolean;
   hasChessResults: boolean;
   participantsCount: number;
@@ -28,7 +35,9 @@ export interface TournamentSnapshot {
   ageDataComplete: boolean;
   eloConfirmed: boolean;
   hasTimeStart: boolean;
+  timeStart?: string | null;
   hasLocation: boolean;
+  locationConfirmed?: boolean;
   hasFee: boolean;
 }
 

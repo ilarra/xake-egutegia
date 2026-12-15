@@ -222,6 +222,7 @@ function buildUpdateBullets(t: Tournament, events: ContestAlertEvent[], lang: La
 
     switch (ev.kind) {
       case 'reg_open_reached':
+      case 'reg_opened':
         bullets.push({
           title: lang === 'eu' ? 'Izen-ematea zabaldu da' : 'Inscripción abierta',
           detail: [
@@ -234,6 +235,13 @@ function buildUpdateBullets(t: Tournament, events: ContestAlertEvent[], lang: La
           ]
             .filter(Boolean)
             .join(' · '),
+        });
+        break;
+
+      case 'reg_link_published':
+        bullets.push({
+          title: lang === 'eu' ? 'Izen-emateko esteka argitaratu da' : 'Enlace de inscripción publicado',
+          detail: regText || '',
         });
         break;
 
@@ -377,9 +385,12 @@ export function renderContestUpdateAlertEmail(params: {
     if (primaryKind === 'roster_published') {
       subjectActionEu = 'Parte-hartzaileak argitaratuta';
       subjectActionEs = 'Participantes publicados';
-    } else if (primaryKind === 'reg_open_reached') {
+    } else if (primaryKind === 'reg_open_reached' || primaryKind === 'reg_opened') {
       subjectActionEu = 'Izen-ematea zabalik';
       subjectActionEs = 'Inscripción abierta';
+    } else if (primaryKind === 'reg_link_published') {
+      subjectActionEu = 'Izen-emateko esteka argitaratuta';
+      subjectActionEs = 'Enlace de inscripción publicado';
     } else if (primaryKind === 'reg_closing_soon') {
       subjectActionEu = 'Izen-ematea ixtear';
       subjectActionEs = 'Cierre de inscripción próximo';

@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   buildTournamentSnapshot,
+  classifyRegistrationStatus,
   detectContestAlertEvents,
+  extractRegistrationLinks,
+  parseTournamentSnapshot,
+  upgradeLegacySnapshot,
   validateAlertPreferencesPayload,
   validateAlertSubscribePayload,
 } from '../src/lib/alerts/detect';
@@ -16,6 +20,7 @@ import {
 import {
   findWatchByEmailSlug,
   findWatchByManageToken,
+  updateWatchBaseline,
 } from '../src/lib/alerts/store';
 import type { NewsletterDeps } from '../src/lib/newsletter/handlers';
 import { upsertPendingSubscriber, activateSubscriber } from '../src/lib/newsletter/store';
@@ -277,6 +282,156 @@ describe('contest alert detection and validation', () => {
     expect(alertMail.headers['List-Unsubscribe']).toBe(
       '<https://xake.app/api/contest-alerts/unsubscribe?token=tok123>',
     );
+  });
+
+  it('detects Bergara placeholder-to-open registration, form link additions, time changes, and venue confirmations without false positives', () => {
+    const bergaraPlaceholder = makeTournament({
+      slug: '2027-01-17-circuito-escolar-de-gipuzkoa-j2-bergara',
+      title: 'Circuito Escolar de Gipuzkoa J2 – Bergara',
+      date_start: '2027-01-17',
+      date_end: '2027-01-17',
+      reg_open: null,
+      reg_deadline: null,
+      time_start: '09:30',
+      location: 'Bergara (sede exacta por confirmar)',
+      registration_info: 'Inscripción a través de la Federación Gipuzkoana (fgajedrez.org) cuando abra el plazo.',
+      registration_info_eu: 'Izen-ematea Gipuzkoako Xake Federazioan (fgajedrez.org), epea irekitzean.',
+      bases_url: 'https://www.fgajedrez.org/bases.pdf',
+      age_data_complete: true,
+      elo_rated: false,
+    });
+    const baseSnap = buildTournamentSnapshot(bergaraPlaceholder);
+    expect(baseSnap.regStatus).toBe('pending');
+    expect(baseSnap.locationConfirmed).toBe(false);
+    expect(baseSnap.timeStart).toBe('09:30');
+
+    // Placeholder text added to an empty registration_info should NOT trigger reg_info_published
+    const emptyBase = buildTournamentSnapshot(
+      makeTournament({
+        bases_url: bergaraPlaceholder.bases_url,
+        registration_info: null,
+        registration_info_eu: null,
+        reg_open: null,
+      }),
+    );
+    expect(
+      detectContestAlertEvents({
+        baseline: emptyBase,
+        current: baseSnap,
+        tournament: bergaraPlaceholder,
+        triggers: ['registration'],
+        todayISO: '2026-12-13',
+        watchCreatedDateISO: '2026-12-13',
+      }),
+    ).toEqual([]);
+
+    // Exact Bergara transition: registration opens with forms.gle link and time_start changes 09:30 -> 10:00
+    const bergaraOpen = makeTournament({
+      ...bergaraPlaceholder,
+      time_start: '10:00',
+      registration_info: 'Inscripción abierta mediante formulario online oficial (https://forms.gle/GGdP71c13JoVHfxz9).',
+      registration_info_eu: 'Izen-ematea zabalik online formulario ofizialaren bidez (https://forms.gle/GGdP71c13JoVHfxz9).',
+    });
+    const openSnap = buildTournamentSnapshot(bergaraOpen);
+    expect(openSnap.regStatus).toBe('open');
+    expect(openSnap.regUrls).toEqual(['https://forms.gle/GGdP71c13JoVHfxz9']);
+    expect(extractRegistrationLinks(bergaraOpen)).toEqual(['https://forms.gle/GGdP71c13JoVHfxz9']);
+
+    const regEvents = detectContestAlertEvents({
+      baseline: baseSnap,
+      current: openSnap,
+      tournament: bergaraOpen,
+      triggers: ['registration'],
+      todayISO: '2026-12-15',
+      watchCreatedDateISO: '2026-12-13',
+    });
+    expect(regEvents.map((e) => e.eventKey)).toEqual(['reg_opened']);
+
+    const openMailEu = renderContestUpdateAlertEmail({
+      lang: 'eu',
+      tournament: bergaraOpen,
+      events: regEvents,
+      manageToken: 'tok-bergara',
+      siteUrl: 'https://xake.app',
+    });
+    expect(openMailEu.subject).toMatch(/^Izen-ematea zabalik:/);
+    expect(openMailEu.html).toContain('https://forms.gle/GGdP71c13JoVHfxz9');
+
+    const openMailEs = renderContestUpdateAlertEmail({
+      lang: 'es',
+      tournament: bergaraOpen,
+      events: regEvents,
+      manageToken: 'tok-bergara',
+      siteUrl: 'https://xake.app',
+    });
+    expect(openMailEs.subject).toMatch(/^Inscripción abierta:/);
+
+    const timeEvents = detectContestAlertEvents({
+      baseline: baseSnap,
+      current: openSnap,
+      tournament: bergaraOpen,
+      triggers: ['details'],
+      todayISO: '2026-12-15',
+      watchCreatedDateISO: '2026-12-13',
+    });
+    expect(timeEvents.map((e) => e.eventKey)).toEqual(['schedule_or_venue_added:time:10:00']);
+
+    // Venue confirmation: placeholder location -> real venue triggers location event
+    const bergaraVenue = makeTournament({
+      ...bergaraOpen,
+      location: 'Polideportivo Labegaraieta, Bergara',
+    });
+    const venueSnap = buildTournamentSnapshot(bergaraVenue);
+    expect(venueSnap.locationConfirmed).toBe(true);
+    const venueEvents = detectContestAlertEvents({
+      baseline: openSnap,
+      current: venueSnap,
+      tournament: bergaraVenue,
+      triggers: ['details'],
+      todayISO: '2026-12-20',
+      watchCreatedDateISO: '2026-12-13',
+    });
+    expect(venueEvents.map((e) => e.eventKey)).toEqual(['schedule_or_venue_added:location']);
+
+    // Generic 'available' instructions adding a direct form link triggers reg_link_published
+    const genericAvailable = makeTournament({
+      reg_open: null,
+      registration_info: 'Consultar inscripción en fnajedrez.com.',
+      registration_info_eu: 'Kontsultatu izen-ematea fnajedrez.com webgunean.',
+    });
+    const genericSnap = buildTournamentSnapshot(genericAvailable);
+    expect(classifyRegistrationStatus(genericAvailable)).toBe('available');
+
+    const genericWithLink = makeTournament({
+      ...genericAvailable,
+      registration_info: 'Consultar inscripción en fnajedrez.com (https://forms.gle/abc123).',
+      registration_info_eu: 'Kontsultatu izen-ematea fnajedrez.com webgunean (https://forms.gle/abc123).',
+    });
+    const linkEvents = detectContestAlertEvents({
+      baseline: genericSnap,
+      current: buildTournamentSnapshot(genericWithLink),
+      tournament: genericWithLink,
+      triggers: ['registration'],
+      todayISO: '2026-12-16',
+      watchCreatedDateISO: '2026-12-13',
+    });
+    expect(linkEvents.map((e) => e.eventKey)).toEqual(['reg_link_published:https://forms.gle/abc123']);
+
+    // Minor wording tweak on an already-open tournament emits no alerts
+    const openCopyEdit = makeTournament({
+      ...bergaraOpen,
+      registration_info: 'Inscripción abierta en el formulario oficial (https://forms.gle/GGdP71c13JoVHfxz9) antes del sábado.',
+    });
+    expect(
+      detectContestAlertEvents({
+        baseline: openSnap,
+        current: buildTournamentSnapshot(openCopyEdit),
+        tournament: openCopyEdit,
+        triggers: ['registration', 'details'],
+        todayISO: '2026-12-16',
+        watchCreatedDateISO: '2026-12-13',
+      }),
+    ).toEqual([]);
   });
 });
 
@@ -584,5 +739,130 @@ describe('contest alerts API handlers and batch runner', () => {
     const json = (await res?.json()) as { instant?: boolean };
     expect(json.instant).toBe(true);
     expect(stub.sentOne).toHaveLength(0);
+  });
+
+  it('silently upgrades legacy v1 baselines without false alerts, then detects subsequent venue and time changes', async () => {
+    const stub = createStubSender();
+    handle = createMockD1();
+    const bergaraNow = makeTournament({
+      slug: '2027-01-17-circuito-escolar-de-gipuzkoa-j2-bergara',
+      title: 'Circuito Escolar de Gipuzkoa J2 – Bergara',
+      date_start: '2027-01-17',
+      date_end: '2027-01-17',
+      reg_open: null,
+      reg_deadline: null,
+      time_start: '10:00',
+      location: 'Bergara (sede exacta por confirmar)',
+      registration_info: 'Inscripción abierta mediante formulario online oficial (https://forms.gle/GGdP71c13JoVHfxz9).',
+      registration_info_eu: 'Izen-ematea zabalik online formulario ofizialaren bidez (https://forms.gle/GGdP71c13JoVHfxz9).',
+      bases_url: 'https://www.fgajedrez.org/bases.pdf',
+      age_data_complete: true,
+      elo_rated: false,
+    });
+    let mutableTournaments: Tournament[] = [bergaraNow];
+    let clock = new Date('2026-12-15T19:00:00Z');
+
+    const deps: NewsletterDeps = {
+      db: handle.db,
+      sender: stub.sender,
+      get tournaments() {
+        return mutableTournaments;
+      },
+      siteUrl: 'https://xake.app',
+      now: () => clock,
+    };
+
+    // Seed an active watch with a legacy v1 baseline_json (exact production shape)
+    const legacyBaseline = JSON.stringify({
+      regOpen: null,
+      regDeadline: null,
+      hasRegInfo: true,
+      hasBases: true,
+      hasChessResults: false,
+      participantsCount: 0,
+      hasBirthYears: false,
+      hasLiveUrl: false,
+      ageDataComplete: true,
+      eloConfirmed: true,
+      hasTimeStart: true,
+      hasLocation: true,
+      hasFee: false,
+    });
+    const parsedLegacy = parseTournamentSnapshot(legacyBaseline);
+    expect(parsedLegacy?.snapshotVersion).toBe(1);
+    expect(parsedLegacy?.locationConfirmed).toBeUndefined();
+    expect(upgradeLegacySnapshot(parsedLegacy!, buildTournamentSnapshot(bergaraNow))?.snapshotVersion).toBe(2);
+
+    const sub = await upsertPendingSubscriber(handle.db, {
+      email: 'watch@example.eus',
+      lang: 'eu',
+      role: 'family',
+      filters: {
+        originId: 'onati',
+        maxKm: 45,
+        birthYear: 2016,
+        includeOpen: true,
+        category: null,
+        eloOnly: false,
+        eloType: null,
+        duration: 'all',
+      },
+      consentVersion: 'v1',
+      confirmToken: 'c'.repeat(64),
+      manageToken: 'd'.repeat(64),
+      nowIso: '2026-12-10T10:00:00Z',
+    });
+    await activateSubscriber(handle.db, sub.id, '2026-12-10T10:05:00Z');
+
+    const watchRes = await handleContestAlertsApi(
+      new Request('https://xake.app/api/contest-alerts/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: 'watch@example.eus',
+          slug: bergaraNow.slug,
+          lang: 'eu',
+          triggers: ['registration', 'roster', 'details'],
+          consent: true,
+          manageToken: 'd'.repeat(64),
+        }),
+      }),
+      deps,
+    );
+    expect(watchRes?.status).toBe(200);
+    const createdWatch = await findWatchByEmailSlug(handle.db, 'watch@example.eus', bergaraNow.slug);
+    expect(createdWatch).toBeTruthy();
+
+    // Overwrite watch baseline with the legacy v1 JSON
+    await updateWatchBaseline(handle.db, createdWatch!.id, legacyBaseline, '2026-12-13T17:26:07.704Z');
+
+    // Dry run must NOT migrate the DB
+    const dryRes = await runContestAlertsBatch(deps, { dryRun: true });
+    expect(dryRes.sent).toBe(0);
+    const afterDry = await findWatchByManageToken(handle.db, createdWatch!.manage_token);
+    expect(parseTournamentSnapshot(afterDry!.baseline_json)?.snapshotVersion).toBe(1);
+
+    // Live run sends 0 false alerts and upgrades baseline_json in-place to v2
+    const firstLive = await runContestAlertsBatch(deps, { dryRun: false });
+    expect(firstLive.triggeredWatches).toBe(0);
+    expect(firstLive.sent).toBe(0);
+    const afterUpgrade = await findWatchByManageToken(handle.db, createdWatch!.manage_token);
+    const upgradedSnap = parseTournamentSnapshot(afterUpgrade!.baseline_json);
+    expect(upgradedSnap?.snapshotVersion).toBe(2);
+    expect(upgradedSnap?.locationConfirmed).toBe(false);
+    expect(upgradedSnap?.timeStart).toBe('10:00');
+    expect(upgradedSnap?.regStatus).toBe('open');
+
+    // Confirming venue later triggers schedule_or_venue_added:location
+    mutableTournaments = [
+      makeTournament({
+        ...bergaraNow,
+        location: 'Polideportivo Labegaraieta, Bergara',
+      }),
+    ];
+    clock = new Date('2026-12-20T09:00:00Z');
+    const venueRun = await runContestAlertsBatch(deps, { dryRun: false });
+    expect(venueRun.triggeredWatches).toBe(1);
+    expect(venueRun.sent).toBe(1);
   });
 });

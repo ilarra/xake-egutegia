@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import tournamentsData from '../../generated/tournaments.json';
+import { buildTournamentSnapshot } from '../../lib/alerts/detect';
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays, getContestPhase, getMadridNow } from '../../lib/filter';
 import { buildTournamentMapData } from '../../lib/map';
@@ -116,12 +117,15 @@ const showBirthYears = hasBirthYears(t);
 const showStandings = isPast && hasTopFinishers(t);
 const showAlertBox = t.date_start > todayIso;
 const hasRosterAtBuild = Boolean(t.field_stats && t.field_stats.participants_count > 0);
+const snapshotAtBuild = buildTournamentSnapshot(t);
 const regPendingAtBuild =
   !t.bases_url ||
-  (!t.registration_info && !t.registration_info_eu) ||
+  snapshotAtBuild.regStatus === 'missing' ||
+  snapshotAtBuild.regStatus === 'pending' ||
   Boolean(t.reg_open && t.reg_open > todayIso) ||
   Boolean(t.reg_deadline && t.reg_deadline > todayIso);
-const detailsPendingAtBuild = !t.age_data_complete || t.elo_rated === null || !t.time_start || !t.location;
+const detailsPendingAtBuild =
+  !t.age_data_complete || t.elo_rated === null || !t.time_start || !snapshotAtBuild.locationConfirmed;
 const defaultAlertRegChecked = regPendingAtBuild || (hasRosterAtBuild && !detailsPendingAtBuild);
 const defaultAlertRosterChecked = !hasRosterAtBuild;
 const defaultAlertDetailsChecked = detailsPendingAtBuild;

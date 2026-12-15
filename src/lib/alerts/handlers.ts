@@ -17,6 +17,7 @@ import {
   detectContestAlertEvents,
   parseAlertTriggersJson,
   parseTournamentSnapshot,
+  upgradeLegacySnapshot,
   validateAlertPreferencesPayload,
   validateAlertSubscribePayload,
 } from './detect';
@@ -436,12 +437,24 @@ export async function runContestAlertsBatch(
         watchCreatedDateISO,
       });
       if (rawEvents.length === 0) {
+        if (!dryRun) {
+          const upgraded = upgradeLegacySnapshot(baseline, current);
+          if (upgraded) {
+            await updateWatchBaseline(deps.db, watch.id, JSON.stringify(upgraded), nowIso);
+          }
+        }
         continue;
       }
 
       const blockedKeys = await listBlockedEventKeysForWatch(deps.db, watch.id);
       const pendingEvents = rawEvents.filter((ev) => !blockedKeys.has(ev.eventKey));
       if (pendingEvents.length === 0) {
+        if (!dryRun) {
+          const upgraded = upgradeLegacySnapshot(baseline, current);
+          if (upgraded) {
+            await updateWatchBaseline(deps.db, watch.id, JSON.stringify(upgraded), nowIso);
+          }
+        }
         continue;
       }
 
