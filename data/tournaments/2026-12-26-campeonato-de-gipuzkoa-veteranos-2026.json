@@ -21,15 +21,19 @@
   ],
   "fee": null,
   "field_stats": {
-    "participants_count": 1,
+    "participants_count": 5,
     "fide_federated_pct": 100.0,
-    "fide_elo_pct": 100.0,
-    "elo_avg": 1791,
-    "elo_min": 1791,
-    "elo_max": 1791,
-    "checked_at": "2026-12-14",
+    "fide_elo_pct": 80.0,
+    "elo_avg": 1754,
+    "elo_min": 1568,
+    "elo_max": 1884,
+    "checked_at": "2026-12-15",
     "birth_years": {
-      "1974": 1
+      "1957": 1,
+      "1966": 1,
+      "1974": 1,
+      "1975": 1,
+      "1976": 1
     }
   },
   "format": "Clásico, 90'+30\" (liga <9; suizo 5 rondas 9–15; suizo 7 rondas >15)",
@@ -56,5 +60,5 @@
   "time_start": "10:00",
   "title": "Campeonato de Gipuzkoa Veteranos 2026",
   "town": "Hondarribia",
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }

@@ -29,7 +29,7 @@
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-14",
+    "checked_at": "2026-12-15",
     "participants_unit": "teams"
   },
   "format": "Equipos escolares (4 tableros), suizo 5 rondas, 20' finish",
@@ -56,5 +56,5 @@
   "time_start": "16:00",
   "title": "Torneo de Promesas Infantiles Escolares 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }
