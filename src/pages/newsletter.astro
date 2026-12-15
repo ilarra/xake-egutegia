@@ -280,6 +280,7 @@ const jsonLd = buildBreadcrumbJsonLd(
   />
 
   <script>
+    import { trackEvent, UMAMI_EVENTS } from '../lib/analytics';
     import { filterTournaments, getMadridTodayISO, parseFilterSearchParams } from '../lib/filter';
     import {
       DEFAULT_SEND_DAY,
@@ -473,8 +474,15 @@ const jsonLd = buildBreadcrumbJsonLd(
     // Initial state from query params
     if (params.get('confirmed') === '1') {
       showBanner(MESSAGES[uiLang].confirmed(confirmedDay), 'success', 'confirmed');
+      trackEvent(UMAMI_EVENTS.NEWSLETTER_CONFIRMED, {
+        lang: uiLang,
+        send_day: confirmedDay,
+      });
     } else if (params.get('unsubscribed') === '1') {
       showBanner(MESSAGES[uiLang].unsubscribed, 'success', 'unsubscribed');
+      trackEvent(UMAMI_EVENTS.NEWSLETTER_UNSUBSCRIBE, {
+        lang: uiLang,
+      });
     } else if (params.get('error') === 'invalid_token') {
       showBanner(MESSAGES[uiLang].invalidToken, 'error', 'invalidToken');
     }
@@ -617,6 +625,19 @@ const jsonLd = buildBreadcrumbJsonLd(
         if (!res.ok) {
           showBanner(msg.errGeneric, 'error', 'errGeneric', 'inline', true);
         } else {
+          const eventName = manageToken
+            ? UMAMI_EVENTS.NEWSLETTER_PREFS_SAVE
+            : UMAMI_EVENTS.NEWSLETTER_SUBSCRIBE;
+          trackEvent(eventName, {
+            lang,
+            role: role || 'unset',
+            origin: filters.originId,
+            max_km: filters.maxKm ?? 0,
+            has_birth_year: filters.birthYear !== null,
+            category: filters.category || 'all',
+            elo_only: filters.eloOnly,
+            send_day: sendDay,
+          });
           const key = manageToken ? 'savedPrefs' : 'sentConfirm';
           showBanner(msg[key], 'success', key, 'inline', true);
           if (!manageToken) {

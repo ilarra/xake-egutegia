@@ -71,13 +71,14 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
           document.documentElement.dataset.theme = theme;
         } catch {}
         function scrubToken(raw) {
-          if (typeof raw !== 'string' || !raw.includes('token=')) return raw;
+          if (typeof raw !== 'string' || (!raw.includes('token=') && !raw.includes('alert_token='))) return raw;
           try {
             const u = new URL(raw, window.location.origin);
             u.searchParams.delete('token');
+            u.searchParams.delete('alert_token');
             return raw.startsWith('http') ? u.toString() : u.pathname + u.search + u.hash;
           } catch {
-            return raw.replace(/([?&])token=[^&#]*/g, '$1').replace(/[?&]+$/, '');
+            return raw.replace(/([?&])(alert_token|token)=[^&#]*/g, '$1').replace(/[?&]+$/, '');
           }
         }
         window.xakeUmamiBeforeSend = function (_type, payload) {
@@ -88,7 +89,7 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
         };
       })();
     </script>
-    {SITE_CONFIG.umamiScriptUrl && SITE_CONFIG.umamiWebsiteId && (
+    {!noindex && SITE_CONFIG.umamiScriptUrl && SITE_CONFIG.umamiWebsiteId && (
       <script
         is:inline
         defer
@@ -145,7 +146,7 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
               {hub.labelEu}
             </a>
           ))}
-          <a class="footer-hub-link" href="/newsletter" data-i18n="newsletterBtn">Asteko buletina</a>
+          <a class="footer-hub-link" id="footer-newsletter-cta" href="/newsletter" data-i18n="newsletterBtn">Asteko buletina</a>
           <a class="footer-hub-link" href="/privacy" data-i18n="privacyLink">Pribatutasuna</a>
         </nav>
         <div class="footer-inner">
@@ -188,6 +189,7 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
     </dialog>
 
     <script>
+      import { trackEvent, UMAMI_EVENTS } from '../lib/analytics';
       import { COPY } from '../lib/i18n';
       import type { Lang } from '../lib/types';
 
@@ -231,12 +233,16 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
 
       document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          const prev = currentLang;
           const next = btn.dataset.langBtn === 'es' ? 'es' : 'eu';
           currentLang = next;
           try {
             localStorage.setItem('xake-lang', next);
           } catch {}
           applyGlobalI18n(next);
+          if (next !== prev) {
+            trackEvent(UMAMI_EVENTS.LANG_SWITCH, { from: prev, to: next });
+          }
         });
       });
 
@@ -253,6 +259,19 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
       const submitModal = document.getElementById('submit-modal') as HTMLDialogElement | null;
       document.getElementById('open-submit-modal')?.addEventListener('click', () => {
         submitModal?.showModal();
+        trackEvent(UMAMI_EVENTS.SUBMIT_MODAL_OPEN, { path: window.location.pathname, lang: currentLang });
+      });
+
+      document.getElementById('submit-mailto-link')?.addEventListener('click', () => {
+        trackEvent(UMAMI_EVENTS.CLUB_SUBMIT_INTENT, { method: 'mailto', lang: currentLang });
+      });
+
+      document.getElementById('footer-newsletter-cta')?.addEventListener('click', () => {
+        trackEvent(UMAMI_EVENTS.NEWSLETTER_CTA_CLICK, {
+          source: 'footer',
+          path: window.location.pathname,
+          lang: currentLang,
+        });
       });
 
       document.querySelectorAll<HTMLElement>('[data-close-modal]').forEach((btn) => {
@@ -274,6 +293,7 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
         if (!emailBox) return;
         try {
           await navigator.clipboard.writeText(emailBox.value);
+          trackEvent(UMAMI_EVENTS.CLUB_SUBMIT_INTENT, { method: 'copy', lang: currentLang });
           const c = COPY[currentLang];
           copyEmailBtn.textContent = c.copied;
           setTimeout(() => {

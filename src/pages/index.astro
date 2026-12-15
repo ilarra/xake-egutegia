@@ -318,6 +318,7 @@ const townsByProvince = Array.from(
   <script id="tournaments-payload" type="application/json" set:html={JSON.stringify(tournaments)} />
 
   <script>
+    import { trackEvent, UMAMI_EVENTS } from '../lib/analytics';
     import { COPY } from '../lib/i18n';
     import {
       defaultFilterState,
@@ -354,6 +355,10 @@ const townsByProvince = Array.from(
 
     let lang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
     let state: FilterState = parseFilterSearchParams(new URLSearchParams(window.location.search));
+    let lastMatchedCount = 0;
+    let lastTrackedBirthYear: number | null = state.birthYear;
+    let birthYearTrackTimer: ReturnType<typeof setTimeout> | undefined;
+    let searchTrackTimer: ReturnType<typeof setTimeout> | undefined;
     const CAR_ICON_SVG =
       '<svg class="drive-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>';
     const CLOCK_ICON_SVG =
@@ -611,23 +616,23 @@ const townsByProvince = Array.from(
       if (t.contest_phase === 'live') {
         if (liveLinks.standingsUrl) {
           links.push(
-            `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.liveTrackingBtn)}</a>`,
+            `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener" data-track-link-type="live_tracking" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.liveTrackingBtn)}</a>`,
           );
         }
         if (liveLinks.broadcastUrl) {
           links.push(
-            `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.broadcastUrl)}" target="_blank" rel="noopener">${escapeHtml(c.liveBroadcastBtn)}</a>`,
+            `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.broadcastUrl)}" target="_blank" rel="noopener" data-track-link-type="live_broadcast" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}">${escapeHtml(c.liveBroadcastBtn)}</a>`,
           );
         }
       } else if (t.contest_phase === 'likely_finished' && liveLinks.standingsUrl) {
         links.push(
-          `<a class="fixture-link" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener">${escapeHtml(c.resultsBtn)}</a>`,
+          `<a class="fixture-link" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener" data-track-link-type="results" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}">${escapeHtml(c.resultsBtn)}</a>`,
         );
       }
       links.push(`<a class="fixture-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.linkDetails)}</a>`);
 
       const posterHtml = t.poster_path
-        ? `<button type="button" class="fixture-poster-btn" data-poster-src="${escapeHtml(t.poster_path)}" data-poster-title="${escapeHtml(t.title)}" aria-label="${escapeHtml(c.viewPoster)}: ${escapeHtml(t.title)}">
+        ? `<button type="button" class="fixture-poster-btn" data-poster-src="${escapeHtml(t.poster_path)}" data-poster-title="${escapeHtml(t.title)}" data-poster-slug="${escapeHtml(t.slug)}" aria-label="${escapeHtml(c.viewPoster)}: ${escapeHtml(t.title)}">
             <img src="${escapeHtml(t.poster_path)}" alt="${escapeHtml(t.title)}" loading="lazy" width="58" height="78" />
           </button>`
         : '';
@@ -670,6 +675,7 @@ const townsByProvince = Array.from(
       syncUrl();
 
       const matched = filterTournaments(ALL_TOURNAMENTS, state);
+      lastMatchedCount = matched.length;
       el.resultsCount.textContent = c.resultsCount(matched.length);
 
       if (matched.length === 0) {
@@ -755,6 +761,10 @@ const townsByProvince = Array.from(
           el.lightboxImg.alt = btn.dataset.posterTitle || '';
           el.lightboxTitle.textContent = btn.dataset.posterTitle || '';
           el.lightbox.showModal();
+          trackEvent(UMAMI_EVENTS.POSTER_VIEW, {
+            slug: btn.dataset.posterSlug,
+            surface: 'list',
+          });
         });
       });
     }
@@ -789,6 +799,21 @@ const townsByProvince = Array.from(
           : `${c.subscribeSummaryPrefix} ${c.subscribeAllTournaments}`;
     }
 
+    function currentFilterOrigin(): string {
+      return state.customLat !== null ? 'geo' : state.originId;
+    }
+
+    function trackFilterApply(control: string, value: string | number | boolean): void {
+      trackEvent(UMAMI_EVENTS.FILTER_APPLY, {
+        control,
+        value,
+        origin: currentFilterOrigin(),
+        max_km: state.maxKm ?? 0,
+        results_count: lastMatchedCount,
+        lang,
+      });
+    }
+
     function resetFilters() {
       const keepOrigin = state.originId;
       const keepLat = state.customLat;
@@ -803,22 +828,70 @@ const townsByProvince = Array.from(
         customLng: keepLng,
         customLabel: keepLabel,
       };
+      lastTrackedBirthYear = null;
+      clearTimeout(birthYearTrackTimer);
+      clearTimeout(searchTrackTimer);
       render();
+      trackFilterApply('reset', 'clear');
     }
 
     function openSubscribeModal() {
       updateSubscribeModal();
       el.subscribeModal.showModal();
+      trackEvent(UMAMI_EVENTS.ICS_MODAL_OPEN, {
+        origin: currentFilterOrigin(),
+        max_km: state.maxKm ?? 0,
+        lang,
+      });
     }
 
     // Event wiring
+    el.fixtureRoot.addEventListener('click', (ev) => {
+      const a = (ev.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-track-link-type]');
+      if (!a) return;
+      trackEvent(UMAMI_EVENTS.OUTBOUND_TOURNAMENT_LINK, {
+        link_type: a.dataset.trackLinkType,
+        slug: a.dataset.trackSlug,
+        town: a.dataset.trackTown,
+        province: a.dataset.trackProvince,
+        surface: 'list',
+        lang,
+      });
+    });
+
+    el.newsletterCtaLink?.addEventListener('click', () => {
+      trackEvent(UMAMI_EVENTS.NEWSLETTER_CTA_CLICK, {
+        source: 'home_rail',
+        origin: currentFilterOrigin(),
+        max_km: state.maxKm ?? 0,
+        has_birth_year: state.birthYear !== null,
+        lang,
+      });
+    });
+
+    el.newsletterCtaMobileLink?.addEventListener('click', () => {
+      trackEvent(UMAMI_EVENTS.NEWSLETTER_CTA_CLICK, {
+        source: 'home_mobile',
+        origin: currentFilterOrigin(),
+        max_km: state.maxKm ?? 0,
+        has_birth_year: state.birthYear !== null,
+        lang,
+      });
+    });
+
     el.tabUpcoming.addEventListener('click', () => {
-      state.tab = 'upcoming';
-      render();
+      if (state.tab !== 'upcoming') {
+        state.tab = 'upcoming';
+        render();
+        trackFilterApply('tab', 'upcoming');
+      }
     });
     el.tabPast.addEventListener('click', () => {
-      state.tab = 'past';
-      render();
+      if (state.tab !== 'past') {
+        state.tab = 'past';
+        render();
+        trackFilterApply('tab', 'past');
+      }
     });
 
     el.drawerToggleBtn.addEventListener('click', () => {
@@ -837,6 +910,7 @@ const townsByProvince = Array.from(
       state.customLng = null;
       state.customLabel = null;
       render();
+      trackFilterApply('origin', state.originId);
     });
 
     el.geoBtn.addEventListener('click', () => {
@@ -852,9 +926,11 @@ const townsByProvince = Array.from(
           state.customLng = pos.coords.longitude;
           state.customLabel = COPY[lang].myLocationLabel;
           render();
+          trackFilterApply('geo', 'granted');
         },
         () => {
           el.geoBtn.textContent = COPY[lang].useLocation;
+          trackFilterApply('geo', 'denied');
           alert(COPY[lang].locationError);
         },
         { enableHighAccuracy: false, timeout: 8000 },
@@ -864,6 +940,7 @@ const townsByProvince = Array.from(
     el.maxKmSelect.addEventListener('change', () => {
       state.maxKm = el.maxKmSelect.value ? Number(el.maxKmSelect.value) : null;
       render();
+      trackFilterApply('max_km', state.maxKm ?? 'all');
     });
 
     el.birthYearInput.addEventListener('input', () => {
@@ -871,17 +948,26 @@ const townsByProvince = Array.from(
       const num = Number(v);
       state.birthYear = v.length === 4 && Number.isInteger(num) && num >= 1930 && num <= 2024 ? num : null;
       render();
+      clearTimeout(birthYearTrackTimer);
+      birthYearTrackTimer = setTimeout(() => {
+        if (state.birthYear !== lastTrackedBirthYear) {
+          lastTrackedBirthYear = state.birthYear;
+          trackFilterApply('birth_year', state.birthYear ?? 'cleared');
+        }
+      }, 600);
     });
 
     el.includeOpenCheck.addEventListener('change', () => {
       state.includeOpen = el.includeOpenCheck.checked;
       render();
+      trackFilterApply('include_open', state.includeOpen);
     });
 
     el.eloOnlyBtn.addEventListener('click', () => {
       state.eloOnly = !state.eloOnly;
       if (!state.eloOnly) state.eloType = null;
       render();
+      trackFilterApply('elo', state.eloOnly ? 'on' : 'off');
     });
 
     el.eloSubGroup.querySelectorAll<HTMLButtonElement>('[data-elo-type]').forEach((btn) => {
@@ -890,6 +976,7 @@ const townsByProvince = Array.from(
         state.eloOnly = true;
         state.eloType = val ? (val as EloType) : null;
         render();
+        trackFilterApply('elo_type', state.eloType || 'any');
       });
     });
 
@@ -898,6 +985,7 @@ const townsByProvince = Array.from(
         const val = btn.dataset.cat || '';
         state.category = val ? (val as EligibleCategory) : null;
         render();
+        trackFilterApply('category', state.category || 'all');
       });
     });
 
@@ -905,12 +993,19 @@ const townsByProvince = Array.from(
       btn.addEventListener('click', () => {
         state.duration = (btn.dataset.duration || 'all') as DurationFilter;
         render();
+        trackFilterApply('duration', state.duration);
       });
     });
 
     el.searchInput.addEventListener('input', () => {
       state.query = el.searchInput.value;
       render();
+      clearTimeout(searchTrackTimer);
+      if (state.query.trim().length >= 2) {
+        searchTrackTimer = setTimeout(() => {
+          trackFilterApply('search', 'used');
+        }, 900);
+      }
     });
 
     el.resetBtn.addEventListener('click', resetFilters);
@@ -920,11 +1015,30 @@ const townsByProvince = Array.from(
     el.copyIcsBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(el.subscribeUrlBox.value);
+        trackEvent(UMAMI_EVENTS.ICS_SUBSCRIBE, {
+          method: 'copy',
+          scope: 'filtered',
+          deadlines: el.subscribeDeadlines.checked,
+          origin: currentFilterOrigin(),
+          max_km: state.maxKm ?? 0,
+          lang,
+        });
         el.copyIcsBtn.textContent = COPY[lang].copied;
         setTimeout(() => {
           el.copyIcsBtn.textContent = COPY[lang].subscribeCopyUrl;
         }, 1800);
       } catch {}
+    });
+
+    el.webcalLink.addEventListener('click', () => {
+      trackEvent(UMAMI_EVENTS.ICS_SUBSCRIBE, {
+        method: 'webcal',
+        scope: 'filtered',
+        deadlines: el.subscribeDeadlines.checked,
+        origin: currentFilterOrigin(),
+        max_km: state.maxKm ?? 0,
+        lang,
+      });
     });
 
     window.addEventListener('xake:langchange', (ev) => {

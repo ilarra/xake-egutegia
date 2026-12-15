@@ -146,6 +146,8 @@ const standingsHtmlEs = showStandings ? renderTopFinishersHtml(t, 'es', { varian
 
 const detailI18nPayload = {
   slug: t.slug,
+  town: t.town,
+  province: t.province,
   dateStart: t.date_start,
   dateEnd: t.date_end,
   timeStart: t.time_start,
@@ -256,6 +258,7 @@ const detailI18nPayload = {
             <a
               id="detail-live-tracking-btn"
               class={`btn btn-sm btn-live${isLiveAtBuild ? '' : ' hidden'}`}
+              data-track-link-type="live_tracking"
               href={liveLinks.standingsUrl}
               target="_blank"
               rel="noopener"
@@ -268,6 +271,7 @@ const detailI18nPayload = {
             <a
               id="detail-live-broadcast-btn"
               class={`btn btn-sm btn-live${isLiveAtBuild ? '' : ' hidden'}`}
+              data-track-link-type="live_broadcast"
               href={liveLinks.broadcastUrl}
               target="_blank"
               rel="noopener"
@@ -280,6 +284,7 @@ const detailI18nPayload = {
             <a
               id="detail-results-btn"
               class={`btn btn-sm${isFinishedTodayAtBuild ? '' : ' hidden'}`}
+              data-track-link-type="results"
               href={liveLinks.standingsUrl}
               target="_blank"
               rel="noopener"
@@ -288,16 +293,24 @@ const detailI18nPayload = {
               Sailkapena ikusi →
             </a>
           )}
-          <a class="btn btn-amber" href={waHref} target="_blank" rel="noopener" data-i18n="shareWhatsApp">
+          <a
+            id="detail-whatsapp-share"
+            class="btn btn-amber"
+            href={waHref}
+            target="_blank"
+            rel="noopener"
+            data-i18n="shareWhatsApp"
+          >
             Partekatu WhatsApp-en
           </a>
-          <a class="btn btn-sm" href={detailNewsletterHref} data-i18n="newsletterBtn">
+          <a id="detail-newsletter-cta" class="btn btn-sm" href={detailNewsletterHref} data-i18n="newsletterBtn">
             Asteko buletina
           </a>
           <button type="button" class="btn btn-sm" id="copy-page-link" data-i18n="copyLink">
             Kopiatu esteka
           </button>
           <a
+            id="detail-ics-link"
             class="btn btn-sm btn-ghost"
             href={singleIcsHref}
             title="Harpidetu egutegira (.ics) / Suscribirse al calendario (.ics)"
@@ -396,22 +409,22 @@ const detailI18nPayload = {
               <dd>
                 <div class="fixture-links" style="padding-top:0">
                   {t.source_url && (
-                    <a class="fixture-link" href={t.source_url} target="_blank" rel="noopener" data-i18n="linkWeb">
+                    <a class="fixture-link" data-track-link-type="web" href={t.source_url} target="_blank" rel="noopener" data-i18n="linkWeb">
                       Webgunea
                     </a>
                   )}
                   {t.bases_url && (
-                    <a class="fixture-link" href={t.bases_url} target="_blank" rel="noopener" data-i18n="linkBases">
+                    <a class="fixture-link" data-track-link-type="bases" href={t.bases_url} target="_blank" rel="noopener" data-i18n="linkBases">
                       Oinarriak
                     </a>
                   )}
                   {canonicalChessResultsUrl && (
-                    <a class="fixture-link" href={canonicalChessResultsUrl} target="_blank" rel="noopener" data-i18n="linkPlayers">
+                    <a class="fixture-link" data-track-link-type="chess_results" href={canonicalChessResultsUrl} target="_blank" rel="noopener" data-i18n="linkPlayers">
                       Chess-Results
                     </a>
                   )}
                   {t.live_url && (
-                    <a class="fixture-link" href={t.live_url} target="_blank" rel="noopener" data-i18n="linkLiveBroadcast">
+                    <a class="fixture-link" data-track-link-type="live_broadcast" href={t.live_url} target="_blank" rel="noopener" data-i18n="linkLiveBroadcast">
                       Partidak zuzenean
                     </a>
                   )}
@@ -621,10 +634,10 @@ const detailI18nPayload = {
                 />
               </div>
               <div class="map-card-actions">
-                <a class="fixture-link" href={mapData.osmUrl} target="_blank" rel="noopener" data-i18n="mapOpenOsm">
+                <a class="fixture-link" data-track-link-type="map_osm" href={mapData.osmUrl} target="_blank" rel="noopener" data-i18n="mapOpenOsm">
                   OpenStreetMap ↗
                 </a>
-                <a class="fixture-link" href={mapData.directionsUrl} target="_blank" rel="noopener" data-i18n="mapDirections">
+                <a class="fixture-link" data-track-link-type="map_directions" href={mapData.directionsUrl} target="_blank" rel="noopener" data-i18n="mapDirections">
                   Nola iritsi →
                 </a>
               </div>
@@ -638,12 +651,63 @@ const detailI18nPayload = {
   <script id="detail-i18n-payload" type="application/json" set:html={JSON.stringify(detailI18nPayload)} />
 
   <script>
+    import { trackEvent, UMAMI_EVENTS } from '../../lib/analytics';
     import { getContestPhase, getMadridNow } from '../../lib/filter';
     import { COPY } from '../../lib/i18n';
     import type { Lang } from '../../lib/types';
 
     const payloadEl = document.getElementById('detail-i18n-payload');
     const detailData = payloadEl ? JSON.parse(payloadEl.textContent || '{}') : {};
+    const pageSlug = String(detailData.slug || '');
+    const pageTown = String(detailData.town || '');
+    const pageProvince = String(detailData.province || '');
+    const getPageLang = (): Lang => (document.documentElement.lang === 'es' ? 'es' : 'eu');
+
+    document.getElementById('detail-whatsapp-share')?.addEventListener('click', () => {
+      trackEvent(UMAMI_EVENTS.WHATSAPP_SHARE, {
+        slug: pageSlug,
+        town: pageTown,
+        province: pageProvince,
+        lang: getPageLang(),
+      });
+    });
+
+    document.getElementById('detail-newsletter-cta')?.addEventListener('click', () => {
+      trackEvent(UMAMI_EVENTS.NEWSLETTER_CTA_CLICK, {
+        source: 'detail',
+        context: pageSlug,
+        lang: getPageLang(),
+      });
+    });
+
+    document.getElementById('detail-ics-link')?.addEventListener('click', () => {
+      trackEvent(UMAMI_EVENTS.ICS_SUBSCRIBE, {
+        method: 'direct',
+        scope: 'tournament',
+        slug: pageSlug,
+        lang: getPageLang(),
+      });
+    });
+
+    document.querySelector('.poster-frame a')?.addEventListener('click', () => {
+      trackEvent(UMAMI_EVENTS.POSTER_VIEW, {
+        slug: pageSlug,
+        surface: 'detail',
+      });
+    });
+
+    document.querySelector('.detail-shell')?.addEventListener('click', (ev) => {
+      const a = (ev.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-track-link-type]');
+      if (!a) return;
+      trackEvent(UMAMI_EVENTS.OUTBOUND_TOURNAMENT_LINK, {
+        link_type: a.dataset.trackLinkType,
+        slug: pageSlug,
+        town: pageTown,
+        province: pageProvince,
+        surface: 'detail',
+        lang: getPageLang(),
+      });
+    });
 
     const mNow = getMadridNow();
     const phaseNow = detailData.dateStart
@@ -857,11 +921,20 @@ const detailI18nPayload = {
       if (wasUnsubscribed) {
         clearSlugToken();
         renderAlertBanner('info', 'alertUnsubscribedBanner');
+        trackEvent(UMAMI_EVENTS.ALERT_UNSUBSCRIBE, {
+          slug,
+          lang: getCurrentLang(),
+          method: 'email_link',
+        });
       } else if (wasExpired) {
         clearSlugToken();
         renderAlertBanner('info', 'alertExpiredBanner');
       } else if (wasConfirmed) {
         renderAlertBanner('success', 'alertConfirmedBanner');
+        trackEvent(UMAMI_EVENTS.ALERT_CONFIRMED, {
+          slug,
+          lang: getCurrentLang(),
+        });
       }
 
       if (urlToken || wasConfirmed || wasUnsubscribed || wasExpired) {
@@ -927,6 +1000,12 @@ const detailI18nPayload = {
               return;
             }
             renderAlertBanner('success', 'alertSavedBanner');
+            trackEvent(UMAMI_EVENTS.ALERT_PREFS_SAVE, {
+              slug,
+              lang: langNow,
+              triggers: triggers.join(','),
+              trigger_count: triggers.length,
+            });
           } catch {
             renderAlertBanner('error', 'alertErrorBanner');
           } finally {
@@ -980,6 +1059,13 @@ const detailI18nPayload = {
             maskedEmail?: string;
             triggers?: string[];
           };
+          trackEvent(UMAMI_EVENTS.ALERT_SUBSCRIBE, {
+            slug,
+            lang: langNow,
+            triggers: triggers.join(','),
+            trigger_count: triggers.length,
+            instant: Boolean(data.instant),
+          });
           if (data.instant && data.manageToken && data.maskedEmail) {
             saveSlugToken(data.manageToken);
             setManageMode({
@@ -1019,6 +1105,11 @@ const detailI18nPayload = {
             clearSlugToken();
             setSubscribeMode();
             renderAlertBanner('info', 'alertUnsubscribedBanner');
+            trackEvent(UMAMI_EVENTS.ALERT_UNSUBSCRIBE, {
+              slug,
+              lang: getCurrentLang(),
+              method: 'manage_box',
+            });
           } else {
             renderAlertBanner('error', 'alertErrorBanner');
           }
@@ -1035,6 +1126,12 @@ const detailI18nPayload = {
       const lang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
       try {
         await navigator.clipboard.writeText(window.location.href);
+        trackEvent(UMAMI_EVENTS.SHARE_LINK_COPY, {
+          slug: pageSlug,
+          town: pageTown,
+          province: pageProvince,
+          lang: lang,
+        });
         btn.textContent = COPY[lang].copied;
         setTimeout(() => {
           btn.textContent = COPY[lang].copyLink;

@@ -84,7 +84,7 @@ function formatDateRange(t: Tournament): string {
 ---
 
 <BaseLayout title={hub.title} description={hub.description} canonicalPath={hubPath} jsonLd={hubJsonLd}>
-  <section class="hub-shell">
+  <section class="hub-shell" data-hub-slug={hub.slug}>
     <nav class="detail-breadcrumb" aria-label="Breadcrumb">
       <a class="back-link" href="/" data-i18n="backToCalendar">Egutegira itzuli</a>
       <span class="crumb-sep" aria-hidden="true">/</span>
@@ -102,6 +102,7 @@ function formatDateRange(t: Tournament): string {
       </p>
       <div class="hub-actions">
         <a
+          id="hub-newsletter-cta"
           class="btn btn-amber"
           href={hub.filterHref.startsWith('/?') ? `/newsletter${hub.filterHref.slice(1)}` : '/newsletter'}
           data-i18n="newsletterBtn"
@@ -117,6 +118,7 @@ function formatDateRange(t: Tournament): string {
           Ireki iragazki interaktiboa
         </a>
         <a
+          id="hub-ics-link"
           class="btn btn-sm btn-ghost"
           href={hub.icsHref}
           data-hub-eu=".ics"
@@ -255,6 +257,10 @@ function formatDateRange(t: Tournament): string {
                         class={`fixture-link fixture-link-live${isLiveAtBuild ? '' : ' hidden'}`}
                         data-live-start={t.date_start}
                         data-live-end={t.date_end}
+                        data-track-link-type="live_tracking"
+                        data-track-slug={t.slug}
+                        data-track-town={t.town}
+                        data-track-province={t.province}
                         href={liveLinks.standingsUrl}
                         target="_blank"
                         rel="noopener"
@@ -268,6 +274,10 @@ function formatDateRange(t: Tournament): string {
                         class={`fixture-link fixture-link-live${isLiveAtBuild ? '' : ' hidden'}`}
                         data-live-start={t.date_start}
                         data-live-end={t.date_end}
+                        data-track-link-type="live_broadcast"
+                        data-track-slug={t.slug}
+                        data-track-town={t.town}
+                        data-track-province={t.province}
                         href={liveLinks.broadcastUrl}
                         target="_blank"
                         rel="noopener"
@@ -279,6 +289,10 @@ function formatDateRange(t: Tournament): string {
                     {liveLinks.standingsUrl && (
                       <a
                         class={`fixture-link fixture-link-results${isFinishedAtBuild ? '' : ' hidden'}`}
+                        data-track-link-type="results"
+                        data-track-slug={t.slug}
+                        data-track-town={t.town}
+                        data-track-province={t.province}
                         href={liveLinks.standingsUrl}
                         target="_blank"
                         rel="noopener"
@@ -350,9 +364,31 @@ function formatDateRange(t: Tournament): string {
   </section>
 
   <script>
+    import { trackEvent, UMAMI_EVENTS } from '../lib/analytics';
     import { getContestPhase, getMadridNow } from '../lib/filter';
     import { COPY } from '../lib/i18n';
     import type { Lang, TimeControl } from '../lib/types';
+
+    const hubShell = document.querySelector<HTMLElement>('.hub-shell');
+    const hubSlug = hubShell?.dataset.hubSlug || '';
+    const getLang = (): Lang => (document.documentElement.lang === 'es' ? 'es' : 'eu');
+
+    document.getElementById('hub-newsletter-cta')?.addEventListener('click', () => {
+      trackEvent(UMAMI_EVENTS.NEWSLETTER_CTA_CLICK, {
+        source: 'hub',
+        context: hubSlug,
+        lang: getLang(),
+      });
+    });
+
+    document.getElementById('hub-ics-link')?.addEventListener('click', () => {
+      trackEvent(UMAMI_EVENTS.ICS_SUBSCRIBE, {
+        method: 'direct',
+        scope: 'hub',
+        context: hubSlug,
+        lang: getLang(),
+      });
+    });
 
     const mNow = getMadridNow();
     const upcomingList = document.getElementById('hub-upcoming-list');
@@ -360,6 +396,19 @@ function formatDateRange(t: Tournament): string {
     const finishedCards: HTMLElement[] = [];
 
     if (upcomingList) {
+      upcomingList.addEventListener('click', (ev) => {
+        const a = (ev.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-track-link-type]');
+        if (!a) return;
+        trackEvent(UMAMI_EVENTS.OUTBOUND_TOURNAMENT_LINK, {
+          link_type: a.dataset.trackLinkType,
+          slug: a.dataset.trackSlug,
+          town: a.dataset.trackTown,
+          province: a.dataset.trackProvince,
+          surface: 'hub',
+          context: hubSlug,
+          lang: getLang(),
+        });
+      });
       const cards = Array.from(upcomingList.querySelectorAll<HTMLElement>('[data-contest-start]'));
       for (const card of cards) {
         const start = card.dataset.contestStart || '';
