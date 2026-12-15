@@ -1,3 +1,4 @@
+import { isPlaceholderLocation } from '../filter';
 import { hasBirthYears, normalizeChessResultsUrl } from '../stats';
 import type { Tournament } from '../types';
 import {
@@ -128,9 +129,6 @@ const PENDING_REG_RE =
 const OPEN_REG_RE =
   /\b(inscripci[oó]n(?:es)?\s+abiertas?|plazo\s+abierto|izen-ematea\s+(?:zabalik|irekita))\b/i;
 
-const PLACEHOLDER_LOCATION_RE =
-  /\b(por\s+confirmar|sin\s+confirmar|pendiente|zehazteke|baieztatzeke|tbd)\b/i;
-
 const REG_STATUS_SET = new Set<RegistrationSnapshotStatus>(['missing', 'pending', 'available', 'open']);
 
 /**
@@ -186,14 +184,7 @@ export function classifyRegistrationStatus(
   return 'available';
 }
 
-/**
- * Return true when a venue location is empty or still marked as unconfirmed placeholder text.
- */
-export function isPlaceholderLocation(location: string | null | undefined): boolean {
-  const trimmed = (location || '').trim();
-  if (!trimmed) return true;
-  return PLACEHOLDER_LOCATION_RE.test(trimmed);
-}
+export { isPlaceholderLocation } from '../filter';
 
 export function buildTournamentSnapshot(t: Tournament): TournamentSnapshot {
   const trimmedTime = (t.time_start || '').trim();

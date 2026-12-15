@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import tournamentsData from '../generated/tournaments.json';
 import { SITE_CONFIG } from '../lib/config';
-import { computeDurationDays, getContestPhase, getMadridNow } from '../lib/filter';
+import { computeDurationDays, getContestPhase, getMadridNow, isUnconfirmedContest } from '../lib/filter';
 import { COPY } from '../lib/i18n';
 import {
   LANDING_HUBS,
@@ -164,7 +164,8 @@ function formatDateRange(t: Tournament): string {
               todayIso,
               nowAtBuild.minutesOfDay,
             );
-            const isLiveAtBuild = phaseAtBuild === 'live';
+            const isUnconfirmedAtBuild = isUnconfirmedContest(t);
+            const isLiveAtBuild = phaseAtBuild === 'live' && !isUnconfirmedAtBuild;
             const isFinishedAtBuild = phaseAtBuild === 'likely_finished';
             return (
               <article
@@ -176,6 +177,8 @@ function formatDateRange(t: Tournament): string {
                 data-contest-tc={t.time_control || ''}
                 data-contest-format={t.format || ''}
                 data-contest-has-top={cardHasTop ? '1' : '0'}
+                data-contest-unconfirmed={isUnconfirmedAtBuild ? '1' : '0'}
+                data-contest-title={t.title}
                 data-contest-town={t.town}
               >
                 <div class="date-block">
@@ -393,6 +396,7 @@ function formatDateRange(t: Tournament): string {
     const mNow = getMadridNow();
     const upcomingList = document.getElementById('hub-upcoming-list');
     const liveCards: HTMLElement[] = [];
+    const unconfirmedTodayCards: HTMLElement[] = [];
     const finishedCards: HTMLElement[] = [];
 
     if (upcomingList) {
@@ -414,6 +418,7 @@ function formatDateRange(t: Tournament): string {
         const start = card.dataset.contestStart || '';
         const end = card.dataset.contestEnd || start;
         const tcRaw = card.dataset.contestTc || '';
+        const isUnconfirmed = card.dataset.contestUnconfirmed === '1';
         const phase = getContestPhase(
           {
             date_start: start,
@@ -427,8 +432,10 @@ function formatDateRange(t: Tournament): string {
           mNow.dateISO,
           mNow.minutesOfDay,
         );
-        const isLive = phase === 'live';
+        const isToday = start <= mNow.dateISO && mNow.dateISO <= end;
+        const isLive = phase === 'live' && !isUnconfirmed;
         const isFinished = phase === 'likely_finished';
+        const isUnconfirmedToday = isToday && isUnconfirmed && !isFinished;
         card.classList.toggle('is-live', isLive);
         card.classList.toggle('is-finished-today', isFinished);
         card.querySelector('.tag-live')?.classList.toggle('hidden', !isLive);
@@ -440,58 +447,103 @@ function formatDateRange(t: Tournament): string {
 
         if (isLive) {
           liveCards.push(card);
+        } else if (isUnconfirmedToday) {
+          unconfirmedTodayCards.push(card);
         } else if (isFinished) {
           finishedCards.push(card);
         }
       }
 
-      if (finishedCards.length > 0) {
+      const initLang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
+      const summaryUpdaters: Array<(l: Lang) => void> = [];
+
+      function buildCompactDrawer(
+        drawerClass: string,
+        titleBuilder: (l: Lang, count: number) => string,
+        teaserText: string,
+        cardsToWrap: HTMLElement[],
+      ): HTMLDetailsElement {
         const drawer = document.createElement('details');
-        drawer.className = 'finished-today-drawer';
+        drawer.className = drawerClass;
 
         const summary = document.createElement('summary');
         summary.className = 'finished-today-summary';
 
         const titleSpan = document.createElement('span');
         titleSpan.className = 'finished-today-title';
-        const updateSummaryLang = (l: Lang) => {
-          titleSpan.textContent = COPY[l].finishedTodaySummary(finishedCards.length);
+        const updateTitle = (l: Lang) => {
+          titleSpan.textContent = titleBuilder(l, cardsToWrap.length);
         };
-        const initLang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
-        updateSummaryLang(initLang);
-
-        const towns = finishedCards
-          .slice(0, 3)
-          .map((c) => c.dataset.contestTown || '')
-          .filter(Boolean);
-        if (finishedCards.length > 3) towns.push(`+${finishedCards.length - 3}`);
+        updateTitle(initLang);
+        summaryUpdaters.push(updateTitle);
 
         const teaserSpan = document.createElement('span');
         teaserSpan.className = 'finished-today-teaser';
-        teaserSpan.textContent = towns.join(' · ');
+        teaserSpan.textContent = teaserText;
 
         summary.append(titleSpan, teaserSpan);
 
         const innerList = document.createElement('div');
         innerList.className = 'fixture-list finished-today-list';
-        for (const fc of finishedCards) {
-          innerList.appendChild(fc);
+        for (const c of cardsToWrap) {
+          innerList.appendChild(c);
         }
 
         drawer.append(summary, innerList);
+        return drawer;
+      }
 
-        for (let i = liveCards.length - 1; i >= 0; i -= 1) {
-          upcomingList.prepend(liveCards[i]);
-        }
-        if (liveCards.length > 0) {
-          liveCards[liveCards.length - 1].insertAdjacentElement('afterend', drawer);
+      if (finishedCards.length > 0) {
+        const towns = finishedCards
+          .slice(0, 3)
+          .map((c) => c.dataset.contestTown || '')
+          .filter(Boolean);
+        if (finishedCards.length > 3) towns.push(`+${finishedCards.length - 3}`);
+        const finishedDrawer = buildCompactDrawer(
+          'finished-today-drawer',
+          (l, n) => COPY[l].finishedTodaySummary(n),
+          towns.join(' · '),
+          finishedCards,
+        );
+        upcomingList.prepend(finishedDrawer);
+      }
+
+      if (unconfirmedTodayCards.length > 0) {
+        let teaser = '';
+        if (unconfirmedTodayCards.length === 1) {
+          const only = unconfirmedTodayCards[0];
+          const title = only.dataset.contestTitle || '';
+          const town = only.dataset.contestTown || '';
+          const start = only.dataset.contestStart || '';
+          const end = only.dataset.contestEnd || start;
+          const rangeBit = end > start ? ` · ${start}–${end}` : '';
+          teaser = `${title} · ${town}${rangeBit}`;
         } else {
-          upcomingList.prepend(drawer);
+          const parts = unconfirmedTodayCards
+            .slice(0, 2)
+            .map((c) => `${c.dataset.contestTitle || ''} (${c.dataset.contestTown || ''})`);
+          if (unconfirmedTodayCards.length > 2) parts.push(`+${unconfirmedTodayCards.length - 2}`);
+          teaser = parts.join(' · ');
         }
+        const unconfirmedDrawer = buildCompactDrawer(
+          'finished-today-drawer unconfirmed-today-drawer',
+          (l, n) => COPY[l].unconfirmedTodaySummary(n),
+          teaser,
+          unconfirmedTodayCards,
+        );
+        upcomingList.prepend(unconfirmedDrawer);
+      }
 
+      for (let i = liveCards.length - 1; i >= 0; i -= 1) {
+        upcomingList.prepend(liveCards[i]);
+      }
+
+      if (summaryUpdaters.length > 0) {
         window.addEventListener('xake:langchange', (ev) => {
           const detail = (ev as CustomEvent<{ lang: Lang }>).detail;
-          if (detail?.lang) updateSummaryLang(detail.lang);
+          if (detail?.lang) {
+            for (const fn of summaryUpdaters) fn(detail.lang);
+          }
         });
       }
     }

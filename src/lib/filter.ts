@@ -271,6 +271,7 @@ export function enrichTournament(
   const isLive = contestPhase === 'live';
   const isToday = t.date_start <= todayISO && todayISO <= endDate;
   const needsBasesCheck = !t.age_data_complete || t.elo_rated === null;
+  const isUnconfirmed = isUnconfirmedContest(t);
   return {
     ...t,
     approx_km: dist ? dist.km : null,
@@ -282,7 +283,91 @@ export function enrichTournament(
     contest_phase: contestPhase,
     is_today: isToday,
     needs_bases_check: needsBasesCheck,
+    is_unconfirmed: isUnconfirmed,
   };
+}
+
+const PLACEHOLDER_LOCATION_RE =
+  /\b(por\s+confirmar|sin\s+confirmar|pendiente|zehazteke|baieztatzeke|tbd)\b/i;
+
+const PENDING_REG_RE =
+  /\b(cuando\s+abra|pendientes?(?:\s+de)?|por\s+confirmar|pr[oó]ximamente|sin\s+abrir|a[uú]n\s+no|epea\s+ireki\w*|argitaratzeke|zehazteke|baieztatzeke|ireki\s+gabe|laster)\b/i;
+
+const OPEN_REG_RE =
+  /\b(inscripci[oó]n(?:es)?\s+abiertas?|plazo\s+abierto|izen-ematea\s+(?:zabalik|irekita))\b/i;
+
+const REG_PUBLIC_URL_RE = /https?:\/\/[^\s<>()[\]"']+/gi;
+
+/**
+ * Return true when a venue location is empty or marked as an unconfirmed placeholder.
+ */
+export function isPlaceholderLocation(location: string | null | undefined): boolean {
+  const trimmed = (location || '').trim();
+  if (!trimmed) return true;
+  return PLACEHOLDER_LOCATION_RE.test(trimmed);
+}
+
+/**
+ * Return true when registration text still indicates a future/pending placeholder
+ * without an explicit open signal or public direct registration link.
+ */
+export function hasPendingRegistrationText(
+  regInfo: string | null | undefined,
+  regInfoEu: string | null | undefined,
+): boolean {
+  const es = (regInfo || '').trim();
+  const eu = (regInfoEu || '').trim();
+  if (!es && !eu) return false;
+
+  if ((es && OPEN_REG_RE.test(es)) || (eu && OPEN_REG_RE.test(eu))) {
+    return false;
+  }
+
+  for (const field of [es, eu]) {
+    if (!field) continue;
+    for (const match of field.matchAll(REG_PUBLIC_URL_RE)) {
+      if (!match[0].includes('drive.google.com')) {
+        return false;
+      }
+    }
+  }
+
+  return (Boolean(es) && PENDING_REG_RE.test(es)) || (Boolean(eu) && PENDING_REG_RE.test(eu));
+}
+
+/**
+ * Identify tournaments whose date overlaps today/future but key operational details remain
+ * unconfirmed, unless live tracking / roster / participant data proves it is running.
+ */
+export function isUnconfirmedContest(
+  t: Pick<
+    Tournament,
+    | 'age_data_complete'
+    | 'elo_rated'
+    | 'location'
+    | 'registration_info'
+    | 'registration_info_eu'
+    | 'bases_url'
+    | 'poster_path'
+    | 'time_start'
+    | 'chess_results_url'
+    | 'live_url'
+    | 'field_stats'
+  >,
+): boolean {
+  const hasLiveEvidence = Boolean(
+    (t.chess_results_url || '').trim() ||
+      (t.live_url || '').trim() ||
+      (t.field_stats?.participants_count ?? 0) > 0,
+  );
+  if (hasLiveEvidence) return false;
+
+  const needsBasesCheck = !t.age_data_complete || t.elo_rated === null;
+  const locUnconfirmed = isPlaceholderLocation(t.location);
+  const regPending = hasPendingRegistrationText(t.registration_info, t.registration_info_eu);
+  const noArtifactsOrTime = !t.bases_url && !t.poster_path && !(t.time_start || '').trim();
+
+  return needsBasesCheck || locUnconfirmed || regPending || noArtifactsOrTime;
 }
 
 export function filterTournaments(

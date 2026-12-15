@@ -139,4 +139,5 @@ export interface EnrichedTournament extends Tournament {
   contest_phase: ContestPhase;
   is_today: boolean;
   needs_bases_check: boolean;
+  is_unconfirmed: boolean;
 }

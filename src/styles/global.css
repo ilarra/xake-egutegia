@@ -923,6 +923,16 @@ select {
   margin-top: 10px;
 }
 
+.unconfirmed-today-drawer {
+  border-color: var(--amber-border);
+  border-left: 3px solid var(--amber);
+}
+
+.unconfirmed-today-drawer .finished-today-title,
+.unconfirmed-today-drawer .finished-today-summary::before {
+  color: var(--amber-text);
+}
+
 .date-block {
   display: flex;
   flex-direction: column;

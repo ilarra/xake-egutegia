@@ -89,6 +89,7 @@ export const COPY = {
     badgeStartsToday: (time: string | null) => (time ? `Gaur · ${time}` : 'Gaur'),
     badgeFinishedToday: 'Gaur amaituta',
     finishedTodaySummary: (n: number) => `Gaur amaitutzat jotakoak (${n})`,
+    unconfirmedTodaySummary: (n: number) => `Gaur / abian, baieztatzeke (${n})`,
     resultsBtn: 'Sailkapena ikusi →',
     mapTitle: 'Kokapena mapan',
     mapApproxTown: 'Herriko kokapena',
@@ -252,6 +253,7 @@ export const COPY = {
     badgeFinishedToday: 'Finalizado hoy',
     finishedTodaySummary: (n: number) =>
       n === 1 ? 'Probablemente finalizado hoy (1)' : `Probablemente finalizados hoy (${n})`,
+    unconfirmedTodaySummary: (n: number) => `Hoy / en curso, por confirmar (${n})`,
     resultsBtn: 'Ver clasificación →',
     mapTitle: 'Ubicación en el mapa',
     mapApproxTown: 'Ubicación del municipio',

@@ -555,12 +555,13 @@ const townsByProvince = Array.from(
       const driveTitle = origin && distText ? c.driveEstimateTitle(origin.label, distText) : '';
 
       const metaParts: string[] = [];
+      const isConfirmedLive = t.contest_phase === 'live' && !t.is_unconfirmed;
 
-      if (t.contest_phase === 'live') {
+      if (isConfirmedLive) {
         metaParts.push(`<span class="tag tag-live"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.badgeLiveNow)}</span>`);
       } else if (t.contest_phase === 'likely_finished') {
         metaParts.push(`<span class="tag tag-finished">${escapeHtml(c.badgeFinishedToday)}</span>`);
-      } else if (t.is_today && t.contest_phase === 'upcoming') {
+      } else if (t.is_today && t.contest_phase === 'upcoming' && !t.is_unconfirmed) {
         metaParts.push(`<span class="tag tag-today">${escapeHtml(c.badgeStartsToday(t.time_start))}</span>`);
       }
 
@@ -613,7 +614,7 @@ const townsByProvince = Array.from(
 
       const links: string[] = [];
       const liveLinks = getLiveTrackingLinks(t);
-      if (t.contest_phase === 'live') {
+      if (isConfirmedLive) {
         if (liveLinks.standingsUrl) {
           links.push(
             `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener" data-track-link-type="live_tracking" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.liveTrackingBtn)}</a>`,
@@ -640,7 +641,7 @@ const townsByProvince = Array.from(
       const summaryText = localizedSummary(t, lang);
 
       const phaseClass =
-        t.contest_phase === 'live'
+        isConfirmedLive
           ? ' is-live'
           : t.contest_phase === 'likely_finished'
             ? ' is-finished-today'
@@ -694,9 +695,14 @@ const townsByProvince = Array.from(
       let monthSource = matched;
 
       if (state.tab === 'upcoming') {
-        const liveNow = matched.filter((t) => t.contest_phase === 'live');
+        const liveNow = matched.filter((t) => t.contest_phase === 'live' && !t.is_unconfirmed);
+        const unconfirmedToday = matched.filter(
+          (t) => t.is_today && t.is_unconfirmed && t.contest_phase !== 'likely_finished',
+        );
         const finishedToday = matched.filter((t) => t.contest_phase === 'likely_finished');
-        monthSource = matched.filter((t) => t.contest_phase === 'upcoming');
+        monthSource = matched.filter(
+          (t) => t.contest_phase === 'upcoming' && !(t.is_today && t.is_unconfirmed),
+        );
 
         if (liveNow.length > 0) {
           sectionsHtml.push(`
@@ -709,6 +715,33 @@ const townsByProvince = Array.from(
                 ${liveNow.map(renderCard).join('')}
               </div>
             </section>
+          `);
+        }
+
+        if (unconfirmedToday.length > 0) {
+          let teaser = '';
+          if (unconfirmedToday.length === 1) {
+            const only = unconfirmedToday[0];
+            const dbOnly = formatDateBlock(only);
+            const rangeBit = only.is_multi_day ? ` · ${dbOnly.day} ${dbOnly.month}` : '';
+            teaser = `${only.title} · ${only.town}${rangeBit}`;
+          } else {
+            const teaserParts = unconfirmedToday.slice(0, 2).map((t) => `${t.title} (${t.town})`);
+            if (unconfirmedToday.length > 2) {
+              teaserParts.push(`+${unconfirmedToday.length - 2}`);
+            }
+            teaser = teaserParts.join(' · ');
+          }
+          sectionsHtml.push(`
+            <details class="finished-today-drawer unconfirmed-today-drawer">
+              <summary class="finished-today-summary">
+                <span class="finished-today-title">${escapeHtml(c.unconfirmedTodaySummary(unconfirmedToday.length))}</span>
+                <span class="finished-today-teaser">${escapeHtml(teaser)}</span>
+              </summary>
+              <div class="fixture-list finished-today-list">
+                ${unconfirmedToday.map(renderCard).join('')}
+              </div>
+            </details>
           `);
         }
 

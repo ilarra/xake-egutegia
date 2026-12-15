@@ -7,6 +7,8 @@ import {
   filterTournaments,
   getContestPhase,
   getMadridNow,
+  isPlaceholderLocation,
+  isUnconfirmedContest,
   parseFilterSearchParams,
   serializeFilterSearchParams,
 } from '../src/lib/filter';
@@ -314,5 +316,44 @@ describe('text linkification and localization', () => {
     expect(localizedSummary(deba!, 'es')).toContain('menores de 16 años');
     expect(localizedRegistration(deba!, 'eu')).toContain('Debako Turismo Bulegoan');
     expect(localizedRegistration(deba!, 'es')).toContain('Oficina de Turismo de Deba');
+  });
+});
+
+describe('contest confirmation status', () => {
+  it('flags Topo Bilbao 2026 as unconfirmed while ongoing, while confirmed Erandio Open stays confirmed', () => {
+    const topo = TOURNAMENTS.find((t) => t.slug === '2026-12-14-v-torneo-topo-bilbao-2026');
+    expect(topo).toBeTruthy();
+    const enrichedTopo = enrichTournament(topo!, null, '2026-12-15', 14 * 60);
+    expect(enrichedTopo.is_today).toBe(true);
+    expect(enrichedTopo.contest_phase).toBe('live');
+    expect(enrichedTopo.is_unconfirmed).toBe(true);
+
+    const erandio = TOURNAMENTS.find((t) => t.slug === '2026-12-17-xxxiii-open-internacional-ayuntamiento-de-erandi');
+    expect(erandio).toBeTruthy();
+    const enrichedErandio = enrichTournament(erandio!, null, '2026-12-18', 18 * 60);
+    expect(enrichedErandio.is_today).toBe(true);
+    expect(enrichedErandio.contest_phase).toBe('live');
+    expect(enrichedErandio.is_unconfirmed).toBe(false);
+  });
+
+  it('treats contests with active Chess-Results or participant counts as confirmed even if metadata is partial', () => {
+    const donostia = TOURNAMENTS.find((t) => t.slug === '2026-12-28-i-donostiako-gazte-sub-18-txapelketa');
+    expect(donostia).toBeTruthy();
+    expect(donostia!.elo_rated).toBeNull();
+    expect(isUnconfirmedContest(donostia!)).toBe(false);
+  });
+
+  it('flags placeholder locations as unconfirmed until a real venue is confirmed', () => {
+    const bergara = TOURNAMENTS.find((t) => t.slug === '2027-01-17-circuito-escolar-de-gipuzkoa-j2-bergara');
+    expect(bergara).toBeTruthy();
+    expect(isPlaceholderLocation(bergara!.location)).toBe(true);
+    expect(isUnconfirmedContest(bergara!)).toBe(true);
+
+    expect(
+      isUnconfirmedContest({
+        ...bergara!,
+        location: 'Polideportivo Labegaraieta, Bergara',
+      }),
+    ).toBe(false);
   });
 });
