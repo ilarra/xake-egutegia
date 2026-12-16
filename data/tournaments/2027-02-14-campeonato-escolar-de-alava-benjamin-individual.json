@@ -48,6 +48,7 @@
   "reg_open": null,
   "registration_info": "Inscripción abierta hasta el 1 de febrero de 2027 en fadaajedrez.com (requiere alta en Deporte Escolar de Álava).",
   "registration_info_eu": "Izen-ematea 2027ko otsailaren 1era arte fadaajedrez.com webgunean (Arabako Eskola Kiroleko alta behar da).",
+  "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLSfQeQSHyZiVy37ZesklMrT1Abg49hQCFwlkQ5bO4pmJxoQT-g/viewform",
   "slug": "2027-02-14-campeonato-escolar-de-alava-benjamin-individual",
   "source_url": "https://www.fadaajedrez.com/es/competiciones/2027/benjamin-alava-2027/",
   "time_control": "rapid",
@@ -55,5 +56,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Benjamín Individual 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

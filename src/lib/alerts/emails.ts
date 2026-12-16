@@ -212,9 +212,11 @@ function buildUpdateBullets(t: Tournament, events: ContestAlertEvent[], lang: La
   const bullets: AlertBullet[] = [];
   const seenKinds = new Set<string>();
   const regText = localizedRegistration(t, lang);
+  const regUrl = t.registration_url ? safeHttpUrl(t.registration_url, '') : '';
   const basesUrl = t.bases_url ? safeHttpUrl(t.bases_url, '') : '';
   const crUrl = normalizeChessResultsUrl(t.chess_results_url);
   const liveUrl = t.live_url ? safeHttpUrl(t.live_url, '') : '';
+  const regUrlExtra = regUrl && (!regText || !regText.includes(regUrl)) ? regUrl : '';
 
   for (const ev of events) {
     if (seenKinds.has(ev.kind)) continue;
@@ -232,6 +234,7 @@ function buildUpdateBullets(t: Tournament, events: ContestAlertEvent[], lang: La
                 : `Fecha límite: ${t.reg_deadline}`
               : '',
             regText || '',
+            regUrlExtra,
           ]
             .filter(Boolean)
             .join(' · '),
@@ -241,7 +244,7 @@ function buildUpdateBullets(t: Tournament, events: ContestAlertEvent[], lang: La
       case 'reg_link_published':
         bullets.push({
           title: lang === 'eu' ? 'Izen-emateko esteka argitaratu da' : 'Enlace de inscripción publicado',
-          detail: regText || '',
+          detail: [regText || '', regUrlExtra].filter(Boolean).join(' · '),
         });
         break;
 

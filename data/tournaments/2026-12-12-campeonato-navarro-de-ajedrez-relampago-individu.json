@@ -118,6 +118,7 @@
   "reg_open": null,
   "registration_info": "Web de la FNA (Zona de Federad@s). Plazo ordinario hasta martes 8 dic 12:00 (12 € mayores / 10 € menores de 18); fuera de plazo (+50%) hasta jueves 10 dic 12:00.",
   "registration_info_eu": "FNAren webgunean (Federatuen Gunea). Ohiko epea abenduaren 8ko 12:00ak arte (12 € nagusiak / 10 € 18 urtez azpikoak); epez kanpo (+%50) abenduaren 10eko 12:00ak arte.",
+  "registration_url": null,
   "slug": "2026-12-12-campeonato-navarro-de-ajedrez-relampago-individu",
   "source_url": "https://fnajedrez.com/torneos/cto-navarro-de-ajedrez-relampago-individual-4/",
   "time_control": "blitz",

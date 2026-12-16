@@ -19,7 +19,24 @@
   "elo_rated": null,
   "elo_types": [],
   "fee": "30 €",
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 9,
+    "fide_federated_pct": 100.0,
+    "fide_elo_pct": 88.9,
+    "elo_avg": 1848,
+    "elo_min": 1636,
+    "elo_max": 2172,
+    "checked_at": "2026-12-16",
+    "birth_years": {
+      "1949": 1,
+      "1952": 1,
+      "1967": 2,
+      "1970": 2,
+      "1971": 1,
+      "1974": 1,
+      "1975": 1
+    }
+  },
   "format": "Clásico, 60'+30\" (suizo o liga según inscritos; días 2, 3, 4, 9 y 10 ene, sesiones 10:00 o 16:30)",
   "lat": 42.81042,
   "lng": -1.65943,
@@ -37,6 +54,7 @@
   "reg_open": null,
   "registration_info": "Inscripción en la Zona de Federad@s de www.fnajedrez.com hasta el 29 de diciembre a las 08:00. Cuota de 30 € por transferencia a la FNA (ES04 0081 4363 09 0001031904, concepto Nombre + 'Cto. Veteranos') enviando justificante a info@fnajedrez.com.",
   "registration_info_eu": "Izen-ematea www.fnajedrez.com webguneko Federatuen Gunean abenduaren 29ko 08:00ak arte. Kuota: 30 € banku-transferentziaz FNAri (ES04 0081 4363 09 0001031904), ordainagiria info@fnajedrez.com helbidera bidalita.",
+  "registration_url": "https://fnajedrez.com/inscripcion-torneo/?inscribirme=8826",
   "slug": "2027-01-02-campeonato-navarro-veteranos-y-superveteranos-2027",
   "source_url": "https://fnajedrez.com/torneos/cto-navarro-de-ajedrez-veterano-y-super-veterano/",
   "time_control": "classical",
@@ -44,5 +62,5 @@
   "time_start": "10:00",
   "title": "Campeonato Navarro de Ajedrez Veterano y Superveterano 2027",
   "town": "Pamplona",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

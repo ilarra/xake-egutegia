@@ -102,6 +102,31 @@ export function localizedTimeControl(tc: TimeControl | null, lang: Lang): string
   return 'Blitz';
 }
 
+const TIME_CONTROL_PREFIXES: Record<TimeControl, RegExp> = {
+  classical: /^(?:cl[aá]sic[oa]?|klasikoa?)\b/i,
+  rapid: /^(?:r[aá]pid[oa]s?|azkarr?a?)\b/i,
+  blitz: /^(?:blitz|tximista?|rel[aá]mpago)\b/i,
+};
+
+/**
+ * Formats time control + tournament system without duplicating an already-present
+ * leading time-control label (e.g. "Clásico, Clásico, suizo 6 rondas...").
+ */
+export function formatTournamentSystem(
+  timeControl: TimeControl | null,
+  format: string | null,
+  lang: Lang,
+): string {
+  const tc = localizedTimeControl(timeControl, lang);
+  const fmt = (format || '').trim();
+  if (!fmt) return tc || '';
+  if (!tc) return fmt;
+  if (timeControl && TIME_CONTROL_PREFIXES[timeControl].test(fmt)) {
+    return fmt;
+  }
+  return `${tc}, ${fmt}`;
+}
+
 export function formatMonthHeading(ym: string, lang: Lang): string {
   const [y, m] = ym.split('-').map(Number);
   if (!Number.isFinite(y) || !Number.isFinite(m) || m < 1 || m > 12) return ym;

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import tournamentsData from '../../generated/tournaments.json';
-import { buildTournamentSnapshot } from '../../lib/alerts/detect';
+import { buildTournamentSnapshot, extractRegistrationLinks } from '../../lib/alerts/detect';
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays, getContestPhase, getMadridNow } from '../../lib/filter';
 import { buildTournamentMapData } from '../../lib/map';
@@ -12,6 +12,7 @@ import {
   provinceToHub,
 } from '../../lib/seo';
 import {
+  formatTournamentSystem,
   linkifyToHtml,
   localizedCategories,
   localizedEloText,
@@ -62,8 +63,8 @@ const regHtmlEs = regEs ? linkifyToHtml(regEs) : '';
 
 const tcEu = localizedTimeControl(t.time_control, 'eu');
 const tcEs = localizedTimeControl(t.time_control, 'es');
-const formatEu = [tcEu, t.format].filter(Boolean).join(', ');
-const formatEs = [tcEs, t.format].filter(Boolean).join(', ');
+const formatEu = formatTournamentSystem(t.time_control, t.format, 'eu');
+const formatEs = formatTournamentSystem(t.time_control, t.format, 'es');
 const eloEu = localizedEloText(t, 'eu');
 const eloEs = localizedEloText(t, 'es');
 const catsEu = t.categories_raw.length > 0 ? localizedCategories(t.categories_raw, 'eu').join(' / ') : '—';
@@ -116,6 +117,16 @@ const showStats = hasVisibleStats(t);
 const showBirthYears = hasBirthYears(t);
 const showStandings = isPast && hasTopFinishers(t);
 const showAlertBox = t.date_start > todayIso;
+const registrationUrl = (() => {
+  const explicit = (t.registration_url || '').trim();
+  if (explicit && /^https?:\/\//i.test(explicit) && !explicit.includes('drive.google.com')) {
+    return explicit;
+  }
+  return extractRegistrationLinks(t)[0] || null;
+})();
+const showRegisterCta = Boolean(
+  registrationUrl && !isPast && (!t.reg_deadline || t.reg_deadline >= todayIso),
+);
 const hasRosterAtBuild = Boolean(t.field_stats && t.field_stats.participants_count > 0);
 const snapshotAtBuild = buildTournamentSnapshot(t);
 const regPendingAtBuild =
@@ -297,6 +308,19 @@ const detailI18nPayload = {
               Sailkapena ikusi →
             </a>
           )}
+          {showRegisterCta && registrationUrl && (
+            <a
+              id="detail-register-btn"
+              class="btn btn-primary"
+              data-track-link-type="registration"
+              href={registrationUrl}
+              target="_blank"
+              rel="noopener"
+              data-i18n="registerBtn"
+            >
+              Izena eman →
+            </a>
+          )}
           <a
             id="detail-whatsapp-share"
             class="btn btn-amber"
@@ -407,11 +431,23 @@ const detailI18nPayload = {
             </>
           )}
 
-          {(t.source_url || t.bases_url || canonicalChessResultsUrl || t.live_url) && (
+          {(t.source_url || t.bases_url || canonicalChessResultsUrl || t.live_url || registrationUrl) && (
             <>
               <dt id="detail-links" data-i18n="detailLinks">Esteka ofizialak</dt>
               <dd>
                 <div class="fixture-links" style="padding-top:0">
+                  {registrationUrl && (
+                    <a
+                      class="fixture-link"
+                      data-track-link-type="registration"
+                      href={registrationUrl}
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="linkRegistration"
+                    >
+                      Izen-emate formularioa
+                    </a>
+                  )}
                   {t.source_url && (
                     <a class="fixture-link" data-track-link-type="web" href={t.source_url} target="_blank" rel="noopener" data-i18n="linkWeb">
                       Webgunea

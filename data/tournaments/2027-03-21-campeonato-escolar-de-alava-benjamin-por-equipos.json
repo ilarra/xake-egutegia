@@ -38,6 +38,7 @@
   "reg_open": null,
   "registration_info": "Inscripción hasta el 8 de marzo de 2027 en fadaajedrez.com (Deporte Escolar de Álava).",
   "registration_info_eu": "Izen-ematea 2027ko martxoaren 8ra arte fadaajedrez.com webgunean (Arabako Eskola Kirola).",
+  "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLSegyKiQba17Mzbx9M-eNrgBBuVtagID84yUuOoRXnLdjse5Fw/viewform",
   "slug": "2027-03-21-campeonato-escolar-de-alava-benjamin-por-equipos",
   "source_url": "https://www.fadaajedrez.com/es/competiciones/2027/benjamin-equipos-alava-2027/",
   "time_control": "rapid",
@@ -45,5 +46,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Benjamín por Equipos 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-16"
 }

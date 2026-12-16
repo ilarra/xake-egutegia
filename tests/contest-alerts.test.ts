@@ -432,6 +432,34 @@ describe('contest alert detection and validation', () => {
         watchCreatedDateISO: '2026-12-13',
       }),
     ).toEqual([]);
+
+    // Adding a direct registration_url on a previously generic tournament opens registration and emails the link
+    const withDirectRegUrl = makeTournament({
+      ...genericAvailable,
+      registration_url: 'https://fnajedrez.com/inscripcion-torneo/?inscribirme=8855',
+    });
+    const urlSnap = buildTournamentSnapshot(withDirectRegUrl);
+    expect(urlSnap.regStatus).toBe('open');
+    expect(urlSnap.regUrls).toEqual(['https://fnajedrez.com/inscripcion-torneo/?inscribirme=8855']);
+    const urlEvents = detectContestAlertEvents({
+      baseline: genericSnap,
+      current: urlSnap,
+      tournament: withDirectRegUrl,
+      triggers: ['registration'],
+      todayISO: '2026-12-16',
+      watchCreatedDateISO: '2026-12-13',
+    });
+    expect(urlEvents.map((e) => e.eventKey)).toEqual([
+      'reg_link_published:https://fnajedrez.com/inscripcion-torneo/?inscribirme=8855',
+    ]);
+    const urlEmail = renderContestUpdateAlertEmail({
+      lang: 'es',
+      tournament: withDirectRegUrl,
+      events: urlEvents,
+      manageToken: 'tok-navidad',
+      siteUrl: 'https://xake.app',
+    });
+    expect(urlEmail.html).toContain('https://fnajedrez.com/inscripcion-torneo/?inscribirme=8855');
   });
 });
 

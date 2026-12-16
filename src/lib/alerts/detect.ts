@@ -133,13 +133,13 @@ const REG_STATUS_SET = new Set<RegistrationSnapshotStatus>(['missing', 'pending'
 
 /**
  * Extract sorted, normalized public HTTP(S) registration URLs (excluding drive.google.com)
- * from Spanish and Basque registration instructions.
+ * from Spanish/Basque registration instructions and explicit registration_url.
  */
 export function extractRegistrationLinks(
-  t: Pick<Tournament, 'registration_info' | 'registration_info_eu'>,
+  t: Pick<Tournament, 'registration_info' | 'registration_info_eu' | 'registration_url'>,
 ): string[] {
   const urls = new Set<string>();
-  const rawFields = [t.registration_info || '', t.registration_info_eu || ''];
+  const rawFields = [t.registration_info || '', t.registration_info_eu || '', t.registration_url || ''];
   const urlRe = /https?:\/\/[^\s<>()[\]"']+/gi;
 
   for (const field of rawFields) {
@@ -160,7 +160,9 @@ export function extractRegistrationLinks(
   return Array.from(urls).sort();
 }
 
-function hasExplicitOpenSignal(t: Pick<Tournament, 'registration_info' | 'registration_info_eu'>): boolean {
+function hasExplicitOpenSignal(
+  t: Pick<Tournament, 'registration_info' | 'registration_info_eu' | 'registration_url'>,
+): boolean {
   return OPEN_REG_RE.test(t.registration_info || '') || OPEN_REG_RE.test(t.registration_info_eu || '');
 }
 
@@ -169,15 +171,15 @@ function hasExplicitOpenSignal(t: Pick<Tournament, 'registration_info' | 'regist
  * available instructions, or explicitly open / direct-linked.
  */
 export function classifyRegistrationStatus(
-  t: Pick<Tournament, 'registration_info' | 'registration_info_eu'>,
+  t: Pick<Tournament, 'registration_info' | 'registration_info_eu' | 'registration_url'>,
 ): RegistrationSnapshotStatus {
+  if (hasExplicitOpenSignal(t) || extractRegistrationLinks(t).length > 0) {
+    return 'open';
+  }
   const es = (t.registration_info || '').trim();
   const eu = (t.registration_info_eu || '').trim();
   if (!es && !eu) return 'missing';
 
-  if (hasExplicitOpenSignal(t) || extractRegistrationLinks(t).length > 0) {
-    return 'open';
-  }
   if ((es && PENDING_REG_RE.test(es)) || (eu && PENDING_REG_RE.test(eu))) {
     return 'pending';
   }
@@ -189,14 +191,15 @@ export { isPlaceholderLocation } from '../filter';
 export function buildTournamentSnapshot(t: Tournament): TournamentSnapshot {
   const trimmedTime = (t.time_start || '').trim();
   const trimmedLoc = (t.location || '').trim();
+  const regUrls = extractRegistrationLinks(t);
   return {
     snapshotVersion: CURRENT_SNAPSHOT_VERSION,
     regOpen: t.reg_open || null,
     regDeadline: t.reg_deadline || null,
-    hasRegInfo: Boolean((t.registration_info || '').trim() || (t.registration_info_eu || '').trim()),
+    hasRegInfo: Boolean((t.registration_info || '').trim() || (t.registration_info_eu || '').trim() || regUrls.length > 0),
     regStatus: classifyRegistrationStatus(t),
     regOpenSignal: hasExplicitOpenSignal(t),
-    regUrls: extractRegistrationLinks(t),
+    regUrls,
     hasBases: cleanPublicUrlPresent(t.bases_url),
     hasChessResults: Boolean(normalizeChessResultsUrl(t.chess_results_url)),
     participantsCount: t.field_stats?.participants_count ?? 0,

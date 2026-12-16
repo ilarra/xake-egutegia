@@ -87,6 +87,7 @@ export interface Tournament {
   public_summary_eu: string | null;
   registration_info: string | null;
   registration_info_eu: string | null;
+  registration_url?: string | null;
   source_url: string | null;
   bases_url: string | null;
   chess_results_url: string | null;

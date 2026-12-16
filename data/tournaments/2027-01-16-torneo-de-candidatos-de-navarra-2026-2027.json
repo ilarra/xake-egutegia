@@ -36,6 +36,7 @@
   "reg_open": "2027-01-02",
   "registration_info": "Inscripción en www.fnajedrez.com del 2 al 13 de enero de 2027 a las 23:59. Cuotas: 32 € (>18 años), 27 € (Sub-12 a Sub-18), 22 € (Sub-8 y Sub-10) por transferencia a FNA (ES04 0081 4363 09 0001031904, concepto Nombre + 'Torneo de Candidatos') y envío del justificante a info@fnajedrez.com.",
   "registration_info_eu": "Izen-ematea www.fnajedrez.com webgunean 2027ko urtarrilaren 2tik 13ko 23:59ra arte. Kuotak: 32 € (>18 urte), 27 € (Sub-12–Sub-18), 22 € (Sub-8 eta Sub-10) FNAri transferentziaz (ES04 0081 4363 09 0001031904) eta ordainagiria info@fnajedrez.com helbidera bidaliz.",
+  "registration_url": null,
   "slug": "2027-01-16-torneo-de-candidatos-de-navarra-2026-2027",
   "source_url": "https://fnajedrez.com/torneos/torneo-de-candidatos/",
   "time_control": "classical",

@@ -93,6 +93,7 @@
   "reg_open": null,
   "registration_info": "Inscripción gratuita para el torneo de las 17:00 hasta completar 80 plazas en https://kbizumaiakoxake.eus/es/gabonetakoa (formulario: https://docs.google.com/forms/d/e/1FAIpQLSf97sLsHyhcFRiWCpmYBgxOdftFap9CLhVTHv1nHh2vrArSBw/viewform). Para la fiesta infantil de las 11:30 no hace falta inscribirse.",
   "registration_info_eu": "17:00etako txapelketarako doako izen-ematea 80 plazak bete arte https://kbizumaiakoxake.eus/gabonetakoa webgunean (inprimakia: https://docs.google.com/forms/d/e/1FAIpQLSf97sLsHyhcFRiWCpmYBgxOdftFap9CLhVTHv1nHh2vrArSBw/viewform). 11:30eko haurren festarako ez da izena eman behar.",
+  "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLSf97sLsHyhcFRiWCpmYBgxOdftFap9CLhVTHv1nHh2vrArSBw/viewform",
   "slug": "2026-12-28-torneo-de-navidad-de-ajedrez-de-zumaia-2026",
   "source_url": "https://www.fgajedrez.org/torneo-de-navidad-en-zumaia-2026/",
   "time_control": "blitz",
@@ -100,5 +101,5 @@
   "time_start": "17:00",
   "title": "Torneo de Navidad de Ajedrez de Zumaia 2026",
   "town": "Zumaia",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

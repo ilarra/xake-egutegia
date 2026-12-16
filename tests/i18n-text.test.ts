@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatMonthHeading,
+  formatTournamentSystem,
   localizedCategory,
   localizedEloText,
   localizedFee,
@@ -40,5 +41,17 @@ describe('localized formatting helpers (EU / ES)', () => {
     );
     expect(localizedFee('Gratuita', 'eu')).toBe('Doan');
     expect(localizedFee('Gratuita', 'es')).toBe('Gratuita');
+  });
+
+  it('avoids duplicate time control prefix in tournament system label', () => {
+    expect(formatTournamentSystem('classical', "Clásico, suizo 6 rondas, 60'+30\"", 'es')).toBe(
+      "Clásico, suizo 6 rondas, 60'+30\"",
+    );
+    expect(formatTournamentSystem('classical', "Klasikoa, suitzarra 6 txanda", 'eu')).toBe(
+      'Klasikoa, suitzarra 6 txanda',
+    );
+    expect(formatTournamentSystem('rapid', "Suizo 6 rondas, 10'+5\"", 'es')).toBe(
+      "Rápidas, Suizo 6 rondas, 10'+5\"",
+    );
   });
 });

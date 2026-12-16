@@ -39,6 +39,7 @@
   "reg_open": null,
   "registration_info": "Inscripción abierta mediante formulario online oficial (https://forms.gle/GGdP71c13JoVHfxz9).",
   "registration_info_eu": "Izen-ematea zabalik online formulario ofizialaren bidez (https://forms.gle/GGdP71c13JoVHfxz9).",
+  "registration_url": "https://forms.gle/GGdP71c13JoVHfxz9",
   "slug": "2027-01-17-circuito-escolar-de-gipuzkoa-j2-bergara",
   "source_url": "https://www.fgajedrez.org/sedes-circuito-escolar-2026-2027/",
   "time_control": "rapid",
@@ -46,5 +47,5 @@
   "time_start": "10:00",
   "title": "Circuito Escolar de Gipuzkoa J2 – Bergara",
   "town": "Bergara",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

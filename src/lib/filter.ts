@@ -347,6 +347,7 @@ export function isUnconfirmedContest(
     | 'location'
     | 'registration_info'
     | 'registration_info_eu'
+    | 'registration_url'
     | 'bases_url'
     | 'poster_path'
     | 'time_start'
@@ -362,10 +363,15 @@ export function isUnconfirmedContest(
   );
   if (hasLiveEvidence) return false;
 
+  const regUrlRaw = (t.registration_url || '').trim();
+  const hasRegUrl = Boolean(regUrlRaw && !regUrlRaw.includes('drive.google.com'));
   const needsBasesCheck = !t.age_data_complete || t.elo_rated === null;
   const locUnconfirmed = isPlaceholderLocation(t.location);
-  const regPending = hasPendingRegistrationText(t.registration_info, t.registration_info_eu);
-  const noArtifactsOrTime = !t.bases_url && !t.poster_path && !(t.time_start || '').trim();
+  const regPending = hasRegUrl
+    ? false
+    : hasPendingRegistrationText(t.registration_info, t.registration_info_eu);
+  const noArtifactsOrTime =
+    !t.bases_url && !t.poster_path && !(t.time_start || '').trim() && !hasRegUrl;
 
   return needsBasesCheck || locUnconfirmed || regPending || noArtifactsOrTime;
 }

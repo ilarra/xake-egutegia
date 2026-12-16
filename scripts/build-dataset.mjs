@@ -56,7 +56,7 @@ const ALLOWED_KEYS = new Set([
   'updated',
 ]);
 
-const OPTIONAL_KEYS = new Set(['live_url', 'location_precision']);
+const OPTIONAL_KEYS = new Set(['live_url', 'location_precision', 'registration_url']);
 const VALID_LOCATION_PRECISIONS = new Set(['venue', 'town']);
 
 const FORBIDDEN_PRIVATE_KEYS = new Set([
@@ -259,6 +259,13 @@ function validateRecord(rec, filename) {
     assert(isNullableString(rec.live_url), `${prefix} live_url must be string|null`, errors);
     if (typeof rec.live_url === 'string') {
       assert(!rec.live_url.includes('drive.google.com'), `${prefix} live_url must never expose private Google Drive links`, errors);
+    }
+  }
+  if (rec.registration_url !== undefined) {
+    assert(isNullableString(rec.registration_url), `${prefix} registration_url must be string|null`, errors);
+    if (typeof rec.registration_url === 'string') {
+      assert(!rec.registration_url.includes('drive.google.com'), `${prefix} registration_url must never expose private Google Drive links`, errors);
+      assert(/^https?:\/\//i.test(rec.registration_url), `${prefix} registration_url must start with http:// or https://`, errors);
     }
   }
 

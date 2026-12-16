@@ -53,6 +53,7 @@
   "reg_open": null,
   "registration_info": "Licencia federativa FGA en vigor (nacidos en 1977 o anteriores). Inscripción hasta el 23 de diciembre a las 15:00 mediante el formulario oficial de la FGA (https://forms.cloud.microsoft/r/quLuKxZxBQ). Consultas: inscripciones@fgajedrez.org.",
   "registration_info_eu": "GXFren lizentzia indarrean duten 1977an edo lehenago jaiotako jokalarientzat. Izen-ematea abenduaren 23ko 15:00ak arte GXFren formulario ofizialean (https://forms.cloud.microsoft/r/quLuKxZxBQ). Kontsultak: inscripciones@fgajedrez.org.",
+  "registration_url": "https://forms.cloud.microsoft/r/quLuKxZxBQ",
   "slug": "2026-12-26-campeonato-de-gipuzkoa-veteranos-2026",
   "source_url": "https://www.fgajedrez.org/campeonato-de-gipuzkoa-veteranos/",
   "time_control": "classical",
@@ -60,5 +61,5 @@
   "time_start": "10:00",
   "title": "Campeonato de Gipuzkoa Veteranos 2026",
   "town": "Hondarribia",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

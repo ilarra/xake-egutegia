@@ -84,6 +84,7 @@
   "reg_open": null,
   "registration_info": "Consultar bases e inscripción en la Federación Alavesa (FADA-AXF) / xake.net.",
   "registration_info_eu": "Kontsultatu oinarriak eta izen-ematea Arabako Federazioan (FADA-AXF) edo xake.net webgunean.",
+  "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLScB6lrYTZfocrQUNfPRcCvULKcQ0YNjVUcblqoy5y9r9ViHjQ/viewform",
   "slug": "2027-01-02-torneo-de-reyes-fada-axf-2027",
   "source_url": "https://www.fadaajedrez.com/es/competiciones/2027/torneo-reyes-fada-axf-2027/",
   "time_control": "classical",
@@ -91,5 +92,5 @@
   "time_start": "17:30",
   "title": "Torneo de Reyes FADA/AXF 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }
