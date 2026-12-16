@@ -1,22 +1,30 @@
 {
   "age_data_complete": true,
   "audience": "youth",
-  "bases_url": null,
+  "bases_url": "https://ajedrezvasco.com/torneos/261228DonostiaGaztea-info.pdf",
   "capacity": null,
   "categories_raw": [
-    "Sub-18"
+    "Sub-18",
+    "Sub-16",
+    "Sub-14",
+    "Sub-12"
   ],
   "chess_results_url": "https://info64.org/i-donostiako-gazte-sub-18-txapelketa",
   "created": "2026-12-07",
   "date_end": "2026-12-30",
   "date_start": "2026-12-28",
   "eligible_categories": [
+    "sub-12",
+    "sub-14",
+    "sub-16",
     "sub-18"
   ],
-  "elo_detail": "Por confirmar",
-  "elo_rated": null,
-  "elo_types": [],
-  "fee": null,
+  "elo_detail": "FIDE Rapid",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-rapid"
+  ],
+  "fee": "Gratuita (licencia federativa en vigor de Gipuzkoa, Araba, Bizkaia o Nafarroa)",
   "field_stats": {
     "participants_count": 12,
     "fide_federated_pct": 91.7,
@@ -34,30 +42,30 @@
       "2018": 1
     }
   },
-  "format": "Clásico (3 días; consultar bases en info64)",
-  "lat": 43.32242,
-  "lng": -1.98389,
-  "location": "Donostia / San Sebastián",
-  "location_precision": "town",
+  "format": "Suizo 9 rondas, 15'+10\" (3 rondas/día: 28, 29 y 30 dic a las 17:00, 18:00 y 19:00; entrega de premios 30 dic 20:00)",
+  "lat": 43.3009,
+  "lng": -1.97088,
+  "location": "Gros Xake Taldea, Donostia / San Sebastián",
+  "location_precision": "venue",
   "max_birth_year": null,
   "min_birth_year": null,
-  "organizer": "Donostia",
-  "poster_path": null,
+  "organizer": "Gros Xake Taldea",
+  "poster_path": "/posters/2026-12-28-i-donostiako-gazte-sub-18-txapelketa.webp",
   "previous_edition": null,
   "province": "Gipuzkoa",
-  "public_summary": "Primera edición del torneo clásico juvenil Sub-18 de Donostia (28–30 de diciembre de 2026).",
-  "public_summary_eu": "Donostiako 18 urtez azpiko gazteen txapelketa klasikoaren lehen edizioa (2026ko abenduak 28–30).",
-  "reg_deadline": null,
+  "public_summary": "Torneo juvenil Sub-18 de ajedrez rápido (15'+10\", 9 rondas en 3 tardes) organizado por Gros Xake Taldea en Donostia, valedero para ELO FIDE Rápido.",
+  "public_summary_eu": "Gros Xake Taldeak Donostian antolatutako 18 urtez azpiko xake azkarreko txapelketa (15'+10\", 9 txanda 3 arratsaldetan), FIDE Rapid ELOrako baliagarria.",
+  "reg_deadline": "2026-12-26",
   "reg_open": null,
-  "registration_info": "Consultar bases e inscritos en info64.org/i-donostiako-gazte-sub-18-txapelketa.",
-  "registration_info_eu": "Kontsultatu oinarriak eta izen-emateak info64.org/i-donostiako-gazte-sub-18-txapelketa helbidean.",
+  "registration_info": "Inscripción gratuita hasta el 26 de diciembre (plazas limitadas) por correo en xakegros@telefonica.net o teléfono 943 291 218. Obligatoria licencia federativa en vigor (Gipuzkoa, Araba, Bizkaia o Nafarroa); el club se reserva el derecho de admisión de jugadores de otros clubes.",
+  "registration_info_eu": "Izen-ematea doan abenduaren 26ra arte (plaza mugatuak) xakegros@telefonica.net helbidean edo 943 291 218 telefonoan. Indarreko lizentzia federatiboa beharrezkoa da (Gipuzkoa, Araba, Bizkaia edo Nafarroa); klubak beste klubetako jokalarien onarpen-eskubidea gordetzen du.",
   "registration_url": null,
   "slug": "2026-12-28-i-donostiako-gazte-sub-18-txapelketa",
   "source_url": "https://info64.org/i-donostiako-gazte-sub-18-txapelketa",
-  "time_control": "classical",
+  "time_control": "rapid",
   "time_end": null,
-  "time_start": null,
+  "time_start": "17:00",
   "title": "I Donostiako Gazte Sub-18 Txapelketa",
   "town": "Donostia",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

@@ -1,24 +1,22 @@
 {
   "age_data_complete": true,
   "audience": "open",
-  "bases_url": null,
+  "bases_url": "https://www.mikelgurea.com/bases-generales-del-iii-torneo-navideno-mikel-deuna/",
   "capacity": null,
   "categories_raw": [
     "Absoluto"
   ],
   "chess_results_url": "https://info64.org/iii-torneo-navideno-mikel-deuna",
   "created": "2026-11-20",
-  "date_end": "2026-12-29",
+  "date_end": "2026-12-30",
   "date_start": "2026-12-26",
   "eligible_categories": [
     "open"
   ],
-  "elo_detail": "FIDE Standard",
-  "elo_rated": true,
-  "elo_types": [
-    "fide-standard"
-  ],
-  "fee": null,
+  "elo_detail": "No (no requiere licencia federativa)",
+  "elo_rated": false,
+  "elo_types": [],
+  "fee": "18 € adultos (15 € socios MG/MD); 12 € Sub-16 (10 € socios MG/MD)",
   "field_stats": {
     "participants_count": 29,
     "fide_federated_pct": 82.8,
@@ -49,30 +47,30 @@
       "2019": 1
     }
   },
-  "format": "6 rondas, 45'+30\" (1ª ronda 16:30; computa estándar FIDE)",
+  "format": "Suizo 6 rondas, 45'+30\" (R1 sáb 26 dic 17:30; R2 dom 27 dic 16:30, R3 19:30; R4–R6 lun–mié 17:30; hasta 2 byes de 0,5 pt)",
   "lat": 42.82303,
   "lng": -1.61408,
-  "location": "Burlada",
+  "location": "Club Mikel Gurea, Plaza Francisco Ardanaz 8, bajo lateral, 31600 Burlada",
   "location_precision": "town",
   "max_birth_year": null,
   "min_birth_year": null,
-  "organizer": "Club Burlada",
+  "organizer": "Club de Ajedrez Mikel Gurea",
   "poster_path": null,
   "previous_edition": null,
   "province": "Nafarroa",
-  "public_summary": "II Torneo Navideño Mikel Deuna clásico en Burlada, valedero para ELO FIDE Standard.",
-  "public_summary_eu": "Burlatan jokatuko den II. Mikel Deuna Gabonetako txapelketa klasikoa, FIDE Standard ELOrako puntuagarria.",
-  "reg_deadline": null,
+  "public_summary": "III Torneo Navideño Mikel Deuna clásico (6 rondas, 45'+30\") en la sede del Club Mikel Gurea de Burlada (26–30 dic). No valedero para ELO FIDE; abierto sin necesidad de licencia federativa.",
+  "public_summary_eu": "III. Mikel Deuna Gabonetako txapelketa klasikoa (6 txanda, 45'+30\") Burlatako Mikel Gurea klubaren egoitzan (abe 26–30). Ez da FIDE ELOrako baliagarria; ez da lizentzia federatiborik behar.",
+  "reg_deadline": "2026-12-24",
   "reg_open": null,
-  "registration_info": "Consultar bases e inscripción en fnajedrez.com.",
-  "registration_info_eu": "Kontsultatu oinarriak eta izen-ematea fnajedrez.com webgunean.",
+  "registration_info": "Inscripción hasta el 24 de diciembre a las 12:00 por correo en mikeldeunaxk@gmail.com tras abonar la cuota (18 € adultos / 12 € Sub-16; descuentos para socios MG/MD). No se requiere licencia federativa. Contacto: Mikel Razkin (699 559 604).",
+  "registration_info_eu": "Izen-ematea abenduaren 24ko 12:00ak arte mikeldeunaxk@gmail.com helbidean kuota ordaindu ondoren (18 € helduak / 12 € Sub-16; deskontuak MG/MD bazkideentzat). Ez da lizentzia federatiborik behar. Harremana: Mikel Razkin (699 559 604).",
   "registration_url": null,
   "slug": "2026-12-26-ii-torneo-navideno-mikel-deuna",
-  "source_url": "https://xake.net/2026-fva/02-Torneos.html",
+  "source_url": "https://www.mikelgurea.com/bases-generales-del-iii-torneo-navideno-mikel-deuna/",
   "time_control": "classical",
   "time_end": null,
-  "time_start": null,
-  "title": "II Torneo Navideño Mikel Deuna",
+  "time_start": "17:30",
+  "title": "III Torneo Navideño Mikel Deuna",
   "town": "Burlada",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

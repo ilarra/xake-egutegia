@@ -339,8 +339,23 @@ describe('contest confirmation status', () => {
   it('treats contests with active Chess-Results or participant counts as confirmed even if metadata is partial', () => {
     const donostia = TOURNAMENTS.find((t) => t.slug === '2026-12-28-i-donostiako-gazte-sub-18-txapelketa');
     expect(donostia).toBeTruthy();
-    expect(donostia!.elo_rated).toBeNull();
-    expect(isUnconfirmedContest(donostia!)).toBe(false);
+    const partialWithLiveRoster = {
+      ...donostia!,
+      elo_rated: null,
+      elo_detail: 'Por confirmar',
+      time_start: null,
+      bases_url: null,
+      poster_path: null,
+      registration_url: null,
+    };
+    expect(isUnconfirmedContest(partialWithLiveRoster)).toBe(false);
+    expect(
+      isUnconfirmedContest({
+        ...partialWithLiveRoster,
+        chess_results_url: null,
+        field_stats: null,
+      }),
+    ).toBe(true);
   });
 
   it('flags placeholder locations as unconfirmed until a real venue is confirmed', () => {
