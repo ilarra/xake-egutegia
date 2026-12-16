@@ -25,7 +25,7 @@
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-15",
+    "checked_at": "2026-12-16",
     "participants_unit": "teams"
   },
   "format": "Por equipos (4 tableros), Blitz 3'+2\", 16 equipos por invitación",
@@ -58,5 +58,5 @@
   "time_start": "10:15",
   "title": "XXXIX Torneo San Viator",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

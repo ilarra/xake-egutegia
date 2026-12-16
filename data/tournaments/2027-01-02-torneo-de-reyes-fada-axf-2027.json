@@ -20,13 +20,13 @@
   ],
   "fee": "20 € (15 € federados alaveses; titulados gratis)",
   "field_stats": {
-    "participants_count": 55,
-    "fide_federated_pct": 100.0,
-    "fide_elo_pct": 90.9,
-    "elo_avg": 1747,
+    "participants_count": 58,
+    "fide_federated_pct": 98.3,
+    "fide_elo_pct": 89.7,
+    "elo_avg": 1741,
     "elo_min": 1419,
     "elo_max": 2330,
-    "checked_at": "2026-12-15",
+    "checked_at": "2026-12-16",
     "birth_years": {
       "1960": 1,
       "1961": 1,
@@ -58,8 +58,8 @@
       "2012": 2,
       "2013": 4,
       "2014": 2,
-      "2015": 1,
-      "2016": 1,
+      "2015": 3,
+      "2016": 2,
       "2017": 3
     }
   },

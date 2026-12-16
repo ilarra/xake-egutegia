@@ -27,7 +27,7 @@
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-15",
+    "checked_at": "2026-12-16",
     "participants_unit": "teams"
   },
   "format": "Por equipos (4 tableros), suizo 6 rondas, 10'+3\"",
@@ -55,5 +55,5 @@
   "time_start": "16:00",
   "title": "Campeonato de Álava de Rápidas por Equipos 2026 - 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }
