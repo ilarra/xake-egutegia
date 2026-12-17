@@ -34,7 +34,7 @@
     "elo_avg": 1810,
     "elo_min": 1425,
     "elo_max": 2298,
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-17",
     "birth_years": {
       "1963": 2,
       "1965": 1,
@@ -101,5 +101,5 @@
   "time_start": "17:00",
   "title": "Torneo de Navidad de Ajedrez de Zumaia 2026",
   "town": "Zumaia",
-  "updated": "2026-12-16"
+  "updated": "2026-12-17"
 }

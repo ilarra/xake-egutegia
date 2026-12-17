@@ -32,24 +32,25 @@
   ],
   "fee": "27 € senior / 22 € Sub-18–Sub-12 (2010–2016) / 17 € Sub-10–Sub-8 (≥2017)",
   "field_stats": {
-    "participants_count": 30,
-    "fide_federated_pct": 70.0,
-    "fide_elo_pct": 46.7,
-    "elo_avg": 1642,
+    "participants_count": 34,
+    "fide_federated_pct": 67.6,
+    "fide_elo_pct": 44.1,
+    "elo_avg": 1648,
     "elo_min": 1422,
     "elo_max": 2011,
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-17",
     "birth_years": {
       "1949": 1,
       "1956": 1,
       "1967": 1,
       "1970": 1,
+      "1975": 1,
       "1979": 1,
       "1982": 1,
       "1988": 2,
       "2005": 1,
       "2009": 1,
-      "2012": 3,
+      "2012": 4,
       "2013": 2,
       "2014": 1,
       "2015": 2,
@@ -82,5 +83,5 @@
   "time_start": null,
   "title": "Torneo de Navidad 2026",
   "town": "Pamplona",
-  "updated": "2026-12-16"
+  "updated": "2026-12-17"
 }

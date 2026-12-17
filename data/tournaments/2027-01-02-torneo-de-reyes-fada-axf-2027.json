@@ -26,7 +26,7 @@
     "elo_avg": 1741,
     "elo_min": 1419,
     "elo_max": 2330,
-    "checked_at": "2026-12-16",
+    "checked_at": "2026-12-17",
     "birth_years": {
       "1960": 1,
       "1961": 1,
@@ -92,5 +92,5 @@
   "time_start": "17:30",
   "title": "Torneo de Reyes FADA/AXF 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-16"
+  "updated": "2026-12-17"
 }
