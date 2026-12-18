@@ -7,7 +7,7 @@
     "Open",
     "Por equipos (4 tableros)"
   ],
-  "chess_results_url": "https://chess-results.com/tnr1565851.aspx?lan=2",
+  "chess_results_url": "https://chess-results.com/tnr1566406.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2026-12-13",
   "date_start": "2026-12-13",
@@ -19,14 +19,41 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 19,
+    "participants_count": 12,
     "fide_federated_pct": null,
     "fide_elo_pct": null,
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-17",
-    "participants_unit": "teams"
+    "checked_at": "2026-12-18",
+    "participants_unit": "teams",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Abadiño",
+        "points": "37.5"
+      },
+      {
+        "rank": 2,
+        "name": "Martintxo A",
+        "points": "35"
+      },
+      {
+        "rank": 3,
+        "name": "Martintxo B",
+        "points": "29"
+      },
+      {
+        "rank": 4,
+        "name": "Calasanz",
+        "points": "28.5"
+      },
+      {
+        "rank": 5,
+        "name": "Conteneo",
+        "points": "22"
+      }
+    ]
   },
   "format": "Por equipos (4 tableros), Blitz 3'+2\", 16 equipos por invitación",
   "lat": 42.85461,
@@ -58,5 +85,5 @@
   "time_start": "10:15",
   "title": "XXXIX Torneo San Viator",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
 }

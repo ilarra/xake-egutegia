@@ -20,18 +20,19 @@
   "elo_types": [],
   "fee": "5 €",
   "field_stats": {
-    "participants_count": 42,
-    "fide_federated_pct": 92.9,
-    "fide_elo_pct": 71.4,
-    "elo_avg": 1648,
+    "participants_count": 44,
+    "fide_federated_pct": 93.2,
+    "fide_elo_pct": 72.7,
+    "elo_avg": 1653,
     "elo_min": 1406,
     "elo_max": 2011,
-    "checked_at": "2026-12-17",
+    "checked_at": "2026-12-18",
     "birth_years": {
       "1937": 1,
       "1956": 1,
-      "1958": 1,
+      "1958": 2,
       "1960": 1,
+      "1961": 1,
       "1967": 1,
       "1968": 1,
       "1970": 3,
@@ -83,5 +84,5 @@
   "time_start": "10:00",
   "title": "Sakanako XXVI. Xake Txapelketa",
   "town": "Urdiain",
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
 }

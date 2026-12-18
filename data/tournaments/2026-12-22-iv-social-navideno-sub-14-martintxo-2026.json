@@ -21,17 +21,17 @@
   "field_stats": {
     "participants_count": 12,
     "fide_federated_pct": 0.0,
-    "fide_elo_pct": 75.0,
-    "elo_avg": 1566,
+    "fide_elo_pct": 83.3,
+    "elo_avg": 1561,
     "elo_min": 1483,
     "elo_max": 1691,
-    "checked_at": "2026-12-17",
+    "checked_at": "2026-12-18",
     "birth_years": {
       "2012": 3,
-      "2013": 4,
+      "2013": 5,
       "2014": 2,
       "2015": 1,
-      "2016": 2
+      "2016": 1
     }
   },
   "format": "Suizo 7 rondas, 10'+0\"",
@@ -63,5 +63,5 @@
   "time_start": null,
   "title": "IV Social Navideño Sub-14 Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
 }
