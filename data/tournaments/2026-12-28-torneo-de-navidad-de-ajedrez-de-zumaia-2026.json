@@ -28,14 +28,15 @@
   "elo_types": [],
   "fee": "Gratuita",
   "field_stats": {
-    "participants_count": 72,
-    "fide_federated_pct": 83.3,
+    "participants_count": 76,
+    "fide_federated_pct": 84.2,
     "fide_elo_pct": 75.0,
-    "elo_avg": 1808,
+    "elo_avg": 1804,
     "elo_min": 1425,
     "elo_max": 2298,
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-19",
     "birth_years": {
+      "1961": 1,
       "1963": 2,
       "1965": 1,
       "1967": 1,
@@ -66,7 +67,7 @@
       "2008": 1,
       "2009": 1,
       "2010": 4,
-      "2011": 4,
+      "2011": 7,
       "2012": 3,
       "2013": 4,
       "2014": 2,
@@ -103,5 +104,5 @@
   "time_start": "17:00",
   "title": "Torneo de Navidad de Ajedrez de Zumaia 2026",
   "town": "Zumaia",
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
 }

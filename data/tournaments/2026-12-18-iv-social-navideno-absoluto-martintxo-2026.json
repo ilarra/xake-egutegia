@@ -18,16 +18,51 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 27,
+    "participants_count": 28,
     "fide_federated_pct": 0.0,
-    "fide_elo_pct": 85.2,
-    "elo_avg": 1710,
+    "fide_elo_pct": 85.7,
+    "elo_avg": 1716,
     "elo_min": 1462,
     "elo_max": 2169,
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-19",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Morante Rafael, Aritz",
+        "points": "8.5",
+        "elo": 2169
+      },
+      {
+        "rank": 2,
+        "name": "Dominguez Exposito, Ibon",
+        "points": "7.5",
+        "title": "CM",
+        "elo": 2045
+      },
+      {
+        "rank": 3,
+        "name": "Pomares Munoz, Ruben",
+        "points": "6",
+        "elo": 1857
+      },
+      {
+        "rank": 4,
+        "name": "Casas Crespo, Ibai",
+        "points": "6",
+        "title": "AFM",
+        "elo": 1875
+      },
+      {
+        "rank": 5,
+        "name": "Grajales Gorostiaga, Xabier",
+        "points": "5.5",
+        "elo": 1656
+      }
+    ],
     "birth_years": {
       "1971": 1,
       "1983": 1,
+      "1991": 1,
       "1993": 1,
       "1996": 1,
       "1997": 1,
@@ -75,5 +110,5 @@
   "time_start": null,
   "title": "IV Social Navideño Absoluto Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
 }

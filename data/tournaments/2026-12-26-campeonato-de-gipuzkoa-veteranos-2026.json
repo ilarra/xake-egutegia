@@ -21,17 +21,19 @@
   ],
   "fee": null,
   "field_stats": {
-    "participants_count": 5,
+    "participants_count": 8,
     "fide_federated_pct": 100.0,
-    "fide_elo_pct": 80.0,
-    "elo_avg": 1754,
-    "elo_min": 1568,
-    "elo_max": 1884,
-    "checked_at": "2026-12-18",
+    "fide_elo_pct": 87.5,
+    "elo_avg": 1815,
+    "elo_min": 1547,
+    "elo_max": 2070,
+    "checked_at": "2026-12-19",
     "birth_years": {
       "1957": 1,
       "1966": 1,
-      "1974": 1,
+      "1968": 1,
+      "1971": 1,
+      "1974": 2,
       "1975": 1,
       "1976": 1
     }
@@ -61,5 +63,5 @@
   "time_start": "10:00",
   "title": "Campeonato de Gipuzkoa Veteranos 2026",
   "town": "Hondarribia",
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
 }
