@@ -26,7 +26,7 @@
     "elo_avg": 2130,
     "elo_min": 1408,
     "elo_max": 2604,
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-20",
     "birth_years": {
       "1942": 1,
       "1943": 1,
@@ -98,5 +98,5 @@
   "time_start": null,
   "title": "II Torneo Internacional Ciudad de Pamplona – Pepe Leuza in Memoriam",
   "town": "Pamplona",
-  "updated": "2026-12-19"
+  "updated": "2026-12-20"
 }
