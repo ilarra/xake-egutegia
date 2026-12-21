@@ -6,7 +6,7 @@
   "categories_raw": [
     "Open"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://chess-results.com/tnr1571189.aspx?lan=2",
   "created": "2026-12-07",
   "date_end": "2026-12-20",
   "date_start": "2026-12-20",
@@ -17,7 +17,66 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": "4 kg de alimentos no perecederos (Banco de Alimentos / Cruz Roja)",
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 36,
+    "fide_federated_pct": 63.9,
+    "fide_elo_pct": 50.0,
+    "elo_avg": 1709,
+    "elo_min": 1446,
+    "elo_max": 2107,
+    "checked_at": "2026-12-21",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Garcia Arana, Iker",
+        "points": "6.5",
+        "elo": 1893
+      },
+      {
+        "rank": 2,
+        "name": "Dominguez Ofretorio, Javier",
+        "points": "6",
+        "elo": 2107
+      },
+      {
+        "rank": 3,
+        "name": "Gonzalez Bello, Oier",
+        "points": "5",
+        "elo": 1714
+      },
+      {
+        "rank": 4,
+        "name": "Clota Rasero, Eneko",
+        "points": "5",
+        "elo": 1706
+      },
+      {
+        "rank": 5,
+        "name": "Amorena Lavado, Paula",
+        "points": "5",
+        "elo": 1557
+      }
+    ],
+    "birth_years": {
+      "1962": 1,
+      "1965": 1,
+      "1969": 1,
+      "1972": 1,
+      "1973": 1,
+      "1992": 1,
+      "1995": 1,
+      "2000": 1,
+      "2004": 1,
+      "2005": 1,
+      "2006": 1,
+      "2007": 1,
+      "2010": 2,
+      "2011": 3,
+      "2012": 4,
+      "2013": 1,
+      "2014": 1
+    }
+  },
   "format": "Blitz 5'+3\"",
   "lat": 43.31253,
   "lng": -1.89861,
@@ -47,5 +106,5 @@
   "time_start": "11:00",
   "title": "Jaque Mate a la Pobreza 2026",
   "town": "Errenteria",
-  "updated": "2026-12-07"
+  "updated": "2026-12-21"
 }

@@ -27,7 +27,7 @@
     "elo_avg": 1815,
     "elo_min": 1547,
     "elo_max": 2070,
-    "checked_at": "2026-12-20",
+    "checked_at": "2026-12-21",
     "birth_years": {
       "1957": 1,
       "1966": 1,
@@ -63,5 +63,5 @@
   "time_start": "10:00",
   "title": "Campeonato de Gipuzkoa Veteranos 2026",
   "town": "Hondarribia",
-  "updated": "2026-12-20"
+  "updated": "2026-12-21"
 }

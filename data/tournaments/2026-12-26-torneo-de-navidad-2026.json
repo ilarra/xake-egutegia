@@ -32,30 +32,32 @@
   ],
   "fee": "27 € senior / 22 € Sub-18–Sub-12 (2010–2016) / 17 € Sub-10–Sub-8 (≥2017)",
   "field_stats": {
-    "participants_count": 39,
-    "fide_federated_pct": 74.4,
-    "fide_elo_pct": 48.7,
-    "elo_avg": 1654,
+    "participants_count": 49,
+    "fide_federated_pct": 79.6,
+    "fide_elo_pct": 59.2,
+    "elo_avg": 1659,
     "elo_min": 1422,
     "elo_max": 2011,
-    "checked_at": "2026-12-20",
+    "checked_at": "2026-12-21",
     "birth_years": {
       "1949": 1,
       "1956": 1,
+      "1961": 1,
       "1967": 1,
       "1970": 1,
       "1975": 1,
+      "1976": 1,
       "1979": 1,
       "1982": 2,
       "1988": 2,
       "2005": 1,
-      "2009": 1,
-      "2012": 6,
-      "2013": 3,
-      "2014": 1,
-      "2015": 3,
+      "2009": 2,
+      "2012": 7,
+      "2013": 4,
+      "2014": 4,
+      "2015": 4,
       "2016": 2,
-      "2017": 2
+      "2017": 3
     }
   },
   "format": "Clásico, suizo 6 rondas, 60'+30\" (R1–R5 16:30; R6 31 dic 10:00, clausura 13:30; 1 bye de 0,5 pt en R1–R3)",
@@ -83,5 +85,5 @@
   "time_start": null,
   "title": "Torneo de Navidad 2026",
   "town": "Pamplona",
-  "updated": "2026-12-20"
+  "updated": "2026-12-21"
 }

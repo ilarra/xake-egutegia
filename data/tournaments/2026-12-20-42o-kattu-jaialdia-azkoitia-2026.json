@@ -21,23 +21,18 @@
   "elo_types": [],
   "fee": "Gratuita",
   "field_stats": {
-    "participants_count": 15,
-    "fide_federated_pct": 80.0,
-    "fide_elo_pct": 13.3,
+    "participants_count": 13,
+    "fide_federated_pct": 76.9,
+    "fide_elo_pct": 15.4,
     "elo_avg": 1651,
     "elo_min": 1645,
     "elo_max": 1657,
-    "checked_at": "2026-12-20",
+    "checked_at": "2026-12-21",
     "sections": [
       {
         "label": "Sub-12",
         "participants_count": 9,
         "chess_results_url": "https://chess-results.com/tnr1544520.aspx?lan=2"
-      },
-      {
-        "label": "Sub-20",
-        "participants_count": 2,
-        "chess_results_url": "https://chess-results.com/tnr1461823.aspx?lan=2"
       },
       {
         "label": "Sub-14",
@@ -46,8 +41,6 @@
       }
     ],
     "birth_years": {
-      "2010": 1,
-      "2011": 1,
       "2012": 1,
       "2013": 3,
       "2014": 3,
@@ -85,5 +78,5 @@
   "time_start": "10:00",
   "title": "42º Kattu Jaialdia Azkoitia 2026",
   "town": "Azkoitia",
-  "updated": "2026-12-20"
+  "updated": "2026-12-21"
 }

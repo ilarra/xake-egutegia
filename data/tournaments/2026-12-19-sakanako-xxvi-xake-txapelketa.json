@@ -26,7 +26,44 @@
     "elo_avg": 1614,
     "elo_min": 1406,
     "elo_max": 1894,
-    "checked_at": "2026-12-20",
+    "checked_at": "2026-12-21",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Etayo Delgado, Asier",
+        "points": "7",
+        "elo": 1891,
+        "club": "Mikel Gurea"
+      },
+      {
+        "rank": 2,
+        "name": "Iturrioz Salazar, Iker",
+        "points": "7",
+        "elo": 1740,
+        "club": "Zaldi Beltza"
+      },
+      {
+        "rank": 3,
+        "name": "De Pablos Fernandez, Mariano",
+        "points": "6",
+        "elo": 1894,
+        "club": "San Juan"
+      },
+      {
+        "rank": 4,
+        "name": "Viana Aznar, Kaiet",
+        "points": "6",
+        "elo": 1708,
+        "club": "Mikel Gurea"
+      },
+      {
+        "rank": 5,
+        "name": "Castellano Galban, Mikel",
+        "points": "6",
+        "elo": 1769,
+        "club": "Zaldi Beltza"
+      }
+    ],
     "birth_years": {
       "1937": 1,
       "1958": 1,
@@ -81,5 +118,5 @@
   "time_start": "10:00",
   "title": "Sakanako XXVI. Xake Txapelketa",
   "town": "Urdiain",
-  "updated": "2026-12-20"
+  "updated": "2026-12-21"
 }
