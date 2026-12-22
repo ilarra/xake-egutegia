@@ -20,13 +20,13 @@
   ],
   "fee": null,
   "field_stats": {
-    "participants_count": 70,
+    "participants_count": 73,
     "fide_federated_pct": 100.0,
-    "fide_elo_pct": 94.3,
-    "elo_avg": 2130,
+    "fide_elo_pct": 94.5,
+    "elo_avg": 2141,
     "elo_min": 1408,
     "elo_max": 2604,
-    "checked_at": "2026-12-21",
+    "checked_at": "2026-12-22",
     "birth_years": {
       "1942": 1,
       "1943": 1,
@@ -59,12 +59,13 @@
       "2000": 5,
       "2001": 1,
       "2002": 1,
-      "2003": 3,
+      "2003": 4,
       "2004": 3,
       "2005": 6,
       "2006": 1,
       "2007": 1,
-      "2008": 5,
+      "2008": 6,
+      "2009": 1,
       "2010": 2,
       "2011": 1,
       "2012": 4,
@@ -98,5 +99,5 @@
   "time_start": null,
   "title": "II Torneo Internacional Ciudad de Pamplona – Pepe Leuza in Memoriam",
   "town": "Pamplona",
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
 }

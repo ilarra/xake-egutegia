@@ -19,19 +19,48 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 29,
+    "participants_count": 28,
     "fide_federated_pct": 0.0,
-    "fide_elo_pct": 13.8,
+    "fide_elo_pct": 14.3,
     "elo_avg": 1562,
     "elo_min": 1416,
     "elo_max": 1744,
-    "checked_at": "2026-12-21",
+    "checked_at": "2026-12-22",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Mendaza Olano, Aingeru",
+        "points": "7",
+        "elo": 1486
+      },
+      {
+        "rank": 2,
+        "name": "Roncero Robledo, Odei",
+        "points": "6",
+        "elo": 1744
+      },
+      {
+        "rank": 3,
+        "name": "Martinez Piejko, Julian",
+        "points": "5"
+      },
+      {
+        "rank": 4,
+        "name": "Acedo Sanz, Eric",
+        "points": "5"
+      },
+      {
+        "rank": 5,
+        "name": "Lazcano Lopez, Sugoi",
+        "points": "4.5"
+      }
+    ],
     "birth_years": {
       "2014": 7,
       "2015": 3,
       "2016": 8,
       "2017": 3,
-      "2018": 8
+      "2018": 7
     }
   },
   "format": "Suizo 7 rondas, 10'+0\"",
@@ -59,5 +88,5 @@
   "time_start": null,
   "title": "IV Social Navideño Sub-12 Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
 }
