@@ -2571,6 +2571,11 @@ dialog.lightbox::backdrop {
     flex-direction: column;
   }
 
+  /* In a column the 220px flex-basis would set the height, not the width. */
+  .alert-email-input {
+    flex: 0 0 auto;
+  }
+
   .alert-email-row .btn {
     width: 100%;
     justify-content: center;
