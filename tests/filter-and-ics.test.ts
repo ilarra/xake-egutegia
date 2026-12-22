@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import tournamentsData from '../src/generated/tournaments.json';
 import {
   defaultFilterState,
@@ -248,8 +248,16 @@ describe('xake-egutegia ICS generator', () => {
   });
 
   it('serves filtered text/calendar responses from Cloudflare Pages Function', async () => {
+    // Pin "today" so the expected upcoming tournament is not filtered out as past.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(`${FIXED_TODAY}T09:00:00Z`));
     const req = new Request('https://xake-egutegia.pages.dev/calendar.ics?town=onati&km=45&birthYear=2016&includeOpen=0&deadlines=1&lang=es');
-    const res = await onRequestGet({ request: req });
+    let res: Response;
+    try {
+      res = await onRequestGet({ request: req });
+    } finally {
+      vi.useRealTimers();
+    }
     expect(res.status).toBe(200);
     expect(res.headers.get('Content-Type')).toContain('text/calendar');
     const body = (await res.text()).replace(/\r\n /g, '');
@@ -361,12 +369,18 @@ describe('contest confirmation status', () => {
   it('flags placeholder locations as unconfirmed until a real venue is confirmed', () => {
     const bergara = TOURNAMENTS.find((t) => t.slug === '2027-01-17-circuito-escolar-de-gipuzkoa-j2-bergara');
     expect(bergara).toBeTruthy();
-    expect(isPlaceholderLocation(bergara!.location)).toBe(true);
-    expect(isUnconfirmedContest(bergara!)).toBe(true);
+    // Fixture with a placeholder venue: the live record gets its real venue once announced,
+    // so the test must not depend on the current data still being a placeholder.
+    const withPlaceholder = {
+      ...bergara!,
+      location: 'Bergara (sede exacta por confirmar)',
+    };
+    expect(isPlaceholderLocation(withPlaceholder.location)).toBe(true);
+    expect(isUnconfirmedContest(withPlaceholder)).toBe(true);
 
     expect(
       isUnconfirmedContest({
-        ...bergara!,
+        ...withPlaceholder,
         location: 'Polideportivo Labegaraieta, Bergara',
       }),
     ).toBe(false);
