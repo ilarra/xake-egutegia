@@ -25,7 +25,7 @@
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2026-12-22",
+    "checked_at": "2026-12-23",
     "birth_years": {
       "2015": 16,
       "2016": 26
@@ -56,5 +56,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Alevín Individual 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }

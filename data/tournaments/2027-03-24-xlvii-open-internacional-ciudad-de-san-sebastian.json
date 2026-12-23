@@ -1,0 +1,49 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "https://www.fgajedrez.org/wp-content/uploads/2026/12/Bases-Open-Donosti-2027-1.pdf",
+  "capacity": 128,
+  "categories_raw": [
+    "Absoluto"
+  ],
+  "chess_results_url": "https://chess-results.com/tnr1566889.aspx?lan=2",
+  "created": "2026-12-23",
+  "date_end": "2027-03-29",
+  "date_start": "2027-03-24",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Standard (normas)",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": "35–65 € (Sub-18 lic. Gipuzkoa 35/45 €, Sub-18 45/55 €, General lic. Gipuzkoa 45/55 €, General 55/65 €; reducida hasta 10 feb)",
+  "field_stats": null,
+  "format": "Clásico 60'+30\", suizo 9 rondas (acreditación mié 24 mar 16:00, R1 17:00; dobles rondas jue–sáb 10:00 y 16:00; blitz paralelo sáb 27 21:00; R8 dom 16:00; R9 lun 09:30, premios 13:00; hasta 2 byes de 0,5 pt en R1–R6)",
+  "lat": 43.32182,
+  "lng": -1.98607,
+  "location": "Salón de Plenos del Ayuntamiento de Donostia / San Sebastián, Ijentea kalea 1, 20003 Donostia",
+  "location_precision": "venue",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Federación Guipuzcoana de Ajedrez (FGA / GXF)",
+  "poster_path": "/posters/2027-03-24-xlvii-open-internacional-ciudad-de-san-sebastian.webp",
+  "previous_edition": null,
+  "province": "Gipuzkoa",
+  "public_summary": "47ª edición del Open Internacional Ciudad de San Sebastián en el Salón de Plenos del Ayuntamiento de Donostia (Semana Santa 2027). Suizo de 9 rondas a 60'+30\", válido para Elo FIDE y normas de jugador y árbitro, con 8.000 € en premios, aforo de 128 jugadores y torneo blitz paralelo el sábado 27.",
+  "public_summary_eu": "Donostia Hiria Nazioarteko Xake Irekiaren 47. edizioa Donostiako Udaleko Osoko Bilkuren Aretoan (2027ko Aste Santua). 9 txandako suitzarra 60'+30\" erritmoan, FIDE Elorako eta jokalari zein arbitro normetarako baliozkoa, 8.000 € saritan, 128 jokalariko edukiera eta larunbat gaueko blitz txapelketa paraleloa.",
+  "reg_deadline": "2027-03-21",
+  "reg_open": "2027-02-10",
+  "registration_info": "Hasta el 21 de marzo de 2027 mediante formulario online (https://forms.cloud.microsoft/r/aTNsGH7ug7) y envío de justificante de pago a inscripciones@fgajedrez.org. Tarifa reducida hasta el 10 de febrero de 2027.",
+  "registration_info_eu": "2027ko martxoaren 21era arte online inprimakiaren bidez (https://forms.cloud.microsoft/r/aTNsGH7ug7) eta ordainketa-egiaztagiria inscripciones@fgajedrez.org helbidera bidaliz. Tarifa murriztua 2027ko otsailaren 10era arte.",
+  "registration_url": "https://forms.cloud.microsoft/r/aTNsGH7ug7",
+  "slug": "2027-03-24-xlvii-open-internacional-ciudad-de-san-sebastian",
+  "source_url": "https://www.fgajedrez.org/open-internacional/",
+  "time_control": "classical",
+  "time_end": "13:00",
+  "time_start": "17:00",
+  "title": "XLVII Open Internacional Ciudad de San Sebastián 2027",
+  "town": "Donostia-San Sebastián",
+  "updated": "2026-12-23"
+}
