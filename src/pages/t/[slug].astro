@@ -163,6 +163,10 @@ const eloTrackSvgEu =
   t.field_stats && t.field_stats.elo_min !== null && t.field_stats.elo_max !== null
     ? renderEloRangeSvg(t.field_stats.elo_min, t.field_stats.elo_max, t.field_stats.elo_avg, 'eu')
     : '';
+const eloTrackSvgEs =
+  t.field_stats && t.field_stats.elo_min !== null && t.field_stats.elo_max !== null
+    ? renderEloRangeSvg(t.field_stats.elo_min, t.field_stats.elo_max, t.field_stats.elo_avg, 'es')
+    : '';
 
 const detailI18nPayload = {
   slug: t.slug,
@@ -180,6 +184,7 @@ const detailI18nPayload = {
     summaryHtml: summaryHtmlEu,
     regHtml: regHtmlEu,
     fieldStatsHtml: fieldStatsHtmlEu,
+    eloTrackSvg: eloTrackSvgEu,
     birthYearsHtml: birthYearsHtmlEu,
     standingsHtml: standingsHtmlEu,
     tc: tcEu,
@@ -193,6 +198,7 @@ const detailI18nPayload = {
     summaryHtml: summaryHtmlEs,
     regHtml: regHtmlEs,
     fieldStatsHtml: fieldStatsHtmlEs,
+    eloTrackSvg: eloTrackSvgEs,
     birthYearsHtml: birthYearsHtmlEs,
     standingsHtml: standingsHtmlEs,
     tc: tcEs,
@@ -425,7 +431,7 @@ const detailI18nPayload = {
               <dt data-i18n="detailFieldStats">Parte-hartzaileak</dt>
               <dd>
                 <div class="field-stats-inline" id="detail-field-stats" set:html={fieldStatsHtmlEu} />
-                {eloTrackSvgEu && <div class="vis-elo-track-wrap" set:html={eloTrackSvgEu} />}
+                {eloTrackSvgEu && <div class="vis-elo-track-wrap" id="detail-elo-track" set:html={eloTrackSvgEu} />}
               </dd>
             </>
           )}
@@ -789,6 +795,8 @@ const detailI18nPayload = {
       if (regEl && d.regHtml) regEl.innerHTML = d.regHtml;
       const fsEl = document.getElementById('detail-field-stats');
       if (fsEl && d.fieldStatsHtml) fsEl.innerHTML = d.fieldStatsHtml;
+      const eloTrackEl = document.getElementById('detail-elo-track');
+      if (eloTrackEl && d.eloTrackSvg) eloTrackEl.innerHTML = d.eloTrackSvg;
       const byEl = document.getElementById('detail-birth-years');
       if (byEl && d.birthYearsHtml) byEl.innerHTML = d.birthYearsHtml;
       const stEl = document.getElementById('detail-standings');

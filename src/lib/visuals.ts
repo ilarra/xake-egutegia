@@ -422,7 +422,7 @@ export function renderOverviewVisualHtml(
   if (tournaments.length === 0) return '';
 
   const fideCount = tournaments.filter((t) => t.elo_rated === true).length;
-  const youthCount = tournaments.filter((t) => t.audience === 'youth' || t.audience === 'both').length;
+  const nonFideCount = tournaments.length - fideCount;
   const mapSvg = renderTerritoryMapSvg(tournaments, { lang, origin, maxKm });
   const cadenceSvg = renderMonthlyCadenceSvg(tournaments, lang);
   const shares = buildTerritoryShares(tournaments, lang);
@@ -439,9 +439,9 @@ export function renderOverviewVisualHtml(
   const cadenceHeading =
     lang === 'es' ? 'Ritmo mensual' : 'Hileko erritmoa';
 
-  const legendFide = lang === 'es' ? `FIDE ELO (${fideCount})` : `FIDE ELO (${fideCount})`;
-  const legendYouth =
-    lang === 'es' ? `Escolar / juvenil (${youthCount})` : `Eskolarrak / gazteak (${youthCount})`;
+  const legendFide = `FIDE ELO (${fideCount})`;
+  const legendNonFide =
+    lang === 'es' ? `Sin ELO FIDE (${nonFideCount})` : `FIDE ELO gabe (${nonFideCount})`;
   const originLegend = origin
     ? maxKm
       ? `${origin.label} (≤ ${maxKm} km)`
@@ -466,7 +466,7 @@ export function renderOverviewVisualHtml(
           <span class="vis-panel-title">${escapeHtml(mapHeading)}</span>
           <span class="vis-legend">
             <span class="vis-legend-item"><span class="vis-swatch vis-swatch-fide" aria-hidden="true"></span>${escapeHtml(legendFide)}</span>
-            <span class="vis-legend-item"><span class="vis-swatch vis-swatch-std" aria-hidden="true"></span>${escapeHtml(legendYouth)}</span>
+            <span class="vis-legend-item"><span class="vis-swatch vis-swatch-std" aria-hidden="true"></span>${escapeHtml(legendNonFide)}</span>
             ${originLegend ? `<span class="vis-legend-item"><span class="vis-swatch vis-swatch-origin" aria-hidden="true"></span>${escapeHtml(originLegend)}</span>` : ''}
           </span>
         </div>
@@ -507,6 +507,25 @@ export function renderEloRangeSvg(
   const xAvg = eloAvg !== null ? toX(eloAvg) : null;
   const avgLabel = eloAvg !== null ? (lang === 'es' ? `Media ${eloAvg}` : `Batez best. ${eloAvg}`) : '';
 
+  const minLabelGap = 36;
+  const labelEdgeMin = padX + 12;
+  const labelEdgeMax = width - padX - 12;
+  let minLblX = Math.max(labelEdgeMin, Math.min(labelEdgeMax, xMin));
+  let maxLblX = Math.max(labelEdgeMin, Math.min(labelEdgeMax, xMax));
+  if (maxLblX - minLblX < minLabelGap) {
+    const mid = (xMin + xMax) / 2;
+    minLblX = mid - minLabelGap / 2;
+    maxLblX = mid + minLabelGap / 2;
+    if (minLblX < labelEdgeMin) {
+      minLblX = labelEdgeMin;
+      maxLblX = labelEdgeMin + minLabelGap;
+    } else if (maxLblX > labelEdgeMax) {
+      maxLblX = labelEdgeMax;
+      minLblX = labelEdgeMax - minLabelGap;
+    }
+  }
+  const avgLblX = xAvg !== null ? Math.max(labelEdgeMin, Math.min(labelEdgeMax, xAvg)) : null;
+
   return `
     <svg class="vis-elo-track-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="ELO ${eloMin}–${eloMax}${avgLabel ? `, ${avgLabel}` : ''}">
       <line class="vis-elo-rail" x1="${padX}" y1="22" x2="${width - padX}" y2="22" />
@@ -514,13 +533,13 @@ export function renderEloRangeSvg(
       <circle class="vis-elo-end" cx="${xMin.toFixed(1)}" cy="22" r="3.5" />
       <circle class="vis-elo-end" cx="${xMax.toFixed(1)}" cy="22" r="3.5" />
       ${
-        xAvg !== null
+        xAvg !== null && avgLblX !== null
           ? `<circle class="vis-elo-avg" cx="${xAvg.toFixed(1)}" cy="22" r="4.5" />
-             <text class="vis-elo-avg-lbl" x="${xAvg.toFixed(1)}" y="11" text-anchor="middle">${eloAvg}</text>`
+             <text class="vis-elo-avg-lbl" x="${avgLblX.toFixed(1)}" y="11" text-anchor="middle">${eloAvg}</text>`
           : ''
       }
-      <text class="vis-elo-end-lbl" x="${xMin.toFixed(1)}" y="37" text-anchor="middle">${eloMin}</text>
-      <text class="vis-elo-end-lbl" x="${xMax.toFixed(1)}" y="37" text-anchor="middle">${eloMax}</text>
+      <text class="vis-elo-end-lbl" x="${minLblX.toFixed(1)}" y="37" text-anchor="middle">${eloMin}</text>
+      <text class="vis-elo-end-lbl" x="${maxLblX.toFixed(1)}" y="37" text-anchor="middle">${eloMax}</text>
     </svg>
   `;
 }

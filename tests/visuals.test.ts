@@ -66,25 +66,54 @@ describe('subtractive research-visuals SVG generators', () => {
     expect(svg).toContain('data-visual-month=');
   });
 
-  it('summarizes territory shares across all 4 territories and renders overview HTML', () => {
+  it('summarizes territory shares across all 4 territories and renders accurate FIDE / non-FIDE overview HTML', () => {
     const shares = buildTerritoryShares(TOURNAMENTS, 'eu');
     expect(shares.map((s) => s.slug)).toEqual(['gipuzkoa', 'bizkaia', 'araba', 'nafarroa']);
-    const html = renderOverviewVisualHtml(TOURNAMENTS, {
+    const fideCount = TOURNAMENTS.filter((t) => t.elo_rated === true).length;
+    const nonFideCount = TOURNAMENTS.length - fideCount;
+
+    const htmlEu = renderOverviewVisualHtml(TOURNAMENTS, {
       lang: 'eu',
       origin: { lat: 43.0342, lng: -2.4136, label: 'Oñati' },
       maxKm: 75,
     });
-    expect(html).toContain('Datozen txapelketen mapa');
-    expect(html).toContain('Hileko erritmoa');
-    expect(html).toContain('Oñati (≤ 75 km)');
+    expect(htmlEu).toContain('Datozen txapelketen mapa');
+    expect(htmlEu).toContain('Hileko erritmoa');
+    expect(htmlEu).toContain(`FIDE ELO (${fideCount})`);
+    expect(htmlEu).toContain(`FIDE ELO gabe (${nonFideCount})`);
+    expect(htmlEu).toContain('Oñati (≤ 75 km)');
+
+    const htmlEs = renderOverviewVisualHtml(TOURNAMENTS, {
+      lang: 'es',
+      origin: null,
+      maxKm: null,
+    });
+    expect(htmlEs).toContain(`FIDE ELO (${fideCount})`);
+    expect(htmlEs).toContain(`Sin ELO FIDE (${nonFideCount})`);
   });
 
-  it('renders an ELO range dumbbell SVG when min < max', () => {
+  it('renders an ELO range dumbbell SVG and separates labels on narrow or edge spreads', () => {
     const svg = renderEloRangeSvg(1428, 2440, 1836, 'eu');
     expect(svg).toContain('class="vis-elo-track-svg"');
     expect(svg).toContain('1428');
     expect(svg).toContain('1836');
     expect(svg).toContain('2440');
+    expect(svg).toContain('Batez best. 1836');
     expect(renderEloRangeSvg(1800, 1800, 1800, 'eu')).toBe('');
+
+    const narrow = renderEloRangeSvg(1645, 1657, 1651, 'es');
+    expect(narrow).toContain('Media 1651');
+    const xs = Array.from(narrow.matchAll(/class="vis-elo-end-lbl" x="([^"]+)"/g)).map((m) =>
+      Number(m[1]),
+    );
+    expect(xs).toHaveLength(2);
+    expect(xs[1] - xs[0]).toBeGreaterThanOrEqual(35);
+
+    const lowEdge = renderEloRangeSvg(1000, 1020, 1010, 'eu');
+    const lowXs = Array.from(lowEdge.matchAll(/class="vis-elo-end-lbl" x="([^"]+)"/g)).map((m) =>
+      Number(m[1]),
+    );
+    expect(lowXs[0]).toBeGreaterThanOrEqual(24);
+    expect(lowXs[1] - lowXs[0]).toBeGreaterThanOrEqual(35);
   });
 });
