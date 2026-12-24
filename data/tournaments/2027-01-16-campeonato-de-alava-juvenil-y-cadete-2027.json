@@ -11,7 +11,7 @@
   "chess_results_url": null,
   "created": "2026-12-07",
   "date_end": "2027-01-17",
-  "date_start": "2027-01-16",
+  "date_start": "2027-01-15",
   "eligible_categories": [
     "sub-16",
     "sub-18"
@@ -23,7 +23,7 @@
   ],
   "fee": null,
   "field_stats": null,
-  "format": "Clásico 60'+30\", suizo 5–7 rondas (empieza vie 15 si >=16)",
+  "format": "Clásico 60'+30\", liga (5–6) o suizo 5–6 rondas (R1 vie 15 ene 18:15)",
   "lat": 42.83706,
   "lng": -2.68624,
   "location": "Frontones Beti Jai de Mendizorroza, Vitoria-Gasteiz",
@@ -49,8 +49,8 @@
   "source_url": "https://www.fadaajedrez.com/es/competiciones/2027/juvenil-cadete-alava-2027/",
   "time_control": "classical",
   "time_end": null,
-  "time_start": "10:00",
+  "time_start": "18:15",
   "title": "Campeonato de Álava Juvenil y Cadete 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-07"
+  "updated": "2026-12-24"
 }

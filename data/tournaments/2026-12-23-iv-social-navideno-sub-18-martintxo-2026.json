@@ -19,20 +19,51 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 14,
+    "participants_count": 16,
     "fide_federated_pct": 0.0,
-    "fide_elo_pct": 92.9,
-    "elo_avg": 1615,
+    "fide_elo_pct": 93.8,
+    "elo_avg": 1613,
     "elo_min": 1462,
     "elo_max": 1871,
-    "checked_at": "2026-12-23",
+    "checked_at": "2026-12-24",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Echavarri Arraras, Jon",
+        "points": "5",
+        "elo": 1714
+      },
+      {
+        "rank": 2,
+        "name": "Fernandez Santiago, Mikel",
+        "points": "4",
+        "elo": 1840
+      },
+      {
+        "rank": 3,
+        "name": "Preciado Matas, Daniel",
+        "points": "4",
+        "elo": 1871
+      },
+      {
+        "rank": 4,
+        "name": "Grajales Gorostiaga, Xabier",
+        "points": "4",
+        "elo": 1691
+      },
+      {
+        "rank": 5,
+        "name": "Abalos Lopez, Pablo",
+        "points": "4",
+        "elo": 1757
+      }
+    ],
     "birth_years": {
-      "2009": 2,
-      "2010": 1,
+      "2009": 3,
+      "2010": 3,
       "2011": 5,
       "2012": 2,
-      "2013": 3,
-      "2017": 1
+      "2013": 3
     }
   },
   "format": "Suizo 7 rondas, 10'+0\"",
@@ -60,5 +91,5 @@
   "time_start": null,
   "title": "IV Social Navideño Sub-18 Martintxo 2026",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

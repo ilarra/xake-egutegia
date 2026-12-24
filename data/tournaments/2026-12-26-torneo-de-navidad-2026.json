@@ -12,7 +12,7 @@
     "Sub-10",
     "Sub-8"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://info64.org/torneo-de-navidad-2026-1",
   "created": "2026-12-02",
   "date_end": "2026-12-31",
   "date_start": "2026-12-26",
@@ -32,13 +32,13 @@
   ],
   "fee": "27 € senior / 22 € Sub-18–Sub-12 (2010–2016) / 17 € Sub-10–Sub-8 (≥2017)",
   "field_stats": {
-    "participants_count": 61,
-    "fide_federated_pct": 83.6,
-    "fide_elo_pct": 60.7,
-    "elo_avg": 1619,
+    "participants_count": 64,
+    "fide_federated_pct": 84.4,
+    "fide_elo_pct": 62.5,
+    "elo_avg": 1625,
     "elo_min": 1401,
     "elo_max": 2011,
-    "checked_at": "2026-12-22",
+    "checked_at": "2026-12-24",
     "birth_years": {
       "1949": 1,
       "1960": 1,
@@ -47,10 +47,11 @@
       "1970": 1,
       "1974": 1,
       "1975": 1,
-      "1976": 1,
+      "1976": 2,
       "1979": 1,
       "1982": 2,
       "1988": 2,
+      "1989": 1,
       "2005": 1,
       "2009": 2,
       "2011": 1,
@@ -58,7 +59,7 @@
       "2013": 6,
       "2014": 4,
       "2015": 7,
-      "2016": 4,
+      "2016": 5,
       "2017": 4,
       "2018": 1,
       "2020": 1
@@ -89,5 +90,5 @@
   "time_start": null,
   "title": "Torneo de Navidad 2026",
   "town": "Pamplona",
-  "updated": "2026-12-22"
+  "updated": "2026-12-24"
 }

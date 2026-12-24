@@ -20,21 +20,57 @@
   ],
   "fee": "15 € (12 € Sub-18 / +55; >2300 gratis; +3 € el día 17)",
   "field_stats": {
-    "participants_count": 54,
+    "participants_count": 58,
     "fide_federated_pct": 100.0,
-    "fide_elo_pct": 96.3,
-    "elo_avg": 1772,
+    "fide_elo_pct": 96.6,
+    "elo_avg": 1765,
     "elo_min": 1425,
     "elo_max": 2272,
-    "checked_at": "2026-12-17",
+    "checked_at": "2026-12-24",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Becerra, Juan David",
+        "points": "6.5",
+        "title": "FM",
+        "elo": 2254
+      },
+      {
+        "rank": 2,
+        "name": "Fernandez Garcia, Juan Carlos",
+        "points": "6.5",
+        "title": "CM",
+        "elo": 2133
+      },
+      {
+        "rank": 3,
+        "name": "Ruiz Abad, Juan Manuel",
+        "points": "6.5",
+        "elo": 2162
+      },
+      {
+        "rank": 4,
+        "name": "Martel Bruniaux, Malko",
+        "points": "6",
+        "title": "CM",
+        "elo": 2272
+      },
+      {
+        "rank": 5,
+        "name": "Diaz Herrero, Alvaro",
+        "points": "6",
+        "elo": 2252
+      }
+    ],
     "birth_years": {
       "1941": 1,
       "1950": 2,
       "1953": 1,
       "1954": 1,
       "1955": 1,
+      "1956": 1,
       "1957": 1,
-      "1958": 2,
+      "1958": 3,
       "1959": 1,
       "1960": 2,
       "1961": 1,
@@ -42,10 +78,12 @@
       "1964": 1,
       "1967": 2,
       "1968": 2,
+      "1970": 1,
       "1971": 2,
       "1973": 2,
       "1974": 3,
       "1976": 2,
+      "1977": 1,
       "1978": 3,
       "1979": 1,
       "1981": 1,
@@ -94,5 +132,5 @@
   "time_start": null,
   "title": "XXXIII Open Internacional Ayuntamiento de Erandio",
   "town": "Erandio",
-  "updated": "2026-12-17"
+  "updated": "2026-12-24"
 }

@@ -20,13 +20,13 @@
   ],
   "fee": "20 € (15 € federados alaveses; titulados gratis)",
   "field_stats": {
-    "participants_count": 69,
+    "participants_count": 70,
     "fide_federated_pct": 97.1,
-    "fide_elo_pct": 87.0,
+    "fide_elo_pct": 85.7,
     "elo_avg": 1759,
     "elo_min": 1419,
     "elo_max": 2383,
-    "checked_at": "2026-12-23",
+    "checked_at": "2026-12-24",
     "birth_years": {
       "1960": 1,
       "1961": 2,
@@ -54,7 +54,7 @@
       "2001": 1,
       "2005": 1,
       "2007": 1,
-      "2008": 1,
+      "2008": 2,
       "2009": 3,
       "2010": 3,
       "2011": 8,
@@ -95,5 +95,5 @@
   "time_start": "17:30",
   "title": "Torneo de Reyes FADA/AXF 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

@@ -18,13 +18,13 @@
   "elo_types": [],
   "fee": "18 € adultos (15 € socios MG/MD); 12 € Sub-16 (10 € socios MG/MD)",
   "field_stats": {
-    "participants_count": 40,
-    "fide_federated_pct": 85.0,
-    "fide_elo_pct": 60.0,
-    "elo_avg": 1657,
+    "participants_count": 41,
+    "fide_federated_pct": 85.4,
+    "fide_elo_pct": 61.0,
+    "elo_avg": 1650,
     "elo_min": 1414,
     "elo_max": 2182,
-    "checked_at": "2026-12-23",
+    "checked_at": "2026-12-24",
     "birth_years": {
       "1952": 1,
       "1957": 2,
@@ -45,7 +45,7 @@
       "2011": 2,
       "2012": 1,
       "2013": 2,
-      "2015": 3,
+      "2015": 4,
       "2016": 1,
       "2017": 1,
       "2018": 3,
@@ -77,5 +77,5 @@
   "time_start": "17:30",
   "title": "III Torneo Navideño Mikel Deuna",
   "town": "Burlada",
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }
