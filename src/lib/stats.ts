@@ -517,7 +517,8 @@ export function renderBirthYearsDetailHtml(
   const rowsHtml = buckets
     .map((b) => {
       const pct = Math.max(4, Math.round((b.count / maxBucketCount) * 100));
-      return `<div class="birth-year-row"><span class="birth-year-label">${escapeHtml(b.label)}</span><span class="birth-year-bar-track" aria-hidden="true"><span class="birth-year-bar-fill" style="width:${pct}%"></span></span><span class="birth-year-count">${b.count}</span></div>`;
+      const peakClass = buckets.length > 1 && b.count === maxBucketCount ? ' is-peak' : '';
+      return `<div class="birth-year-row${peakClass}"><span class="birth-year-label">${escapeHtml(b.label)}</span><span class="birth-year-bar-track" aria-hidden="true"><span class="birth-year-bar-fill" style="width:${pct}%"></span></span><span class="birth-year-count">${b.count}</span></div>`;
     })
     .join('');
 

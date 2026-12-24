@@ -31,6 +31,7 @@ import {
   renderFieldStatsHtml,
   renderTopFinishersHtml,
 } from '../../lib/stats';
+import { renderEloRangeSvg } from '../../lib/visuals';
 import type { Tournament } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -158,6 +159,10 @@ const birthYearsHtmlEu = showBirthYears ? renderBirthYearsDetailHtml(t, 'eu') : 
 const birthYearsHtmlEs = showBirthYears ? renderBirthYearsDetailHtml(t, 'es') : '';
 const standingsHtmlEu = showStandings ? renderTopFinishersHtml(t, 'eu', { variant: 'detail' }) : '';
 const standingsHtmlEs = showStandings ? renderTopFinishersHtml(t, 'es', { variant: 'detail' }) : '';
+const eloTrackSvgEu =
+  t.field_stats && t.field_stats.elo_min !== null && t.field_stats.elo_max !== null
+    ? renderEloRangeSvg(t.field_stats.elo_min, t.field_stats.elo_max, t.field_stats.elo_avg, 'eu')
+    : '';
 
 const detailI18nPayload = {
   slug: t.slug,
@@ -323,7 +328,7 @@ const detailI18nPayload = {
           )}
           <a
             id="detail-whatsapp-share"
-            class="btn btn-amber"
+            class={showRegisterCta ? 'utility-action' : 'btn btn-amber'}
             href={waHref}
             target="_blank"
             rel="noopener"
@@ -331,15 +336,15 @@ const detailI18nPayload = {
           >
             Partekatu WhatsApp-en
           </a>
-          <a id="detail-newsletter-cta" class="btn btn-sm" href={detailNewsletterHref} data-i18n="newsletterBtn">
+          <a id="detail-newsletter-cta" class="utility-action" href={detailNewsletterHref} data-i18n="newsletterBtn">
             Asteko buletina
           </a>
-          <button type="button" class="btn btn-sm" id="copy-page-link" data-i18n="copyLink">
+          <button type="button" class="utility-action" id="copy-page-link" data-i18n="copyLink">
             Kopiatu esteka
           </button>
           <a
             id="detail-ics-link"
-            class="btn btn-sm btn-ghost"
+            class="utility-action"
             href={singleIcsHref}
             title="Harpidetu egutegira (.ics) / Suscribirse al calendario (.ics)"
           >
@@ -420,6 +425,7 @@ const detailI18nPayload = {
               <dt data-i18n="detailFieldStats">Parte-hartzaileak</dt>
               <dd>
                 <div class="field-stats-inline" id="detail-field-stats" set:html={fieldStatsHtmlEu} />
+                {eloTrackSvgEu && <div class="vis-elo-track-wrap" set:html={eloTrackSvgEu} />}
               </dd>
             </>
           )}

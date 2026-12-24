@@ -27,7 +27,7 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B3B2A" />
+    <meta name="theme-color" content="#082D20" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta
@@ -157,9 +157,9 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
     </footer>
 
     <!-- Submit tournament modal (available on every page) -->
-    <dialog class="modal" id="submit-modal">
+    <dialog class="modal" id="submit-modal" closedby="any" aria-labelledby="submit-modal-title">
       <div class="modal-head">
-        <h2 data-i18n="submitTitle">Bidali zure klubeko txapelketa</h2>
+        <h2 id="submit-modal-title" data-i18n="submitTitle">Bidali zure klubeko txapelketa</h2>
         <button type="button" class="btn btn-sm btn-ghost" data-close-modal="submit-modal" data-i18n="close">
           Itxi
         </button>
@@ -281,11 +281,20 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
         });
       });
 
-      document.querySelectorAll<HTMLDialogElement>('dialog').forEach((dlg) => {
-        dlg.addEventListener('click', (e) => {
-          if (e.target === dlg) dlg.close();
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        document.querySelectorAll<HTMLDialogElement>('dialog').forEach((dlg) => {
+          dlg.addEventListener('click', (e) => {
+            if (e.target !== dlg) return;
+            const rect = dlg.getBoundingClientRect();
+            const isInside =
+              rect.top <= e.clientY &&
+              e.clientY <= rect.top + rect.height &&
+              rect.left <= e.clientX &&
+              e.clientX <= rect.left + rect.width;
+            if (!isInside) dlg.close();
+          });
         });
-      });
+      }
 
       const copyEmailBtn = document.getElementById('copy-submit-email');
       const emailBox = document.getElementById('submit-email-box') as HTMLInputElement | null;

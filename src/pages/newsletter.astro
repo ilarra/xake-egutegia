@@ -41,25 +41,26 @@ const jsonLd = buildBreadcrumbJsonLd(
 
     <div id="nl-status-banner" class="newsletter-banner hidden" role="status" aria-live="polite"></div>
 
-    <div class="newsletter-card">
-      <header class="newsletter-head">
-        <h1
-          class="hub-title"
-          id="nl-heading"
-          data-hub-eu="Asteko xake buletina"
-          data-hub-es="Boletín semanal de torneos"
-        >
-          Asteko xake buletina
-        </h1>
-        <p
-          class="hub-intro"
-          id="nl-intro"
-          data-hub-eu="Astero posta bakarra, zuk aukeratutako egunean, zure iragazkiekin bat datozen datozen 6 asteetako txapelketekin (txapelketa berririk ez badago, ez dizugu mezurik bidaliko)."
-          data-hub-es="Un único correo a la semana, el día que elijas, con los torneos de las próximas 6 semanas que encajan con tus filtros (si no hay torneos, no enviamos nada)."
-        >
-          Astero posta bakarra, zuk aukeratutako egunean, zure iragazkiekin bat datozen datozen 6 asteetako txapelketekin (txapelketa berririk ez badago, ez dizugu mezurik bidaliko).
-        </p>
-      </header>
+    <div class="newsletter-layout">
+      <div class="newsletter-card">
+        <header class="newsletter-head">
+          <h1
+            class="hub-title"
+            id="nl-heading"
+            data-hub-eu="Asteko xake buletina"
+            data-hub-es="Boletín semanal de torneos"
+          >
+            Asteko xake buletina
+          </h1>
+          <p
+            class="hub-intro"
+            id="nl-intro"
+            data-hub-eu="Astero posta bakarra, zuk aukeratutako egunean, zure iragazkiekin bat datozen datozen 6 asteetako txapelketekin (txapelketa berririk ez badago, ez dizugu mezurik bidaliko)."
+            data-hub-es="Un único correo a la semana, el día que elijas, con los torneos de las próximas 6 semanas que encajan con tus filtros (si no hay torneos, no enviamos nada)."
+          >
+            Astero posta bakarra, zuk aukeratutako egunean, zure iragazkiekin bat datozen datozen 6 asteetako txapelketekin (txapelketa berririk ez badago, ez dizugu mezurik bidaliko).
+          </p>
+        </header>
 
       <form id="newsletter-form" class="newsletter-form" novalidate>
         <!-- Honeypot anti-spam field -->
@@ -270,6 +271,40 @@ const jsonLd = buildBreadcrumbJsonLd(
           aria-live="polite"
         ></div>
       </form>
+      </div>
+
+      <aside class="newsletter-aside" aria-label="Asteko buletinaren laburpena">
+        <div class="newsletter-art-frame">
+          <img
+            class="newsletter-art"
+            src="/images/xake-editorial-knight.jpg"
+            alt="Xake zaldia eta txapelketako erlojua"
+            width="1200"
+            height="900"
+            loading="eager"
+          />
+        </div>
+        <div class="newsletter-aside-notes">
+          <p class="newsletter-aside-item">
+            <strong data-hub-eu="Zure neurrira iragazia" data-hub-es="Filtrado a tu medida">Zure neurrira iragazia</strong>
+            <span
+              data-hub-eu="Distantzia, jaiotze-urtea, maila eta FIDE ELO aukerak gorde eta astero posta bakarrean jaso."
+              data-hub-es="Guarda tu localidad, distancia, año de nacimiento y ELO FIDE para recibir un solo correo a la semana."
+            >
+              Distantzia, jaiotze-urtea, maila eta FIDE ELO aukerak gorde eta astero posta bakarrean jaso.
+            </span>
+          </p>
+          <p class="newsletter-aside-item">
+            <strong data-hub-eu="Zaratik gabe" data-hub-es="Sin ruido">Zaratik gabe</strong>
+            <span
+              data-hub-eu="Datozen 6 asteetan bat datorren txapelketarik ez badago, ez dizugu mezurik bidaliko."
+              data-hub-es="Si no hay ningún torneo que encaje en las próximas 6 semanas, no enviamos ningún correo."
+            >
+              Datozen 6 asteetan bat datorren txapelketarik ez badago, ez dizugu mezurik bidaliko.
+            </span>
+          </p>
+        </div>
+      </aside>
     </div>
   </section>
 

@@ -6,11 +6,19 @@ import { TOWNS } from '../lib/filter';
 import { COPY } from '../lib/i18n';
 import { buildCollectionJsonLd, buildWebsiteJsonLd, normalizeSiteUrl } from '../lib/seo';
 import { localizedCategories } from '../lib/text';
+import { renderOverviewVisualHtml } from '../lib/visuals';
 import type { Tournament } from '../lib/types';
 
 const tournaments = tournamentsData as Tournament[];
 const todayIso = new Date().toISOString().slice(0, 10);
 const upcomingStatic = tournaments.filter((t) => t.date_end >= todayIso);
+const defaultTown = TOWNS.find((town) => town.id === SITE_CONFIG.defaultOriginId) || null;
+const initialOverviewHtml = renderOverviewVisualHtml(upcomingStatic, {
+  lang: 'eu',
+  origin: defaultTown ? { lat: defaultTown.lat, lng: defaultTown.lng, label: defaultTown.name } : null,
+  maxKm: null,
+  tab: 'upcoming',
+});
 const siteUrl = normalizeSiteUrl(Astro.site);
 const homeDescription =
   'Euskal Herriko eta inguruko xake txapelketen egutegia (Gipuzkoa, Bizkaia, Araba, Nafarroa): iragazi distantzia, jaiotze-urtea, maila eta FIDE ELOaren arabera.';
@@ -211,6 +219,21 @@ const townsByProvince = Array.from(
     </div>
   </div>
 
+  <!-- Subtractive research-visuals Overview Band (live interactive map + monthly cadence) -->
+  <section class="vis-overview-band" id="vis-overview-band" aria-label="Mapa eta hilabeteka">
+    <button
+      type="button"
+      class="vis-overview-toggle"
+      id="vis-overview-toggle"
+      aria-expanded="false"
+      aria-controls="vis-overview-body"
+    >
+      <span id="vis-overview-toggle-label">Mapa eta hileko erritmoa</span>
+      <span class="vis-overview-toggle-hint" id="vis-overview-toggle-hint">Ikusi</span>
+    </button>
+    <div class="vis-overview-body" id="vis-overview-body" set:html={initialOverviewHtml} />
+  </section>
+
   <!-- Tournament list container (SSR-rendered for instant crawlability & FCP, enhanced client-side) -->
   <div id="fixture-root" aria-live="polite">
     <div class="fixture-list">
@@ -271,9 +294,9 @@ const townsByProvince = Array.from(
   </div>
 
   <!-- Subscribe (.ics) Modal -->
-  <dialog class="modal" id="subscribe-modal">
+  <dialog class="modal" id="subscribe-modal" closedby="any" aria-labelledby="subscribe-modal-title">
     <div class="modal-head">
-      <h2 data-i18n="subscribeTitle">Harpidetu egutegira (.ics)</h2>
+      <h2 id="subscribe-modal-title" data-i18n="subscribeTitle">Harpidetu egutegira (.ics)</h2>
       <button type="button" class="btn btn-sm btn-ghost" data-close-modal="subscribe-modal" data-i18n="close">
         Itxi
       </button>
@@ -303,7 +326,7 @@ const townsByProvince = Array.from(
   </dialog>
 
   <!-- Poster Lightbox -->
-  <dialog class="lightbox" id="poster-lightbox">
+  <dialog class="lightbox" id="poster-lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">
       <div class="modal-head">
         <h2 id="lightbox-title"></h2>
@@ -340,6 +363,7 @@ const townsByProvince = Array.from(
       getLiveTrackingLinks,
       renderTopFinishersHtml,
     } from '../lib/stats';
+    import { renderOverviewVisualHtml } from '../lib/visuals';
     import type {
       DurationFilter,
       EligibleCategory,
@@ -387,6 +411,11 @@ const townsByProvince = Array.from(
       searchInput: document.getElementById('search-input') as HTMLInputElement,
       resultsCount: document.getElementById('results-count') as HTMLElement,
       resetBtn: document.getElementById('reset-filters-btn') as HTMLButtonElement,
+      visOverviewBand: document.getElementById('vis-overview-band') as HTMLElement,
+      visOverviewToggle: document.getElementById('vis-overview-toggle') as HTMLButtonElement,
+      visOverviewToggleLabel: document.getElementById('vis-overview-toggle-label') as HTMLElement,
+      visOverviewToggleHint: document.getElementById('vis-overview-toggle-hint') as HTMLElement,
+      visOverviewBody: document.getElementById('vis-overview-body') as HTMLElement,
       fixtureRoot: document.getElementById('fixture-root') as HTMLElement,
       drawerToggleBtn: document.getElementById('toggle-more-filters') as HTMLButtonElement,
       moreFiltersLabel: document.getElementById('more-filters-label') as HTMLElement,
@@ -679,9 +708,34 @@ const townsByProvince = Array.from(
       lastMatchedCount = matched.length;
       el.resultsCount.textContent = c.resultsCount(matched.length);
 
+      // Update subtractive research-visuals overview band
+      const isVisOpen = el.visOverviewBody.classList.contains('is-open');
+      el.visOverviewToggleLabel.textContent = lang === 'es' ? 'Mapa y ritmo mensual' : 'Mapa eta hileko erritmoa';
+      el.visOverviewToggleHint.textContent = isVisOpen
+        ? lang === 'es'
+          ? 'Ocultar'
+          : 'Ezkutatu'
+        : lang === 'es'
+          ? 'Ver'
+          : 'Ikusi';
+      if (matched.length === 0) {
+        el.visOverviewBand.classList.add('hidden');
+        el.visOverviewBody.innerHTML = '';
+      } else {
+        el.visOverviewBand.classList.remove('hidden');
+        const origin = getOriginCoords(state);
+        el.visOverviewBody.innerHTML = renderOverviewVisualHtml(matched, {
+          lang,
+          origin,
+          maxKm: state.maxKm,
+          tab: state.tab,
+        });
+      }
+
       if (matched.length === 0) {
         el.fixtureRoot.innerHTML = `
           <div class="empty-state">
+            <img class="empty-state-art" src="/images/xake-editorial-knight.jpg" alt="" width="210" height="158" />
             <h3>${escapeHtml(c.emptyTitle)}</h3>
             <p>${escapeHtml(c.emptyBody)}</p>
             <button type="button" class="btn btn-amber" id="empty-reset-btn">${escapeHtml(c.resetFilters)}</button>
@@ -775,7 +829,7 @@ const townsByProvince = Array.from(
       for (const [ym, items] of groups.entries()) {
         sectionsHtml.push(`
           <section class="month-group">
-            <h2 class="month-heading">
+            <h2 class="month-heading" id="month-${escapeHtml(ym)}">
               <span>${escapeHtml(formatMonthHeading(ym, lang))}</span>
               <span class="month-count">${escapeHtml(c.resultsCount(items.length))}</span>
             </h2>
@@ -935,6 +989,49 @@ const townsByProvince = Array.from(
     el.mobileFilterToggle.addEventListener('click', () => {
       const isOpen = el.filterControlsWrap.classList.toggle('is-mobile-open');
       el.mobileFilterToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    el.visOverviewToggle.addEventListener('click', () => {
+      const isOpen = el.visOverviewBody.classList.toggle('is-open');
+      el.visOverviewToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      el.visOverviewToggleHint.textContent = isOpen
+        ? lang === 'es'
+          ? 'Ocultar'
+          : 'Ezkutatu'
+        : lang === 'es'
+          ? 'Ver'
+          : 'Ikusi';
+    });
+
+    function handleVisualActivation(target: EventTarget | null) {
+      const node = target instanceof Element ? target : null;
+      const townGroup = node?.closest<HTMLElement>('[data-visual-town]');
+      if (townGroup?.dataset.visualTown) {
+        state.query = townGroup.dataset.visualTown;
+        drawerOpen = true;
+        render();
+        trackFilterApply('map_town', state.query);
+        return;
+      }
+      const monthCol = node?.closest<HTMLElement>('[data-visual-month]');
+      if (monthCol?.dataset.visualMonth) {
+        const heading = document.getElementById(`month-${monthCol.dataset.visualMonth}`);
+        heading?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    el.visOverviewBody.addEventListener('click', (ev) => {
+      handleVisualActivation(ev.target);
+    });
+
+    el.visOverviewBody.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        const node = ev.target instanceof Element ? ev.target : null;
+        if (node?.closest('[data-visual-town], [data-visual-month]')) {
+          ev.preventDefault();
+          handleVisualActivation(ev.target);
+        }
+      }
     });
 
     el.originSelect.addEventListener('change', () => {
