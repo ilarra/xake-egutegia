@@ -26,13 +26,13 @@
   ],
   "fee": "Gratuita (licencia federativa en vigor de Gipuzkoa, Araba, Bizkaia o Nafarroa)",
   "field_stats": {
-    "participants_count": 26,
-    "fide_federated_pct": 92.3,
-    "fide_elo_pct": 46.2,
-    "elo_avg": 1677,
+    "participants_count": 27,
+    "fide_federated_pct": 92.6,
+    "fide_elo_pct": 48.1,
+    "elo_avg": 1660,
     "elo_min": 1448,
     "elo_max": 2037,
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-25",
     "birth_years": {
       "2008": 3,
       "2009": 2,
@@ -41,7 +41,7 @@
       "2013": 2,
       "2014": 6,
       "2015": 1,
-      "2016": 2,
+      "2016": 3,
       "2017": 1,
       "2018": 1,
       "2019": 2
@@ -72,5 +72,5 @@
   "time_start": "17:00",
   "title": "I Donostiako Gazte Sub-18 Txapelketa",
   "town": "Donostia",
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
 }
