@@ -1,7 +1,7 @@
 {
   "age_data_complete": true,
   "audience": "both",
-  "bases_url": "https://fnajedrez.com/wp-content/uploads/2026/12/Bases-Torneo-de-Navidad-2026-1.pdf",
+  "bases_url": "https://fnajedrez.com/wp-content/uploads/2026/12/Bases-Torneo-de-Navidad-2026-2.pdf",
   "capacity": null,
   "categories_raw": [
     "Absoluto",
@@ -30,15 +30,15 @@
   "elo_types": [
     "fide-standard"
   ],
-  "fee": "27 € senior / 22 € Sub-18–Sub-12 (2010–2016) / 17 € Sub-10–Sub-8 (≥2017)",
+  "fee": "25 € senior / 20 € Sub-18–Sub-12 (2010–2016) / 15 € Sub-10–Sub-8 (≥2017)",
   "field_stats": {
     "participants_count": 65,
-    "fide_federated_pct": 84.6,
-    "fide_elo_pct": 63.1,
-    "elo_avg": 1630,
+    "fide_federated_pct": 87.7,
+    "fide_elo_pct": 64.6,
+    "elo_avg": 1628,
     "elo_min": 1401,
     "elo_max": 2011,
-    "checked_at": "2026-12-25",
+    "checked_at": "2026-12-26",
     "birth_years": {
       "1949": 1,
       "1960": 1,
@@ -62,7 +62,8 @@
       "2015": 7,
       "2016": 5,
       "2017": 4,
-      "2018": 1,
+      "2018": 2,
+      "2019": 1,
       "2020": 1
     }
   },
@@ -77,12 +78,12 @@
   "poster_path": "/posters/2026-12-26-torneo-de-navidad-2026.webp",
   "previous_edition": null,
   "province": "Nafarroa",
-  "public_summary": "Torneo de Navidad 2026 de la FNA en Institución Oberena (Pamplona). Clásico suizo a 6 rondas (60'+30\"), válido para ELO FIDE Standard. Imprescindible estar federado.",
-  "public_summary_eu": "Nafarroako Xake Federazioaren (FNA) 2026ko Gabonetako Txapelketa Iruñeko Oberenan. 6 txandako klasiko suitzarra (60'+30\"), FIDE Standard ELOrako puntuagarria. Ezinbestekoa da federatuta egotea.",
+  "public_summary": "Torneo de Navidad 2026 de la FNA en Institución Oberena (Pamplona). Clásico suizo a 6 rondas (60'+30\"), válido para ELO FIDE Standard.",
+  "public_summary_eu": "Nafarroako Xake Federazioaren (FNA) 2026ko Gabonetako Txapelketa Iruñeko Oberenan. 6 txandako klasiko suitzarra (60'+30\"), FIDE Standard ELOrako puntuagarria.",
   "reg_deadline": "2026-12-22",
   "reg_open": null,
-  "registration_info": "Inscripción en www.fnajedrez.com y pago por transferencia a la FNA (ES04 0081 4363 09 0001031904) enviando justificante a info@fnajedrez.com hasta el 22 de diciembre de 2026 a las 12:00. Imprescindible estar federado.",
-  "registration_info_eu": "Izen-ematea www.fnajedrez.com webgunean eta ordainketa banku-transferentziaz FNAri (ES04 0081 4363 09 0001031904), ordainagiria info@fnajedrez.com helbidera bidalita 2026ko abenduaren 22ko 12:00ak baino lehen. Ezinbestekoa da federatuta egotea.",
+  "registration_info": "Inscripción en www.fnajedrez.com y pago por transferencia a la FNA (ES04 0081 4363 09 0001031904) enviando justificante a info@fnajedrez.com hasta el 22 de diciembre de 2026 a las 12:00.",
+  "registration_info_eu": "Izen-ematea www.fnajedrez.com webgunean eta ordainketa banku-transferentziaz FNAri (ES04 0081 4363 09 0001031904), ordainagiria info@fnajedrez.com helbidera bidalita 2026ko abenduaren 22ko 12:00ak baino lehen.",
   "registration_url": "https://fnajedrez.com/inscripcion-torneo/?inscribirme=8855",
   "slug": "2026-12-26-torneo-de-navidad-2026",
   "source_url": "https://fnajedrez.com/torneos/torneo-de-navidad-2026/",
@@ -91,5 +92,5 @@
   "time_start": null,
   "title": "Torneo de Navidad 2026",
   "town": "Pamplona",
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }

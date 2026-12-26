@@ -9,7 +9,7 @@
     "Juvenil",
     "Cadete"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://chess-results.com/tnr1574114.aspx?lan=2",
   "created": "2026-12-11",
   "date_end": "2027-01-05",
   "date_start": "2026-12-28",
@@ -21,7 +21,27 @@
   "elo_rated": null,
   "elo_types": [],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 38,
+    "fide_federated_pct": 0.0,
+    "fide_elo_pct": 0.0,
+    "elo_avg": null,
+    "elo_min": null,
+    "elo_max": null,
+    "checked_at": "2026-12-26",
+    "sections": [
+      {
+        "label": "Bizkaiko kadete txapelketa - Campeonato cadete de Bizkaia 2027",
+        "participants_count": 28,
+        "chess_results_url": "https://chess-results.com/tnr1574114.aspx?lan=2"
+      },
+      {
+        "label": "Bizkaiko gazte txapelketa - Campeonato juvenil de Bizkaia 2027",
+        "participants_count": 10,
+        "chess_results_url": "https://chess-results.com/tnr1574115.aspx?lan=2"
+      }
+    ]
+  },
   "format": "Clásico 90'+30\", 5 jornadas (28–30 dic y 4–5 ene, 10:15)",
   "lat": 43.32875,
   "lng": -3.03188,
@@ -47,5 +67,5 @@
   "time_start": "10:15",
   "title": "Campeonatos de Bizkaia Juvenil y Cadete 2027",
   "town": "Santurtzi",
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }

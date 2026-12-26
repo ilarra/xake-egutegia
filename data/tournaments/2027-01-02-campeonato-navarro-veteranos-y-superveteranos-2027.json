@@ -20,15 +20,16 @@
   "elo_types": [],
   "fee": "30 €",
   "field_stats": {
-    "participants_count": 21,
+    "participants_count": 22,
     "fide_federated_pct": 100.0,
-    "fide_elo_pct": 66.7,
-    "elo_avg": 1795,
-    "elo_min": 1529,
+    "fide_elo_pct": 68.2,
+    "elo_avg": 1773,
+    "elo_min": 1466,
     "elo_max": 2172,
-    "checked_at": "2026-12-25",
+    "checked_at": "2026-12-26",
     "birth_years": {
       "1949": 2,
+      "1951": 1,
       "1952": 1,
       "1953": 1,
       "1957": 2,
@@ -68,5 +69,5 @@
   "time_start": "10:00",
   "title": "Campeonato Navarro de Ajedrez Veterano y Superveterano 2027",
   "town": "Pamplona",
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }

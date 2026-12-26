@@ -21,14 +21,15 @@
   ],
   "fee": null,
   "field_stats": {
-    "participants_count": 11,
-    "fide_federated_pct": 81.8,
-    "fide_elo_pct": 54.5,
-    "elo_avg": 1604,
-    "elo_min": 1464,
+    "participants_count": 12,
+    "fide_federated_pct": 83.3,
+    "fide_elo_pct": 58.3,
+    "elo_avg": 1582,
+    "elo_min": 1455,
     "elo_max": 1853,
-    "checked_at": "2026-12-25",
+    "checked_at": "2026-12-26",
     "birth_years": {
+      "1936": 1,
       "1978": 2,
       "1993": 1,
       "1994": 1,
@@ -69,5 +70,5 @@
   "time_start": "18:00",
   "title": "Campeonato de Álava Femenino 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }

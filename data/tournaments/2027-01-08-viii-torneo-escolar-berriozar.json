@@ -25,19 +25,19 @@
   "elo_types": [],
   "fee": "6 €",
   "field_stats": {
-    "participants_count": 26,
-    "fide_federated_pct": 65.4,
-    "fide_elo_pct": 26.9,
-    "elo_avg": 1606,
-    "elo_min": 1443,
+    "participants_count": 29,
+    "fide_federated_pct": 65.5,
+    "fide_elo_pct": 27.6,
+    "elo_avg": 1583,
+    "elo_min": 1422,
     "elo_max": 1742,
-    "checked_at": "2026-12-25",
+    "checked_at": "2026-12-26",
     "birth_years": {
       "2013": 1,
       "2014": 1,
-      "2015": 4,
+      "2015": 5,
       "2016": 4,
-      "2017": 2,
+      "2017": 3,
       "2018": 1,
       "2019": 4
     }
@@ -67,5 +67,5 @@
   "time_start": "09:30",
   "title": "VIII Torneo Escolar Berriozar (Circuito Escolar FNA)",
   "town": "Berriozar",
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }
