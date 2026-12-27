@@ -9,7 +9,7 @@
     "Infantil (2013-2014)",
     "Cadete (2011-2012)"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://chess-results.com/tnr1574429.aspx?lan=2",
   "created": "2026-11-20",
   "date_end": "2026-12-26",
   "date_start": "2026-12-26",
@@ -23,7 +23,160 @@
   "elo_rated": false,
   "elo_types": [],
   "fee": null,
-  "field_stats": null,
+  "field_stats": {
+    "participants_count": 82,
+    "fide_federated_pct": 19.5,
+    "fide_elo_pct": 13.4,
+    "elo_avg": 1573,
+    "elo_min": 1449,
+    "elo_max": 1783,
+    "checked_at": "2026-12-27",
+    "sections": [
+      {
+        "label": "Categoria Benjamin",
+        "participants_count": 21,
+        "chess_results_url": "https://chess-results.com/tnr1574429.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "Tabar de la Fuente, Olmo",
+            "points": "6"
+          },
+          {
+            "rank": 2,
+            "name": "Legorburu Legarreta, Aner",
+            "points": "5"
+          },
+          {
+            "rank": 3,
+            "name": "Villanueva Sanchez, Telno",
+            "points": "4"
+          },
+          {
+            "rank": 4,
+            "name": "De Gumuzio, Iñigo",
+            "points": "4"
+          },
+          {
+            "rank": 5,
+            "name": "Ramos Sarabia, Ibai",
+            "points": "4"
+          }
+        ]
+      },
+      {
+        "label": "Categoria Alevin",
+        "participants_count": 32,
+        "chess_results_url": "https://chess-results.com/tnr1574431.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "Lazkano Angulo, Julen",
+            "points": "5"
+          },
+          {
+            "rank": 2,
+            "name": "Benito Alonso, Kimetz",
+            "points": "5"
+          },
+          {
+            "rank": 3,
+            "name": "Gallastegi Arana, Hodei",
+            "points": "5"
+          },
+          {
+            "rank": 4,
+            "name": "Garigorta Martinez, Liher",
+            "points": "5"
+          },
+          {
+            "rank": 5,
+            "name": "Ramos Mosquera, Iker",
+            "points": "4"
+          }
+        ]
+      },
+      {
+        "label": "Categoria infantil",
+        "participants_count": 16,
+        "chess_results_url": "https://chess-results.com/tnr1574432.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "Bengoetxea Olano, Ekain",
+            "points": "6",
+            "elo": 1575
+          },
+          {
+            "rank": 2,
+            "name": "Birdu Ursachi, Alexandre",
+            "points": "5",
+            "elo": 1653
+          },
+          {
+            "rank": 3,
+            "name": "Etxeberria Seijas, Aiur",
+            "points": "4",
+            "elo": 1632
+          },
+          {
+            "rank": 4,
+            "name": "Garcia De Eulate Latorre, Asier",
+            "points": "4",
+            "elo": 1521
+          },
+          {
+            "rank": 5,
+            "name": "Fernandez Arce, Egoitz",
+            "points": "3",
+            "elo": 1490
+          }
+        ]
+      },
+      {
+        "label": "Categoria Cadete",
+        "participants_count": 13,
+        "chess_results_url": "https://chess-results.com/tnr1574434.aspx?lan=2",
+        "top_finishers": [
+          {
+            "rank": 1,
+            "name": "Ademi Omri, Mohamed",
+            "points": "5.5",
+            "elo": 1695
+          },
+          {
+            "rank": 2,
+            "name": "Gallastegi Arana, Ibai",
+            "points": "5"
+          },
+          {
+            "rank": 3,
+            "name": "Saez De Buruaga Zurita, Unai",
+            "points": "4.5",
+            "elo": 1567
+          },
+          {
+            "rank": 4,
+            "name": "Rodriguez Rodriguez, Lara",
+            "points": "4.5",
+            "elo": 1457
+          },
+          {
+            "rank": 5,
+            "name": "Saez De Buruaga Zurita, Mikel",
+            "points": "3.5"
+          }
+        ]
+      }
+    ],
+    "birth_years": {
+      "2010": 1,
+      "2011": 1,
+      "2012": 4,
+      "2013": 4,
+      "2014": 6
+    }
+  },
   "format": null,
   "lat": 43.30627,
   "lng": -2.97255,
@@ -53,5 +206,5 @@
   "time_start": "10:00",
   "title": "Torneo de Ajedrez para Niños Olentzero Erandio 2026",
   "town": "Erandio",
-  "updated": "2026-12-16"
+  "updated": "2026-12-27"
 }

@@ -1,0 +1,52 @@
+{
+  "age_data_complete": true,
+  "audience": "open",
+  "bases_url": "https://www.fadaajedrez.com/alava/2027/BASES-CTO-ALAVA-EQUIPOS-2027.pdf",
+  "capacity": null,
+  "categories_raw": [
+    "Open",
+    "Por equipos (4 tableros)",
+    "Federados Álava",
+    "Preferente"
+  ],
+  "chess_results_url": null,
+  "created": "2026-12-27",
+  "date_end": "2027-03-13",
+  "date_start": "2027-01-23",
+  "eligible_categories": [
+    "open"
+  ],
+  "elo_detail": "FIDE Standard",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": null,
+  "field_stats": null,
+  "format": "Clásico 90'+30\", por equipos (4 tableros), liga a una vuelta, 7 rondas (8 equipos; 23 y 30 ene; 13, 20 y 27 feb; 6 y 13 mar; reserva 20 mar)",
+  "lat": 42.84651,
+  "lng": -2.6724,
+  "location": "Sede FADA (Mendizorroza) y sedes de clubes de Álava, Vitoria-Gasteiz",
+  "location_precision": "town",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Federación Alavesa de Ajedrez (FADA/AXF)",
+  "poster_path": null,
+  "previous_edition": null,
+  "province": "Araba",
+  "public_summary": "Campeonato oficial de Álava por equipos 2027 (Preferente, 8 equipos, 4 tableros, liga 7 rondas clásico 90'+30\" válido para ELO FIDE).",
+  "public_summary_eu": "2027ko Arabako taldekako xake txapelketa ofiziala (Lehentasunezkoa, 8 talde, 4 taula, itzuli bakarreko liga 7 txanda 90'+30\", FIDE ELO balioduna).",
+  "reg_deadline": "2026-12-18",
+  "reg_open": null,
+  "registration_info": "Plazo de inscripción de equipos cerrado (18 dic 2026). Envío del orden de fuerza por los clubes inscritos hasta el 5 ene 2027 (20:00) a falajedrez@gmail.com.",
+  "registration_info_eu": "Taldeen izen-emate epea itxita (2026ko aben 18). Izena emandako klubek indar-ordena 2027ko urt 5eko 20:00ak baino lehen bidali behar dute falajedrez@gmail.com helbidera.",
+  "registration_url": null,
+  "slug": "2027-01-23-campeonato-de-alava-por-equipos-preferente-2027",
+  "source_url": "https://www.fadaajedrez.com/es/competiciones/2027/equipos-alava-2027/",
+  "time_control": "classical",
+  "time_end": null,
+  "time_start": "16:00",
+  "title": "Campeonato de Álava por Equipos Preferente 2027",
+  "town": "Vitoria-Gasteiz",
+  "updated": "2026-12-27"
+}
