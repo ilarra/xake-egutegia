@@ -24,20 +24,20 @@
   "elo_types": [],
   "fee": "6 €",
   "field_stats": {
-    "participants_count": 106,
-    "fide_federated_pct": 48.1,
-    "fide_elo_pct": 18.9,
+    "participants_count": 110,
+    "fide_federated_pct": 47.3,
+    "fide_elo_pct": 18.2,
     "elo_avg": 1550,
     "elo_min": 1410,
     "elo_max": 1742,
-    "checked_at": "2026-12-27",
+    "checked_at": "2026-12-28",
     "birth_years": {
       "2011": 1,
       "2013": 4,
       "2014": 6,
       "2015": 11,
       "2016": 14,
-      "2017": 5,
+      "2017": 6,
       "2018": 4,
       "2019": 5,
       "2020": 1
@@ -68,5 +68,5 @@
   "time_start": "09:30",
   "title": "XVIII Torneo Escolar Oberena (Circuito Escolar FNA)",
   "town": "Pamplona",
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
 }

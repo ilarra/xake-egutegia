@@ -26,7 +26,7 @@
     "elo_avg": 2138,
     "elo_min": 1408,
     "elo_max": 2604,
-    "checked_at": "2026-12-27",
+    "checked_at": "2026-12-28",
     "birth_years": {
       "1942": 1,
       "1943": 1,
@@ -83,11 +83,11 @@
   "max_birth_year": null,
   "min_birth_year": null,
   "organizer": "Federación Navarra de Ajedrez (FNA)",
-  "poster_path": null,
+  "poster_path": "/posters/2027-02-06-ii-torneo-internacional-ciudad-de-pamplona-pepe.webp",
   "previous_edition": null,
   "province": "Nafarroa",
-  "public_summary": "II Torneo Internacional Ciudad de Pamplona clásico (8 días), valedero para ELO FIDE Standard y normas.",
-  "public_summary_eu": "II. Iruña Hiria Nazioarteko Txapelketa klasikoa (8 egun), FIDE Standard ELOrako eta normetarako puntuagarria.",
+  "public_summary": "II Torneo Internacional Ciudad de Pamplona clásico (8 días), valedero para ELO FIDE Standard y normas. Retransmisión en directo de 40 tableros DGT en Chess.com, Lichess y ChessBase (delay de 15 min).",
+  "public_summary_eu": "II. Iruña Hiria Nazioarteko Txapelketa klasikoa (8 egun), FIDE Standard ELOrako eta normetarako puntuagarria. 40 DGT taularen zuzeneko emankizuna Chess.com, Lichess eta ChessBase plataformetan (15 min-eko atzerapenarekin).",
   "reg_deadline": "2027-02-03",
   "reg_open": null,
   "registration_info": "Consultar bases e inscripción en fnajedrez.com y Chess-Results.",
@@ -100,5 +100,5 @@
   "time_start": null,
   "title": "II Torneo Internacional Ciudad de Pamplona – Pepe Leuza in Memoriam",
   "town": "Pamplona",
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
 }
