@@ -89,9 +89,20 @@ export default {
           url.searchParams.has('alert_unsubscribed') ||
           url.searchParams.has('alert_expired') ||
           url.searchParams.has('alert_error')));
-    if (isPrivateQueryPage) {
+    const isSw = url.pathname === '/sw.js';
+    const isManifest = url.pathname === '/manifest.webmanifest';
+    if (isPrivateQueryPage || isSw || isManifest) {
       const headers = new Headers(assetRes.headers);
-      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      if (isPrivateQueryPage) {
+        headers.set('X-Robots-Tag', 'noindex, nofollow');
+      }
+      if (isSw) {
+        headers.set('Cache-Control', 'no-cache');
+      }
+      if (isManifest) {
+        headers.set('Content-Type', 'application/manifest+json; charset=utf-8');
+        headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+      }
       return new Response(assetRes.body, {
         status: assetRes.status,
         statusText: assetRes.statusText,

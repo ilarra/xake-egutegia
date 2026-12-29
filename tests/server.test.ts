@@ -69,6 +69,8 @@ describe('xake.app Node production server', () => {
     fs.writeFileSync(path.join(distDir, 'index.html'), '<!doctype html><title>xake.app</title>', 'utf8');
     fs.writeFileSync(path.join(distDir, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>', 'utf8');
     fs.writeFileSync(path.join(distDir, 'og-default.png'), Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+    fs.writeFileSync(path.join(distDir, 'manifest.webmanifest'), '{"name":"xake.app"}', 'utf8');
+    fs.writeFileSync(path.join(distDir, 'sw.js'), "self.addEventListener('fetch', () => {});", 'utf8');
     fs.writeFileSync(
       path.join(distDir, 't', '2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa', 'index.html'),
       '<!doctype html><h1>Oñati</h1>',
@@ -199,6 +201,18 @@ describe('xake.app Node production server', () => {
     const travEncoded = await sendRawRequest(port, '/%2e%2e/secret.txt');
     expect([400, 404]).toContain(travEncoded.status);
     expect(travEncoded.body.toString('utf8')).not.toContain('do-not-leak');
+  });
+
+  it('serves /manifest.webmanifest and /sw.js with proper MIME types and cache headers', async () => {
+    const manifest = await sendRawRequest(port, '/manifest.webmanifest');
+    expect(manifest.status).toBe(200);
+    expect(manifest.headers['content-type']).toBe('application/manifest+json; charset=utf-8');
+    expect(manifest.headers['cache-control']).toBe('public, max-age=0, must-revalidate');
+
+    const sw = await sendRawRequest(port, '/sw.js');
+    expect(sw.status).toBe(200);
+    expect(sw.headers['content-type']).toBe('application/javascript; charset=utf-8');
+    expect(sw.headers['cache-control']).toBe('no-cache');
   });
 
   it('serves newsletter API routes backed by local SQLite, rate-limits /api/subscribe, and marks /newsletter? noindex', async () => {

@@ -45,6 +45,7 @@ const MIME_TYPES: Record<string, string> = {
   '.js': 'application/javascript; charset=utf-8',
   '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.webp': 'image/webp',
@@ -121,7 +122,10 @@ function cacheControlFor(urlPath: string, ext: string): string {
   if (urlPath.startsWith('/_astro/')) {
     return 'public, max-age=31536000, immutable';
   }
-  if (ext === '.html') {
+  if (urlPath === '/sw.js') {
+    return 'no-cache';
+  }
+  if (ext === '.html' || ext === '.webmanifest') {
     return 'public, max-age=0, must-revalidate';
   }
   return 'public, max-age=3600';

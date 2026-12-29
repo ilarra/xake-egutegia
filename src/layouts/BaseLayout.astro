@@ -36,7 +36,14 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
     />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={SITE_CONFIG.brandName} />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <meta property="og:site_name" content={SITE_CONFIG.brandName} />
     <meta property="og:locale" content="eu_ES" />
@@ -310,6 +317,17 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
           }, 1800);
         } catch {}
       });
+
+      if (
+        'serviceWorker' in navigator &&
+        (window.location.protocol === 'https:' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1')
+      ) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+        });
+      }
     </script>
   </body>
 </html>
