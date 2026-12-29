@@ -28,13 +28,45 @@
   "elo_types": [],
   "fee": "Gratuita",
   "field_stats": {
-    "participants_count": 80,
-    "fide_federated_pct": 78.8,
-    "fide_elo_pct": 70.0,
-    "elo_avg": 1797,
+    "participants_count": 76,
+    "fide_federated_pct": 85.5,
+    "fide_elo_pct": 75.0,
+    "elo_avg": 1829,
     "elo_min": 1425,
     "elo_max": 2258,
-    "checked_at": "2026-12-24",
+    "checked_at": "2026-12-29",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Alfaro Garcia Del Cerro, Juan L",
+        "points": "8",
+        "elo": 2258
+      },
+      {
+        "rank": 2,
+        "name": "ODRIOZOLA COSCOLIN, Alex",
+        "points": "7",
+        "elo": 2233
+      },
+      {
+        "rank": 3,
+        "name": "Alberdi Sololuce, Paulo",
+        "points": "7",
+        "elo": 2241
+      },
+      {
+        "rank": 4,
+        "name": "Gimenez Lopez, Zuhaitz",
+        "points": "7",
+        "elo": 2221
+      },
+      {
+        "rank": 5,
+        "name": "Martinez Aragon, Aitor",
+        "points": "7",
+        "elo": 2108
+      }
+    ],
     "birth_years": {
       "1961": 1,
       "1963": 2,
@@ -42,20 +74,19 @@
       "1967": 1,
       "1969": 2,
       "1971": 4,
-      "1972": 3,
+      "1972": 1,
       "1973": 3,
       "1974": 2,
       "1975": 1,
       "1976": 1,
-      "1981": 1,
       "1982": 1,
       "1983": 1,
       "1984": 1,
       "1985": 1,
+      "1988": 1,
       "1989": 4,
       "1990": 1,
-      "1991": 1,
-      "1992": 1,
+      "1992": 2,
       "1994": 1,
       "1996": 1,
       "1997": 2,
@@ -64,17 +95,17 @@
       "2002": 1,
       "2003": 2,
       "2004": 1,
-      "2005": 2,
+      "2005": 1,
       "2006": 4,
       "2007": 1,
-      "2009": 1,
+      "2009": 2,
       "2010": 4,
-      "2011": 7,
-      "2012": 4,
+      "2011": 8,
+      "2012": 3,
       "2013": 4,
       "2014": 3,
-      "2015": 3,
-      "2016": 3
+      "2015": 2,
+      "2016": 2
     }
   },
   "format": "Blitz, suizo 9 rondas, 3'+2\"",
@@ -106,5 +137,5 @@
   "time_start": "17:00",
   "title": "Torneo de Navidad de Ajedrez de Zumaia 2026",
   "town": "Zumaia",
-  "updated": "2026-12-24"
+  "updated": "2026-12-29"
 }
