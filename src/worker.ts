@@ -50,6 +50,16 @@ export default {
     }
 
     if (url.pathname.startsWith('/api/')) {
+      if (url.pathname.startsWith('/api/live/') || url.pathname === '/api/admin/run-live-tracking') {
+        return new Response(JSON.stringify({ error: 'Live tracking is not supported on Cloudflare Workers' }), {
+          status: 501,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-Robots-Tag': 'noindex, nofollow',
+          },
+        });
+      }
       const deps = buildNewsletterDeps(env);
       if (!deps) {
         return new Response(JSON.stringify({ error: 'Newsletter database not configured' }), {

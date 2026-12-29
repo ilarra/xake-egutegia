@@ -82,13 +82,134 @@ describe('PWA assets and wiring', () => {
 
     expect(() => new vm.Script(code, { filename: 'sw.js' })).not.toThrow();
 
-    for (const listener of ["'install'", "'activate'", "'fetch'"]) {
+    expect(code).toContain('xake-v2');
+    for (const listener of ["'install'", "'activate'", "'fetch'", "'push'", "'notificationclick'"]) {
       expect(code).toContain(`addEventListener(${listener}`);
     }
 
     for (const bypassToken of ['/api/', '/calendar.ics', '/publish', '/sw.js', "'token'", "'alert_token'"]) {
       expect(code).toContain(bypassToken);
     }
+  });
+
+  it('shows notifications on push and guards notificationclick against cross-origin URLs', async () => {
+    const swPath = path.join(PUBLIC_DIR, 'sw.js');
+    const code = fs.readFileSync(swPath, 'utf8');
+
+    const listeners = new Map<string, (event: unknown) => void>();
+    const showNotificationCalls: Array<{ title: string; options: Record<string, unknown> }> = [];
+    const openedWindows: string[] = [];
+    const navigatedWindows: string[] = [];
+    const focusedWindows: string[] = [];
+    let mockClients: Array<{ url: string; navigate: (u: string) => Promise<unknown>; focus: () => Promise<void> }> = [];
+
+    const selfMock = {
+      location: { origin: 'https://xake.app' },
+      addEventListener(type: string, handler: (event: unknown) => void) {
+        listeners.set(type, handler);
+      },
+      registration: {
+        async showNotification(title: string, options: Record<string, unknown>) {
+          showNotificationCalls.push({ title, options });
+        },
+      },
+      clients: {
+        async matchAll() {
+          return mockClients;
+        },
+        async openWindow(url: string) {
+          openedWindows.push(url);
+        },
+      },
+      skipWaiting() {},
+    };
+
+    const context = vm.createContext({ self: selfMock, URL, Response, Promise });
+    vm.runInContext(code, context, { filename: 'sw.js' });
+
+    const pushHandler = listeners.get('push');
+    const clickHandler = listeners.get('notificationclick');
+    expect(pushHandler).toBeTypeOf('function');
+    expect(clickHandler).toBeTypeOf('function');
+
+    const pushPending: Promise<unknown>[] = [];
+    pushHandler!({
+      data: {
+        json: () => ({
+          title: 'I Donostiako Gazte Sub-18 — R4',
+          body: '7. mahaia (Zuriak)',
+          url: '/t/2026-12-28-donosti-sub18#live',
+          tag: 'live:2026-12-28-donosti-sub18:main',
+        }),
+      },
+      waitUntil(p: Promise<unknown>) {
+        pushPending.push(p);
+      },
+    });
+    await Promise.all(pushPending);
+    expect(showNotificationCalls).toEqual([
+      {
+        title: 'I Donostiako Gazte Sub-18 — R4',
+        options: {
+          body: '7. mahaia (Zuriak)',
+          icon: '/icons/icon-192.png',
+          badge: '/icons/icon-192.png',
+          tag: 'live:2026-12-28-donosti-sub18:main',
+          renotify: true,
+          data: { url: '/t/2026-12-28-donosti-sub18#live' },
+        },
+      },
+    ]);
+
+    // Reject cross-origin and protocol-relative URLs, falling back to '/'
+    for (const unsafeUrl of ['https://evil.example/phish', '//evil.example/phish', 'javascript:alert(1)']) {
+      openedWindows.length = 0;
+      let closed = false;
+      const pending: Promise<unknown>[] = [];
+      clickHandler!({
+        notification: {
+          close() {
+            closed = true;
+          },
+          data: { url: unsafeUrl },
+        },
+        waitUntil(p: Promise<unknown>) {
+          pending.push(p);
+        },
+      });
+      await Promise.all(pending);
+      expect(closed).toBe(true);
+      expect(openedWindows).toEqual(['https://xake.app/']);
+    }
+
+    // Reuse existing same-origin window client for safe relative path
+    mockClients = [
+      {
+        url: 'https://xake.app/',
+        async navigate(u: string) {
+          navigatedWindows.push(u);
+          return this;
+        },
+        async focus() {
+          focusedWindows.push('focused');
+        },
+      },
+    ];
+    openedWindows.length = 0;
+    const reusePending: Promise<unknown>[] = [];
+    clickHandler!({
+      notification: {
+        close() {},
+        data: { url: '/t/2026-12-28-donosti-sub18?section=open#live' },
+      },
+      waitUntil(p: Promise<unknown>) {
+        reusePending.push(p);
+      },
+    });
+    await Promise.all(reusePending);
+    expect(navigatedWindows).toEqual(['https://xake.app/t/2026-12-28-donosti-sub18?section=open#live']);
+    expect(focusedWindows).toEqual(['focused']);
+    expect(openedWindows).toEqual([]);
   });
 
   it('links manifest, icons, and service worker registration from BaseLayout.astro', () => {

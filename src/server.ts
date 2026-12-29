@@ -8,6 +8,9 @@ import tournamentsData from './generated/tournaments.json';
 import { SITE_CONFIG } from './lib/config';
 import { handleContestAlertsApi } from './lib/alerts/handlers';
 import { handleCommunitiesApi } from './lib/communities/handlers';
+import { handleLiveApi, type LiveApiDeps } from './lib/live/handlers';
+import { createWebPushSender, readVapidConfigFromEnv, type WebPushSender } from './lib/live/push';
+import { fanOutLiveEvent, startLiveTrackingHeartbeat } from './lib/live/scheduler';
 import { handleNewsletterApi, type NewsletterDeps } from './lib/newsletter/handlers';
 import { createResendSender } from './lib/newsletter/resend';
 import { openSqliteDatabase, type SqliteDbHandle } from './lib/newsletter/sqlite-db';
@@ -28,16 +31,26 @@ export interface NewsletterServerOptions {
   subscribeRateLimit?: { maxRequests: number; windowMs: number };
 }
 
+export interface LiveServerOptions {
+  vapidPublicKey?: string | null;
+  pushSender?: WebPushSender | null;
+  fetchHtml?: (url: string) => Promise<string>;
+  random?: () => number;
+  subscribeRateLimit?: { maxRequests: number; windowMs: number };
+}
+
 export interface AppServerOptions {
   distDir?: string;
   canonicalHost?: string;
   weatherFetch?: typeof fetch;
   now?: () => Date;
   newsletter?: NewsletterServerOptions;
+  live?: LiveServerOptions;
 }
 
 const MAX_API_BODY_BYTES = 64 * 1024;
 const DEFAULT_SUBSCRIBE_RATE_LIMIT = { maxRequests: 10, windowMs: 10 * 60 * 1000 };
+const DEFAULT_LIVE_SUBSCRIBE_RATE_LIMIT = { maxRequests: 20, windowMs: 10 * 60 * 1000 };
 
 const MIME_TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -202,14 +215,30 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
   const wwwHost = `www.${canonicalHost}`;
 
   const nlOpts = options.newsletter || {};
+  const liveOpts = options.live || {};
   let sqliteHandle: SqliteDbHandle | null = null;
   let resolvedDb: D1LikeDatabase | null = nlOpts.db || null;
   let dbInitFailed = false;
 
   const rateCfg = nlOpts.subscribeRateLimit || DEFAULT_SUBSCRIBE_RATE_LIMIT;
   const allowSubscribeIp = createIpRateLimiter(rateCfg.maxRequests, rateCfg.windowMs);
+  const liveRateCfg = liveOpts.subscribeRateLimit || DEFAULT_LIVE_SUBSCRIBE_RATE_LIMIT;
+  const allowLiveSubscribeIp = createIpRateLimiter(liveRateCfg.maxRequests, liveRateCfg.windowMs);
 
-  function getNewsletterDeps(): NewsletterDeps | null {
+  const envVapid =
+    liveOpts.vapidPublicKey === undefined && liveOpts.pushSender === undefined
+      ? readVapidConfigFromEnv()
+      : null;
+  const resolvedVapidPublicKey =
+    liveOpts.vapidPublicKey !== undefined ? liveOpts.vapidPublicKey : (envVapid?.publicKey ?? null);
+  const resolvedPushSender =
+    liveOpts.pushSender !== undefined
+      ? liveOpts.pushSender
+      : envVapid
+        ? createWebPushSender(envVapid)
+        : null;
+
+  function ensureDb(): D1LikeDatabase | null {
     if (!resolvedDb && !dbInitFailed) {
       const dbPath = nlOpts.dbPath || process.env.NEWSLETTER_DB_PATH || '/data/newsletter.sqlite';
       try {
@@ -221,7 +250,12 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
         return null;
       }
     }
-    if (!resolvedDb) return null;
+    return resolvedDb;
+  }
+
+  function getNewsletterDeps(): NewsletterDeps | null {
+    const db = ensureDb();
+    if (!db) return null;
 
     const resendApiKey = nlOpts.resendApiKey ?? process.env.RESEND_API_KEY ?? '';
     const mailFrom = nlOpts.mailFrom ?? process.env.MAIL_FROM ?? 'xake.app <egutegia@xake.app>';
@@ -233,7 +267,7 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
     const maxDailySends = Number.isFinite(rawMax) && rawMax > 0 ? rawMax : 90;
 
     return {
-      db: resolvedDb,
+      db,
       sender: nlOpts.sender || createResendSender(resendApiKey, mailFrom, fetch, mailReplyTo),
       tournaments: tournamentsData as Tournament[],
       siteUrl,
@@ -241,6 +275,38 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
       maxDailySends,
       now: options.now,
       getWeather: (ts, todayISO) => getWeatherForTournaments(ts, todayISO, { fetchFn: options.weatherFetch }),
+    };
+  }
+
+  function getLiveApiDeps(): LiveApiDeps | null {
+    const db = ensureDb();
+    if (!db) return null;
+    const adminSecret = nlOpts.adminSecret ?? process.env.ADMIN_SECRET;
+    return {
+      db,
+      tournaments: tournamentsData as Tournament[],
+      vapidPublicKey: resolvedVapidPublicKey,
+      pushSender: resolvedPushSender,
+      now: options.now,
+      random: liveOpts.random,
+      adminSecret,
+      fetchHtml: liveOpts.fetchHtml,
+      scheduleFanOut: (slug, sectionKey) => {
+        void fanOutLiveEvent(
+          {
+            db,
+            tournaments: tournamentsData as Tournament[],
+            pushSender: resolvedPushSender,
+            now: options.now,
+            random: liveOpts.random,
+            fetchHtml: liveOpts.fetchHtml,
+          },
+          slug,
+          sectionKey,
+        ).catch((err) => {
+          console.error('Live push fan-out failed:', err);
+        });
+      },
     };
   }
 
@@ -312,24 +378,40 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
     }
 
     if (url.pathname.startsWith('/api/')) {
+      const isLiveRoute =
+        url.pathname.startsWith('/api/live/') || url.pathname === '/api/admin/run-live-tracking';
+      const clientIp =
+        firstHeaderValue(req.headers['cf-connecting-ip']) ||
+        firstHeaderValue(req.headers['x-forwarded-for']) ||
+        req.socket.remoteAddress ||
+        'unknown';
+
       if (
         (url.pathname === '/api/subscribe' || url.pathname === '/api/contest-alerts/subscribe') &&
         method === 'POST'
       ) {
-        const clientIp =
-          firstHeaderValue(req.headers['cf-connecting-ip']) ||
-          firstHeaderValue(req.headers['x-forwarded-for']) ||
-          req.socket.remoteAddress ||
-          'unknown';
         if (!allowSubscribeIp(clientIp)) {
           sendJson(res, 429, { error: 'Too many requests, please try again later' }, isHead);
           return;
         }
       }
 
-      const deps = getNewsletterDeps();
-      if (!deps) {
-        sendJson(res, 503, { error: 'Newsletter database unavailable' }, isHead);
+      if (url.pathname === '/api/live/push/subscribe' && method === 'POST') {
+        if (!allowLiveSubscribeIp(clientIp)) {
+          sendJson(res, 429, { error: 'Too many requests, please try again later' }, isHead);
+          return;
+        }
+      }
+
+      const liveDeps = isLiveRoute ? getLiveApiDeps() : null;
+      const deps = isLiveRoute ? null : getNewsletterDeps();
+      if ((isLiveRoute && !liveDeps) || (!isLiveRoute && !deps)) {
+        sendJson(
+          res,
+          503,
+          { error: isLiveRoute ? 'Live tracking database unavailable' : 'Newsletter database unavailable' },
+          isHead,
+        );
         return;
       }
 
@@ -359,10 +441,11 @@ export function createAppServer(options: AppServerOptions = {}): http.Server {
           body: bodyBuf && bodyBuf.byteLength > 0 ? new Uint8Array(bodyBuf) : undefined,
         });
 
-        const webRes =
-          (await handleNewsletterApi(webReq, deps)) ||
-          (await handleContestAlertsApi(webReq, deps)) ||
-          (await handleCommunitiesApi(webReq, deps));
+        const webRes = isLiveRoute
+          ? await handleLiveApi(webReq, liveDeps!)
+          : (await handleNewsletterApi(webReq, deps!)) ||
+            (await handleContestAlertsApi(webReq, deps!)) ||
+            (await handleCommunitiesApi(webReq, deps!));
         if (!webRes) {
           sendJson(res, 404, { error: 'Not Found' }, isHead);
           return;
@@ -480,7 +563,46 @@ if (isEntrypoint()) {
   const port = Number(process.env.PORT || 3000);
   const host = process.env.HOST || '0.0.0.0';
   const distDir = resolveDefaultDistDir();
-  const server = createAppServer({ distDir });
+  const dbPath = process.env.NEWSLETTER_DB_PATH || '/data/newsletter.sqlite';
+
+  let entrypointDb: SqliteDbHandle | null = null;
+  try {
+    entrypointDb = openSqliteDatabase(dbPath);
+  } catch (err) {
+    console.error(`Failed to open SQLite DB for live tracking heartbeat at ${dbPath}:`, err);
+  }
+
+  const envVapid = readVapidConfigFromEnv();
+  const pushSender = envVapid ? createWebPushSender(envVapid) : null;
+  const server = createAppServer({
+    distDir,
+    newsletter: entrypointDb ? { db: entrypointDb.db } : undefined,
+    live: {
+      vapidPublicKey: envVapid?.publicKey ?? null,
+      pushSender,
+    },
+  });
+
+  let heartbeat = entrypointDb
+    ? startLiveTrackingHeartbeat({
+        db: entrypointDb.db,
+        tournaments: tournamentsData as Tournament[],
+        pushSender,
+      })
+    : null;
+
+  server.on('close', () => {
+    heartbeat?.stop();
+    heartbeat = null;
+    if (entrypointDb) {
+      try {
+        entrypointDb.close();
+      } catch {
+        // ignore close errors during shutdown
+      }
+      entrypointDb = null;
+    }
+  });
 
   server.listen(port, host, () => {
     console.log(`xake.app listening on http://${host}:${port} (dist: ${distDir})`);
@@ -488,6 +610,8 @@ if (isEntrypoint()) {
 
   const shutdown = (signal: string) => {
     console.log(`Received ${signal}, shutting down...`);
+    heartbeat?.stop();
+    heartbeat = null;
     server.close(() => process.exit(0));
     server.closeIdleConnections?.();
   };

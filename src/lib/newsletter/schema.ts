@@ -123,4 +123,71 @@ CREATE TABLE IF NOT EXISTS community_publish_log (
 
 CREATE INDEX IF NOT EXISTS idx_community_channels_community_sort ON community_channels(community_id, sort_order);
 CREATE INDEX IF NOT EXISTS idx_community_publish_log_channel_status ON community_publish_log(channel_id, status);
+
+CREATE TABLE IF NOT EXISTS live_contest_states (
+  slug TEXT NOT NULL,
+  section_key TEXT NOT NULL,
+  provider TEXT NOT NULL,
+  source_url TEXT NOT NULL,
+  declared_total_rounds INTEGER, -- authoritative count from art=0 / info64 round list
+  snapshot_json TEXT,
+  highest_paired_round INTEGER NOT NULL DEFAULT 0, -- monotonic event baseline (never regresses)
+  final_detected_at TEXT,        -- ISO timestamp when final_standings was first confirmed
+  latest_event_key TEXT,         -- e.g. 'round_pairings:4' or 'final_standings:9'
+  last_fanned_out_event_key TEXT,-- highest event already queued/processed for watches
+  round_detected_at TEXT,        -- ISO timestamp when latest round_pairings was first seen
+  last_checked_at TEXT,
+  next_check_at TEXT,
+  consecutive_errors INTEGER NOT NULL DEFAULT 0,
+  last_error TEXT,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (slug, section_key)
+);
+
+CREATE TABLE IF NOT EXISTS push_subscriptions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  endpoint TEXT NOT NULL UNIQUE,
+  p256dh TEXT NOT NULL,
+  auth TEXT NOT NULL,
+  lang TEXT NOT NULL DEFAULT 'eu',
+  user_agent TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS live_contest_watches (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  subscription_id INTEGER NOT NULL REFERENCES push_subscriptions(id) ON DELETE CASCADE,
+  slug TEXT NOT NULL,
+  section_key TEXT NOT NULL,
+  pinned_player_key TEXT,
+  pinned_player_name TEXT,
+  manage_token TEXT NOT NULL UNIQUE,
+  status TEXT NOT NULL DEFAULT 'active',  -- 'active' | 'expired'
+  needs_baseline INTEGER NOT NULL DEFAULT 0, -- 1 when subscribe ran during an upstream outage
+  last_notified_event_key TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  UNIQUE(subscription_id, slug, section_key)
+);
+
+CREATE TABLE IF NOT EXISTS live_push_sends (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  watch_id INTEGER NOT NULL REFERENCES live_contest_watches(id) ON DELETE CASCADE,
+  event_key TEXT NOT NULL,
+  status TEXT NOT NULL,          -- 'sending' | 'sent' | 'failed'
+  attempts INTEGER NOT NULL DEFAULT 1,
+  next_retry_at TEXT,            -- populated on transient failures (429/5xx/network)
+  error TEXT,
+  sent_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  UNIQUE(watch_id, event_key)
+);
+
+CREATE INDEX IF NOT EXISTS idx_live_watches_status_slug_sec
+  ON live_contest_watches(status, slug, section_key);
+CREATE INDEX IF NOT EXISTS idx_live_states_next_check
+  ON live_contest_states(next_check_at);
+CREATE INDEX IF NOT EXISTS idx_live_push_sends_retry
+  ON live_push_sends(status, next_retry_at);
 `;

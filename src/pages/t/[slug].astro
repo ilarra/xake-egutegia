@@ -4,6 +4,7 @@ import tournamentsData from '../../generated/tournaments.json';
 import { buildTournamentSnapshot, extractRegistrationLinks } from '../../lib/alerts/detect';
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays, getContestPhase, getMadridNow } from '../../lib/filter';
+import { resolveLiveSources } from '../../lib/live/sources';
 import { buildTournamentMapData } from '../../lib/map';
 import {
   buildBreadcrumbJsonLd,
@@ -113,6 +114,7 @@ const phaseAtBuild = getContestPhase(
 const isLiveAtBuild = phaseAtBuild === 'live';
 const isFinishedTodayAtBuild = phaseAtBuild === 'likely_finished';
 const liveLinks = getLiveTrackingLinks(t);
+const liveSources = resolveLiveSources(t);
 const mapData = buildTournamentMapData(t);
 const showStats = hasVisibleStats(t);
 const showBirthYears = hasBirthYears(t);
@@ -180,6 +182,11 @@ const detailI18nPayload = {
   formatRaw: t.format,
   hasTopFinishers: showStandings || hasTopFinishers(t),
   hasRoster: hasRosterAtBuild,
+  liveSources: liveSources.map(({ sectionKey, label, sourceUrl }) => ({
+    sectionKey,
+    label,
+    sourceUrl,
+  })),
   eu: {
     summaryHtml: summaryHtmlEu,
     regHtml: regHtmlEu,
@@ -357,6 +364,179 @@ const detailI18nPayload = {
             .ics
           </a>
         </div>
+
+        {liveSources.length > 0 && (
+          <section id="live" class="live-tracker-card hidden" aria-labelledby="live-card-heading">
+            <div class="live-card-head">
+              <div class="live-card-title-group">
+                <span class="live-dot live-card-dot" aria-hidden="true"></span>
+                <h2 id="live-card-heading" class="live-card-heading" data-i18n="liveCardHeading">
+                  Zuzenean
+                </h2>
+              </div>
+              <div class="live-card-meta">
+                <span id="live-updated-text" class="live-updated-text hidden"></span>
+                <button
+                  type="button"
+                  id="live-refresh-btn"
+                  class="live-icon-btn"
+                  aria-label="Eguneratu"
+                  title="Eguneratu"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="15"
+                    height="15"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                    <path d="M21 3v6h-6" />
+                  </svg>
+                  <span class="live-refresh-label sr-only" data-i18n="liveRefreshBtn">Eguneratu</span>
+                </button>
+                <a
+                  id="live-external-link"
+                  class="live-icon-btn"
+                  href={liveSources[0].sourceUrl}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Ireki iturri ofiziala"
+                  title="Ireki iturri ofiziala"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="15"
+                    height="15"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 3h6v6" />
+                    <path d="M10 14 21 3" />
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div id="live-sections" class="live-sections hidden" role="group"></div>
+
+            <div id="live-push-row" class="live-controls-row">
+              <div class="live-push-block">
+                <button
+                  type="button"
+                  id="live-push-btn"
+                  class="live-push-btn hidden"
+                  aria-pressed="false"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="15"
+                    height="15"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                  </svg>
+                  <span class="live-push-label" data-i18n="liveFollowBtn">
+                    Jarraitu txandak gailu honetan
+                  </span>
+                </button>
+                <p id="live-push-hint" class="live-push-hint hidden" role="status" aria-live="polite"></p>
+                <p id="live-push-privacy" class="live-privacy-note hidden">
+                  <span id="live-push-privacy-text" data-i18n="livePushPrivacyNote">
+                    Nabigatzailearen push zerbitzuen bidez bidaltzen da.
+                  </span>{' '}
+                  <a
+                    id="live-push-privacy-link"
+                    class="inline-link"
+                    href="/privacy"
+                    data-i18n="privacyLink"
+                  >
+                    Pribatutasuna
+                  </a>
+                </p>
+              </div>
+
+              <div id="live-pin-wrap" class="live-pin-wrap hidden">
+                <label id="live-pin-label" class="live-pin-label" for="live-pin-input" data-i18n="livePinLabel">
+                  Finkatu jokalaria
+                </label>
+                <div class="live-pin-controls">
+                  <input
+                    id="live-pin-input"
+                    class="live-pin-input"
+                    type="search"
+                    maxlength="160"
+                    list="live-players-list"
+                    autocomplete="off"
+                    placeholder="Bilatu jokalaria..."
+                  />
+                  <datalist id="live-players-list"></datalist>
+                  <button
+                    type="button"
+                    id="live-pin-clear"
+                    class="live-pin-clear hidden"
+                    data-i18n="livePinClear"
+                  >
+                    Kendu
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="live-pinned-summary" class="live-pinned-summary hidden"></div>
+            <div id="live-status-banner" class="live-banner hidden" role="status" aria-live="polite"></div>
+
+            <div id="live-tabs" class="live-tabs hidden" role="tablist">
+              <button
+                type="button"
+                id="live-tab-pairings"
+                class="live-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="live-body"
+              >
+                Parekatzeak
+              </button>
+              <button
+                type="button"
+                id="live-tab-results"
+                class="live-tab hidden"
+                role="tab"
+                aria-selected="false"
+                aria-controls="live-body"
+              >
+                Emaitzak
+              </button>
+              <button
+                type="button"
+                id="live-tab-standings"
+                class="live-tab"
+                role="tab"
+                aria-selected="true"
+                aria-controls="live-body"
+              >
+                Sailkapena
+              </button>
+            </div>
+
+            <div id="live-body" class="live-body" role="tabpanel"></div>
+          </section>
+        )}
 
         {showStandings && <div id="detail-standings" set:html={standingsHtmlEu} />}
 
@@ -700,12 +880,14 @@ const detailI18nPayload = {
     </div>
   </section>
 
-  <script id="detail-i18n-payload" type="application/json" set:html={JSON.stringify(detailI18nPayload)} />
+  <script id="detail-i18n-payload" type="application/json" set:html={JSON.stringify(detailI18nPayload).replace(/</g, '\\u003c')} />
 
   <script>
     import { trackEvent, UMAMI_EVENTS } from '../../lib/analytics';
     import { getContestPhase, getMadridNow } from '../../lib/filter';
     import { COPY } from '../../lib/i18n';
+    import { initLiveTracker } from '../../lib/live/client';
+    import { isLiveUiVisible } from '../../lib/live/sources';
     import type { Lang } from '../../lib/types';
 
     const payloadEl = document.getElementById('detail-i18n-payload');
@@ -784,6 +966,24 @@ const detailI18nPayload = {
     }
     for (const id of ['detail-finished-badge', 'detail-results-btn']) {
       document.getElementById(id)?.classList.toggle('hidden', !isFinishedTodayNow);
+    }
+
+    const liveSources = Array.isArray(detailData.liveSources) ? detailData.liveSources : [];
+    if (
+      pageSlug &&
+      detailData.dateStart &&
+      liveSources.length > 0 &&
+      isLiveUiVisible(
+        { date_start: detailData.dateStart, date_end: detailData.dateEnd || detailData.dateStart },
+        mNow.dateISO,
+      )
+    ) {
+      initLiveTracker({
+        slug: pageSlug,
+        dateStart: detailData.dateStart,
+        dateEnd: detailData.dateEnd || detailData.dateStart,
+        sections: liveSources,
+      });
     }
 
     function applyDetailLang(lang: Lang) {

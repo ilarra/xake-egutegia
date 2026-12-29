@@ -122,6 +122,18 @@ describe('xake.app Node production server', () => {
         },
         subscribeRateLimit: { maxRequests: 2, windowMs: 60_000 },
       },
+      live: {
+        vapidPublicKey: 'BPx-server-test-vapid-key',
+        pushSender: {
+          async send() {
+            return { ok: true, statusCode: 201 };
+          },
+        },
+        fetchHtml: async () => {
+          throw new Error('Upstream unavailable in server test');
+        },
+        subscribeRateLimit: { maxRequests: 2, windowMs: 60_000 },
+      },
     });
     await new Promise<void>((resolve) => {
       server.listen(0, '127.0.0.1', () => resolve());
@@ -408,5 +420,68 @@ describe('xake.app Node production server', () => {
         expect(dupRes.status).toBe(409);
       }
     }
+  });
+
+  it('serves /api/live/config, rate-limits /api/live/push/subscribe, and auth-gates /api/admin/run-live-tracking', async () => {
+    const cfg = await sendRawRequest(port, '/api/live/config');
+    expect(cfg.status).toBe(200);
+    expect(cfg.headers['cache-control']).toBe('no-store');
+    expect(cfg.headers['x-robots-tag']).toBe('noindex, nofollow');
+    expect(JSON.parse(cfg.body.toString('utf8'))).toEqual({
+      pushEnabled: true,
+      vapidPublicKey: 'BPx-server-test-vapid-key',
+    });
+
+    const subBody = JSON.stringify({
+      endpoint: 'https://push.example.com/server-test-1',
+      keys: { p256dh: 'p256dh_srv_test', auth: 'auth_srv_test' },
+      slug: '2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa',
+      sectionKey: 'main',
+      lang: 'eu',
+    });
+    const r1 = await sendRawRequest(
+      port,
+      '/api/live/push/subscribe',
+      { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.30' },
+      'POST',
+      subBody,
+    );
+    expect(r1.status).toBe(200);
+    expect(r1.headers['cache-control']).toBe('no-store');
+    expect(r1.headers['x-robots-tag']).toBe('noindex, nofollow');
+
+    const r2 = await sendRawRequest(
+      port,
+      '/api/live/push/subscribe',
+      { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.30' },
+      'POST',
+      subBody,
+    );
+    expect(r2.status).toBe(200);
+
+    const r3 = await sendRawRequest(
+      port,
+      '/api/live/push/subscribe',
+      { 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.30' },
+      'POST',
+      subBody,
+    );
+    expect(r3.status).toBe(429);
+
+    const unauth = await sendRawRequest(port, '/api/admin/run-live-tracking', {}, 'POST', '{}');
+    expect(unauth.status).toBe(401);
+
+    const authRun = await sendRawRequest(
+      port,
+      '/api/admin/run-live-tracking',
+      { authorization: 'Bearer test-admin-secret', 'content-type': 'application/json' },
+      'POST',
+      JSON.stringify({ dryRun: true, force: true }),
+    );
+    expect(authRun.status).toBe(200);
+    expect(JSON.parse(authRun.body.toString('utf8'))).toMatchObject({
+      checked: 1,
+      sent: 0,
+    });
   });
 });

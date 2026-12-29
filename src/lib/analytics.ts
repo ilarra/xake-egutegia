@@ -8,6 +8,10 @@ export const UMAMI_EVENTS = {
   ALERT_CONFIRMED: 'alert-confirmed',
   ALERT_PREFS_SAVE: 'alert-prefs-save',
   ALERT_UNSUBSCRIBE: 'alert-unsubscribe',
+  LIVE_VIEW_OPEN: 'live-view-open',
+  LIVE_PUSH_SUBSCRIBE: 'live-push-subscribe',
+  LIVE_PUSH_UNSUBSCRIBE: 'live-push-unsubscribe',
+  LIVE_PIN_TOGGLE: 'live-pin-toggle',
   ICS_MODAL_OPEN: 'ics-modal-open',
   ICS_SUBSCRIBE: 'ics-subscribe',
   WHATSAPP_SHARE: 'whatsapp-share',
@@ -38,6 +42,21 @@ declare global {
 }
 
 const EMAIL_PATTERN = /[^\s@]+@[^\s@]+\.[^\s@]+/;
+const BLOCKED_PROP_KEYS = new Set([
+  'endpoint',
+  'p256dh',
+  'auth',
+  'managetoken',
+  'manage_token',
+  'token',
+  'alert_token',
+  'playername',
+  'player_name',
+  'pinnedplayername',
+  'pinned_player_name',
+  'pinnedplayerkey',
+  'pinned_player_key',
+]);
 const MAX_STRING_LEN = 120;
 const MAX_QUEUED_EVENTS = 20;
 
@@ -55,6 +74,7 @@ export function sanitizeEventProps(props?: UmamiEventProps): Record<string, Umam
   let hasKeys = false;
 
   for (const [key, rawVal] of Object.entries(props)) {
+    if (BLOCKED_PROP_KEYS.has(key.toLowerCase())) continue;
     if (rawVal === null || rawVal === undefined) continue;
 
     if (typeof rawVal === 'string') {
@@ -91,9 +111,10 @@ export function scrubSensitiveParams(raw: string, baseOrigin = 'https://xake.app
     const u = new URL(raw, baseOrigin);
     u.searchParams.delete('token');
     u.searchParams.delete('alert_token');
+    u.searchParams.delete('manage_token');
     return isAbsolute ? u.toString() : `${u.pathname}${u.search}${u.hash}`;
   } catch {
-    return raw.replace(/([?&])(alert_token|token)=[^&#]*/g, '$1').replace(/[?&]+$/, '');
+    return raw.replace(/([?&])(alert_token|manage_token|token)=[^&#]*/g, '$1').replace(/[?&]+$/, '');
   }
 }
 

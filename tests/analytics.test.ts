@@ -23,6 +23,13 @@ describe('UMAMI_EVENTS taxonomy', () => {
       expect(name).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     }
   });
+
+  it('defines live round tracking event constants', () => {
+    expect(UMAMI_EVENTS.LIVE_VIEW_OPEN).toBe('live-view-open');
+    expect(UMAMI_EVENTS.LIVE_PUSH_SUBSCRIBE).toBe('live-push-subscribe');
+    expect(UMAMI_EVENTS.LIVE_PUSH_UNSUBSCRIBE).toBe('live-push-unsubscribe');
+    expect(UMAMI_EVENTS.LIVE_PIN_TOGGLE).toBe('live-pin-toggle');
+  });
 });
 
 describe('sanitizeEventProps', () => {
@@ -54,6 +61,28 @@ describe('sanitizeEventProps', () => {
     expect(sanitizeEventProps({})).toBeUndefined();
     expect(sanitizeEventProps({ empty: '', email: 'user@xake.app', missing: null })).toBeUndefined();
   });
+
+  it('strips accidental email values and sensitive push/player keys while preserving live tracking event props', () => {
+    expect(
+      sanitizeEventProps({
+        slug: '2026-12-28-donostia-sub18',
+        section: 'main',
+        has_pin: true,
+        lang: 'eu',
+        email: 'parent@example.com',
+        endpoint: 'https://fcm.googleapis.com/secret',
+        p256dh: 'secret',
+        auth: 'secret',
+        manageToken: 'tok-1',
+        pinnedPlayerName: 'Minor, Name',
+      }),
+    ).toEqual({
+      slug: '2026-12-28-donostia-sub18',
+      section: 'main',
+      has_pin: true,
+      lang: 'eu',
+    });
+  });
 });
 
 describe('scrubSensitiveParams', () => {
@@ -63,6 +92,9 @@ describe('scrubSensitiveParams', () => {
     );
     expect(scrubSensitiveParams('/t/elorrio-2026?alert_token=sec_abc&alert_confirmed=1#detail-alerts')).toBe(
       '/t/elorrio-2026?alert_confirmed=1#detail-alerts',
+    );
+    expect(scrubSensitiveParams('/t/foo?manage_token=sec_xyz&section=sub-18#live')).toBe(
+      '/t/foo?section=sub-18#live',
     );
     expect(scrubSensitiveParams('https://xake.app/t/foo?alert_token=xyz&town=onati#detail-alerts')).toBe(
       'https://xake.app/t/foo?town=onati#detail-alerts',

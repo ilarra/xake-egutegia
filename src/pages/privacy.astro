@@ -65,6 +65,12 @@ const jsonLd = buildBreadcrumbJsonLd(
           Txapelketa jakin baterako abisuak eskatzen badituzu, zure posta elektronikoa, txapelketaren identifikatzailea eta hautatutako abisu-motak gordetzen dira, eta txapelketa hasten denean automatikoki eteten dira.
         </li>
         <li
+          data-hub-eu="Zuzeneko txanda-jakinarazpenak (Web Push) aktibatzen badituzu, nabigatzailearen harpidetzaren endpoint-a, zifratze-gakoak (p256dh eta auth), hizkuntza (EU/ES), user-agent mota, aukerako jokalari finkatu baten izena (adingabeena barne gazte-txapelketetan) eta bidalketen erregistro teknikoa gordetzen dira. Ez da posta elektronikorik eskatzen. Push jakinarazpenik gabe jokalaria finkatzen baduzu, zure nabigatzaileko localStorage-n bakarrik gordetzen da."
+          data-hub-es="Si activas las notificaciones en directo de rondas (Web Push), guardamos el endpoint de suscripción del navegador, las claves de cifrado (p256dh y auth), el idioma (EU/ES), el user-agent, el nombre opcional de un jugador fijado (incluidos menores en torneos juveniles) y un registro técnico de envíos. No se requiere correo electrónico. Si fijas un jugador sin activar push, solo se guarda en el localStorage de tu navegador."
+        >
+          Zuzeneko txanda-jakinarazpenak (Web Push) aktibatzen badituzu, nabigatzailearen harpidetzaren endpoint-a, zifratze-gakoak (p256dh eta auth), hizkuntza (EU/ES), user-agent mota, aukerako jokalari finkatu baten izena (adingabeena barne gazte-txapelketetan) eta bidalketen erregistro teknikoa gordetzen dira. Ez da posta elektronikorik eskatzen. Push jakinarazpenik gabe jokalaria finkatzen baduzu, zure nabigatzaileko localStorage-n bakarrik gordetzen da.
+        </li>
+        <li
           data-hub-eu="Baimenaren data eta bertsioa, eta bidalketen erregistro teknikoa mezu berbera bitan ez bidaltzeko."
           data-hub-es="La fecha y versión del consentimiento, junto con un registro técnico de envíos para evitar duplicados."
         >
@@ -76,10 +82,10 @@ const jsonLd = buildBreadcrumbJsonLd(
         Helburua eta oinarri juridikoa
       </h2>
       <p
-        data-hub-eu="Zure berariazko baimenaren bidez (RGPD 6.1.a art.), astero zure iragazkietara egokitutako xake txapelketen buletina bidaltzeko erabiltzen dugu helbidea, eta tarteka argi etiketatutako xake babesle edo txapelketa nabarmendu bat erakusteko. Ez dizkiegu zure datuak hirugarrenei saltzen edo lagatzen."
-        data-hub-es="Con tu consentimiento explícito (art. 6.1.a del RGPD), usamos tu correo para enviarte el boletín semanal de torneos adaptado a tus filtros y mostrar ocasionalmente un patrocinador o torneo destacado claramente etiquetado. Nunca vendemos ni cedemos tus datos a terceros."
+        data-hub-eu="Zure berariazko baimenaren bidez (RGPD 6.1.a art.), astero zure iragazkietara egokitutako xake txapelketen buletina, aukeratutako txapelketen abisuak eta zuzeneko txanda-jakinarazpenak bidaltzeko erabiltzen ditugu datuak, eta buletinean tarteka argi etiketatutako xake babesle edo txapelketa nabarmendu bat erakusteko. Ez dizkiegu zure datuak hirugarrenei saltzen edo lagatzen."
+        data-hub-es="Con tu consentimiento explícito (art. 6.1.a del RGPD), usamos los datos para enviarte el boletín semanal de torneos adaptado a tus filtros, los avisos de los torneos que elijas y las notificaciones en directo de rondas, además de mostrar ocasionalmente en el boletín un patrocinador o torneo destacado claramente etiquetado. Nunca vendemos ni cedemos tus datos a terceros."
       >
-        Zure berariazko baimenaren bidez (RGPD 6.1.a art.), astero zure iragazkietara egokitutako xake txapelketen buletina bidaltzeko erabiltzen dugu helbidea, eta tarteka argi etiketatutako xake babesle edo txapelketa nabarmendu bat erakusteko. Ez dizkiegu zure datuak hirugarrenei saltzen edo lagatzen.
+        Zure berariazko baimenaren bidez (RGPD 6.1.a art.), astero zure iragazkietara egokitutako xake txapelketen buletina, aukeratutako txapelketen abisuak eta zuzeneko txanda-jakinarazpenak bidaltzeko erabiltzen ditugu datuak, eta buletinean tarteka argi etiketatutako xake babesle edo txapelketa nabarmendu bat erakusteko. Ez dizkiegu zure datuak hirugarrenei saltzen edo lagatzen.
       </p>
 
       <h2 data-hub-eu="Web-analitika (cookie-rik gabe)" data-hub-es="Analítica web (sin cookies)">
@@ -96,10 +102,10 @@ const jsonLd = buildBreadcrumbJsonLd(
         Zerbitzu-hornitzaile teknikoak
       </h2>
       <p
-        data-hub-eu="Webgunea, buletinaren datu-basea eta Umami analitika Europar Batasuneko Hetzner zerbitzari batean ostatatzen dira, eta posta elektronikoaren bidalketak Resend bidez egiten dira, zerbitzua emateko soilik."
-        data-hub-es="La web, la base de datos del boletín y la analítica Umami se alojan en un servidor de Hetzner en la Unión Europea, y los envíos de correo se realizan mediante Resend exclusivamente para prestar el servicio."
+        data-hub-eu="Webgunea, datu-basea eta Umami analitika Europar Batasuneko Hetzner zerbitzari batean ostatatzen dira. Posta elektronikoaren bidalketak Resend bidez egiten dira, eta zuzeneko Web Push jakinarazpenak nabigatzailearen push zerbitzuen bidez banatzen dira (adib. Google FCM, Mozilla Autopush eta Apple Push), zerbitzua emateko soilik."
+        data-hub-es="La web, la base de datos y la analítica Umami se alojan en un servidor de Hetzner en la Unión Europea. Los envíos de correo se realizan mediante Resend y las notificaciones Web Push en directo se entregan a través de los servicios push del navegador (p. ej. Google FCM, Mozilla Autopush y Apple Push), exclusivamente para prestar el servicio."
       >
-        Webgunea, buletinaren datu-basea eta Umami analitika Europar Batasuneko Hetzner zerbitzari batean ostatatzen dira, eta posta elektronikoaren bidalketak Resend bidez egiten dira, zerbitzua emateko soilik.
+        Webgunea, datu-basea eta Umami analitika Europar Batasuneko Hetzner zerbitzari batean ostatatzen dira. Posta elektronikoaren bidalketak Resend bidez egiten dira, eta zuzeneko Web Push jakinarazpenak nabigatzailearen push zerbitzuen bidez banatzen dira (adib. Google FCM, Mozilla Autopush eta Apple Push), zerbitzua emateko soilik.
       </p>
 
       <h2 data-hub-eu="Kontserbazioa eta zure eskubideak" data-hub-es="Conservación y tus derechos">
@@ -117,6 +123,18 @@ const jsonLd = buildBreadcrumbJsonLd(
           data-hub-es="Al pulsar «Darse de baja» en cualquier correo, tu suscripción y todos los datos asociados se eliminan de inmediato."
         >
           Edozein mezutan dagoen «Kendu harpidetza» estekan klik egitean, zure harpidetza eta lotutako datu guztiak berehala ezabatzen dira.
+        </li>
+        <li
+          data-hub-eu="Txapelketa bateko zuzeneko Web Push jakinarazpenak desaktibatzean, jarraipen hori berehala ezabatzen da (eta beste jarraipenik ez badu, push harpidetza bera ere bai)."
+          data-hub-es="Al desactivar las notificaciones Web Push en directo de un torneo, ese seguimiento se elimina de inmediato (y también la propia suscripción push si no quedan otros seguimientos)."
+        >
+          Txapelketa bateko zuzeneko Web Push jakinarazpenak desaktibatzean, jarraipen hori berehala ezabatzen da (eta beste jarraipenik ez badu, push harpidetza bera ere bai).
+        </li>
+        <li
+          data-hub-eu="Txapelketa amaitu eta 7 egun igaro ondoren, eguneroko garbiketan automatikoki ezabatzen dira iraungitako zuzeneko jarraipenak (finkatutako jokalariaren izena barne), bidalketen erregistro teknikoak, jarraipenik gabeko push harpidetzak eta katxean gordetako zuzeneko datuak (parekatzeak, emaitzak eta sailkapenak)."
+          data-hub-es="Pasados 7 días tras finalizar el torneo, la limpieza diaria elimina automáticamente los seguimientos en directo caducados (incluido el nombre del jugador fijado), los registros técnicos de envío, las suscripciones push huérfanas y los datos en directo guardados en caché (emparejamientos, resultados y clasificaciones)."
+        >
+          Txapelketa amaitu eta 7 egun igaro ondoren, eguneroko garbiketan automatikoki ezabatzen dira iraungitako zuzeneko jarraipenak (finkatutako jokalariaren izena barne), bidalketen erregistro teknikoak, jarraipenik gabeko push harpidetzak eta katxean gordetako zuzeneko datuak (parekatzeak, emaitzak eta sailkapenak).
         </li>
         <li
           data-hub-eu="Edozein kontsulta, zuzenketa edo ezabatze-eskaera egiteko, idatzi helbide honetara:"

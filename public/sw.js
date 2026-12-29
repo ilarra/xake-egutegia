@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'xake-v1';
+const CACHE_VERSION = 'xake-v2';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -202,5 +202,91 @@ self.addEventListener('fetch', (event) => {
       }
       return networkFetch;
     }),
+  );
+});
+
+function resolveSafeNotificationUrl(rawUrl) {
+  if (typeof rawUrl !== 'string') return '/';
+  const trimmed = rawUrl.trim();
+  if (/[\x00-\x1f\x7f]/.test(trimmed)) return '/';
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.startsWith('/\\')) {
+    return '/';
+  }
+  try {
+    const parsed = new URL(trimmed, self.location.origin);
+    if (parsed.origin !== self.location.origin) return '/';
+    return parsed.pathname + parsed.search + parsed.hash;
+  } catch {
+    return '/';
+  }
+}
+
+self.addEventListener('push', (event) => {
+  let data = {};
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      data = parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      const text = typeof event.data.text === 'function' ? event.data.text() : '';
+      data = { body: text };
+    }
+  }
+  const title = typeof data.title === 'string' && data.title.trim() ? data.title.trim() : 'xake.app';
+  const body = typeof data.body === 'string' ? data.body : '';
+  const tag = typeof data.tag === 'string' && data.tag.trim() ? data.tag.trim() : 'xake-live';
+  const url = resolveSafeNotificationUrl(data.url);
+
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      icon: '/icons/icon-192.png',
+      badge: '/icons/icon-192.png',
+      tag,
+      renotify: true,
+      data: { url },
+    }),
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetPath = resolveSafeNotificationUrl(
+    event.notification.data && event.notification.data.url,
+  );
+  const targetUrl = new URL(targetPath, self.location.origin).href;
+
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: 'window', includeUncontrolled: true })
+      .then((windowClients) => {
+        for (const client of windowClients) {
+          let clientOrigin = '';
+          try {
+            clientOrigin = new URL(client.url).origin;
+          } catch {
+            continue;
+          }
+          if (clientOrigin === self.location.origin) {
+            const navigatePromise =
+              typeof client.navigate === 'function'
+                ? client.navigate(targetUrl).catch(() => client)
+                : Promise.resolve(client);
+            return navigatePromise.then((navigated) => {
+              if (navigated && typeof navigated.focus === 'function') {
+                return navigated.focus();
+              }
+              if (typeof client.focus === 'function') {
+                return client.focus();
+              }
+              return undefined;
+            });
+          }
+        }
+        if (self.clients.openWindow) {
+          return self.clients.openWindow(targetUrl);
+        }
+        return undefined;
+      }),
   );
 });
