@@ -68,6 +68,7 @@ const PRIVATE_QUERY_PARAMS = [
   'alert_unsubscribed',
   'alert_expired',
   'alert_error',
+  'push_event',
 ];
 
 function shouldBypass(request, url) {
@@ -82,6 +83,7 @@ function shouldBypass(request, url) {
   if ((url.pathname === '/newsletter' || url.pathname === '/newsletter/') && url.search.length > 0) {
     return true;
   }
+  if (url.searchParams.get('from') === 'push') return true;
   return PRIVATE_QUERY_PARAMS.some((param) => url.searchParams.has(param));
 }
 

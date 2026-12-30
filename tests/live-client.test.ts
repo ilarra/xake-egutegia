@@ -1,7 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   findPinnedPlayerView,
   isIosNonStandalone,
+  parsePushAttribution,
   pickDefaultLiveTab,
   renderLiveBodyHtml,
   urlBase64ToUint8Array,
@@ -307,5 +310,51 @@ describe('renderLiveBodyHtml', () => {
     const byeHtml = renderLiveBodyHtml(makeSnapshot(), 'pairings', null, 'eu');
     expect(byeHtml).toContain('Atsedena');
     expect(byeHtml).toContain('is-bye');
+  });
+});
+
+describe('parsePushAttribution', () => {
+  it('extracts round_pairings push attribution and strips from/push_event', () => {
+    expect(parsePushAttribution('?from=push&push_event=round_pairings')).toEqual({
+      fromPush: true,
+      pushEvent: 'round_pairings',
+      cleanSearch: '',
+    });
+  });
+
+  it('preserves section param while stripping multi-section final_standings push params', () => {
+    expect(parsePushAttribution('?section=sub-18&from=push&push_event=final_standings')).toEqual({
+      fromPush: true,
+      pushEvent: 'final_standings',
+      cleanSearch: '?section=sub-18',
+    });
+  });
+
+  it('returns null pushEvent for invalid values and strips them', () => {
+    expect(parsePushAttribution('?from=push&push_event=bogus')).toEqual({
+      fromPush: true,
+      pushEvent: null,
+      cleanSearch: '',
+    });
+  });
+
+  it('keeps non-push from values intact', () => {
+    expect(parsePushAttribution('?from=calendar&section=open')).toEqual({
+      fromPush: false,
+      pushEvent: null,
+      cleanSearch: '?from=calendar&section=open',
+    });
+  });
+});
+
+describe('live detail page analytics wiring', () => {
+  it('tracks outbound clicks on #live-external-link as live_source', () => {
+    const slugPage = fs.readFileSync(
+      path.resolve(import.meta.dirname, '..', 'src/pages/t/[slug].astro'),
+      'utf8',
+    );
+    const linkMatch = slugPage.match(/<a[^>]*id="live-external-link"[^>]*>/);
+    expect(linkMatch).not.toBeNull();
+    expect(linkMatch?.[0]).toContain('data-track-link-type="live_source"');
   });
 });

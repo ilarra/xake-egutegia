@@ -87,9 +87,10 @@ describe('PWA assets and wiring', () => {
       expect(code).toContain(`addEventListener(${listener}`);
     }
 
-    for (const bypassToken of ['/api/', '/calendar.ics', '/publish', '/sw.js', "'token'", "'alert_token'"]) {
+    for (const bypassToken of ['/api/', '/calendar.ics', '/publish', '/sw.js', "'token'", "'alert_token'", "'push_event'"]) {
       expect(code).toContain(bypassToken);
     }
+    expect(code).toContain("url.searchParams.get('from') === 'push'");
   });
 
   it('shows notifications on push and guards notificationclick against cross-origin URLs', async () => {
@@ -200,14 +201,16 @@ describe('PWA assets and wiring', () => {
     clickHandler!({
       notification: {
         close() {},
-        data: { url: '/t/2026-12-28-donosti-sub18?section=open#live' },
+        data: { url: '/t/2026-12-28-donosti-sub18?section=open&from=push&push_event=round_pairings#live' },
       },
       waitUntil(p: Promise<unknown>) {
         reusePending.push(p);
       },
     });
     await Promise.all(reusePending);
-    expect(navigatedWindows).toEqual(['https://xake.app/t/2026-12-28-donosti-sub18?section=open#live']);
+    expect(navigatedWindows).toEqual([
+      'https://xake.app/t/2026-12-28-donosti-sub18?section=open&from=push&push_event=round_pairings#live',
+    ]);
     expect(focusedWindows).toEqual(['focused']);
     expect(openedWindows).toEqual([]);
   });
@@ -219,5 +222,8 @@ describe('PWA assets and wiring', () => {
     expect(layout).toContain('/apple-touch-icon.png');
     expect(layout).toContain('/icons/icon-192.png');
     expect(layout).toContain("navigator.serviceWorker.register('/sw.js'");
+    expect(layout).toContain("u.searchParams.delete('manage_token')");
+    expect(layout).toContain("u.searchParams.delete('push_event')");
+    expect(layout).toContain("u.searchParams.get('from') === 'push'");
   });
 });

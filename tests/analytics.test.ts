@@ -26,9 +26,14 @@ describe('UMAMI_EVENTS taxonomy', () => {
 
   it('defines live round tracking event constants', () => {
     expect(UMAMI_EVENTS.LIVE_VIEW_OPEN).toBe('live-view-open');
+    expect(UMAMI_EVENTS.LIVE_PUSH_OPEN).toBe('live-push-open');
     expect(UMAMI_EVENTS.LIVE_PUSH_SUBSCRIBE).toBe('live-push-subscribe');
     expect(UMAMI_EVENTS.LIVE_PUSH_UNSUBSCRIBE).toBe('live-push-unsubscribe');
+    expect(UMAMI_EVENTS.LIVE_PUSH_BLOCKED).toBe('live-push-blocked');
     expect(UMAMI_EVENTS.LIVE_PIN_TOGGLE).toBe('live-pin-toggle');
+    expect(UMAMI_EVENTS.LIVE_TAB_SWITCH).toBe('live-tab-switch');
+    expect(UMAMI_EVENTS.LIVE_REFRESH).toBe('live-refresh');
+    expect(UMAMI_EVENTS.LIVE_SECTION_SWITCH).toBe('live-section-switch');
   });
 });
 

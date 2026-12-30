@@ -116,7 +116,7 @@ describe('buildLivePushPayload', () => {
     expect(payload).toEqual({
       title: 'I Donostiako Gazte Sub-18 — R4',
       body: '7. mahaia (Zuriak): Larranaga Urcelay, Julen (1.5) vs Koroteev, Mikhail (1.5)',
-      url: `/t/${SLUG}#live`,
+      url: `/t/${SLUG}?from=push&push_event=round_pairings#live`,
       tag: `live:${SLUG}:main`,
     });
   });
@@ -152,7 +152,7 @@ describe('buildLivePushPayload', () => {
     expect(payload).toEqual({
       title: 'I Donostiako Gazte Sub-18 — R4',
       body: 'Mesa 7 (Negras): Koroteev, Mikhail (1.5) vs Larranaga Urcelay, Julen (1.5)',
-      url: `/t/${SLUG}#live`,
+      url: `/t/${SLUG}?from=push&push_event=round_pairings#live`,
       tag: `live:${SLUG}:main`,
     });
   });
@@ -225,7 +225,7 @@ describe('buildLivePushPayload', () => {
     });
 
     expect(payload.title).toBe('Donostiako Gazte (Sub-18) — R4');
-    expect(payload.url).toBe(`/t/${SLUG}?section=sub-18#live`);
+    expect(payload.url).toBe(`/t/${SLUG}?section=sub-18&from=push&push_event=round_pairings#live`);
     expect(payload.tag).toBe(`live:${SLUG}:sub-18`);
   });
 

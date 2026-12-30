@@ -15,6 +15,30 @@ export interface LiveClientConfig {
 
 export type LiveTab = 'pairings' | 'results' | 'standings';
 
+export interface PushAttribution {
+  fromPush: boolean;
+  pushEvent: 'round_pairings' | 'final_standings' | null;
+  cleanSearch: string;
+}
+
+export function parsePushAttribution(search: string): PushAttribution {
+  const params = new URLSearchParams(search);
+  const fromPush = params.get('from') === 'push';
+  const rawEvent = (params.get('push_event') || '').trim();
+  const pushEvent =
+    rawEvent === 'round_pairings' || rawEvent === 'final_standings' ? rawEvent : null;
+  params.delete('push_event');
+  if (fromPush) {
+    params.delete('from');
+  }
+  const remaining = params.toString();
+  return {
+    fromPush,
+    pushEvent,
+    cleanSearch: remaining ? `?${remaining}` : '',
+  };
+}
+
 interface PinnedPlayer {
   key: string;
   name: string;
@@ -360,6 +384,10 @@ function isStandaloneDisplay(): boolean {
   }
 }
 
+function getDisplayMode(): 'standalone' | 'browser' {
+  return isStandaloneDisplay() ? 'standalone' : 'browser';
+}
+
 function supportsBrowserWebPush(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -425,6 +453,8 @@ export function initLiveTracker(config: LiveClientConfig): void {
 
   root.classList.remove('hidden');
 
+  const pushAttr = parsePushAttribution(window.location.search);
+  const initialHashIsLive = window.location.hash === '#live';
   const params = new URLSearchParams(window.location.search);
   const initialSectionParam = (params.get('section') || '').trim();
   const initialSection =
@@ -435,6 +465,7 @@ export function initLiveTracker(config: LiveClientConfig): void {
   let pushEnabled = false;
   let vapidPublicKey: string | null = null;
   let trackingOpen = false;
+  let iosHintTracked = false;
   let snapshot: LiveContestSnapshot | null = null;
   let lastCheckedAt: string | null = null;
   let stale = false;
@@ -544,6 +575,16 @@ export function initLiveTracker(config: LiveClientConfig): void {
     if (privacyLinkEl) privacyLinkEl.textContent = c.privacyLink;
 
     if (iosNonStandalone) {
+      if (!iosHintTracked) {
+        iosHintTracked = true;
+        trackEvent(UMAMI_EVENTS.LIVE_PUSH_BLOCKED, {
+          slug: config.slug,
+          section: activeSectionKey,
+          reason: 'ios_install_required',
+          display_mode: 'browser',
+          lang,
+        });
+      }
       pushBtn?.classList.add('hidden');
       if (pushHintEl) {
         pushHintEl.textContent = c.livePushIosHint;
@@ -968,6 +1009,7 @@ export function initLiveTracker(config: LiveClientConfig): void {
   }
 
   function switchSection(nextKey: string, nextSourceUrl: string): void {
+    const prevKey = activeSectionKey;
     activeSectionKey = nextKey;
     activeSourceUrl = nextSourceUrl;
     trackingOpen = false;
@@ -990,6 +1032,10 @@ export function initLiveTracker(config: LiveClientConfig): void {
 
     try {
       const nextParams = new URLSearchParams(window.location.search);
+      nextParams.delete('push_event');
+      if (nextParams.get('from') === 'push') {
+        nextParams.delete('from');
+      }
       nextParams.set('section', nextKey);
       const queryStr = nextParams.toString();
       const hash = window.location.hash || '#live';
@@ -1002,6 +1048,12 @@ export function initLiveTracker(config: LiveClientConfig): void {
     const nextSnapSeq = ++snapshotSeq;
     const nextWatchSeq = ++watchStateSeq;
     renderAll();
+    trackEvent(UMAMI_EVENTS.LIVE_SECTION_SWITCH, {
+      slug: config.slug,
+      from: prevKey,
+      to: nextKey,
+      lang: getPageLang(),
+    });
     void loadSnapshot(false, nextSnapSeq);
     void checkExistingWatchStatus(nextKey, nextSectionSeq, nextWatchSeq);
   }
@@ -1046,6 +1098,7 @@ export function initLiveTracker(config: LiveClientConfig): void {
             slug: config.slug,
             section: targetSectionKey,
             has_pin: Boolean(activePin),
+            display_mode: getDisplayMode(),
             lang: getPageLang(),
           });
         }
@@ -1053,7 +1106,19 @@ export function initLiveTracker(config: LiveClientConfig): void {
       }
 
       const perm = await Notification.requestPermission();
-      if (perm !== 'granted' || targetSectionSeq !== sectionSeq) {
+      if (perm !== 'granted') {
+        if (targetSectionSeq === sectionSeq) {
+          trackEvent(UMAMI_EVENTS.LIVE_PUSH_BLOCKED, {
+            slug: config.slug,
+            section: targetSectionKey,
+            reason: perm === 'denied' ? 'permission_denied' : 'permission_dismissed',
+            display_mode: getDisplayMode(),
+            lang: getPageLang(),
+          });
+        }
+        return;
+      }
+      if (targetSectionSeq !== sectionSeq) {
         return;
       }
 
@@ -1075,6 +1140,13 @@ export function initLiveTracker(config: LiveClientConfig): void {
 
       const subJson = sub.toJSON();
       if (!subJson.endpoint || !subJson.keys?.p256dh || !subJson.keys?.auth) {
+        trackEvent(UMAMI_EVENTS.LIVE_PUSH_BLOCKED, {
+          slug: config.slug,
+          section: targetSectionKey,
+          reason: 'subscribe_error',
+          display_mode: getDisplayMode(),
+          lang: getPageLang(),
+        });
         return;
       }
 
@@ -1100,9 +1172,25 @@ export function initLiveTracker(config: LiveClientConfig): void {
         trackingOpen = false;
         isSubscribed = false;
         manageToken = null;
+        trackEvent(UMAMI_EVENTS.LIVE_PUSH_BLOCKED, {
+          slug: config.slug,
+          section: targetSectionKey,
+          reason: 'tracking_closed',
+          display_mode: getDisplayMode(),
+          lang: getPageLang(),
+        });
         return;
       }
-      if (!res.ok) return;
+      if (!res.ok) {
+        trackEvent(UMAMI_EVENTS.LIVE_PUSH_BLOCKED, {
+          slug: config.slug,
+          section: targetSectionKey,
+          reason: 'subscribe_error',
+          display_mode: getDisplayMode(),
+          lang: getPageLang(),
+        });
+        return;
+      }
 
       const data = (await res.json()) as { ok?: boolean; manageToken?: string };
       if (targetSectionSeq !== sectionSeq) return;
@@ -1116,10 +1204,28 @@ export function initLiveTracker(config: LiveClientConfig): void {
           slug: config.slug,
           section: targetSectionKey,
           has_pin: Boolean(activePin),
+          display_mode: getDisplayMode(),
+          lang: getPageLang(),
+        });
+      } else {
+        trackEvent(UMAMI_EVENTS.LIVE_PUSH_BLOCKED, {
+          slug: config.slug,
+          section: targetSectionKey,
+          reason: 'subscribe_error',
+          display_mode: getDisplayMode(),
           lang: getPageLang(),
         });
       }
     } catch {
+      if (!wasSubscribed && targetSectionSeq === sectionSeq) {
+        trackEvent(UMAMI_EVENTS.LIVE_PUSH_BLOCKED, {
+          slug: config.slug,
+          section: targetSectionKey,
+          reason: 'subscribe_error',
+          display_mode: getDisplayMode(),
+          lang: getPageLang(),
+        });
+      }
       // Keep UI responsive without leaking subscription internals
     } finally {
       if (targetSectionSeq === sectionSeq) {
@@ -1140,6 +1246,12 @@ export function initLiveTracker(config: LiveClientConfig): void {
       refreshCooldownUntil = 0;
       renderRefreshState(getPageLang());
     }, REFRESH_CLIENT_COOLDOWN_MS);
+    trackEvent(UMAMI_EVENTS.LIVE_REFRESH, {
+      slug: config.slug,
+      section: activeSectionKey,
+      tab: activeTab,
+      lang: getPageLang(),
+    });
     void loadSnapshot(true, ++snapshotSeq);
   });
 
@@ -1190,9 +1302,16 @@ export function initLiveTracker(config: LiveClientConfig): void {
   ];
   for (const [btn, tab] of tabBindings) {
     btn?.addEventListener('click', () => {
+      if (tab === activeTab) return;
       userPickedTab = true;
       activeTab = tab;
       renderTabsAndBody(getPageLang());
+      trackEvent(UMAMI_EVENTS.LIVE_TAB_SWITCH, {
+        slug: config.slug,
+        section: activeSectionKey,
+        tab,
+        lang: getPageLang(),
+      });
     });
   }
 
@@ -1212,8 +1331,30 @@ export function initLiveTracker(config: LiveClientConfig): void {
     slug: config.slug,
     section: activeSectionKey,
     has_pin: Boolean(activePin),
+    from_hash: initialHashIsLive,
+    from_push: pushAttr.fromPush,
+    display_mode: getDisplayMode(),
     lang: getPageLang(),
   });
+  if (pushAttr.fromPush) {
+    trackEvent(UMAMI_EVENTS.LIVE_PUSH_OPEN, {
+      slug: config.slug,
+      section: activeSectionKey,
+      push_event: pushAttr.pushEvent,
+      has_pin: Boolean(activePin),
+      display_mode: getDisplayMode(),
+      lang: getPageLang(),
+    });
+    try {
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${pushAttr.cleanSearch}${window.location.hash}`,
+      );
+    } catch {
+      // Ignore history API errors
+    }
+  }
 
   const initialSectionSeq = ++sectionSeq;
   const initialSnapSeq = ++snapshotSeq;

@@ -78,14 +78,33 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
           document.documentElement.dataset.theme = theme;
         } catch {}
         function scrubToken(raw) {
-          if (typeof raw !== 'string' || (!raw.includes('token=') && !raw.includes('alert_token='))) return raw;
+          if (
+            typeof raw !== 'string' ||
+            (!raw.includes('token=') &&
+              !raw.includes('alert_token=') &&
+              !raw.includes('manage_token=') &&
+              !raw.includes('push_event=') &&
+              !raw.includes('from=push'))
+          ) {
+            return raw;
+          }
           try {
             const u = new URL(raw, window.location.origin);
             u.searchParams.delete('token');
             u.searchParams.delete('alert_token');
+            u.searchParams.delete('manage_token');
+            u.searchParams.delete('push_event');
+            if (u.searchParams.get('from') === 'push') {
+              u.searchParams.delete('from');
+            }
             return raw.startsWith('http') ? u.toString() : u.pathname + u.search + u.hash;
           } catch {
-            return raw.replace(/([?&])(alert_token|token)=[^&#]*/g, '$1').replace(/[?&]+$/, '');
+            return raw
+              .replace(/([?&])(?:alert_token|manage_token|token|push_event)=[^&#]*/g, '$1')
+              .replace(/([?&])from=push(?=[&#]|$)/g, '$1')
+              .replace(/\?&+/g, '?')
+              .replace(/&&+/g, '&')
+              .replace(/[?&]+(?=#|$)/g, '');
           }
         }
         window.xakeUmamiBeforeSend = function (_type, payload) {

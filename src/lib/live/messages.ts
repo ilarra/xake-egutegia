@@ -20,9 +20,13 @@ export function buildLivePushPayload(input: BuildLivePushPayloadInput): LivePush
   const trimmedLabel = input.sectionLabel?.trim() || '';
   const baseTitle =
     isMultiSection && trimmedLabel ? `${input.title} (${trimmedLabel})` : input.title;
-  const url = isMultiSection
-    ? `/t/${input.slug}?section=${encodeURIComponent(input.sectionKey)}#live`
-    : `/t/${input.slug}#live`;
+  const search = new URLSearchParams();
+  if (isMultiSection) {
+    search.set('section', input.sectionKey);
+  }
+  search.set('from', 'push');
+  search.set('push_event', input.eventType);
+  const url = `/t/${input.slug}?${search.toString()}#live`;
   const tag = `live:${input.slug}:${input.sectionKey}`;
   const targetKey = input.pinnedPlayerKey ? normalizePlayerKey(input.pinnedPlayerKey) : '';
 
