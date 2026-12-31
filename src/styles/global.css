@@ -664,13 +664,45 @@ select {
 
   .rail-control {
     flex: 1 1 140px;
+    overflow: hidden;
+  }
+
+  .filter-rail > .rail-control:first-child {
+    flex: 1 1 100%;
+    order: 1;
+  }
+
+  #km-control {
+    flex: 1 1 180px;
+    order: 2;
+  }
+
+  .rail-ics-btn {
+    order: 3;
+  }
+
+  #birth-year-control {
+    flex: 1 1 160px;
+    order: 4;
+  }
+
+  .rail-drawer-btn {
+    order: 5;
   }
 
   .rail-select {
-    width: 100%;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
   }
 
-  .rail-newsletter-btn {
+  .rail-input {
+    flex: 1 1 56px;
+    width: 64px;
+    min-width: 0;
+  }
+
+  .filter-rail .rail-newsletter-btn {
     display: none;
   }
 
@@ -1781,6 +1813,11 @@ select {
     grid-template-columns: 58px minmax(0, 1fr);
     gap: 12px;
     padding: 14px 2px;
+  }
+
+  .fixture-card.is-live,
+  .fixture-card.no-poster.is-live {
+    padding-left: 12px;
   }
 
   .fixture-card:not(.no-poster) .date-block {

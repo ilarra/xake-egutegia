@@ -5,7 +5,7 @@ import { buildTournamentSnapshot, extractRegistrationLinks } from '../../lib/ale
 import { SITE_CONFIG } from '../../lib/config';
 import { computeDurationDays, getContestPhase, getMadridNow } from '../../lib/filter';
 import { resolveLiveSources } from '../../lib/live/sources';
-import { buildTournamentMapData } from '../../lib/map';
+import { buildTournamentMapData, formatPlaceLabel } from '../../lib/map';
 import {
   buildBreadcrumbJsonLd,
   buildTournamentJsonLd,
@@ -550,8 +550,7 @@ const detailI18nPayload = {
 
           <dt data-i18n="detailWhere">Lekua</dt>
           <dd>
-            {t.location ? `${t.location}, ` : ''}
-            {t.town} ({t.province})
+            {formatPlaceLabel(t.location, t.town, t.province)}
             {mapData && (
               <>
                 {' '}
