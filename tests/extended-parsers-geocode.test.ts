@@ -174,6 +174,49 @@ describe('parseFedaHtml', () => {
     expect(parseFedaHtml('<html><body>empty</body></html>')).toEqual([]);
     expect(parseFedaHtml('<script id="map-torneos-data">{bad json</script>')).toEqual([]);
     expect(parseFedaHtml('<script id="map-torneos-data">{"not":"array"}</script>')).toEqual([]);
+
+    const cleaned = parseFedaHtml(
+      `<script type="application/json" id="map-torneos-data">${JSON.stringify([
+        {
+          id: 1,
+          idtorneo: 503457,
+          nombre: 'V Open Alcorcon',
+          ciudad: 'Alcorcon (Madrid)',
+          provincia: 'Madrid',
+          fechai_raw: '2027-01-03',
+          fechaf: '03/01/2027',
+          tipo: 'RPD',
+          tipo_torneo: 'Open',
+        },
+        {
+          id: 2,
+          idtorneo: 516549,
+          nombre: 'Torneig de Nadal',
+          ciudad: 'Binissalem (Mallorca)',
+          provincia: 'Illes Balears',
+          fechai_raw: '2026-12-26',
+          fechaf: '30/12/2026',
+          tipo: 'STD',
+          tipo_torneo: 'Open',
+        },
+        {
+          id: 3,
+          idtorneo: 516553,
+          nombre: 'IV Torneo Mutxamel',
+          ciudad: 'Mutxamel (Alicante)',
+          provincia: 'Alacant/Alicante',
+          fechai_raw: '2027-01-02',
+          fechaf: '02/01/2027',
+          tipo: 'STD',
+          tipo_torneo: 'Open',
+        },
+      ])}</script>`,
+    );
+    expect(cleaned.map((r: { town: string }) => r.town)).toEqual([
+      'Alcorcon',
+      'Binissalem (Mallorca)',
+      'Mutxamel',
+    ]);
   });
 });
 
@@ -447,6 +490,7 @@ describe('parseFideListPayload and parseFideDetailHtml', () => {
 
     const withIdHtml = `
       <table>
+        <tr><td class=info_table_l>Event code</td><td>&nbsp;514681</td></tr>
         <tr><td class=info_table_l>Tournament Name</td><td>&nbsp;50. Zuercher Weihnachtsopen RAPID</td></tr>
         <tr><td class=info_table_l>City</td><td>&nbsp;Zurich</td></tr>
         <tr><td class=info_table_l>Number of players</td><td>&nbsp;100</td></tr>
@@ -456,6 +500,7 @@ describe('parseFideListPayload and parseFideDetailHtml', () => {
       </table>
     `;
     expect(parseFideDetailWithIdentity(withIdHtml)).toMatchObject({
+      eventCode: '514681',
       eventName: '50. Zuercher Weihnachtsopen RAPID',
       city: 'Zurich',
       startDate: '2026-12-30',
@@ -479,12 +524,16 @@ describe('parseInfo64Payload and parseTorneosDeAjedrezHtml', () => {
       {
         title: 'Open Zarautz',
         city: 'Zarautz',
+        rawLocation: 'Zarautz',
+        fideEventId: null,
         dateStart: '2027-05-01',
         url: 'https://info64.org/open-zarautz-2027',
       },
       {
         title: 'Open Bilbao',
         city: 'Bilbao',
+        rawLocation: 'Bilbao',
+        fideEventId: null,
         dateStart: '2027-06-02',
         url: 'https://info64.org/open-bilbao',
       },
@@ -505,13 +554,43 @@ describe('parseInfo64Payload and parseTorneosDeAjedrezHtml', () => {
         start: '2027-01-02T16:00:00',
         url: '/ii-torneo-ano-nuevo',
       },
+      {
+        id: 'roquetas-u2150',
+        title: 'R.1 - Roquetas Chess Festival 2027 - XIV Open U2150 (500131) (Hotel Bahía Serena, Roquetas de Mar, Almeria)',
+        start: '2027-01-03T16:00:00',
+        url: '/roquetas-chess-festival-2027-open-u2150',
+      },
+      {
+        id: 'alcorcon-rapidas',
+        title: 'R.1 - V Open de Rapidas Diagonal Alcorcon (Alcorcon (Madrid))',
+        start: '2027-01-03T10:00:00',
+        url: '/v-open-de-rapidas-de-navidad-diagonal-alcorcon',
+      },
     ]);
     expect(events).toEqual([
       {
         title: 'II Torneo Año Nuevo',
         city: 'Zaragoza',
+        rawLocation: 'Zaragoza',
+        fideEventId: null,
         dateStart: '2027-01-02',
         url: 'https://info64.org/ii-torneo-ano-nuevo',
+      },
+      {
+        title: 'Roquetas Chess Festival 2027 - XIV Open U2150',
+        city: 'Hotel Bahía Serena, Roquetas de Mar, Almeria',
+        rawLocation: 'Hotel Bahía Serena, Roquetas de Mar, Almeria',
+        fideEventId: '500131',
+        dateStart: '2027-01-03',
+        url: 'https://info64.org/roquetas-chess-festival-2027-open-u2150',
+      },
+      {
+        title: 'V Open de Rapidas Diagonal Alcorcon',
+        city: 'Alcorcon',
+        rawLocation: 'Alcorcon (Madrid)',
+        fideEventId: null,
+        dateStart: '2027-01-03',
+        url: 'https://info64.org/v-open-de-rapidas-de-navidad-diagonal-alcorcon',
       },
     ]);
   });

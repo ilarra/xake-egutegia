@@ -7,6 +7,7 @@ import {
   getAvailableCountries,
   renderExtendedCardLinks,
   resolveMaxKmSelectValue,
+  SHOW_SECONDARY_FIDE_LINK,
 } from '../src/lib/extended-ui';
 import type { Tournament } from '../src/lib/types';
 
@@ -212,17 +213,55 @@ describe('getAvailableCountries', () => {
 });
 
 describe('renderExtendedCardLinks', () => {
-  it('renders official primary link and secondary FIDE link when source_url is external', () => {
+  it('renders official primary link and omits secondary FIDE link while temporarily disabled', () => {
+    expect(SHOW_SECONDARY_FIDE_LINK).toBe(false);
     const links = renderExtendedCardLinks(makeExtendedTournament(), 'eu');
-    expect(links).toHaveLength(2);
+    expect(links).toHaveLength(1);
     expect(links[0]).toContain('href="https://open-paris.example.org/2027"');
     expect(links[0]).toContain('target="_blank"');
     expect(links[0]).toContain('rel="noopener"');
     expect(links[0]).toContain('data-track-link-type="extended_fide"');
+    expect(links[0]).toContain('Web ofiziala →');
     expect(links[0]).not.toContain('/t/');
-    expect(links[1]).toContain('href="https://ratings.fide.com/tournament_information.phtml?event=518035"');
-    expect(links[1]).toContain('data-track-link-type="extended_fide_info"');
-    expect(links[1]).toContain('FIDE →');
+    expect(links.join('')).not.toContain('data-track-link-type="extended_fide_info"');
+  });
+
+  it('uses host-aware primary labels and appends secondary Chess-Results link without duplication', () => {
+    const info64Links = renderExtendedCardLinks(
+      makeExtendedTournament({
+        source_url: 'https://info64.org/open-alcorcon-2027',
+        chess_results_url: 'https://chess-results.com/tnr123456.aspx',
+        fide_event_id: '503457',
+      }),
+      'eu',
+    );
+    expect(info64Links).toHaveLength(2);
+    expect(info64Links[0]).toContain('info64 →');
+    expect(info64Links[1]).toContain('Chess-Results →');
+    expect(info64Links[1]).toContain('data-track-link-type="extended_chess_results"');
+    expect(info64Links.join('')).not.toContain('data-track-link-type="extended_fide_info"');
+
+    const crPrimary = renderExtendedCardLinks(
+      makeExtendedTournament({
+        source_url: 'https://s2.chess-results.com/tnr123456.aspx',
+        chess_results_url: 'https://chess-results.com/tnr123456.aspx',
+        fide_event_id: null,
+      }),
+      'es',
+    );
+    expect(crPrimary).toHaveLength(1);
+    expect(crPrimary[0]).toContain('Chess-Results →');
+    expect(crPrimary[0]).not.toContain('extended_chess_results');
+
+    const ffePrimary = renderExtendedCardLinks(
+      makeExtendedTournament({
+        source_url: 'https://www.echecs.asso.fr/FicheTournoi.aspx?Ref=73239',
+        fide_event_id: null,
+      }),
+      'eu',
+    );
+    expect(ffePrimary).toHaveLength(1);
+    expect(ffePrimary[0]).toContain('FFE →');
   });
 
   it('omits duplicate secondary FIDE link when source_url already points to ratings.fide.com', () => {
@@ -233,6 +272,7 @@ describe('renderExtendedCardLinks', () => {
       'es',
     );
     expect(links).toHaveLength(1);
+    expect(links[0]).toContain('FIDE →');
     expect(links[0]).toContain('data-track-link-type="extended_fide"');
     expect(links[0]).not.toContain('data-track-link-type="extended_fide_info"');
   });

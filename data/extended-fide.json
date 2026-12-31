@@ -1,535 +1,5 @@
 [
   {
-    "slug": "2026-12-26-es-open-de-navidad-2026-fide-510483",
-    "title": "Open de Navidad 2026",
-    "date_start": "2026-12-26",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Valencia",
-    "province": "València/Valencia",
-    "lat": 39.4697065,
-    "lng": -0.3763353,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "510483",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "90+30",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://clubdeportivobasilio.com/open-de-navidad-2026",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2026-12-26-es-torneig-de-nadal-2026-fide-516549",
-    "title": "Torneig de Nadal 2026",
-    "date_start": "2026-12-26",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Binissalem (Mallorca)",
-    "province": "ES",
-    "lat": 39.6887891,
-    "lng": 2.838118,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "516549",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "60+30",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "http://www.winterchess.com/",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2026-12-26-es-v-open-internacional-de-navidad-diagonal-alcorcon-fide-503450",
-    "title": "V Open Internacional de Navidad Diagonal Alcorcon",
-    "date_start": "2026-12-26",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Alcorcon (Madrid)",
-    "province": "Madrid",
-    "lat": 40.349584,
-    "lng": -3.8274952,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "503450",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "90+30",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://ajedrezdiagonal.es/",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2026-12-26-es-vi-bambuchess-chess-festival-masters-b-fide-503458",
-    "title": "VI Bambuchess Chess Festival – Masters B",
-    "date_start": "2026-12-26",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Villablanca (Huelva)",
-    "province": "Huelva",
-    "lat": 37.3345995,
-    "lng": -7.406768,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "503458",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "90+30",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=503458",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2026-12-26-es-vi-bambuchess-chess-festival-masters-fide-499553",
-    "title": "VI Bambuchess Chess Festival – Masters",
-    "date_start": "2026-12-26",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Villablanca (Huelva)",
-    "province": "Huelva",
-    "lat": 37.3345995,
-    "lng": -7.406768,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "499553",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "90+30",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=499553",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2026-12-26-es-vii-open-internacional-de-ajedrez-dama-negra-fide-481447",
-    "title": "VII Open Internacional de Ajedrez Dama Negra",
-    "date_start": "2026-12-26",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Alicante",
-    "province": "Alacant/Alicante",
-    "lat": 38.3436365,
-    "lng": -0.4881708,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "481447",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "90Min + 30Seg",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=481447",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2026-12-27-es-xvi-irt-sub-2400-navidad-alzira-2026-fide-511137",
-    "title": "XVI IRT Sub 2400 Navidad Alzira 2026",
-    "date_start": "2026-12-27",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Alzira",
-    "province": "ES",
-    "lat": 39.151212,
-    "lng": -0.4346556,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "511137",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "60+30",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=511137",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2026-12-28-es-i-donostia-gaztea-xake-txapelketa-2026-fide-509366",
-    "title": "I Donostia Gaztea Xake Txapelketa 2026",
-    "date_start": "2026-12-28",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Donostia",
-    "province": "Gipuzkoa/Guipúzcoa",
-    "lat": 43.3224219,
-    "lng": -1.9838889,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "509366",
-    "audience": "youth",
-    "categories_raw": [
-      "Sub-18"
-    ],
-    "eligible_categories": [
-      "sub-18"
-    ],
-    "min_birth_year": 2008,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "rapid",
-    "format": "15+10",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-rapid"
-    ],
-    "elo_detail": "FIDE Rapid",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=509366",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2026-12-28-es-iii-obert-festes-de-nadal-del-guinardo-b-fide-516122",
-    "title": "III Obert Festes de Nadal del Guinardo B",
-    "date_start": "2026-12-28",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Barcelona",
-    "province": "Barcelona",
-    "lat": 41.3825802,
-    "lng": 2.177073,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "516122",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "60+30",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=516122",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2026-12-28-es-iii-obert-festes-de-nadal-del-guinardo-fide-516123",
-    "title": "III Obert Festes de Nadal del Guinardo",
-    "date_start": "2026-12-28",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Barcelona",
-    "province": "Barcelona",
-    "lat": 41.3825802,
-    "lng": 2.177073,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "516123",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "60+30",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=516123",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2026-12-28-es-xiv-open-promocio-fide-516862",
-    "title": "XIV Open Promocio",
-    "date_start": "2026-12-28",
-    "date_end": "2026-12-30",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Tortosa (Tarragona)",
-    "province": "Tarragona",
-    "lat": 40.8138839,
-    "lng": 0.5161566,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "516862",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "60+30",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=516862",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
     "slug": "2027-01-01-fr-1er-open-du-mana-chess-club-de-outreau-ffe-73239",
     "title": "1er Open du Mana Chess Club de Outreau",
     "date_start": "2027-01-01",
@@ -574,8 +44,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-01-fr-314e-open-fide-interchess-de-3-rondes-1800-ffe-75047",
@@ -622,8 +92,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-es-ii-torneo-ano-nuevo-fide-516308",
@@ -670,8 +140,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-es-iii-torneo-blitz-de-las-croquetas-victor-aviles-fide-518033",
@@ -683,10 +153,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Collado Villalba (Madrid)",
+    "town": "Collado Villalba",
     "province": "Madrid",
-    "lat": 40.6321232,
-    "lng": -3.997973,
+    "lat": 40.6483467,
+    "lng": -3.9819765,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "518033",
@@ -712,14 +182,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "http://www.ajedrez64villalba.com/",
+    "source_url": "https://info64.org/iii-torneo-blitz-de-las-croquetas-victor-aviles",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-es-iv-torneo-de-ano-nuevo-sub-1800-ciudad-de-mutxamel-fide-516553",
@@ -731,10 +201,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Mutxamel (Alicante)",
+    "town": "Mutxamel",
     "province": "Alacant/Alicante",
-    "lat": 38.4409444,
-    "lng": -0.5331019,
+    "lat": 38.4136518,
+    "lng": -0.444471,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "516553",
@@ -760,14 +230,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://www.facv.org/",
+    "source_url": "https://info64.org/iv-torneo-de-ano-nuevo-sub-1800-ciudad-de-mutxamel",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-es-roquetas-chess-festival-2027-xxxviii-international-open-fide-500130",
@@ -779,10 +249,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Roquetas de Mar (Almería)",
+    "town": "Roquetas de Mar",
     "province": "Almería",
-    "lat": 36.8236596,
-    "lng": -2.5885958,
+    "lat": 36.7630203,
+    "lng": -2.6115886,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "500130",
@@ -814,8 +284,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-es-roquetas-chess-festival-2027-xxxviii-international-open-fide-511142",
@@ -827,10 +297,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Roquetas de Mar (Almería)",
+    "town": "Roquetas de Mar",
     "province": "Almería",
-    "lat": 36.8236596,
-    "lng": -2.5885958,
+    "lat": 36.7630203,
+    "lng": -2.6115886,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "511142",
@@ -856,14 +326,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://openderoquetas.com/new/2027/",
+    "source_url": "https://info64.org/roquetas-chess-festival-2027-_-xxxviii-international-open-511142",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-es-torneo-blitz-gambito-benimaclet-fide-516567",
@@ -904,14 +374,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=516567",
+    "source_url": "https://info64.org/torneo-blitz-gambito-benimaclet",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-es-torneo-de-reyes-federacion-alavesa-de-2027-fide-511678",
@@ -952,14 +422,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://www.fadaajedrez.com/es/",
+    "source_url": "https://chess-results.com/tnr1522613.aspx",
     "bases_url": null,
     "chess_results_url": "https://chess-results.com/tnr1522613.aspx",
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-es-viii-torneo-invierno-c-a-alicante-fide-503462",
@@ -1006,8 +476,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-es-xvi-obert-de-nadal-ciutat-de-figueres-fide-515750",
@@ -1019,10 +489,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Figueres (Girona)",
+    "town": "Figueres",
     "province": "Girona",
-    "lat": 42.2668691,
-    "lng": 2.9613643,
+    "lat": 42.2666314,
+    "lng": 2.9638434,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "515750",
@@ -1054,8 +524,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-fr-1er-tournoi-nouvel-an-d-aix-les-bains-1800-ffe-75057",
@@ -1102,8 +572,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-02-fr-2eme-trophee-des-rois-de-dijon-ffe-73129",
@@ -1150,8 +620,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-03-es-roquetas-chess-festival-2027-xiv-international-open-u2150-fide-500131",
@@ -1163,10 +633,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Roquetas de Mar (Almería)",
+    "town": "Roquetas de Mar",
     "province": "Almería",
-    "lat": 36.8236596,
-    "lng": -2.5885958,
+    "lat": 36.7630203,
+    "lng": -2.6115886,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "500131",
@@ -1192,14 +662,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=500131",
+    "source_url": "https://info64.org/roquetas-chess-festival-2027-open-u2150",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-03-es-v-open-de-rapidas-de-navidad-diagonal-alcorcon-fide-503457",
@@ -1211,10 +681,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Alcorcon (Madrid)",
+    "town": "Alcorcon",
     "province": "Madrid",
-    "lat": 40.349584,
-    "lng": -3.8274952,
+    "lat": 40.3492998,
+    "lng": -3.8284295,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "503457",
@@ -1240,14 +710,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ajedrezdiagonal.es/",
+    "source_url": "https://info64.org/v-open-de-rapidas-de-navidad-diagonal-alcorcon",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-03-es-vi-blitz-cerdanyola-del-valles-fide-516285",
@@ -1259,10 +729,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Cerdanyola del Vallès (Barcelona)",
+    "town": "Cerdanyola del Vallès",
     "province": "Barcelona",
-    "lat": 41.5015527,
-    "lng": 2.1062607,
+    "lat": 41.4909972,
+    "lng": 2.1405506,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "516285",
@@ -1294,8 +764,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-03-fr-315e-open-fide-interchess-de-3-rondes-1800-ffe-75065",
@@ -1342,8 +812,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-04-es-iii-torneo-entre-reyes-fide-516309",
@@ -1390,8 +860,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-04-es-roquetas-chess-festival-2027-viii-international-blitz-chess-open-fide-500132",
@@ -1403,10 +873,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Roquetas de Mar (Almería)",
+    "town": "Roquetas de Mar",
     "province": "Almería",
-    "lat": 36.8236596,
-    "lng": -2.5885958,
+    "lat": 36.7630203,
+    "lng": -2.6115886,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "500132",
@@ -1432,14 +902,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=500132",
+    "source_url": "https://info64.org/roquetas-chess-festival-2027-viii-international-blitz-the-eve-of-magi-500132",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-05-fr-open-de-ferney-voltaire-2027-ffe-75034",
@@ -1486,8 +956,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-08-es-52-abierto-internacional-ciudad-de-sevilla-2027-fide-475621",
@@ -1534,8 +1004,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-08-es-torneo-blitz-tussam-52-open-sevilla-2027-fide-516546",
@@ -1576,14 +1046,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://www.fsajedrez.com/",
+    "source_url": "https://info64.org/torneo-blitz-tussam-52-open-sevilla-2027",
     "bases_url": null,
     "chess_results_url": "https://chess-results.com/tnr1560221.aspx",
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-08-es-xii-torneo-cidiano-de-sotopalacios-fide-515746",
@@ -1595,10 +1065,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Sotopalacios (Burgos)",
+    "town": "Sotopalacios",
     "province": "Burgos",
-    "lat": 42.435066,
-    "lng": -3.6818702,
+    "lat": 42.4332631,
+    "lng": -3.681001,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "515746",
@@ -1624,14 +1094,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://burgosajedrez.com/evento/xii-torneo-cidiano-sotopalacios/",
+    "source_url": "https://info64.org/xii-torneo-cidiano-de-sotopalacios",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-es-i-torneo-sabados-45-30-1927-2027-centenario-de-la-didactica-fide-511124",
@@ -1678,8 +1148,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-es-ii-torneo-de-reyes-blitz-fide-510501",
@@ -1720,14 +1190,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ajedrez-zamora.com/",
+    "source_url": "https://info64.org/ii-torneo-de-reyes-blitz-2027",
     "bases_url": null,
     "chess_results_url": "https://chess-results.com/tnr1521929.aspx",
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-es-iii-aberto-xadrez-lostrego-de-vilaboa-individual-fide-516564",
@@ -1739,10 +1209,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Culleredo (A Coruna)",
+    "town": "Culleredo",
     "province": "A Coruña",
-    "lat": 43.3002595,
-    "lng": -8.3796085,
+    "lat": 43.2778751,
+    "lng": -8.4112161,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "516564",
@@ -1768,14 +1238,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=516564",
+    "source_url": "https://info64.org/iii-aberto-lostrego-de-vilaboa",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-es-iv-torneo-de-ajedrez-ano-nuevo-cda-lapuerta-sub-1800-fide-516563",
@@ -1787,10 +1257,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Cartagena (Murcia)",
+    "town": "Cartagena",
     "province": "Murcia",
-    "lat": 37.7393312,
-    "lng": -1.1881009,
+    "lat": 37.6155018,
+    "lng": -0.987511,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "516563",
@@ -1816,14 +1286,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=516563",
+    "source_url": "https://info64.org/iv-torneo-ano-nuevo-cda-lapuerta-sub-1800",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-es-xi-torneig-d-escacs-nadal-sant-antoni-ceca-2027-fide-518043",
@@ -1870,8 +1340,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-es-xi-torneo-de-nadal-xadrez-mos-sub-1800-fide-517950",
@@ -1883,7 +1353,7 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Mos (Pontevedra)",
+    "town": "Mos",
     "province": "Pontevedra",
     "lat": 42.1896948,
     "lng": -8.6258199,
@@ -1918,8 +1388,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-es-xi-torneo-de-nadal-xadrez-mos-sub-2400-fide-517954",
@@ -1931,7 +1401,7 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Mos (Pontevedra)",
+    "town": "Mos",
     "province": "Pontevedra",
     "lat": 42.1896948,
     "lng": -8.6258199,
@@ -1960,14 +1430,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://info64.org/xi-torneo-de-nadal-xadrez-mos-sub-1800",
+    "source_url": "https://info64.org/xi-torneo-de-nadal-xadrez-mos-sub-2400",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-fr-316e-open-fide-interchess-de-3-rondes-reserve-elo-fide-de-1700-a-2200-ffe-75202",
@@ -2014,8 +1484,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-fr-317e-open-fide-interchess-de-3-rondes-1700-ffe-75203",
@@ -2062,8 +1532,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-fr-championnat-jeunes-de-la-nievre-2027-u08-ffe-75042",
@@ -2112,8 +1582,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-fr-championnat-jeunes-de-la-nievre-2027-u10-ffe-75041",
@@ -2162,8 +1632,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-fr-championnat-jeunes-de-la-nievre-2027-u12-ffe-75039",
@@ -2212,8 +1682,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-fr-championnat-jeunes-de-la-nievre-2027-u14-ffe-75040",
@@ -2262,8 +1732,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-09-fr-championnat-jeunes-de-la-nievre-2027-u16-ffe-75038",
@@ -2312,8 +1782,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-10-es-xvii-torneo-de-reyes-fide-510502",
@@ -2354,14 +1824,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ajedrez-zamora.com/",
+    "source_url": "https://chess-results.com/tnr1521919.aspx",
     "bases_url": null,
     "chess_results_url": "https://chess-results.com/tnr1521919.aspx",
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-10-fr-318e-open-fide-interchess-de-3-rondes-1800-ffe-75205",
@@ -2408,8 +1878,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-12-es-xxx-torneo-pueblo-nuevo-martes-y-jueves-fide-516560",
@@ -2450,14 +1920,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ajedrezpueblonuevo.com/ajedrez/",
+    "source_url": "https://info64.org/xxx-torneo-pueblo-nuevo-martes-y-jueves",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-16-es-ii-open-internacional-d-hivern-fide-478825",
@@ -2469,10 +1939,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Calvia (Illes Balears)",
+    "town": "Calvia",
     "province": "Illes Balears",
-    "lat": 39.549302,
-    "lng": 2.544525,
+    "lat": 39.5092916,
+    "lng": 2.5347494,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "478825",
@@ -2504,8 +1974,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-16-es-v-torneo-rapidas-akeru-vicalvaro-fide-516559",
@@ -2546,14 +2016,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ajedrezmadrid.es/torneos/",
+    "source_url": "https://info64.org/v-torneo-ajedrez-rapido-akeru-vicalvaro",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-17-es-i-torneo-internacional-de-guadalcacin-fide-518035",
@@ -2565,10 +2035,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Guadalcacin (Cadiz)",
+    "town": "Guadalcacin",
     "province": "Cádiz",
-    "lat": 36.7154161,
-    "lng": -6.0898927,
+    "lat": 36.7138861,
+    "lng": -6.0883489,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "518035",
@@ -2600,8 +2070,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-17-fr-parties-de-champagne-janvier-2027-ffe-72720",
@@ -2648,8 +2118,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-01-23-fr-4eme-open-d-hiver-du-balagna-chess-club-ffe-74492",
@@ -2696,8 +2166,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-06-es-i-torneo-sabados-45-30-1927-2027-centenario-de-la-didactica-fide-511126",
@@ -2744,56 +2214,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
-  },
-  {
-    "slug": "2027-02-06-es-ii-torneo-memorial-pepe-leuza-fide-485108",
-    "title": "II Torneo Memorial Pepe Leuza",
-    "date_start": "2027-02-06",
-    "date_end": "2027-02-13",
-    "time_start": null,
-    "time_end": null,
-    "reg_open": null,
-    "reg_deadline": null,
-    "location": null,
-    "town": "Pamplona",
-    "province": "Navarra",
-    "lat": 42.815686,
-    "lng": -1.6522353,
-    "scope": "extended",
-    "country": "ES",
-    "fide_event_id": "485108",
-    "audience": "open",
-    "categories_raw": [],
-    "eligible_categories": [
-      "open"
-    ],
-    "min_birth_year": null,
-    "max_birth_year": null,
-    "age_data_complete": true,
-    "time_control": "classical",
-    "format": "90+30",
-    "elo_rated": true,
-    "elo_types": [
-      "fide-standard"
-    ],
-    "elo_detail": "FIDE Standard",
-    "fee": null,
-    "capacity": null,
-    "organizer": null,
-    "public_summary": null,
-    "public_summary_eu": null,
-    "registration_info": null,
-    "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=485108",
-    "bases_url": null,
-    "chess_results_url": null,
-    "poster_path": null,
-    "field_stats": null,
-    "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-06-fr-3e-tournoi-d-hiver-lent-de-fontenilles-1800-ffe-74908",
@@ -2840,8 +2262,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-06-fr-4eme-trophee-echiqueen-de-creteil-accession-1700-ffe-74221",
@@ -2888,8 +2310,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-06-fr-4eme-trophee-echiqueen-de-creteil-principal-2400-ffe-74220",
@@ -2936,8 +2358,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-08-fr-open-accession-4eme-festival-manoir-touquet-golf-resort-ffe-72440",
@@ -2984,8 +2406,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-11-fr-trophee-francois-reynaud-fevrier-2027-ffe-74945",
@@ -3032,8 +2454,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-12-fr-4eme-open-d-hiver-de-parties-lentes-de-saint-michel-sur-orge-2400-ffe-74633",
@@ -3080,8 +2502,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-12-fr-open-international-de-petit-bourg-2027-ffe-75106",
@@ -3128,8 +2550,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-11e-open-de-rodez-2400-ffe-74097",
@@ -3176,8 +2598,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-11e-open-fide-d-agneaux-saint-lo-2400-ffe-74307",
@@ -3224,8 +2646,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-25th-rochefort-chess-festival-b-ffe-73066",
@@ -3272,8 +2694,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-25th-rochefort-chess-festival-c-ffe-73067",
@@ -3320,8 +2742,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-25th-rochefort-chess-festival-espoirs-ffe-74421",
@@ -3368,8 +2790,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-25th-rochefort-chess-festival-masters-ffe-73065",
@@ -3416,8 +2838,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-championnat-auvergne-rhone-alpes-des-jeunes-2027-u10-ffe-74922",
@@ -3466,8 +2888,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-championnat-auvergne-rhone-alpes-des-jeunes-2027-u12-ffe-74923",
@@ -3516,8 +2938,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-championnat-auvergne-rhone-alpes-des-jeunes-2027-u14-ffe-74924",
@@ -3566,8 +2988,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-championnat-auvergne-rhone-alpes-des-jeunes-2027-u16-ffe-74925",
@@ -3616,8 +3038,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-championnat-auvergne-rhone-alpes-des-jeunes-2027-u18-u20-ffe-74926",
@@ -3667,8 +3089,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-championnat-auvergne-rhone-alpes-des-jeunes-2027-u8-ffe-74921",
@@ -3717,8 +3139,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-13-fr-open-fide-de-la-cite-des-papes-fevrier-2027-2400-ffe-75083",
@@ -3765,8 +3187,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-15-es-magistral-internacional-ribera-del-xuquer-construcciones-aimar-casino-l-ag-fide-518909",
@@ -3778,10 +3200,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Sueca (Valencia)",
+    "town": "Sueca",
     "province": "València/Valencia",
-    "lat": 39.2776781,
-    "lng": -0.2810923,
+    "lat": 39.2025604,
+    "lng": -0.3111645,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "518909",
@@ -3813,8 +3235,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-16-fr-championnat-d-occitanie-jeunes-2027-open-ffe-74881",
@@ -3861,8 +3283,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-18-fr-45eme-open-international-de-clermont-ferrand-ffe-73574",
@@ -3909,8 +3331,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-1er-tournoi-open-de-fevrier-2027-de-hyeres-ffe-75181",
@@ -3957,8 +3379,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-28e-open-international-de-fenain-ffe-72801",
@@ -4005,8 +3427,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-30e-open-international-de-guingamp-ffe-73815",
@@ -4053,8 +3475,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-30e-open-international-de-guingamp-open-b-ffe-73833",
@@ -4101,8 +3523,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-championnat-individuel-jeunes-pdl-2027-promotion-a-ffe-74868",
@@ -4149,8 +3571,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-championnat-individuel-jeunes-pdl-2027-u08-ffe-74861",
@@ -4199,8 +3621,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-championnat-individuel-jeunes-pdl-2027-u10-ffe-74862",
@@ -4249,8 +3671,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-championnat-individuel-jeunes-pdl-2027-u12-ffe-74863",
@@ -4299,8 +3721,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-championnat-individuel-jeunes-pdl-2027-u14-ffe-74864",
@@ -4349,8 +3771,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-championnat-individuel-jeunes-pdl-2027-u16-ffe-74865",
@@ -4399,8 +3821,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-championnat-individuel-jeunes-pdl-2027-u18-ffe-74866",
@@ -4449,8 +3871,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-20-fr-championnat-individuel-jeunes-pdl-2027-u20-ffe-74867",
@@ -4499,8 +3921,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-22-fr-40eme-festival-international-des-jeux-de-cannes-open-a-2100-ffe-73474",
@@ -4547,8 +3969,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-22-fr-40eme-festival-international-des-jeux-de-cannes-open-b-1600-2200-ffe-73475",
@@ -4595,8 +4017,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-22-fr-40eme-festival-international-des-jeux-de-cannes-open-c-1700-ffe-73476",
@@ -4643,8 +4065,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-22-fr-les-betises-de-cambrai-gm-2027-ffe-72848",
@@ -4691,8 +4113,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-22-fr-open-master-4eme-festival-manoir-touquet-golf-resort-ffe-72439",
@@ -4739,8 +4161,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-27-fr-1er-open-international-des-montagnes-du-jura-de-50-ans-ffe-73224",
@@ -4787,8 +4209,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-27-fr-2eme-tournoi-open-de-fevrier-2027-de-hyeres-ffe-75182",
@@ -4835,8 +4257,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-27-fr-35eme-open-de-gueugnon-tournoi-a-1800-2400-ffe-75158",
@@ -4883,8 +4305,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-27-fr-35eme-open-de-gueugnon-tournoi-b-1800-ffe-75159",
@@ -4931,8 +4353,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-02-27-fr-43e-open-international-de-cappelle-la-grande-ffe-72177",
@@ -4979,8 +4401,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-04-fr-1er-open-u08-u10-u12-de-louviers-ffe-74972",
@@ -5033,8 +4455,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-04-fr-27eme-open-fide-de-louviers-ffe-74968",
@@ -5081,8 +4503,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-04-fr-32e-open-de-selestat-tournoi-a-plus-de-1750-ffe-74857",
@@ -5129,8 +4551,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-04-fr-32e-open-de-selestat-tournoi-b-1500-1799-ffe-74858",
@@ -5177,8 +4599,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-04-fr-32e-open-de-selestat-tournoi-c-moins-de-1600-ffe-74859",
@@ -5225,8 +4647,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-04-fr-mini-open-de-gex-2027-ffe-75035",
@@ -5273,8 +4695,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-06-fr-open-roi-d-amboise-2027-1800-ffe-74390",
@@ -5321,8 +4743,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-14-fr-parties-de-champagne-mars-2027-ffe-72721",
@@ -5369,8 +4791,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-24-es-vi-magistral-villa-de-zahara-2027-fide-498848",
@@ -5382,7 +4804,7 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Zahara de la Sierra (Cádiz)",
+    "town": "Zahara de la Sierra",
     "province": "Cádiz",
     "lat": 36.8405841,
     "lng": -5.3905374,
@@ -5411,14 +4833,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://www.asodea.com/",
+    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=498848",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-25-es-vii-open-internacional-de-ajedrez-ciudad-de-coin-sub-2400-fide-516547",
@@ -5430,10 +4852,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "Coin (Málaga)",
+    "town": "Coin",
     "province": "Málaga",
-    "lat": 36.6612396,
-    "lng": -4.5535637,
+    "lat": 36.6600506,
+    "lng": -4.7565615,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "516547",
@@ -5459,14 +4881,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://ratings.fide.com/tournament_information.phtml?event=516547",
+    "source_url": "https://info64.org/vii-open-internacional-de-ajedrez-ciudad-de-coin",
     "bases_url": null,
     "chess_results_url": null,
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-10e-open-fide-de-laverune-2400-ffe-73727",
@@ -5513,8 +4935,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-10eme-open-international-d-echecs-de-paques-givet-ffe-74788",
@@ -5561,8 +4983,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-24e-open-international-de-paques-de-saint-die-tournoi-a-ffe-74978",
@@ -5609,8 +5031,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-24e-open-international-de-paques-de-saint-die-tournoi-b-ffe-74979",
@@ -5657,8 +5079,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-33e-open-international-d-echecs-de-tarbes-blavignac-1700-elo-et-moins-ffe-74149",
@@ -5705,8 +5127,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-7e-open-jeunes-de-laverune-1500-ffe-73726",
@@ -5753,8 +5175,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-festival-classique-du-roussillon-2027-tournoi-a-ffe-75172",
@@ -5801,8 +5223,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-festival-classique-du-roussillon-2027-tournoi-b-ffe-75173",
@@ -5849,8 +5271,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-festival-classique-du-roussillon-2027-tournoi-c-ffe-75174",
@@ -5897,8 +5319,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-festival-classique-du-roussillon-2027-tournoi-d-ffe-75175",
@@ -5945,8 +5367,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-festival-classique-du-roussillon-2027-tournoi-e-ffe-75176",
@@ -5993,8 +5415,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-festival-classique-du-roussillon-2027-tournoi-f-ffe-75177",
@@ -6041,8 +5463,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-festival-classique-du-roussillon-2027-tournoi-g-ffe-75178",
@@ -6089,8 +5511,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-03-27-fr-open-de-paques-2027-de-corbas-tournoi-a-ffe-75196",
@@ -6137,8 +5559,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-04-01-es-vi-open-chess-menorca-blitz-fide-500392",
@@ -6179,14 +5601,14 @@
     "public_summary_eu": null,
     "registration_info": null,
     "registration_info_eu": null,
-    "source_url": "https://openchessmenorca.com/?lang=es",
+    "source_url": "https://chess-results.com/tnr1488866.aspx",
     "bases_url": null,
-    "chess_results_url": null,
+    "chess_results_url": "https://chess-results.com/tnr1488866.aspx",
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-04-03-fr-12eme-open-international-d-echecs-de-noisiel-2027-open-a-2100-elo-ffe-73099",
@@ -6233,8 +5655,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-04-03-fr-12eme-open-international-d-echecs-de-noisiel-2027-open-b-2100-elo-ffe-73100",
@@ -6281,8 +5703,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-04-10-fr-23e-open-international-de-malakoff-ffe-74619",
@@ -6329,8 +5751,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-04-10-fr-4e-trophee-jean-marandjian-moins-de-2400-elo-ffe-73975",
@@ -6377,8 +5799,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-04-10-fr-open-de-la-marne-classique-2027-2400-elo-ffe-73009",
@@ -6425,8 +5847,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-04-17-fr-1er-tournoi-open-de-printemps-2027-de-hyeres-2400-ffe-75213",
@@ -6473,8 +5895,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-04-17-fr-championnat-international-d-echecs-de-lyon-henri-rinck-2027-ffe-73972",
@@ -6521,8 +5943,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-04-19-fr-1er-tournoi-open-b-de-printemps-2027-de-hyeres-2400-ffe-75214",
@@ -6569,8 +5991,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-01-fr-25e-open-de-beziers-2027-2400-elo-ffe-75195",
@@ -6617,8 +6039,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-06-fr-23eme-open-fide-b-du-jura-du-4eme-festival-international-de-lons-le-saunier-ffe-74037",
@@ -6665,8 +6087,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-06-fr-3eme-open-international-des-maitres-du-temps-de-carcassonne-ffe-74048",
@@ -6713,8 +6135,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-06-fr-4eme-open-international-de-gex-ffe-72697",
@@ -6761,8 +6183,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-06-fr-4eme-open-international-de-gex-tournoi-des-accompagnateurs-ffe-72698",
@@ -6809,8 +6231,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-07-fr-open-d-angers-2027-tournoi-a-ffe-74955",
@@ -6857,8 +6279,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-07-fr-open-d-angers-2027-tournoi-b-1500-1850-ffe-74956",
@@ -6905,8 +6327,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-07-fr-open-d-angers-2027-tournoi-c-1550-ffe-74957",
@@ -6953,8 +6375,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-15-fr-27e-open-de-narbonne-2400-elo-ffe-75107",
@@ -7001,8 +6423,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-15-fr-27eme-open-de-narbonne-jeunes-ffe-75109",
@@ -7049,8 +6471,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-15-fr-4eme-open-international-des-weppes-2200-ffe-75050",
@@ -7097,8 +6519,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-15-fr-open-de-champagne-2027-ffe-75008",
@@ -7145,8 +6567,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-15-fr-open-du-pays-rochelais-2027-open-a-ffe-75215",
@@ -7193,8 +6615,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-15-fr-open-du-pays-rochelais-2027-open-b-ffe-75216",
@@ -7241,8 +6663,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-05-29-fr-12e-open-fide-d-agneaux-saint-lo-2400-ffe-74308",
@@ -7289,8 +6711,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-06-05-fr-1er-open-de-l-universite-de-dijon-ffe-74726",
@@ -7337,8 +6759,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-06-26-fr-12e-open-international-marina-viva-open-a-1900-elo-ffe-75097",
@@ -7385,8 +6807,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-06-26-fr-12e-open-international-marina-viva-open-b-2000-elo-ffe-75098",
@@ -7433,8 +6855,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-06-26-fr-23e-open-de-villard-de-lans-tournoi-accession-1651-elo-ffe-74914",
@@ -7481,8 +6903,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-06-26-fr-23e-open-de-villard-de-lans-trophee-cristina-foisor-ffe-74534",
@@ -7529,8 +6951,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-03-fr-1er-tournoi-open-de-juillet-2027-de-hyeres-2400-ffe-74362",
@@ -7577,8 +6999,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-03-fr-3eme-open-international-du-sancy-ffe-73942",
@@ -7625,8 +7047,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-03-fr-7e-festival-international-de-la-plagne-tournoi-accession-ffe-75100",
@@ -7673,8 +7095,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-03-fr-7e-festival-international-de-la-plagne-tournoi-amateur-ffe-75101",
@@ -7721,8 +7143,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-03-fr-7e-festival-international-de-la-plagne-tournoi-maitre-ffe-75099",
@@ -7769,8 +7191,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-03-fr-8e-memorial-aloyzas-kveinys-master-1900-ffe-73633",
@@ -7817,8 +7239,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-03-fr-8e-memorial-aloyzas-kveinys-open-b-2000-ffe-73634",
@@ -7865,8 +7287,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-03-fr-festival-de-la-gardiole-2027-open-a-2400-ffe-73614",
@@ -7913,8 +7335,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-03-fr-festival-de-la-gardiole-2027-open-b-1750-ffe-73615",
@@ -7961,8 +7383,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-04-fr-31e-festival-international-jean-claude-loubatiere-open-a-2100-elo-ffe-73718",
@@ -8009,8 +7431,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-04-fr-31e-festival-international-jean-claude-loubatiere-open-b-1600-a-2200-elo-ffe-73719",
@@ -8057,8 +7479,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-04-fr-31e-festival-international-jean-claude-loubatiere-open-c-1700-elo-ffe-73720",
@@ -8105,8 +7527,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-06-fr-31e-festival-international-jean-claude-loubatiere-rapide-ffe-74779",
@@ -8153,8 +7575,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-08-fr-18e-festival-international-de-vaujany-tournoi-accession-ffe-74596",
@@ -8201,8 +7623,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-08-fr-18e-festival-international-de-vaujany-tournoi-petizelos-ffe-74597",
@@ -8249,8 +7671,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-08-fr-18e-festival-international-de-vaujany-tournoi-principal-ffe-74595",
@@ -8297,8 +7719,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-10-fr-2eme-open-international-d-echecs-des-menuires-tournoi-accession-ffe-74375",
@@ -8345,8 +7767,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-10-fr-2eme-open-international-d-echecs-des-menuires-tournoi-de-maitres-ffe-74376",
@@ -8393,8 +7815,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-10-fr-2eme-tournoi-open-de-juillet-2027-de-hyeres-2400-ffe-74363",
@@ -8441,8 +7863,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-17-fr-2eme-festival-international-des-angles-open-a-ffe-75168",
@@ -8489,8 +7911,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-17-fr-2eme-festival-international-des-angles-open-b-ffe-75169",
@@ -8537,8 +7959,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-07-26-fr-3eme-open-plaza-futuroscope-ffe-74049",
@@ -8585,8 +8007,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-08-28-fr-tournoi-international-de-rentree-2027-de-hyeres-tournoi-a-2400-ffe-74360",
@@ -8633,8 +8055,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-08-28-fr-tournoi-international-de-rentree-2027-de-hyeres-tournoi-b-1600-ffe-74361",
@@ -8681,8 +8103,8 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   },
   {
     "slug": "2027-08-30-es-ii-emporium-chess-open-2027-fide-516558",
@@ -8694,10 +8116,10 @@
     "reg_open": null,
     "reg_deadline": null,
     "location": null,
-    "town": "L'Escala (Girona)",
+    "town": "L'Escala",
     "province": "Girona",
-    "lat": 42.1099878,
-    "lng": 3.1621967,
+    "lat": 42.113535,
+    "lng": 3.1387422,
     "scope": "extended",
     "country": "ES",
     "fide_event_id": "516558",
@@ -8729,7 +8151,7 @@
     "poster_path": null,
     "field_stats": null,
     "previous_edition": null,
-    "created": "2026-12-30",
-    "updated": "2026-12-30"
+    "created": "2026-12-31",
+    "updated": "2026-12-31"
   }
 ]

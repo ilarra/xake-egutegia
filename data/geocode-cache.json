@@ -153,6 +153,12 @@
     "checked_at": "2026-12-30T20:59:18.853Z",
     "display_name": "Zürich, Bezirk Zürich, Zürich, Schweiz / Suisse / Svizzera / Svizra"
   },
+  "ES|alcorcon": {
+    "lat": 40.3492998,
+    "lng": -3.8284295,
+    "checked_at": "2026-12-31T07:52:36.631Z",
+    "display_name": "Alcorcón, Comunidad de Madrid, España"
+  },
   "ES|alcorcon madrid": {
     "lat": 40.349584,
     "lng": -3.8274952,
@@ -183,6 +189,12 @@
     "checked_at": "2026-12-30T20:56:56.391Z",
     "display_name": "Central Studios Mallorca, carrer de s'Escola Graduada, Binissalem, Raiguer, 07350, España"
   },
+  "ES|calvia": {
+    "lat": 39.5092916,
+    "lng": 2.5347494,
+    "checked_at": "2026-12-31T07:52:41.745Z",
+    "display_name": "Calvià, avinguda Magaluf, Magaluf, Cala Vinyes, Calvià, Serra de Tramuntana, 07181, España"
+  },
   "ES|calvia baleares": {
     "lat": 39.5092916,
     "lng": 2.5347494,
@@ -195,11 +207,23 @@
     "checked_at": "2026-12-30T20:57:23.980Z",
     "display_name": "Avenc del Dia de les Illes Balears, camí des Pi de ses Creus, Costa d'en Blanes, Portals Nous, Calvià, Serra de Tramuntana, 07181, España"
   },
+  "ES|cartagena": {
+    "lat": 37.6155018,
+    "lng": -0.987511,
+    "checked_at": "2026-12-31T07:52:38.527Z",
+    "display_name": "Cartagena, Campo de Cartagena y Mar Menor, Región de Murcia, España"
+  },
   "ES|cartagena murcia": {
     "lat": 37.7393312,
     "lng": -1.1881009,
     "checked_at": "2026-12-30T20:57:19.663Z",
     "display_name": "Fuente Álamo de Murcia, Campo de Cartagena y Mar Menor, Región de Murcia, España"
+  },
+  "ES|cerdanyola del valles": {
+    "lat": 41.4909972,
+    "lng": 2.1405506,
+    "checked_at": "2026-12-31T07:52:35.126Z",
+    "display_name": "Cerdanyola del Vallès, Vallès Occidental, Barcelona, Catalunya, España"
   },
   "ES|cerdanyola del valles barcelona": {
     "lat": 41.5015527,
@@ -213,17 +237,35 @@
     "checked_at": "2026-12-30T20:57:18.413Z",
     "display_name": "Ciutadella, Vorera dels Molls, Son Blanc, sa Caleta, Ciutadella de Menorca, Menorca, 07769, España"
   },
+  "ES|coin": {
+    "lat": 36.6600506,
+    "lng": -4.7565615,
+    "checked_at": "2026-12-31T07:52:46.169Z",
+    "display_name": "Coín, Valle del Guadalhorce, Málaga, Andalucía, 29100, España"
+  },
   "ES|coin malaga": {
     "lat": 36.6612396,
     "lng": -4.5535637,
     "checked_at": "2026-12-30T20:57:30.559Z",
     "display_name": "Carretera Málaga-Coín, Los Tomillares, Alhaurín de la Torre, Valle del Guadalhorce, Málaga, Andalucía, 29130, España"
   },
+  "ES|collado villalba": {
+    "lat": 40.6483467,
+    "lng": -3.9819765,
+    "checked_at": "2026-12-31T07:52:31.943Z",
+    "display_name": "Collado Villalba, Comunidad de Madrid, 28400, España"
+  },
   "ES|collado villalba madrid": {
     "lat": 40.6321232,
     "lng": -3.997973,
     "checked_at": "2026-12-30T20:57:09.675Z",
     "display_name": "Universidad a Distancia de Madrid, Camino de la Fonda, Urbanización BuenaVista, Cantos Altos, Collado Villalba, Comunidad de Madrid, 28400, España"
+  },
+  "ES|culleredo": {
+    "lat": 43.2778751,
+    "lng": -8.4112161,
+    "checked_at": "2026-12-31T07:52:39.562Z",
+    "display_name": "Culleredo, A Coruña, Galicia, España"
   },
   "ES|culleredo a coruna": {
     "lat": 43.3002595,
@@ -237,17 +279,35 @@
     "checked_at": "2026-12-30T20:57:04.120Z",
     "display_name": "Donostia / San Sebastián, Gipuzkoa, Euskadi, España"
   },
+  "ES|figueres": {
+    "lat": 42.2666314,
+    "lng": 2.9638434,
+    "checked_at": "2026-12-31T07:52:32.963Z",
+    "display_name": "Figueres, Alt Empordà, Girona, Catalunya, España"
+  },
   "ES|figueres girona": {
     "lat": 42.2668691,
     "lng": 2.9613643,
     "checked_at": "2026-12-30T20:57:10.712Z",
     "display_name": "Carrer de Girona, Figueres, Alt Empordà, Girona, Catalunya, 17600, España"
   },
+  "ES|guadalcacin": {
+    "lat": 36.7138861,
+    "lng": -6.0883489,
+    "checked_at": "2026-12-31T07:52:43.204Z",
+    "display_name": "Guadalcacín, Jerez de la Frontera, Campiña de Jerez, Cádiz, Andalucía, 11591, España"
+  },
   "ES|guadalcacin cadiz": {
     "lat": 36.7154161,
     "lng": -6.0898927,
     "checked_at": "2026-12-30T20:57:25.010Z",
     "display_name": "Calle Cádiz, Guadalcacín, Jerez de la Frontera, Campiña de Jerez, Cádiz, Andalucía, 11591, España"
+  },
+  "ES|l escala": {
+    "lat": 42.113535,
+    "lng": 3.1387422,
+    "checked_at": "2026-12-31T07:52:47.216Z",
+    "display_name": "l'Escala, Alt Empordà, Girona, Catalunya, 17130, España"
   },
   "ES|l escala girona": {
     "lat": 42.1099878,
@@ -279,11 +339,23 @@
     "checked_at": "2026-12-30T20:57:17.875Z",
     "display_name": "Madrid, Comunidad de Madrid, España"
   },
+  "ES|mos": {
+    "lat": 42.1896948,
+    "lng": -8.6258199,
+    "checked_at": "2026-12-31T07:52:40.694Z",
+    "display_name": "Mos, Vigo, Pontevedra, Galicia, España"
+  },
   "ES|mos pontevedra": {
     "lat": 42.1896948,
     "lng": -8.6258199,
     "checked_at": "2026-12-30T20:57:21.965Z",
     "display_name": "Mos, Vigo, Pontevedra, Galicia, España"
+  },
+  "ES|mutxamel": {
+    "lat": 38.4136518,
+    "lng": -0.444471,
+    "checked_at": "2026-12-31T07:52:34.400Z",
+    "display_name": "Mutxamel, l'Alacantí, Alacant / Alicante, Comunitat Valenciana, España"
   },
   "ES|mutxamel alicante": {
     "lat": 38.4409444,
@@ -315,6 +387,12 @@
     "checked_at": "2026-12-30T20:57:39.752Z",
     "display_name": "Rojales, el Baix Segura / La Vega Baja, Alacant / Alicante, Comunitat Valenciana, 03170, España"
   },
+  "ES|roquetas de mar": {
+    "lat": 36.7630203,
+    "lng": -2.6115886,
+    "checked_at": "2026-12-31T07:52:30.762Z",
+    "display_name": "Roquetas de Mar, Almería, Andalucía, España"
+  },
   "ES|roquetas de mar almeria": {
     "lat": 36.8236596,
     "lng": -2.5885958,
@@ -345,11 +423,23 @@
     "checked_at": "2026-12-30T20:57:15.228Z",
     "display_name": "Sevilla, Andalucía, España"
   },
+  "ES|sotopalacios": {
+    "lat": 42.4332631,
+    "lng": -3.681001,
+    "checked_at": "2026-12-31T07:52:37.691Z",
+    "display_name": "Sotopalacios, Merindad de Río Ubierna, Burgos, Castilla y León, 09141, España"
+  },
   "ES|sotopalacios burgos": {
     "lat": 42.435066,
     "lng": -3.6818702,
     "checked_at": "2026-12-30T20:57:16.279Z",
     "display_name": "Carretera Burgos-Santander, Urbanización el Mesón, Sotopalacios, Merindad de Río Ubierna, Burgos, Castilla y León, 09141, España"
+  },
+  "ES|sueca": {
+    "lat": 39.2025604,
+    "lng": -0.3111645,
+    "checked_at": "2026-12-31T07:52:43.977Z",
+    "display_name": "Sueca, la Ribera Baixa, València / Valencia, Comunitat Valenciana, España"
   },
   "ES|sueca valencia": {
     "lat": 39.2776781,
@@ -380,6 +470,12 @@
     "lng": -2.66145,
     "checked_at": "2026-12-30T20:57:07.552Z",
     "display_name": "Vitoria-Gasteiz, Gasteizko kuadrilla, Araba / Álava, Euskadi, España"
+  },
+  "ES|zahara de la sierra": {
+    "lat": 36.8405841,
+    "lng": -5.3905374,
+    "checked_at": "2026-12-31T07:52:45.035Z",
+    "display_name": "Zahara, Sierra de Cádiz, Cádiz, Andalucía, 11688, España"
   },
   "ES|zahara de la sierra cadiz": {
     "lat": 36.8405841,

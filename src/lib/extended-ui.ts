@@ -9,6 +9,9 @@ import type { CountryCode, FilterState, Lang, Tournament } from './types';
 
 const FIDE_EVENT_ID_RE = /^\d+$/;
 
+// Temporarily disabled while ratings.fide.com/tournament_information.phtml serves mismatched Event codes.
+export const SHOW_SECONDARY_FIDE_LINK = false;
+
 export function sanitizeSafeHttpUrl(raw: string | null | undefined): string | null {
   if (typeof raw !== 'string') return null;
   const trimmed = raw.trim();
@@ -103,38 +106,67 @@ export function getAvailableCountries(extended: readonly Tournament[]): CountryC
   return EXTENDED_COUNTRY_CODES.filter((cc) => present.has(cc));
 }
 
+function getPrimaryLinkLabel(url: string, lang: Lang): string {
+  const c = COPY[lang];
+  try {
+    const host = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+    if (host === 'info64.org' || host.endsWith('.info64.org')) return 'info64 →';
+    if (host === 'chess-results.com' || /^s\d+\.chess-results\.com$/.test(host)) {
+      return 'Chess-Results →';
+    }
+    if (host === 'echecs.asso.fr' || host.endsWith('.echecs.asso.fr')) return 'FFE →';
+    if (host === 'ratings.fide.com') return 'FIDE →';
+  } catch {
+    // Fall back to localized official website label
+  }
+  return c.linkOfficialSite;
+}
+
+function isHostMatch(url: string | null, test: (host: string) => boolean): boolean {
+  if (!url) return false;
+  try {
+    return test(new URL(url).hostname.toLowerCase().replace(/^www\./, ''));
+  } catch {
+    return false;
+  }
+}
+
 export function renderExtendedCardLinks(
-  t: Pick<Tournament, 'slug' | 'town' | 'province' | 'country' | 'source_url' | 'fide_event_id'>,
+  t: Pick<
+    Tournament,
+    'slug' | 'town' | 'province' | 'country' | 'source_url' | 'chess_results_url' | 'fide_event_id'
+  >,
   lang: Lang,
 ): string[] {
   const c = COPY[lang];
   const links: string[] = [];
   const safeSourceUrl = sanitizeSafeHttpUrl(t.source_url);
+  const safeChessResultsUrl = sanitizeSafeHttpUrl(t.chess_results_url);
   const trackAttrs = `data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}"`;
 
   if (safeSourceUrl) {
     links.push(
-      `<a class="fixture-link" href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="noopener" data-track-link-type="extended_fide" ${trackAttrs}>${escapeHtml(c.linkOfficialSite)}</a>`,
+      `<a class="fixture-link" href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="noopener" data-track-link-type="extended_fide" ${trackAttrs}>${escapeHtml(getPrimaryLinkLabel(safeSourceUrl, lang))}</a>`,
+    );
+  }
+
+  const isCrHost = (h: string) => h === 'chess-results.com' || /^s\d+\.chess-results\.com$/.test(h);
+  if (safeChessResultsUrl && !isHostMatch(safeSourceUrl, isCrHost)) {
+    links.push(
+      `<a class="fixture-link" href="${escapeHtml(safeChessResultsUrl)}" target="_blank" rel="noopener" data-track-link-type="extended_chess_results" ${trackAttrs}>Chess-Results →</a>`,
     );
   }
 
   const fideId = typeof t.fide_event_id === 'string' ? t.fide_event_id.trim() : '';
-  if (FIDE_EVENT_ID_RE.test(fideId)) {
-    let sourceIsRatingsFide = false;
-    if (safeSourceUrl) {
-      try {
-        const fideHost = new URL(safeSourceUrl).hostname.toLowerCase();
-        sourceIsRatingsFide = fideHost === 'ratings.fide.com' || fideHost === 'www.ratings.fide.com';
-      } catch {
-        sourceIsRatingsFide = false;
-      }
-    }
-    if (!sourceIsRatingsFide) {
-      const fideUrl = `https://ratings.fide.com/tournament_information.phtml?event=${encodeURIComponent(fideId)}`;
-      links.push(
-        `<a class="fixture-link" href="${escapeHtml(fideUrl)}" target="_blank" rel="noopener" data-track-link-type="extended_fide_info" ${trackAttrs}>${escapeHtml(c.linkFideInfo)}</a>`,
-      );
-    }
+  if (
+    SHOW_SECONDARY_FIDE_LINK &&
+    FIDE_EVENT_ID_RE.test(fideId) &&
+    !isHostMatch(safeSourceUrl, (h) => h === 'ratings.fide.com')
+  ) {
+    const fideUrl = `https://ratings.fide.com/tournament_information.phtml?event=${encodeURIComponent(fideId)}`;
+    links.push(
+      `<a class="fixture-link" href="${escapeHtml(fideUrl)}" target="_blank" rel="noopener" data-track-link-type="extended_fide_info" ${trackAttrs}>${escapeHtml(c.linkFideInfo)}</a>`,
+    );
   }
 
   return links;

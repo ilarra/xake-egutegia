@@ -65,7 +65,9 @@ const MAX_FFE_PAGES = 20;
 const FFE_CACHE_TTL_DAYS = 14;
 const FIDE_MISSING_TC_RETRY_DAYS = 7;
 const CACHE_FLUSH_INTERVAL = 25;
-const ENRICHMENT_MIN_JACCARD = 0.6;
+const ENRICHMENT_CITY_MIN_JACCARD = 0.45;
+const ENRICHMENT_NO_CITY_MIN_JACCARD = 0.65;
+const LINK_CHECK_TIMEOUT_MS = 6_000;
 const NOMINATIM_MAX_MISS_RATIO = 0.3;
 
 const FEDA_MAP_URL = 'https://feda.org/feda/feda2k16/php/mapa.php';
@@ -115,6 +117,12 @@ function addOneYearISO(isoDate) {
   const maxDay = new Date(Date.UTC(nextYear, m, 0)).getUTCDate();
   const clampedDay = Math.min(d, maxDay);
   return `${String(nextYear).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
+}
+
+function addDaysISO(isoDate, deltaDays) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+  return dt.toISOString().slice(0, 10);
 }
 
 function loadJsonObject(filePath) {
@@ -576,7 +584,8 @@ async function fetchFideListCandidates(opts) {
   return { rawCount: rawTotal, prefiltered, perFedStats };
 }
 
-function fideDetailMatchesExpected(detail, expected) {
+function fideDetailMatchesExpected(detail, expected, expectedId) {
+  if (detail.eventCode && expectedId && detail.eventCode !== expectedId) return false;
   if (!expected) return true;
   if (!detail.startDate || detail.startDate !== expected.date_start) return false;
   if (expected.title) {
@@ -632,7 +641,7 @@ async function fetchFideDetailsForIds(expectedById, opts) {
           continue;
         }
         const detail = parseFideDetailWithIdentity(res.text);
-        if (!fideDetailMatchesExpected(detail, expected)) {
+        if (!fideDetailMatchesExpected(detail, expected, id)) {
           mismatches += 1;
           if (attempt < FIDE_VERIFY_MAX_ATTEMPTS) {
             await sleep(800 * attempt);
@@ -677,63 +686,237 @@ async function fetchFideDetailsForIds(expectedById, opts) {
   return { totalIds: uniqueIds.length, cacheHits, fetched, mismatches, errors };
 }
 
+function normalizeEnrichmentTokens(title) {
+  const out = new Set();
+  for (const tok of tokenizeTitle(title)) {
+    if (tok === 'rapido' || tok === 'rapida' || tok === 'rapidos' || tok === 'rapidas' || tok === 'rapide') {
+      out.add('rapid');
+    } else if (tok === 'abierto' || tok === 'obert' || tok === 'aberto') {
+      out.add('open');
+    } else {
+      out.add(tok);
+    }
+  }
+  return out;
+}
+
+function isInfo64Url(url) {
+  if (typeof url !== 'string') return false;
+  try {
+    const h = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+    return h === 'info64.org' || h.endsWith('.info64.org');
+  } catch {
+    return false;
+  }
+}
+
+function info64SlugSectionMismatch(url, title) {
+  if (!isInfo64Url(url)) return false;
+  try {
+    const slug = new URL(url).pathname.replace(/^\/+/, '').replace(/-/g, ' ');
+    const slugSig = extractSectionSignature(slug);
+    const titleSig = extractSectionSignature(title);
+    return Boolean(slugSig && titleSig && slugSig !== titleSig);
+  } catch {
+    return false;
+  }
+}
+
 function attachEnrichmentLinks(candidates, entries, countryFilter, statsObj, label) {
   if (!Array.isArray(entries) || entries.length === 0) return;
 
-  // Index candidates by country|date_start|normalized-town for fast lookup.
-  const index = new Map();
+  const byFideId = new Map();
+  const byCountryDateCity = new Map();
+  const byCountryDate = new Map();
+
   for (const cand of candidates) {
     if (countryFilter && cand.country !== countryFilter) continue;
-    const normTown = normalizeText(cand.town);
-    if (!normTown || !cand.date_start) continue;
-    const key = `${cand.country}|${cand.date_start}|${normTown}`;
-    if (!index.has(key)) index.set(key, []);
-    index.get(key).push({ cand, tokens: tokenizeTitle(cand.title) });
+    if (cand.fide_event_id && !byFideId.has(cand.fide_event_id)) {
+      byFideId.set(cand.fide_event_id, cand);
+    }
+    if (!cand.date_start) continue;
+    const item = {
+      cand,
+      tokens: normalizeEnrichmentTokens(cand.title),
+      section: extractSectionSignature(cand.title),
+      normTown: normalizeText(cand.town),
+    };
+    const dateKey = `${cand.country}|${cand.date_start}`;
+    if (!byCountryDate.has(dateKey)) byCountryDate.set(dateKey, []);
+    byCountryDate.get(dateKey).push(item);
+
+    if (item.normTown) {
+      const cityKey = `${cand.country}|${cand.date_start}|${item.normTown}`;
+      if (!byCountryDateCity.has(cityKey)) byCountryDateCity.set(cityKey, []);
+      byCountryDateCity.get(cityKey).push(item);
+    }
   }
 
   for (const ev of entries) {
+    if (!ev.dateStart) continue;
     const normCity = normalizeText(ev.city);
-    if (!normCity || !ev.dateStart) continue;
-    const evTokens = tokenizeTitle(ev.title);
+    const normLoc = normalizeText(ev.rawLocation || ev.city);
+    const evTokens = normalizeEnrichmentTokens(ev.title);
     const evSection = extractSectionSignature(ev.title);
     const countries = countryFilter ? [countryFilter] : ['ES'];
 
-    for (const cc of countries) {
-      const bucket = index.get(`${cc}|${ev.dateStart}|${normCity}`);
-      if (!bucket) continue;
+    let bestMatch = null;
 
-      let bestMatch = null;
+    // Pass 1: direct FIDE Event ID match embedded in info64 title.
+    if (ev.fideEventId && byFideId.has(ev.fideEventId)) {
+      const direct = byFideId.get(ev.fideEventId);
+      if (!countryFilter || direct.country === countryFilter) {
+        bestMatch = direct;
+      }
+    }
+
+    // Pass 2: exact (country, date_start, cleanTown) + section signature + Jaccard >= 0.45.
+    if (!bestMatch && normCity) {
       let bestScore = 0;
-      for (const item of bucket) {
-        if (evSection !== extractSectionSignature(item.cand.title)) continue;
-        const score = jaccardSimilarity(evTokens, item.tokens);
-        if (score >= ENRICHMENT_MIN_JACCARD && score > bestScore) {
-          bestScore = score;
-          bestMatch = item.cand;
+      for (const cc of countries) {
+        const bucket = byCountryDateCity.get(`${cc}|${ev.dateStart}|${normCity}`);
+        if (!bucket) continue;
+        for (const item of bucket) {
+          if (evSection !== item.section) continue;
+          const score = jaccardSimilarity(evTokens, item.tokens);
+          if (score >= ENRICHMENT_CITY_MIN_JACCARD && score > bestScore) {
+            bestScore = score;
+            bestMatch = item.cand;
+          }
         }
       }
-      if (!bestMatch) continue;
+    }
 
-      let changed = false;
-      if (ev.url && sourceUrlPriority(ev.url) > sourceUrlPriority(bestMatch.source_url)) {
+    // Pass 3: venue-in-parens fallback on same (country, date_start) + matching section.
+    if (!bestMatch) {
+      let bestScore = 0;
+      for (const cc of countries) {
+        const bucket = byCountryDate.get(`${cc}|${ev.dateStart}`);
+        if (!bucket) continue;
+        for (const item of bucket) {
+          if (evSection !== item.section) continue;
+          const score = jaccardSimilarity(evTokens, item.tokens);
+          const locMentionsTown = Boolean(
+            item.normTown && item.normTown.length >= 3 && normLoc && normLoc.includes(item.normTown),
+          );
+          const passes =
+            (locMentionsTown && score >= ENRICHMENT_CITY_MIN_JACCARD) ||
+            score >= ENRICHMENT_NO_CITY_MIN_JACCARD;
+          if (passes && score > bestScore) {
+            bestScore = score;
+            bestMatch = item.cand;
+          }
+        }
+      }
+    }
+
+    if (!bestMatch) continue;
+
+    let changed = false;
+    if (ev.url) {
+      const evPrio = sourceUrlPriority(ev.url);
+      const curPrio = sourceUrlPriority(bestMatch.source_url);
+      const fixesBadInfo64Slug =
+        isInfo64Url(ev.url) &&
+        info64SlugSectionMismatch(bestMatch.source_url, bestMatch.title) &&
+        !info64SlugSectionMismatch(ev.url, bestMatch.title);
+      if (evPrio > curPrio || fixesBadInfo64Slug) {
         bestMatch.source_url = ev.url;
         changed = true;
       }
-      if (ev.chessResultsUrl && !bestMatch.chess_results_url) {
+    }
+    if (ev.chessResultsUrl) {
+      if (!bestMatch.chess_results_url) {
         bestMatch.chess_results_url = ev.chessResultsUrl;
         changed = true;
       }
-      if (changed) statsObj[label] += 1;
+      if (sourceUrlPriority(ev.chessResultsUrl) > sourceUrlPriority(bestMatch.source_url)) {
+        bestMatch.source_url = ev.chessResultsUrl;
+        changed = true;
+      }
+    }
+    if (changed) statsObj[label] += 1;
+  }
+}
+
+function isAggregatorHost(url) {
+  if (typeof url !== 'string') return true;
+  try {
+    const h = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+    return (
+      h === 'info64.org' ||
+      h.endsWith('.info64.org') ||
+      h === 'chess-results.com' ||
+      /^s\d+\.chess-results\.com$/.test(h) ||
+      h === 'echecs.asso.fr' ||
+      h.endsWith('.echecs.asso.fr') ||
+      h === 'ratings.fide.com'
+    );
+  } catch {
+    return true;
+  }
+}
+
+async function dropDeadExternalSourceUrls(candidates) {
+  const uniqueUrls = Array.from(
+    new Set(
+      candidates
+        .map((c) => c.source_url)
+        .filter((u) => typeof u === 'string' && u.trim() && !isAggregatorHost(u)),
+    ),
+  );
+  const deadUrls = new Set();
+  await mapWithConcurrency(uniqueUrls, DETAIL_CONCURRENCY, DETAIL_DELAY_MS, async (url) => {
+    try {
+      const res = await fetch(url, {
+        method: 'GET',
+        redirect: 'follow',
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
+        },
+        signal: AbortSignal.timeout(LINK_CHECK_TIMEOUT_MS),
+      });
+      res.body?.cancel?.().catch(() => {});
+      // Keep 403 (e.g. chessmanager.com) because real browsers usually load them.
+      if (res.status === 404 || res.status === 410 || res.status >= 500) {
+        deadUrls.add(url);
+      }
+    } catch {
+      deadUrls.add(url);
+    }
+  });
+
+  if (deadUrls.size === 0) {
+    return { checked: uniqueUrls.length, dropped: 0, urls: [] };
+  }
+
+  let dropped = 0;
+  for (const cand of candidates) {
+    if (cand.source_url && deadUrls.has(cand.source_url)) {
+      dropped += 1;
+      if (cand.chess_results_url) {
+        cand.source_url = cand.chess_results_url;
+      } else if (cand.source === 'ffe' && cand.source_id) {
+        cand.source_url = `${FFE_DETAIL_BASE}${encodeURIComponent(cand.source_id)}`;
+      } else if (cand.fide_event_id) {
+        cand.source_url = `${FIDE_DETAIL_BASE}${cand.fide_event_id}`;
+      } else {
+        cand.source_url = null;
+      }
     }
   }
+  return { checked: uniqueUrls.length, dropped, urls: Array.from(deadUrls).sort() };
 }
 
 async function runEnrichment(candidates, todayISO, maxDateISO) {
   const stats = { info64Fetched: 0, info64Matched: 0, torneosFetched: 0, torneosMatched: 0, warnings: [] };
 
   // info64.org over HTTP/1.1 via node:https (info64 resets HTTP/2).
+  // Look back 14 days so ongoing multi-day tournaments resolve their R.1 start date.
   try {
-    const info64Url = `https://info64.org/events.json?start=${encodeURIComponent(todayISO)}&end=${encodeURIComponent(maxDateISO)}`;
+    const info64Start = addDaysISO(todayISO, -14);
+    const info64Url = `https://info64.org/events.json?start=${encodeURIComponent(info64Start)}&end=${encodeURIComponent(maxDateISO)}`;
     const res = await fetchHttps11Text(info64Url);
     if (!res.ok) {
       stats.warnings.push(`info64.org returned HTTP ${res.status}`);
@@ -1002,6 +1185,14 @@ async function main() {
     enrichmentStats = await runEnrichment(withinRadius, todayISO, maxDateISO);
   }
 
+  // 5b. Polite health check for non-aggregator official URLs (drop 404/410/5xx/network dead links)
+  const linkCheckStats = await dropDeadExternalSourceUrls(withinRadius);
+  if (linkCheckStats.dropped > 0) {
+    console.log(
+      `[sync-extended] Link check: checked=${linkCheckStats.checked} droppedDead=${linkCheckStats.dropped} (${linkCheckStats.urls.join(', ')})`,
+    );
+  }
+
   // 6. FEDA FIDE fallback URL when web is missing and fide_event_id is present
   for (const cand of withinRadius) {
     if (cand.source === 'feda' && !cand.source_url && cand.fide_event_id) {
@@ -1070,7 +1261,7 @@ async function main() {
   );
   console.log(`  FIDE: raw=${fideList.rawCount}, prefiltered=${fideList.prefiltered.length}, detailUnique=${fideDetailStats.totalIds}, cacheHits=${fideDetailStats.cacheHits}, fetched=${fideDetailStats.fetched}, mismatches=${fideDetailStats.mismatches}, errors=${fideDetailStats.errors}`);
   console.log(
-    `Enrichment: info64=${enrichmentStats.info64Matched}/${enrichmentStats.info64Fetched} matched, torneosdeajedrez=${enrichmentStats.torneosMatched}/${enrichmentStats.torneosFetched} matched`,
+    `Enrichment: info64=${enrichmentStats.info64Matched}/${enrichmentStats.info64Fetched} matched, torneosdeajedrez=${enrichmentStats.torneosMatched}/${enrichmentStats.torneosFetched} matched, linkCheck=${linkCheckStats.dropped}/${linkCheckStats.checked} dead dropped`,
   );
   for (const w of enrichmentStats.warnings) {
     console.log(`  WARNING: ${w}`);

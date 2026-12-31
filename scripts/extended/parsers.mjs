@@ -397,6 +397,42 @@ function cleanOrganizer(raw) {
   return cleaned || null;
 }
 
+function cleanFedaTown(town, province) {
+  if (!town) return '';
+  if (!province) return town;
+  const m = town.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+  if (!m) return town;
+  const baseTown = m[1].trim();
+  const suffixNorm = normalizeText(m[2]);
+  if (!baseTown || !suffixNorm) return town;
+  const provinceParts = province
+    .split('/')
+    .map((p) => normalizeText(p))
+    .filter(Boolean);
+  if (provinceParts.includes(suffixNorm) || suffixNorm === normalizeText(province)) {
+    return baseTown;
+  }
+  return town;
+}
+
+function extractTrailingBalancedParens(str) {
+  const trimmed = str.trim();
+  if (!trimmed.endsWith(')')) return null;
+  let depth = 0;
+  for (let i = trimmed.length - 1; i >= 0; i -= 1) {
+    if (trimmed[i] === ')') depth += 1;
+    else if (trimmed[i] === '(') {
+      depth -= 1;
+      if (depth === 0) {
+        const inner = trimmed.slice(i + 1, -1).trim();
+        const before = trimmed.slice(0, i).trim();
+        return before && inner ? { before, inner } : null;
+      }
+    }
+  }
+  return null;
+}
+
 export function parseFedaHtml(html) {
   if (typeof html !== 'string') return [];
   const match = html.match(/<script\b[^>]*\bid=["']map-torneos-data["'][^>]*>([\s\S]*?)<\/script>/i);
@@ -432,8 +468,9 @@ export function parseFedaHtml(html) {
       typeof row.web === 'string' ? decodeHtmlEntities(row.web).trim() : '';
     const web = sanitizeHttpUrl(rawWeb);
 
-    const town = stripTags(String(row.ciudad ?? ''));
+    const rawTown = stripTags(String(row.ciudad ?? ''));
     const province = stripTags(String(row.provincia ?? '')) || null;
+    const town = cleanFedaTown(rawTown, province);
     const tipoTorneo = stripTags(String(row.tipo_torneo ?? '')) || null;
     const prizes = stripTags(String(row.premios ?? '')) || null;
     const rounds = parseRounds(row.ronda);
@@ -862,14 +899,18 @@ export function parseFideDetailHtml(html) {
 export function parseFideDetailWithIdentity(html) {
   const base = parseFideDetailHtml(html);
   if (typeof html !== 'string' || !html.trim()) {
-    return { ...base, eventName: null, startDate: null, city: null };
+    return { ...base, eventCode: null, eventName: null, startDate: null, city: null };
   }
   const pairs = extractLabelValuePairs(html);
+  const codePair = findPair(pairs, [(l) => l === 'event code' || l.startsWith('event code')]);
   const namePair = findPair(pairs, [(l) => l === 'tournament name' || l.startsWith('tournament name')]);
   const startPair = findPair(pairs, [(l) => l === 'start date' || l.startsWith('start date')]);
   const cityPair = findPair(pairs, [(l) => l === 'city' || l.startsWith('city')]);
+  const rawCode = codePair?.valueText?.trim() ?? '';
+  const eventCode = /^\d+$/.test(rawCode) ? rawCode : null;
   return {
     ...base,
+    eventCode,
     eventName: namePair?.valueText || null,
     startDate: startPair ? toIsoDate(startPair.valueText) : null,
     city: cityPair?.valueText || null,
@@ -897,12 +938,21 @@ export function parseInfo64Payload(events) {
     // Strip leading round prefix emitted by info64.org/events.json (e.g. "R.1 - Torneo (City)").
     title = title.replace(/^(?:R\.?\s*\d+|Ronda\s+\d+|Round\s+\d+)\s*[-–—:]\s*/i, '').trim();
 
+    let rawLocation = city || null;
     if (!city) {
-      const cityMatch = title.match(/\(([^()]{2,60})\)\s*$/);
-      if (cityMatch) {
-        city = cityMatch[1].trim();
-        title = title.slice(0, cityMatch.index).trim();
+      const balanced = extractTrailingBalancedParens(title);
+      if (balanced && balanced.inner.length >= 2 && balanced.inner.length <= 100) {
+        rawLocation = balanced.inner;
+        city = balanced.inner.replace(/\s*\([^()]*\)\s*$/, '').trim();
+        title = balanced.before;
       }
+    }
+
+    let fideEventId = null;
+    const fideMatch = title.match(/\s*\((\d{6})\)\s*/);
+    if (fideMatch) {
+      fideEventId = fideMatch[1];
+      title = title.replace(/\s*\(\d{6}\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
     }
     if (!title) continue;
 
@@ -922,10 +972,12 @@ export function parseInfo64Payload(events) {
 
     const existing = byUrl.get(url);
     if (!existing) {
-      byUrl.set(url, { title, city, dateStart, url });
+      byUrl.set(url, { title, city, rawLocation, fideEventId, dateStart, url });
     } else if (dateStart < existing.dateStart) {
       existing.dateStart = dateStart;
       if (!existing.city && city) existing.city = city;
+      if (!existing.rawLocation && rawLocation) existing.rawLocation = rawLocation;
+      if (!existing.fideEventId && fideEventId) existing.fideEventId = fideEventId;
     }
   }
   return Array.from(byUrl.values());

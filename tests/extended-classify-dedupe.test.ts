@@ -452,12 +452,17 @@ describe('extractAgeEligibility', () => {
 });
 
 describe('sourceUrlPriority & normalizeCompareUrl', () => {
-  it('ranks official > info64 > FFE > torneosdeajedrez/chess-results > FIDE > invalid/drive', () => {
+  it('ranks info64 > deep official > chess-results > FFE > generic homepage/torneos > FIDE > invalid/drive', () => {
+    expect(sourceUrlPriority('https://info64.org/open-benasque-2027')).toBe(6);
     expect(sourceUrlPriority('https://openbenasque.com/2027')).toBe(5);
-    expect(sourceUrlPriority('https://info64.org/open-benasque-2027')).toBe(4);
+    expect(sourceUrlPriority('https://s2.chess-results.com/tnr999999.aspx')).toBe(4);
     expect(sourceUrlPriority('https://www.echecs.asso.fr/FicheTournoi.aspx?Ref=123')).toBe(3);
+    expect(sourceUrlPriority('https://ajedrezdiagonal.es/')).toBe(2);
+    expect(sourceUrlPriority('https://www.fadaajedrez.com/es/')).toBe(2);
+    expect(sourceUrlPriority('https://ajedrezmadrid.es/torneos/')).toBe(2);
+    expect(sourceUrlPriority('https://openchessmenorca.com/?lang=es')).toBe(2);
     expect(sourceUrlPriority('https://torneosdeajedrez.org/torneo/open-benasque')).toBe(2);
-    expect(sourceUrlPriority('https://s2.chess-results.com/tnr999999.aspx')).toBe(2);
+    expect(sourceUrlPriority('https://info64.org/')).toBe(2);
     expect(sourceUrlPriority('https://ratings.fide.com/tournament_information.phtml?event=510001')).toBe(1);
     expect(sourceUrlPriority('https://drive.google.com/file/d/abc')).toBe(0);
     expect(sourceUrlPriority(null)).toBe(0);
@@ -508,7 +513,7 @@ describe('mergeCrossSource', () => {
     const { records, mergedCount } = mergeCrossSource([fide, info64, official]);
     expect(records).toHaveLength(1);
     expect(mergedCount).toBe(2);
-    expect(records[0].source_url).toBe('https://openzaragoza.es/2027');
+    expect(records[0].source_url).toBe('https://info64.org/open-zaragoza-2027');
     expect(records[0].organizer).toBe('Club Ibercaja');
     expect(records[0].fee).toBe('40€');
     expect(records[0].players_count).toBe(142);
@@ -785,6 +790,44 @@ describe('dedupeAgainstLocal', () => {
       'Open Internacional Villa de Bilbao',
       'Open Internacional Villa de Bilbao',
       'Bilbao Summer Classic Festival',
+    ]);
+  });
+
+  it('dedupes same-day same-town Spanish/Basque title variants without collapsing distinct sections', () => {
+    const locals = [
+      {
+        slug: '2026-12-28-i-donostiako-gazte-sub-18-txapelketa',
+        title: 'I Donostiako Gazte Sub-18 Txapelketa',
+        date_start: '2026-12-28',
+        lat: 43.3183,
+        lng: -1.9812,
+      },
+      {
+        slug: '2027-02-06-ii-torneo-internacional-ciudad-de-pamplona-pepe',
+        title: 'II Torneo Internacional Ciudad de Pamplona Pepe Leuza',
+        date_start: '2027-02-06',
+        lat: 42.8157,
+        lng: -1.6522,
+      },
+    ];
+    const dupPamplona = makeCandidate({
+      title: 'II Torneo Memorial Pepe Leuza',
+      date_start: '2027-02-06',
+      lat: 42.8157,
+      lng: -1.6522,
+      source_url: 'https://ratings.fide.com/tournament_information.phtml?event=485108',
+    });
+    const distinctSection = makeCandidate({
+      title: 'II Torneo Memorial Pepe Leuza U1800',
+      date_start: '2027-02-06',
+      lat: 42.8157,
+      lng: -1.6522,
+      source_url: 'https://ratings.fide.com/tournament_information.phtml?event=485109',
+    });
+    const { records, droppedCount } = dedupeAgainstLocal([dupPamplona, distinctSection], locals);
+    expect(droppedCount).toBe(1);
+    expect(records.map((r: { title: string }) => r.title)).toEqual([
+      'II Torneo Memorial Pepe Leuza U1800',
     ]);
   });
 });

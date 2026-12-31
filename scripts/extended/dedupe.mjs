@@ -186,16 +186,60 @@ function mergeTwoCandidates(a, b) {
   };
 }
 
+const GENERIC_PATHS = new Set([
+  '',
+  '/es',
+  '/en',
+  '/eu',
+  '/fr',
+  '/pt',
+  '/torneos',
+  '/ajedrez',
+  '/calendario',
+  '/index.html',
+  '/index.php',
+]);
+
+const LOCAL_DISTINCTIVE_STOPWORDS = new Set([
+  'torneo',
+  'torneig',
+  'open',
+  'abierto',
+  'obert',
+  'aberto',
+  'txapelketa',
+  'ajedrez',
+  'escacs',
+  'xake',
+  'chess',
+  'internacional',
+  'international',
+  'ciudad',
+  'memorial',
+  'campeonato',
+  'championnat',
+  'festival',
+  'rapid',
+  'rapidas',
+  'rapido',
+  'blitz',
+  '2025',
+  '2026',
+  '2027',
+  '2028',
+]);
+
 function isGenericHomepageUrl(url) {
   if (!isValidNonDriveHttpUrl(url)) return true;
   try {
     const parsed = new URL(url.trim());
-    const pathname = parsed.pathname.replace(/\/+$/, '');
+    const pathname = parsed.pathname.toLowerCase().replace(/\/+$/, '');
     const params = new URLSearchParams(parsed.search);
     for (const key of Array.from(params.keys())) {
-      if (key.toLowerCase() === 'snode') params.delete(key);
+      const lower = key.toLowerCase();
+      if (lower === 'snode' || lower === 'lang') params.delete(key);
     }
-    return pathname === '' && params.toString() === '';
+    return GENERIC_PATHS.has(pathname) && params.toString() === '';
   } catch {
     return true;
   }
@@ -221,16 +265,11 @@ export function sourceUrlPriority(url) {
     return 0;
   }
   if (host === 'ratings.fide.com') return 1;
-  if (
-    hostMatches(host, 'torneosdeajedrez.org') ||
-    host === 'chess-results.com' ||
-    /^s\d+\.chess-results\.com$/.test(host)
-  ) {
-    return 2;
-  }
+  if (hostMatches(host, 'info64.org')) return isGenericHomepageUrl(url) ? 2 : 6;
+  if (hostMatches(host, 'torneosdeajedrez.org')) return 2;
+  if (host === 'chess-results.com' || /^s\d+\.chess-results\.com$/.test(host)) return 4;
   if (hostMatches(host, 'echecs.asso.fr')) return 3;
-  if (hostMatches(host, 'info64.org')) return 4;
-  return 5;
+  return isGenericHomepageUrl(url) ? 2 : 5;
 }
 
 export function normalizeCompareUrl(url) {
@@ -346,7 +385,18 @@ export function dedupeAgainstLocal(extendedRecords, localRecords) {
       lat: loc?.lat,
       lng: loc?.lng,
       tokens: tokenizeTitle(loc?.title),
+      section: extractSectionSignature(loc?.title),
     });
+  }
+
+  function countDistinctiveOverlap(a, b) {
+    let overlap = 0;
+    for (const tok of a) {
+      if (tok.length >= 4 && !LOCAL_DISTINCTIVE_STOPWORDS.has(tok) && b.has(tok)) {
+        overlap += 1;
+      }
+    }
+    return overlap;
   }
 
   const kept = [];
@@ -365,13 +415,25 @@ export function dedupeAgainstLocal(extendedRecords, localRecords) {
     if (!matched) {
       const extDays = isoToUtcDays(ext?.date_start);
       const extTokens = tokenizeTitle(ext?.title);
+      const extSection = extractSectionSignature(ext?.title);
       if (extDays !== null && hasCoords(ext)) {
         for (const loc of localMeta) {
           if (loc.startDays === null) continue;
-          if (Math.abs(extDays - loc.startDays) > LOCAL_DEDUPE_MAX_DAYS) continue;
+          const dayDiff = Math.abs(extDays - loc.startDays);
+          if (dayDiff > LOCAL_DEDUPE_MAX_DAYS) continue;
           if (typeof loc.lat !== 'number' || typeof loc.lng !== 'number') continue;
-          if (haversineKm(ext.lat, ext.lng, loc.lat, loc.lng) > LOCAL_DEDUPE_MAX_KM) continue;
+          const distKm = haversineKm(ext.lat, ext.lng, loc.lat, loc.lng);
+          if (distKm > LOCAL_DEDUPE_MAX_KM) continue;
           if (jaccardSimilarity(extTokens, loc.tokens) >= LOCAL_DEDUPE_MIN_JACCARD) {
+            matched = true;
+            break;
+          }
+          if (
+            dayDiff === 0 &&
+            distKm <= 10 &&
+            extSection === loc.section &&
+            countDistinctiveOverlap(extTokens, loc.tokens) >= 2
+          ) {
             matched = true;
             break;
           }
