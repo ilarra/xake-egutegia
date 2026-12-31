@@ -1,0 +1,63 @@
+{
+  "packageId": "app.xake.twa",
+  "host": "xake.app",
+  "name": "xake.app — Xake Egutegia",
+  "launcherName": "xake.app",
+  "display": "standalone",
+  "displayOverride": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "themeColor": "#082D20",
+  "themeColorDark": "#062118",
+  "navigationColor": "#FFFFFF",
+  "navigationColorDark": "#08110D",
+  "navigationDividerColor": "#DFE4E0",
+  "navigationDividerColorDark": "#20362C",
+  "backgroundColor": "#082D20",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://xake.app/icons/icon-512.png",
+  "maskableIconUrl": "https://xake.app/icons/icon-maskable-512.png",
+  "monochromeIconUrl": "https://xake.app/icons/icon-monochrome-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "/home/ilarra/.config/xake-twa/upload.keystore",
+    "alias": "xake-upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://xake.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": false
+    },
+    "playBilling": {
+      "enabled": false
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://xake.app/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [
+    {
+      "name": "upload-key",
+      "value": "D5:24:05:0F:AE:0B:6A:00:42:52:64:A2:C8:C2:D6:DD:B5:FD:0E:D7:6D:E5:FC:D7:77:F2:76:00:8E:74:28:50"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "appVersion": "1.0.0"
+}

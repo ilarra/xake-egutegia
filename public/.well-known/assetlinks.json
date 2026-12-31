@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.xake.twa",
+      "sha256_cert_fingerprints": [
+        "D5:24:05:0F:AE:0B:6A:00:42:52:64:A2:C8:C2:D6:DD:B5:FD:0E:D7:6D:E5:FC:D7:77:F2:76:00:8E:74:28:50"
+      ]
+    }
+  }
+]

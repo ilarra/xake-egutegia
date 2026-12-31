@@ -9,3 +9,16 @@ src/generated/
 public/tournaments.json
 public/tournaments-extended.json
 .DS_Store
+
+# Android TWA build artifacts & signing keys
+twa/.gradle/
+twa/build/
+twa/app/build/
+twa/local.properties
+twa/*.apk
+twa/*.aab
+twa/*.idsig
+twa/*.keystore
+twa/*.jks
+*.keystore
+*.jks

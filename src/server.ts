@@ -138,7 +138,7 @@ function cacheControlFor(urlPath: string, ext: string): string {
   if (urlPath === '/sw.js') {
     return 'no-cache';
   }
-  if (ext === '.html' || ext === '.webmanifest') {
+  if (ext === '.html' || ext === '.webmanifest' || urlPath.startsWith('/.well-known/')) {
     return 'public, max-age=0, must-revalidate';
   }
   return 'public, max-age=3600';

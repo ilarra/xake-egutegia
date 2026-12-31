@@ -76,6 +76,7 @@ function shouldBypass(request, url) {
   if (request.headers.has('range')) return true;
   if (url.origin !== self.location.origin) return true;
   if (url.pathname === '/sw.js') return true;
+  if (url.pathname.startsWith('/.well-known/')) return true;
   if (url.pathname === '/healthz') return true;
   if (url.pathname === '/calendar.ics') return true;
   if (url.pathname.startsWith('/api/')) return true;

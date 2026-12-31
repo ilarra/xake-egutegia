@@ -62,7 +62,7 @@ describe('PWA assets and wiring', () => {
       expect(readPngSize(iconPath)).toEqual({ width: w, height: h });
     }
 
-    for (const purpose of ['any', 'maskable']) {
+    for (const purpose of ['any', 'maskable', 'monochrome']) {
       for (const size of ['192x192', '512x512']) {
         expect(
           icons.some((i) => i.purpose === purpose && i.sizes === size && i.type === 'image/png'),
@@ -87,7 +87,7 @@ describe('PWA assets and wiring', () => {
       expect(code).toContain(`addEventListener(${listener}`);
     }
 
-    for (const bypassToken of ['/api/', '/calendar.ics', '/publish', '/sw.js', "'token'", "'alert_token'", "'push_event'"]) {
+    for (const bypassToken of ['/api/', '/calendar.ics', '/publish', '/sw.js', '/.well-known/', "'token'", "'alert_token'", "'push_event'"]) {
       expect(code).toContain(bypassToken);
     }
     expect(code).toContain("url.searchParams.get('from') === 'push'");
@@ -228,5 +228,34 @@ describe('PWA assets and wiring', () => {
     expect(layout).toContain("u.searchParams.delete('manage_token')");
     expect(layout).toContain("u.searchParams.delete('push_event')");
     expect(layout).toContain("u.searchParams.get('from') === 'push'");
+  });
+
+  it('ships a valid Digital Asset Links file for the Android TWA', () => {
+    const assetlinksPath = path.join(PUBLIC_DIR, '.well-known', 'assetlinks.json');
+    expect(fs.existsSync(assetlinksPath), 'missing public/.well-known/assetlinks.json').toBe(true);
+
+    const parsed = JSON.parse(fs.readFileSync(assetlinksPath, 'utf8')) as Array<{
+      relation?: string[];
+      target?: {
+        namespace?: string;
+        package_name?: string;
+        sha256_cert_fingerprints?: string[];
+      };
+    }>;
+
+    expect(Array.isArray(parsed)).toBe(true);
+    const match = parsed.find(
+      (entry) =>
+        entry.relation?.includes('delegate_permission/common.handle_all_urls') &&
+        entry.target?.namespace === 'android_app' &&
+        entry.target?.package_name === 'app.xake.twa',
+    );
+    expect(match, 'assetlinks.json must associate app.xake.twa').toBeDefined();
+
+    const fingerprints = match?.target?.sha256_cert_fingerprints || [];
+    expect(fingerprints.length).toBeGreaterThanOrEqual(1);
+    for (const fp of fingerprints) {
+      expect(fp).toMatch(/^[0-9A-F]{2}(:[0-9A-F]{2}){31}$/);
+    }
   });
 });
