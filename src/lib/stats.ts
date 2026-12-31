@@ -591,8 +591,8 @@ export function renderBirthYearsCardHtml(
       } else {
         const youthTotal = youthEntries.reduce((acc, [, cnt]) => acc + cnt, 0);
         chips.push(`<span class="birth-year-chip">${escapeHtml(c.birthYearsYouthTotal(youthTotal))}</span>`);
-        const topYouth = [...youthEntries]
-          .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+        const topYouth = youthEntries
+          .toSorted((a, b) => b[1] - a[1] || a[0] - b[0])
           .slice(0, 5)
           .sort((a, b) => a[0] - b[0]);
         for (const [yr, cnt] of topYouth) {

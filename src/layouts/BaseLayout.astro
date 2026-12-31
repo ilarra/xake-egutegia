@@ -27,7 +27,20 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#082D20" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('xake-theme');
+          if (saved === 'dark' || saved === 'light') {
+            var meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.setAttribute('content', saved);
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch {}
+      })();
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta
@@ -71,12 +84,6 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
 
     <script is:inline>
       (function () {
-        try {
-          const saved = localStorage.getItem('xake-theme');
-          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
-          document.documentElement.dataset.theme = theme;
-        } catch {}
         function scrubToken(raw) {
           if (
             typeof raw !== 'string' ||
@@ -229,6 +236,33 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
         return 'eu';
       }
 
+      const darkSchemeMedia = window.matchMedia?.('(prefers-color-scheme: dark)');
+
+      function getSavedTheme(): 'light' | 'dark' | null {
+        try {
+          const saved = localStorage.getItem('xake-theme');
+          return saved === 'dark' || saved === 'light' ? saved : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function getEffectiveTheme(): 'light' | 'dark' {
+        const saved = getSavedTheme();
+        if (saved) return saved;
+        return darkSchemeMedia?.matches ? 'dark' : 'light';
+      }
+
+      function syncThemeDom(saved: 'light' | 'dark' | null) {
+        const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+        if (meta) meta.content = saved ?? 'light dark';
+        if (saved) {
+          document.documentElement.dataset.theme = saved;
+        } else {
+          delete document.documentElement.dataset.theme;
+        }
+      }
+
       function applyGlobalI18n(lang: Lang) {
         const c = COPY[lang];
         document.documentElement.lang = lang;
@@ -244,7 +278,7 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
         });
         const themeLabel = document.getElementById('theme-toggle-label');
         if (themeLabel) {
-          const isDark = document.documentElement.dataset.theme === 'dark';
+          const isDark = getEffectiveTheme() === 'dark';
           themeLabel.textContent = isDark ? c.themeLight : c.themeDark;
         }
         document.querySelectorAll<HTMLElement>('[data-hub-eu]').forEach((el) => {
@@ -255,6 +289,7 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
       }
 
       let currentLang: Lang = getInitialLang();
+      syncThemeDom(getSavedTheme());
       applyGlobalI18n(currentLang);
 
       document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
@@ -274,12 +309,31 @@ const absoluteOgImage = resolvedOgImage.startsWith('http')
 
       const themeBtn = document.getElementById('theme-toggle-btn');
       themeBtn?.addEventListener('click', () => {
-        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = next;
+        const target = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+        const systemTheme = darkSchemeMedia?.matches ? 'dark' : 'light';
+        const nextSaved = target === systemTheme ? null : target;
         try {
-          localStorage.setItem('xake-theme', next);
+          if (nextSaved) {
+            localStorage.setItem('xake-theme', nextSaved);
+          } else {
+            localStorage.removeItem('xake-theme');
+          }
         } catch {}
+        syncThemeDom(nextSaved);
         applyGlobalI18n(currentLang);
+      });
+
+      darkSchemeMedia?.addEventListener('change', () => {
+        if (!getSavedTheme()) {
+          applyGlobalI18n(currentLang);
+        }
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'xake-theme') {
+          syncThemeDom(getSavedTheme());
+          applyGlobalI18n(currentLang);
+        }
       });
 
       const submitModal = document.getElementById('submit-modal') as HTMLDialogElement | null;

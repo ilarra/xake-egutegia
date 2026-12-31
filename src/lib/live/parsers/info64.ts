@@ -362,7 +362,7 @@ export async function fetchInfo64Snapshot(input: {
   const candidateRounds =
     cachedRound >= 1
       ? [cachedRound + 2, cachedRound + 1, cachedRound].filter((r) => availableSet.has(r))
-      : [...base.roundNumbers].reverse();
+      : base.roundNumbers.toReversed();
 
   const roundCache = new Map<number, LivePairingRow[]>();
   let currentRound = 0;

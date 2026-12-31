@@ -318,7 +318,7 @@ export function assignSideColumns(
     resultCol !== null && resultCol > minPlayer && resultCol < maxPlayer;
 
   if (!resultBetween && candidates.length === 2) {
-    const [first, second] = [...candidates].sort((a, b) => a - b);
+    const [first, second] = candidates.toSorted((a, b) => a - b);
     return whiteCol <= blackCol
       ? { whiteSide: first, blackSide: second }
       : { whiteSide: second, blackSide: first };
