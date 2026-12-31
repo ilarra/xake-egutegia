@@ -7,4 +7,5 @@ dist-server/
 .env.*
 src/generated/
 public/tournaments.json
+public/tournaments-extended.json
 .DS_Store

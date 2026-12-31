@@ -416,16 +416,22 @@ export function renderOverviewVisualHtml(
     origin?: MapOrigin | null;
     maxKm?: number | null;
     tab?: 'upcoming' | 'past';
+    includeExtended?: boolean;
   },
 ): string {
-  const { lang, origin = null, maxKm = null, tab = 'upcoming' } = opts;
+  const { lang, origin = null, maxKm = null, tab = 'upcoming', includeExtended = false } = opts;
   if (tournaments.length === 0) return '';
 
-  const fideCount = tournaments.filter((t) => t.elo_rated === true).length;
-  const nonFideCount = tournaments.length - fideCount;
-  const mapSvg = renderTerritoryMapSvg(tournaments, { lang, origin, maxKm });
+  const mapTournaments = includeExtended
+    ? tournaments.filter((t) => t.scope !== 'extended')
+    : tournaments;
+  const mapMaxKm = includeExtended && maxKm && maxKm > 150 ? null : maxKm;
+
+  const fideCount = mapTournaments.filter((t) => t.elo_rated === true).length;
+  const nonFideCount = mapTournaments.length - fideCount;
+  const mapSvg = renderTerritoryMapSvg(mapTournaments, { lang, origin, maxKm: mapMaxKm });
   const cadenceSvg = renderMonthlyCadenceSvg(tournaments, lang);
-  const shares = buildTerritoryShares(tournaments, lang);
+  const shares = buildTerritoryShares(mapTournaments, lang);
 
   const mapHeading =
     tab === 'past'
@@ -446,6 +452,11 @@ export function renderOverviewVisualHtml(
     ? maxKm
       ? `${origin.label} (≤ ${maxKm} km)`
       : origin.label
+    : '';
+  const scopeNote = includeExtended
+    ? lang === 'es'
+      ? 'Mapa limitado a Euskal Herria'
+      : 'Euskal Herriko mapa bakarrik'
     : '';
 
   const territoryLinksHtml = shares
@@ -471,6 +482,7 @@ export function renderOverviewVisualHtml(
           </span>
         </div>
         ${mapSvg}
+        ${scopeNote ? `<span class="vis-map-scope-note">${escapeHtml(scopeNote)}</span>` : ''}
       </div>
       <div class="vis-panel vis-panel-cadence">
         <div class="vis-panel-head">

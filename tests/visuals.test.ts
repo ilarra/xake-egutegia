@@ -116,4 +116,97 @@ describe('subtractive research-visuals SVG generators', () => {
     expect(lowXs[0]).toBeGreaterThanOrEqual(24);
     expect(lowXs[1] - lowXs[0]).toBeGreaterThanOrEqual(35);
   });
+
+  it('excludes extended pins from Basque overview map while keeping full monthly cadence count', () => {
+    const base = TOURNAMENTS[0];
+    const localEvent: Tournament = {
+      ...base,
+      slug: 'local-onati-non-fide',
+      title: 'Local Oñati Rapid',
+      date_start: '2026-12-12',
+      date_end: '2026-12-12',
+      town: 'Oñati',
+      province: 'Gipuzkoa',
+      lat: 43.0342,
+      lng: -2.4136,
+      scope: undefined,
+      country: undefined,
+      elo_rated: false,
+      elo_types: [],
+    };
+    const londonExtendedEvent: Tournament = {
+      ...base,
+      slug: 'extended-london-fide-open',
+      title: 'London FIDE Open',
+      date_start: '2026-12-26',
+      date_end: '2026-12-30',
+      town: 'London',
+      province: 'England',
+      lat: 51.5074,
+      lng: -0.1278,
+      scope: 'extended',
+      country: 'GB',
+      elo_rated: true,
+      elo_types: ['fide-standard'],
+    };
+    const onati = { lat: 43.0342, lng: -2.4136, label: 'Oñati' };
+
+    const htmlEu = renderOverviewVisualHtml([localEvent, londonExtendedEvent], {
+      lang: 'eu',
+      origin: onati,
+      maxKm: 1000,
+      includeExtended: true,
+    });
+    expect(htmlEu).toContain('/t/local-onati-non-fide');
+    expect(htmlEu).not.toContain('extended-london-fide-open');
+    expect(htmlEu).not.toContain('vis-map-radius');
+    expect(htmlEu).toContain('<span class="vis-map-scope-note">Euskal Herriko mapa bakarrik</span>');
+    expect(htmlEu).toContain('data-visual-month="2026-12" aria-label="Abe: 2 (1 FIDE)"');
+    expect(htmlEu).toContain('FIDE ELO (0)');
+    expect(htmlEu).toContain('FIDE ELO gabe (1)');
+
+    const htmlEs = renderOverviewVisualHtml([localEvent, londonExtendedEvent], {
+      lang: 'es',
+      origin: onati,
+      maxKm: 1000,
+      includeExtended: true,
+    });
+    expect(htmlEs).toContain('<span class="vis-map-scope-note">Mapa limitado a Euskal Herria</span>');
+    expect(htmlEs).toContain('data-visual-month="2026-12" aria-label="Dic: 2 (1 FIDE)"');
+    expect(htmlEs).toContain('FIDE ELO (0)');
+    expect(htmlEs).toContain('Sin ELO FIDE (1)');
+
+    const htmlLocalRadius = renderOverviewVisualHtml([localEvent, londonExtendedEvent], {
+      lang: 'eu',
+      origin: onati,
+      maxKm: 75,
+      includeExtended: true,
+    });
+    expect(htmlLocalRadius).toContain('vis-map-radius');
+    expect(htmlLocalRadius).not.toContain('extended-london-fide-open');
+
+    const gipuzkoaExtended: Tournament = {
+      ...base,
+      slug: 'extended-donostia-fide-open',
+      title: 'Donostia FIDE Open',
+      date_start: '2026-12-28',
+      date_end: '2026-12-30',
+      town: 'Donostia',
+      province: 'Gipuzkoa',
+      lat: 43.3183,
+      lng: -1.9812,
+      scope: 'extended',
+      country: 'ES',
+      elo_rated: true,
+      elo_types: ['fide-standard'],
+    };
+    const htmlWithEsExt = renderOverviewVisualHtml([localEvent, gipuzkoaExtended], {
+      lang: 'eu',
+      origin: onati,
+      maxKm: 1000,
+      includeExtended: true,
+    });
+    expect(htmlWithEsExt).toMatch(/href="\/gipuzkoa">[\s\S]*?<span class="vis-territory-count">1<\/span>/);
+    expect(htmlWithEsExt).toContain('data-visual-month="2026-12" aria-label="Abe: 2 (1 FIDE)"');
+  });
 });

@@ -43,6 +43,19 @@ function formatUtcStamp(date: Date = new Date()): string {
   return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 }
 
+function sanitizeExternalUrl(rawUrl: string | null | undefined): string | null {
+  const raw = (rawUrl || '').trim();
+  if (!raw || raw.toLowerCase().includes('drive.google.com')) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    if (!parsed.hostname) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
 export interface GenerateIcsOptions {
   siteUrl?: string;
   includeDeadlines?: boolean;
@@ -74,7 +87,15 @@ export function generateIcs(
   ];
 
   for (const t of tournaments) {
-    const detailUrl = `${siteUrl}/t/${t.slug}`;
+    const isExtended = t.scope === 'extended';
+    const eventUrl = isExtended ? sanitizeExternalUrl(t.source_url) : `${siteUrl}/t/${t.slug}`;
+    const linkLabel = isExtended
+      ? lang === 'eu'
+        ? 'Webgunea'
+        : 'Web oficial'
+      : lang === 'eu'
+        ? 'Fitxa osoa'
+        : 'Ficha completa';
     const locClean = (t.location || '').trim();
     const locHasTown = locClean.toLowerCase().includes(t.town.toLowerCase());
     const locationParts = [locClean || null, locHasTown ? null : t.town, t.province].filter(Boolean);
@@ -107,7 +128,9 @@ export function generateIcs(
     if (regText) {
       descLines.push('', regText);
     }
-    descLines.push('', `${lang === 'eu' ? 'Fitxa osoa' : 'Ficha completa'}: ${detailUrl}`);
+    if (eventUrl) {
+      descLines.push('', `${linkLabel}: ${eventUrl}`);
+    }
     const canonicalChessResults = normalizeChessResultsUrl(t.chess_results_url);
     if (canonicalChessResults) {
       descLines.push(`Chess-Results: ${canonicalChessResults}`);
@@ -132,24 +155,27 @@ export function generateIcs(
     if (location) {
       lines.push(`LOCATION:${escapeIcsText(location)}`);
     }
-    lines.push(`URL:${detailUrl}`);
+    if (eventUrl) {
+      lines.push(`URL:${eventUrl}`);
+    }
     lines.push(`DESCRIPTION:${escapeIcsText(descLines.join('\n'))}`);
     lines.push('END:VEVENT');
 
     if (includeDeadlines && t.reg_deadline && /^\d{4}-\d{2}-\d{2}$/.test(t.reg_deadline)) {
       const prefix = lang === 'eu' ? '[Izen-ematea itxiera]' : '[Cierre inscripción]';
+      const deadlineDescParts = [`${t.title} (${t.date_start}, ${t.town})`];
+      if (regText) deadlineDescParts.push(regText);
+      if (eventUrl) deadlineDescParts.push(eventUrl);
       lines.push('BEGIN:VEVENT');
       lines.push(`UID:${t.slug}-reg-deadline@xake-egutegia`);
       lines.push(`DTSTAMP:${dtStamp}`);
       lines.push(`DTSTART;TZID=${SITE_CONFIG.timezone}:${compactDateTime(t.reg_deadline, '19:00')}`);
       lines.push(`DTEND;TZID=${SITE_CONFIG.timezone}:${compactDateTime(t.reg_deadline, '19:30')}`);
       lines.push(`SUMMARY:${escapeIcsText(`${prefix} ${t.title}`)}`);
-      lines.push(`URL:${detailUrl}`);
-      lines.push(
-        `DESCRIPTION:${escapeIcsText(
-          `${t.title} (${t.date_start}, ${t.town})\n${regText || ''}\n${detailUrl}`.trim(),
-        )}`,
-      );
+      if (eventUrl) {
+        lines.push(`URL:${eventUrl}`);
+      }
+      lines.push(`DESCRIPTION:${escapeIcsText(deadlineDescParts.join('\n'))}`);
       lines.push('BEGIN:VALARM');
       lines.push('ACTION:DISPLAY');
       lines.push('TRIGGER:-P1D');

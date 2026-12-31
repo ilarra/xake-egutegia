@@ -1,4 +1,5 @@
 import tournamentsData from '../src/generated/tournaments.json';
+import extendedTournamentsData from '../src/generated/tournaments-extended.json';
 import { SITE_CONFIG } from '../src/lib/config';
 import { filterTournaments, getOriginCoords, parseFilterSearchParams } from '../src/lib/filter';
 import { generateIcs } from '../src/lib/ics';
@@ -20,7 +21,10 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
   const lang: Lang = params.get('lang') === 'es' ? 'es' : 'eu';
   const includeDeadlines = params.get('deadlines') === '1' || params.get('deadlines') === 'true';
 
-  const matched = filterTournaments(tournamentsData as Tournament[], state);
+  const sourceTournaments = state.includeExtended
+    ? [...(tournamentsData as Tournament[]), ...(extendedTournamentsData as unknown as Tournament[])]
+    : (tournamentsData as Tournament[]);
+  const matched = filterTournaments(sourceTournaments, state);
 
   const labelParts: string[] = [SITE_CONFIG.brandName];
   if (state.birthYear) labelParts.push(String(state.birthYear));
@@ -30,6 +34,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
     const origin = getOriginCoords(state);
     labelParts.push(`<= ${state.maxKm}km ${origin?.label || ''}`.trim());
   }
+  if (state.country) labelParts.push(state.country);
 
   const ics = generateIcs(matched, {
     siteUrl: url.origin,

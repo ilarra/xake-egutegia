@@ -91,6 +91,9 @@ describe('PWA assets and wiring', () => {
       expect(code).toContain(bypassToken);
     }
     expect(code).toContain("url.searchParams.get('from') === 'push'");
+    expect(code).toMatch(
+      /if\s*\([^)]*url\.pathname === '\/manifest\.webmanifest'[^)]*url\.pathname === '\/tournaments\.json'[^)]*url\.pathname === '\/tournaments-extended\.json'[^)]*\)/,
+    );
   });
 
   it('shows notifications on push and guards notificationclick against cross-origin URLs', async () => {

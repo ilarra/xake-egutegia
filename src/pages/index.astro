@@ -93,11 +93,19 @@ const townsByProvince = Array.from(
             <svg class="drive-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
           </span>
           <select id="max-km-select" class="rail-select" aria-label="Auto-distantzia eta denbora max.">
-            <option value="" data-i18n="allDistances">Edozein distantzia</option>
-            <option value="25">&le; 25 km (~25 min)</option>
-            <option value="45">&le; 45 km (~40 min)</option>
-            <option value="75">&le; 75 km (~1 h)</option>
-            <option value="120">&le; 120 km (~1h 30m)</option>
+            <optgroup id="optgroup-local" label="Euskal Herria eta ingurua">
+              <option value="" id="opt-distance-local-all">Bertako guztiak</option>
+              <option value="25">&le; 25 km (~25 min)</option>
+              <option value="45">&le; 45 km (~40 min)</option>
+              <option value="75">&le; 75 km (~1 h)</option>
+              <option value="120">&le; 120 km (~1h 30m)</option>
+            </optgroup>
+            <optgroup id="optgroup-extended" label="Eremu zabaldua (+ FIDE openak ≤ 1.000 km)">
+              <option value="250">&le; 250 km (~3h 30m)</option>
+              <option value="500">&le; 500 km (~7 h)</option>
+              <option value="1000">&le; 1.000 km</option>
+              <option value="extended-all" id="opt-distance-extended-all">Guztiak (bertakoak + FIDE openak, 1.000 km)</option>
+            </optgroup>
           </select>
         </div>
 
@@ -140,6 +148,8 @@ const townsByProvince = Array.from(
           .ics
         </button>
       </section>
+
+      <div class="country-filter-bar hidden" id="country-filter-bar" role="group" aria-label="Iragazi herrialdeka"></div>
 
       <!-- Expandable secondary filters -->
       <div class="filter-drawer hidden" id="secondary-filters">
@@ -233,6 +243,8 @@ const townsByProvince = Array.from(
     </button>
     <div class="vis-overview-body" id="vis-overview-body" set:html={initialOverviewHtml} />
   </section>
+
+  <div class="extended-notice-banner hidden" id="extended-error-banner" role="status"></div>
 
   <!-- Tournament list container (SSR-rendered for instant crawlability & FCP, enhanced client-side) -->
   <div id="fixture-root" aria-live="polite">
@@ -346,10 +358,21 @@ const townsByProvince = Array.from(
     import {
       defaultFilterState,
       filterTournaments,
+      formatDriveEstimate,
       getOriginCoords,
       parseFilterSearchParams,
+      resolveTournamentCountry,
       serializeFilterSearchParams,
     } from '../lib/filter';
+    import {
+      applyMaxKmSelectValue,
+      buildNewsletterHref,
+      createExtendedLoader,
+      getAvailableCountries,
+      renderExtendedCardLinks,
+      resolveMaxKmSelectValue,
+      sanitizeSafeHttpUrl,
+    } from '../lib/extended-ui';
     import {
       escapeHtml,
       formatMonthHeading,
@@ -365,6 +388,7 @@ const townsByProvince = Array.from(
     } from '../lib/stats';
     import { renderOverviewVisualHtml } from '../lib/visuals';
     import type {
+      CountryCode,
       DurationFilter,
       EligibleCategory,
       EloType,
@@ -376,6 +400,7 @@ const townsByProvince = Array.from(
 
     const payloadEl = document.getElementById('tournaments-payload');
     const ALL_TOURNAMENTS: Tournament[] = payloadEl ? JSON.parse(payloadEl.textContent || '[]') : [];
+    const extendedLoader = createExtendedLoader();
 
     let lang: Lang = document.documentElement.lang === 'es' ? 'es' : 'eu';
     let state: FilterState = parseFilterSearchParams(new URLSearchParams(window.location.search));
@@ -403,6 +428,12 @@ const townsByProvince = Array.from(
       geoBtn: document.getElementById('geo-btn') as HTMLButtonElement,
       kmControl: document.getElementById('km-control') as HTMLElement,
       maxKmSelect: document.getElementById('max-km-select') as HTMLSelectElement,
+      optgroupLocal: document.getElementById('optgroup-local') as HTMLOptGroupElement,
+      optgroupExtended: document.getElementById('optgroup-extended') as HTMLOptGroupElement,
+      optDistanceLocalAll: document.getElementById('opt-distance-local-all') as HTMLOptionElement,
+      optDistanceExtendedAll: document.getElementById('opt-distance-extended-all') as HTMLOptionElement,
+      countryFilterBar: document.getElementById('country-filter-bar') as HTMLElement,
+      extendedErrorBanner: document.getElementById('extended-error-banner') as HTMLElement,
       birthYearControl: document.getElementById('birth-year-control') as HTMLElement,
       birthYearInput: document.getElementById('birth-year-input') as HTMLInputElement,
       includeOpenCheck: document.getElementById('include-open-check') as HTMLInputElement,
@@ -482,6 +513,8 @@ const townsByProvince = Array.from(
       const def = defaultFilterState();
       return (
         state.maxKm !== def.maxKm ||
+        state.includeExtended !== def.includeExtended ||
+        state.country !== def.country ||
         state.birthYear !== def.birthYear ||
         state.includeOpen !== def.includeOpen ||
         state.category !== def.category ||
@@ -503,10 +536,51 @@ const townsByProvince = Array.from(
       el.geoBtn.classList.toggle('is-active', state.customLat !== null);
       el.geoBtn.textContent = state.customLat !== null ? c.myLocationLabel : c.useLocation;
 
-      el.maxKmSelect.value = state.maxKm ? String(state.maxKm) : '';
+      el.optgroupLocal.label = c.distanceGroupLocal;
+      el.optgroupExtended.label = c.distanceGroupExtended;
+      el.optDistanceLocalAll.textContent = c.distanceAllLocal;
+      el.optDistanceExtendedAll.textContent = c.distanceExtendedAll;
+      el.maxKmSelect.value = resolveMaxKmSelectValue(state);
       el.maxKmSelect.setAttribute('aria-label', c.distanceAriaLabel);
       el.kmControl.title = c.distanceAriaLabel;
-      el.kmControl.classList.toggle('has-value', state.maxKm !== null);
+      el.kmControl.classList.toggle('has-value', state.maxKm !== null || state.includeExtended);
+
+      const cachedExtended = extendedLoader.getCached();
+      const baseCountries = cachedExtended ? getAvailableCountries(cachedExtended) : [];
+      const availableCountries =
+        state.country && !baseCountries.includes(state.country)
+          ? [...baseCountries, state.country]
+          : baseCountries;
+      const showCountryBar = state.includeExtended && availableCountries.length > 0;
+      el.countryFilterBar.classList.toggle('hidden', !showCountryBar);
+      el.countryFilterBar.setAttribute('aria-label', c.countryFilterAria);
+      if (showCountryBar) {
+        const focusedInside = el.countryFilterBar.contains(document.activeElement);
+        const focusedCountry = focusedInside
+          ? (document.activeElement as HTMLElement | null)?.getAttribute('data-country')
+          : null;
+        const countryPills: string[] = [
+          `<button type="button" class="mast-pill" data-country="" aria-pressed="${state.country === null ? 'true' : 'false'}">${escapeHtml(c.countryAll)}</button>`,
+        ];
+        for (const cc of availableCountries) {
+          countryPills.push(
+            `<button type="button" class="mast-pill" data-country="${escapeHtml(cc)}" aria-pressed="${state.country === cc ? 'true' : 'false'}">${escapeHtml(cc)}</button>`,
+          );
+        }
+        el.countryFilterBar.innerHTML = countryPills.join('');
+        if (focusedCountry !== null && focusedCountry !== undefined) {
+          const btnToFocus = el.countryFilterBar.querySelector<HTMLButtonElement>(
+            `button[data-country="${focusedCountry}"]`,
+          );
+          btnToFocus?.focus();
+        }
+      } else {
+        el.countryFilterBar.innerHTML = '';
+      }
+
+      const showExtError = state.includeExtended && extendedLoader.hasError() && !extendedLoader.isLoading();
+      el.extendedErrorBanner.classList.toggle('hidden', !showExtError);
+      el.extendedErrorBanner.textContent = showExtError ? c.extendedLoadError : '';
 
       el.birthYearInput.value = state.birthYear ? String(state.birthYear) : '';
       el.birthYearInput.placeholder = c.birthYearPlaceholder;
@@ -548,7 +622,9 @@ const townsByProvince = Array.from(
       // Mobile summary text
       const origin = getOriginCoords(state);
       const summaryParts: string[] = [origin ? origin.label : 'Oñati'];
-      if (state.maxKm) summaryParts.push(`<= ${state.maxKm} km`);
+      if (state.includeExtended && state.maxKm === null) summaryParts.push('≤ 1.000 km');
+      else if (state.maxKm) summaryParts.push(`<= ${state.maxKm} km`);
+      if (state.country) summaryParts.push(state.country);
       if (state.birthYear) summaryParts.push(String(state.birthYear));
       else if (state.category) summaryParts.push(state.category.toUpperCase());
       if (state.eloOnly) summaryParts.push('FIDE');
@@ -562,7 +638,7 @@ const townsByProvince = Array.from(
       const qs = params.toString();
       const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
       window.history.replaceState(null, '', nextUrl);
-      const newsletterHref = qs ? `/newsletter?${qs}` : '/newsletter';
+      const newsletterHref = buildNewsletterHref(state, lang);
       if (el.newsletterCtaLink) {
         el.newsletterCtaLink.href = newsletterHref;
       }
@@ -571,27 +647,50 @@ const townsByProvince = Array.from(
       }
     }
 
+    function ensureExtendedLoaded(): void {
+      if (!state.includeExtended) return;
+      if (extendedLoader.getCached() !== null) return;
+      const c = COPY[lang];
+      if (!extendedLoader.isLoading()) {
+        extendedLoader
+          .load()
+          .then(() => {
+            if (state.includeExtended) {
+              render();
+            }
+          })
+          .catch(() => {
+            if (state.includeExtended) {
+              render();
+            }
+          });
+      }
+      el.extendedErrorBanner.classList.add('hidden');
+      el.extendedErrorBanner.textContent = '';
+      el.resultsCount.textContent = c.extendedLoading;
+    }
+
     function renderCard(t: EnrichedTournament): string {
       const c = COPY[lang];
       const db = formatDateBlock(t);
+      const isExtended = t.scope === 'extended';
       const origin = getOriginCoords(state);
-      const distText =
-        t.approx_km !== null
-          ? t.approx_km === 0
-            ? '0 km'
-            : `~${t.approx_km} km · ~${t.approx_drive_min} min`
-          : '';
+      const distText = formatDriveEstimate(t.approx_km, t.approx_drive_min);
       const driveTitle = origin && distText ? c.driveEstimateTitle(origin.label, distText) : '';
 
       const metaParts: string[] = [];
-      const isConfirmedLive = t.contest_phase === 'live' && !t.is_unconfirmed;
+      const isConfirmedLive = !isExtended && t.contest_phase === 'live' && !t.is_unconfirmed;
 
       if (isConfirmedLive) {
         metaParts.push(`<span class="tag tag-live"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.badgeLiveNow)}</span>`);
-      } else if (t.contest_phase === 'likely_finished') {
+      } else if (!isExtended && t.contest_phase === 'likely_finished') {
         metaParts.push(`<span class="tag tag-finished">${escapeHtml(c.badgeFinishedToday)}</span>`);
       } else if (t.is_today && t.contest_phase === 'upcoming' && !t.is_unconfirmed) {
         metaParts.push(`<span class="tag tag-today">${escapeHtml(c.badgeStartsToday(t.time_start))}</span>`);
+      }
+
+      if (isExtended) {
+        metaParts.push(`<span class="tag tag-country">${escapeHtml(resolveTournamentCountry(t))}</span>`);
       }
 
       if (t.elo_rated === true) {
@@ -633,7 +732,7 @@ const townsByProvince = Array.from(
         metaParts.push(`<span class="tag tag-deadline">${escapeHtml(c.badgeRegDeadline)}: ${escapeHtml(t.reg_deadline)}</span>`);
       }
 
-      if (t.needs_bases_check) {
+      if (!isExtended && t.needs_bases_check) {
         metaParts.push(
           `<a class="tag tag-warn tag-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.badgeCheckBases)}</a>`,
         );
@@ -641,43 +740,59 @@ const townsByProvince = Array.from(
 
       const standingsHtml = t.is_past ? renderTopFinishersHtml(t, lang, { variant: 'card' }) : '';
 
-      const links: string[] = [];
-      const liveLinks = getLiveTrackingLinks(t);
-      if (isConfirmedLive) {
-        if (liveLinks.standingsUrl) {
+      let links: string[];
+      if (isExtended) {
+        links = renderExtendedCardLinks(t, lang);
+      } else {
+        links = [];
+        const liveLinks = getLiveTrackingLinks(t);
+        if (isConfirmedLive) {
+          if (liveLinks.standingsUrl) {
+            links.push(
+              `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener" data-track-link-type="live_tracking" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.liveTrackingBtn)}</a>`,
+            );
+          }
+          if (liveLinks.broadcastUrl) {
+            links.push(
+              `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.broadcastUrl)}" target="_blank" rel="noopener" data-track-link-type="live_broadcast" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}">${escapeHtml(c.liveBroadcastBtn)}</a>`,
+            );
+          }
+        } else if (t.contest_phase === 'likely_finished' && liveLinks.standingsUrl) {
           links.push(
-            `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener" data-track-link-type="live_tracking" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}"><span class="live-dot" aria-hidden="true"></span>${escapeHtml(c.liveTrackingBtn)}</a>`,
+            `<a class="fixture-link" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener" data-track-link-type="results" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}">${escapeHtml(c.resultsBtn)}</a>`,
           );
         }
-        if (liveLinks.broadcastUrl) {
-          links.push(
-            `<a class="fixture-link fixture-link-live" href="${escapeHtml(liveLinks.broadcastUrl)}" target="_blank" rel="noopener" data-track-link-type="live_broadcast" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}">${escapeHtml(c.liveBroadcastBtn)}</a>`,
-          );
-        }
-      } else if (t.contest_phase === 'likely_finished' && liveLinks.standingsUrl) {
-        links.push(
-          `<a class="fixture-link" href="${escapeHtml(liveLinks.standingsUrl)}" target="_blank" rel="noopener" data-track-link-type="results" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}">${escapeHtml(c.resultsBtn)}</a>`,
-        );
+        links.push(`<a class="fixture-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.linkDetails)}</a>`);
       }
-      links.push(`<a class="fixture-link" href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(c.linkDetails)}</a>`);
 
-      const posterHtml = t.poster_path
-        ? `<button type="button" class="fixture-poster-btn" data-poster-src="${escapeHtml(t.poster_path)}" data-poster-title="${escapeHtml(t.title)}" data-poster-slug="${escapeHtml(t.slug)}" aria-label="${escapeHtml(c.viewPoster)}: ${escapeHtml(t.title)}">
+      const posterHtml =
+        !isExtended && t.poster_path
+          ? `<button type="button" class="fixture-poster-btn" data-poster-src="${escapeHtml(t.poster_path)}" data-poster-title="${escapeHtml(t.title)}" data-poster-slug="${escapeHtml(t.slug)}" aria-label="${escapeHtml(c.viewPoster)}: ${escapeHtml(t.title)}">
             <img src="${escapeHtml(t.poster_path)}" alt="${escapeHtml(t.title)}" loading="lazy" width="58" height="78" />
           </button>`
-        : '';
+          : '';
+
+      let titleHtml: string;
+      if (isExtended) {
+        const safeTitleUrl = sanitizeSafeHttpUrl(t.source_url);
+        titleHtml = safeTitleUrl
+          ? `<a href="${escapeHtml(safeTitleUrl)}" target="_blank" rel="noopener" data-track-link-type="extended_fide" data-track-slug="${escapeHtml(t.slug)}" data-track-town="${escapeHtml(t.town)}" data-track-province="${escapeHtml(t.province)}">${escapeHtml(t.title)}</a>`
+          : `<span>${escapeHtml(t.title)}</span>`;
+      } else {
+        titleHtml = `<a href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(t.title)}</a>`;
+      }
 
       const summaryText = localizedSummary(t, lang);
 
       const phaseClass =
         isConfirmedLive
           ? ' is-live'
-          : t.contest_phase === 'likely_finished'
+          : !isExtended && t.contest_phase === 'likely_finished'
             ? ' is-finished-today'
             : '';
 
       return `
-        <article class="fixture-card ${t.poster_path ? '' : 'no-poster'}${phaseClass}">
+        <article class="fixture-card ${!isExtended && t.poster_path ? '' : 'no-poster'}${phaseClass}">
           <div class="date-block">
             <span class="date-day ${db.isRange ? 'range' : ''}">${escapeHtml(db.day)}</span>
             <span class="date-month">${escapeHtml(db.month)}</span>
@@ -687,13 +802,13 @@ const townsByProvince = Array.from(
           <div class="fixture-body">
             <div class="date-inline">${escapeHtml(db.inline)}</div>
             <div class="fixture-top">
-              <h3 class="fixture-title"><a href="/t/${encodeURIComponent(t.slug)}">${escapeHtml(t.title)}</a></h3>
+              <h3 class="fixture-title">${titleHtml}</h3>
               ${origin && distText ? `<span class="distance-text" title="${escapeHtml(driveTitle)}" aria-label="${escapeHtml(driveTitle)}">${CAR_ICON_SVG}<span>${escapeHtml(distText)}</span></span>` : ''}
             </div>
             <div class="fixture-meta">${metaParts.join('')}</div>
             ${summaryText ? `<p class="fixture-summary">${linkifyToHtml(summaryText)}</p>` : ''}
             ${standingsHtml}
-            <div class="fixture-links">${links.join('')}</div>
+            ${links.length > 0 ? `<div class="fixture-links">${links.join('')}</div>` : ''}
           </div>
         </article>
       `;
@@ -704,9 +819,15 @@ const townsByProvince = Array.from(
       syncControlsFromState();
       syncUrl();
 
-      const matched = filterTournaments(ALL_TOURNAMENTS, state);
+      const sourceTournaments = state.includeExtended
+        ? [...ALL_TOURNAMENTS, ...(extendedLoader.getCached() || [])]
+        : ALL_TOURNAMENTS;
+      const matched = filterTournaments(sourceTournaments, state);
       lastMatchedCount = matched.length;
-      el.resultsCount.textContent = c.resultsCount(matched.length);
+      el.resultsCount.textContent =
+        state.includeExtended && extendedLoader.isLoading()
+          ? c.extendedLoading
+          : c.resultsCount(matched.length);
 
       // Update subtractive research-visuals overview band
       const isVisOpen = el.visOverviewBody.classList.contains('is-open');
@@ -729,6 +850,7 @@ const townsByProvince = Array.from(
           origin,
           maxKm: state.maxKm,
           tab: state.tab,
+          includeExtended: state.includeExtended,
         });
       }
 
@@ -749,13 +871,19 @@ const townsByProvince = Array.from(
       let monthSource = matched;
 
       if (state.tab === 'upcoming') {
-        const liveNow = matched.filter((t) => t.contest_phase === 'live' && !t.is_unconfirmed);
+        const liveNow = matched.filter(
+          (t) => t.scope !== 'extended' && t.contest_phase === 'live' && !t.is_unconfirmed,
+        );
         const unconfirmedToday = matched.filter(
           (t) => t.is_today && t.is_unconfirmed && t.contest_phase !== 'likely_finished',
         );
-        const finishedToday = matched.filter((t) => t.contest_phase === 'likely_finished');
+        const finishedToday = matched.filter(
+          (t) => t.scope !== 'extended' && t.contest_phase === 'likely_finished',
+        );
         monthSource = matched.filter(
-          (t) => t.contest_phase === 'upcoming' && !(t.is_today && t.is_unconfirmed),
+          (t) =>
+            t.scope === 'extended' ||
+            (t.contest_phase === 'upcoming' && !(t.is_today && t.is_unconfirmed)),
         );
 
         if (liveNow.length > 0) {
@@ -872,7 +1000,13 @@ const townsByProvince = Array.from(
 
       const summaryParts: string[] = [];
       const origin = getOriginCoords(state);
-      if (state.maxKm && origin) summaryParts.push(`<= ${state.maxKm} km (${origin.label})`);
+      if (state.includeExtended && state.maxKm === null && origin) {
+        summaryParts.push(`≤ 1.000 km (${origin.label})`);
+      } else if (state.maxKm && origin) {
+        summaryParts.push(`<= ${state.maxKm} km (${origin.label})`);
+      }
+      if (state.includeExtended) summaryParts.push(lang === 'es' ? '+ opens FIDE' : '+ FIDE openak');
+      if (state.country) summaryParts.push(state.country);
       if (state.birthYear) summaryParts.push(`${c.birthYearLabel}: ${state.birthYear}`);
       if (state.category) summaryParts.push(state.category.toUpperCase());
       if (state.eloOnly) summaryParts.push(state.eloType ? state.eloType.toUpperCase() : 'FIDE ELO');
@@ -896,6 +1030,7 @@ const townsByProvince = Array.from(
         value,
         origin: currentFilterOrigin(),
         max_km: state.maxKm ?? 0,
+        extended: state.includeExtended,
         results_count: lastMatchedCount,
         lang,
       });
@@ -1068,9 +1203,25 @@ const townsByProvince = Array.from(
     });
 
     el.maxKmSelect.addEventListener('change', () => {
-      state.maxKm = el.maxKmSelect.value ? Number(el.maxKmSelect.value) : null;
+      const rawValue = el.maxKmSelect.value;
+      state = applyMaxKmSelectValue(state, rawValue);
+      if (state.includeExtended && extendedLoader.getCached() === null) {
+        ensureExtendedLoaded();
+        render();
+        el.resultsCount.textContent = COPY[lang].extendedLoading;
+      } else {
+        render();
+      }
+      trackFilterApply('max_km', rawValue || 'all');
+    });
+
+    el.countryFilterBar.addEventListener('click', (ev) => {
+      const btn = (ev.target as HTMLElement | null)?.closest<HTMLButtonElement>('button[data-country]');
+      if (!btn) return;
+      const cc = (btn.dataset.country || '') as CountryCode | '';
+      state.country = cc || null;
       render();
-      trackFilterApply('max_km', state.maxKm ?? 'all');
+      trackFilterApply('country', state.country || 'all');
     });
 
     el.birthYearInput.addEventListener('input', () => {
@@ -1181,5 +1332,8 @@ const townsByProvince = Array.from(
     });
 
     render();
+    if (state.includeExtended) {
+      ensureExtendedLoaded();
+    }
   </script>
 </BaseLayout>

@@ -17,6 +17,10 @@ export type ParticipantsUnit = 'players' | 'teams';
 
 export type LocationPrecision = 'venue' | 'town';
 
+export type CountryCode = 'ES' | 'FR' | 'PT' | 'AD' | 'MC' | 'CH' | 'IT' | 'LU' | 'BE' | 'GB';
+
+export type TournamentScope = 'local' | 'extended';
+
 export interface TopFinisher {
   rank: number;
   name: string;
@@ -69,6 +73,9 @@ export interface Tournament {
   lat: number;
   lng: number;
   location_precision?: LocationPrecision;
+  scope?: TournamentScope;
+  country?: CountryCode;
+  fide_event_id?: string | null;
   audience: Audience;
   categories_raw: string[];
   eligible_categories: EligibleCategory[];
@@ -119,6 +126,8 @@ export interface FilterState {
   customLng: number | null;
   customLabel: string | null;
   maxKm: number | null;
+  includeExtended: boolean;
+  country: CountryCode | null;
   audience: 'all' | 'youth' | 'open';
   birthYear: number | null;
   includeOpen: boolean;

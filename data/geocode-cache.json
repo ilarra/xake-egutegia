@@ -1,0 +1,1434 @@
+{
+  "BE|aalst": {
+    "lat": 50.9383226,
+    "lng": 4.0392147,
+    "checked_at": "2026-12-30T21:00:05.117Z",
+    "display_name": "Aalst, Oost-Vlaanderen, Vlaanderen, België / Belgique / Belgien"
+  },
+  "BE|ans": {
+    "lat": 50.6528672,
+    "lng": 5.540606,
+    "checked_at": "2026-12-30T20:59:53.818Z",
+    "display_name": "Ans, Liège, Wallonie, 4430, België / Belgique / Belgien"
+  },
+  "BE|brasschaat": {
+    "lat": 51.2900693,
+    "lng": 4.4917295,
+    "checked_at": "2026-12-30T21:00:02.585Z",
+    "display_name": "Brasschaat, Antwerpen, Vlaanderen, 2930, België / Belgique / Belgien"
+  },
+  "BE|brussel": {
+    "lat": 50.8467372,
+    "lng": 4.352493,
+    "checked_at": "2026-12-30T20:59:58.113Z",
+    "display_name": "Bruxelles - Brussel, Brussel-Hoofdstad - Bruxelles-Capitale, Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest, België / Belgique / Belgien"
+  },
+  "BE|bruxelles": {
+    "lat": 50.8467372,
+    "lng": 4.352493,
+    "checked_at": "2026-12-30T21:00:01.421Z",
+    "display_name": "Bruxelles - Brussel, Brussel-Hoofdstad - Bruxelles-Capitale, Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest, België / Belgique / Belgien"
+  },
+  "BE|gent": {
+    "lat": 51.0538286,
+    "lng": 3.7250121,
+    "checked_at": "2026-12-30T20:59:59.251Z",
+    "display_name": "Gent, Oost-Vlaanderen, Vlaanderen, België / Belgique / Belgien"
+  },
+  "BE|ghent": {
+    "lat": 51.0538286,
+    "lng": 3.7250121,
+    "checked_at": "2026-12-30T21:00:10.307Z",
+    "display_name": "Gent, Oost-Vlaanderen, Vlaanderen, België / Belgique / Belgien"
+  },
+  "BE|gistel": {
+    "lat": 51.1542785,
+    "lng": 2.961541,
+    "checked_at": "2026-12-30T21:00:07.999Z",
+    "display_name": "Gistel, Oostende, West-Vlaanderen, Vlaanderen, 8470, België / Belgique / Belgien"
+  },
+  "BE|herentals": {
+    "lat": 51.1765426,
+    "lng": 4.8362595,
+    "checked_at": "2026-12-30T21:00:09.125Z",
+    "display_name": "Herentals, Laakdal, Turnhout, Antwerpen, Vlaanderen, 2200, België / Belgique / Belgien"
+  },
+  "BE|kortrijk": {
+    "lat": 50.8276429,
+    "lng": 3.2659884,
+    "checked_at": "2026-12-30T21:00:00.756Z",
+    "display_name": "Kortrijk, West-Vlaanderen, Vlaanderen, België / Belgique / Belgien"
+  },
+  "BE|lier": {
+    "lat": 51.131069,
+    "lng": 4.5696516,
+    "checked_at": "2026-12-30T21:00:11.541Z",
+    "display_name": "Lier, Mechelen, Antwerpen, Vlaanderen, 2500, België / Belgique / Belgien"
+  },
+  "BE|oostende": {
+    "lat": 51.2258565,
+    "lng": 2.919496,
+    "checked_at": "2026-12-30T20:59:57.402Z",
+    "display_name": "Oostende, West-Vlaanderen, Vlaanderen, 8400, België / Belgique / Belgien"
+  },
+  "BE|oostkamp": {
+    "lat": 51.1213769,
+    "lng": 3.2341433,
+    "checked_at": "2026-12-30T20:59:55.893Z",
+    "display_name": "Oostkamp, Brugge, West-Vlaanderen, Vlaanderen, 8020, België / Belgique / Belgien"
+  },
+  "BE|saint ghislain": {
+    "lat": 50.4477484,
+    "lng": 3.8195241,
+    "checked_at": "2026-12-30T21:00:04.017Z",
+    "display_name": "Saint-Ghislain, Mons, Hainaut, Wallonie, België / Belgique / Belgien"
+  },
+  "BE|sambreville": {
+    "lat": 50.4490552,
+    "lng": 4.6108156,
+    "checked_at": "2026-12-30T20:59:54.782Z",
+    "display_name": "Sambreville, Namur, Wallonie, 5060, België / Belgique / Belgien"
+  },
+  "BE|verviers": {
+    "lat": 50.59324,
+    "lng": 5.867828,
+    "checked_at": "2026-12-30T21:00:07.320Z",
+    "display_name": "Verviers, Liège, Wallonie, 4800, België / Belgique / Belgien"
+  },
+  "BE|wachtebeke": {
+    "lat": 51.1701927,
+    "lng": 3.8574284,
+    "checked_at": "2026-12-30T21:00:05.883Z",
+    "display_name": "Wachtebeke, Lochristi, Gent, Oost-Vlaanderen, Vlaanderen, 9185, België / Belgique / Belgien"
+  },
+  "CH|ascona": {
+    "lat": 46.1554222,
+    "lng": 8.7707865,
+    "checked_at": "2026-12-30T20:59:21.762Z",
+    "display_name": "Ascona, Circolo dell'Isole, Distretto di Locarno, Ticino, 6612, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  "CH|baden": {
+    "lat": 47.4736827,
+    "lng": 8.3086822,
+    "checked_at": "2026-12-30T20:59:24.045Z",
+    "display_name": "Baden, Bezirk Baden, Aargau, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  "CH|decentralised": {
+    "miss": true,
+    "checked_at": "2026-12-30T20:59:19.589Z"
+  },
+  "CH|lausanne": {
+    "lat": 46.5218269,
+    "lng": 6.6327025,
+    "checked_at": "2026-12-30T20:59:25.079Z",
+    "display_name": "Lausanne, District de Lausanne, Vaud, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  "CH|lugano paradiso": {
+    "lat": 45.9903884,
+    "lng": 8.9453809,
+    "checked_at": "2026-12-30T20:59:26.520Z",
+    "display_name": "Lugano-Paradiso (S. Salvatore), 7, Via delle Scuole, Paradiso, Circolo di Carona, Distretto di Lugano, Ticino, 6900, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  "CH|schaffhausen": {
+    "lat": 47.6960491,
+    "lng": 8.634513,
+    "checked_at": "2026-12-30T20:59:23.198Z",
+    "display_name": "Schaffhausen, Bezirk Schaffhausen, Schaffhausen, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  "CH|staefa": {
+    "lat": 47.2413349,
+    "lng": 8.7348747,
+    "checked_at": "2026-12-30T20:59:20.671Z",
+    "display_name": "Stäfa, Bezirk Meilen, Zürich, 8712, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  "CH|therwil": {
+    "lat": 47.4992969,
+    "lng": 7.5574673,
+    "checked_at": "2026-12-30T20:59:17.704Z",
+    "display_name": "Therwil, Bezirk Arlesheim, Basel-Landschaft, 4106, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  "CH|zurich": {
+    "lat": 47.3744489,
+    "lng": 8.5410422,
+    "checked_at": "2026-12-30T20:59:18.853Z",
+    "display_name": "Zürich, Bezirk Zürich, Zürich, Schweiz / Suisse / Svizzera / Svizra"
+  },
+  "ES|alcorcon madrid": {
+    "lat": 40.349584,
+    "lng": -3.8274952,
+    "checked_at": "2026-12-30T20:56:58.666Z",
+    "display_name": "Calle Madrid, Torres Bellas, Casco Antiguo, Alcorcón, Comunidad de Madrid, 28921, España"
+  },
+  "ES|alicante": {
+    "lat": 38.3436365,
+    "lng": -0.4881708,
+    "checked_at": "2026-12-30T20:57:00.944Z",
+    "display_name": "Alacant / Alicante, l'Alacantí, Alacant / Alicante, Comunitat Valenciana, España"
+  },
+  "ES|alzira": {
+    "lat": 39.151212,
+    "lng": -0.4346556,
+    "checked_at": "2026-12-30T20:57:03.096Z",
+    "display_name": "Alzira, la Ribera Alta, València / Valencia, Comunitat Valenciana, España"
+  },
+  "ES|barcelona": {
+    "lat": 41.3825802,
+    "lng": 2.177073,
+    "checked_at": "2026-12-30T20:56:59.879Z",
+    "display_name": "Barcelona, Barcelonès, Barcelona, Catalunya, España"
+  },
+  "ES|binissalem mallorca": {
+    "lat": 39.6887891,
+    "lng": 2.838118,
+    "checked_at": "2026-12-30T20:56:56.391Z",
+    "display_name": "Central Studios Mallorca, carrer de s'Escola Graduada, Binissalem, Raiguer, 07350, España"
+  },
+  "ES|calvia baleares": {
+    "lat": 39.5092916,
+    "lng": 2.5347494,
+    "checked_at": "2026-12-30T20:57:32.796Z",
+    "display_name": "Calvià, avinguda Magaluf, Magaluf, Cala Vinyes, Calvià, Serra de Tramuntana, 07181, España"
+  },
+  "ES|calvia illes balears": {
+    "lat": 39.549302,
+    "lng": 2.544525,
+    "checked_at": "2026-12-30T20:57:23.980Z",
+    "display_name": "Avenc del Dia de les Illes Balears, camí des Pi de ses Creus, Costa d'en Blanes, Portals Nous, Calvià, Serra de Tramuntana, 07181, España"
+  },
+  "ES|cartagena murcia": {
+    "lat": 37.7393312,
+    "lng": -1.1881009,
+    "checked_at": "2026-12-30T20:57:19.663Z",
+    "display_name": "Fuente Álamo de Murcia, Campo de Cartagena y Mar Menor, Región de Murcia, España"
+  },
+  "ES|cerdanyola del valles barcelona": {
+    "lat": 41.5015527,
+    "lng": 2.1062607,
+    "checked_at": "2026-12-30T20:57:13.004Z",
+    "display_name": "Universitat Autònoma de Barcelona, Plaça Cívica, Bellaterra, Cerdanyola del Vallès, Vallès Occidental, Barcelona, Catalunya, 08193, España"
+  },
+  "ES|ciutadella menorca": {
+    "lat": 39.9884294,
+    "lng": 3.8285693,
+    "checked_at": "2026-12-30T20:57:18.413Z",
+    "display_name": "Ciutadella, Vorera dels Molls, Son Blanc, sa Caleta, Ciutadella de Menorca, Menorca, 07769, España"
+  },
+  "ES|coin malaga": {
+    "lat": 36.6612396,
+    "lng": -4.5535637,
+    "checked_at": "2026-12-30T20:57:30.559Z",
+    "display_name": "Carretera Málaga-Coín, Los Tomillares, Alhaurín de la Torre, Valle del Guadalhorce, Málaga, Andalucía, 29130, España"
+  },
+  "ES|collado villalba madrid": {
+    "lat": 40.6321232,
+    "lng": -3.997973,
+    "checked_at": "2026-12-30T20:57:09.675Z",
+    "display_name": "Universidad a Distancia de Madrid, Camino de la Fonda, Urbanización BuenaVista, Cantos Altos, Collado Villalba, Comunidad de Madrid, 28400, España"
+  },
+  "ES|culleredo a coruna": {
+    "lat": 43.3002595,
+    "lng": -8.3796085,
+    "checked_at": "2026-12-30T20:57:21.079Z",
+    "display_name": "Aeroporto da Coruña, Rúa Pablo Iglesias, O Rueiro, Vilaboa, Rutis, Culleredo, A Coruña, Galicia, 15174, España"
+  },
+  "ES|donostia": {
+    "lat": 43.3224219,
+    "lng": -1.9838889,
+    "checked_at": "2026-12-30T20:57:04.120Z",
+    "display_name": "Donostia / San Sebastián, Gipuzkoa, Euskadi, España"
+  },
+  "ES|figueres girona": {
+    "lat": 42.2668691,
+    "lng": 2.9613643,
+    "checked_at": "2026-12-30T20:57:10.712Z",
+    "display_name": "Carrer de Girona, Figueres, Alt Empordà, Girona, Catalunya, 17600, España"
+  },
+  "ES|guadalcacin cadiz": {
+    "lat": 36.7154161,
+    "lng": -6.0898927,
+    "checked_at": "2026-12-30T20:57:25.010Z",
+    "display_name": "Calle Cádiz, Guadalcacín, Jerez de la Frontera, Campiña de Jerez, Cádiz, Andalucía, 11591, España"
+  },
+  "ES|l escala girona": {
+    "lat": 42.1099878,
+    "lng": 3.1621967,
+    "checked_at": "2026-12-30T20:57:31.701Z",
+    "display_name": "Carrer de Girona, l'Escala, Alt Empordà, Girona, Catalunya, 17130, España"
+  },
+  "ES|las palmas de gran canaria canarias": {
+    "lat": 28.0744336,
+    "lng": -15.4513642,
+    "checked_at": "2026-12-30T20:57:02.168Z",
+    "display_name": "Campus Tafira de la Universidad de Las Palmas de Gran Canaria, Unión bajada Guiniguada, El Piquillo, Dragonal Bajo, Las Palmas de Gran Canaria, Las Palmas, Islas Canarias, 35017, España"
+  },
+  "ES|los llanos de aridane canarias": {
+    "lat": 28.6592222,
+    "lng": -17.9151945,
+    "checked_at": "2026-12-30T20:57:14.137Z",
+    "display_name": "Los Llanos de Aridane, Santa Cruz de Tenerife, Islas Canarias, España"
+  },
+  "ES|los llanos de aridane santa cruz de tenerife": {
+    "lat": 28.6592222,
+    "lng": -17.9151945,
+    "checked_at": "2026-12-30T20:57:34.246Z",
+    "display_name": "Los Llanos de Aridane, Santa Cruz de Tenerife, Islas Canarias, España"
+  },
+  "ES|madrid": {
+    "lat": 40.416782,
+    "lng": -3.703507,
+    "checked_at": "2026-12-30T20:57:17.875Z",
+    "display_name": "Madrid, Comunidad de Madrid, España"
+  },
+  "ES|mos pontevedra": {
+    "lat": 42.1896948,
+    "lng": -8.6258199,
+    "checked_at": "2026-12-30T20:57:21.965Z",
+    "display_name": "Mos, Vigo, Pontevedra, Galicia, España"
+  },
+  "ES|mutxamel alicante": {
+    "lat": 38.4409444,
+    "lng": -0.5331019,
+    "checked_at": "2026-12-30T20:57:12.232Z",
+    "display_name": "Circunvalación de Alicante, Tossal Redó, Boqueres, Mutxamel, l'Alacantí, Alacant / Alicante, Comunitat Valenciana, 03115, España"
+  },
+  "ES|orihuela alicante": {
+    "lat": 38.0275575,
+    "lng": -0.9130957,
+    "checked_at": "2026-12-30T20:57:37.221Z",
+    "display_name": "Orihuela, el Baix Segura / La Vega Baja, Alacant / Alicante, Comunitat Valenciana, España"
+  },
+  "ES|palma de mallorca": {
+    "lat": 39.5695818,
+    "lng": 2.6500745,
+    "checked_at": "2026-12-30T20:57:35.338Z",
+    "display_name": "Palma, España"
+  },
+  "ES|pamplona": {
+    "lat": 42.815686,
+    "lng": -1.6522353,
+    "checked_at": "2026-12-30T20:57:26.507Z",
+    "display_name": "Pamplona / Iruña, Iruñerria, Navarra, Navarra / Nafarroa, España"
+  },
+  "ES|rojales alicante": {
+    "lat": 38.0871747,
+    "lng": -0.7228213,
+    "checked_at": "2026-12-30T20:57:39.752Z",
+    "display_name": "Rojales, el Baix Segura / La Vega Baja, Alacant / Alicante, Comunitat Valenciana, 03170, España"
+  },
+  "ES|roquetas de mar almeria": {
+    "lat": 36.8236596,
+    "lng": -2.5885958,
+    "checked_at": "2026-12-30T20:57:06.475Z",
+    "display_name": "Avenida Bahía de Almería, Campillo del Moro, Roquetas de Mar, Almería, Andalucía, 04720, España"
+  },
+  "ES|san juan de alicante alicante": {
+    "lat": 38.4014162,
+    "lng": -0.4359957,
+    "checked_at": "2026-12-30T20:57:36.139Z",
+    "display_name": "Sant Joan d'Alacant, l'Alacantí, Alacant / Alicante, Comunitat Valenciana, 03550, España"
+  },
+  "ES|san sebastian": {
+    "lat": 43.3224219,
+    "lng": -1.9838889,
+    "checked_at": "2026-12-30T20:57:29.642Z",
+    "display_name": "Donostia / San Sebastián, Gipuzkoa, Euskadi, España"
+  },
+  "ES|san sebastian gipuzkoa": {
+    "lat": 43.3224219,
+    "lng": -1.9838889,
+    "checked_at": "2026-12-30T20:57:38.496Z",
+    "display_name": "Donostia / San Sebastián, Gipuzkoa, Euskadi, España"
+  },
+  "ES|sevilla": {
+    "lat": 37.3886303,
+    "lng": -5.9953403,
+    "checked_at": "2026-12-30T20:57:15.228Z",
+    "display_name": "Sevilla, Andalucía, España"
+  },
+  "ES|sotopalacios burgos": {
+    "lat": 42.435066,
+    "lng": -3.6818702,
+    "checked_at": "2026-12-30T20:57:16.279Z",
+    "display_name": "Carretera Burgos-Santander, Urbanización el Mesón, Sotopalacios, Merindad de Río Ubierna, Burgos, Castilla y León, 09141, España"
+  },
+  "ES|sueca valencia": {
+    "lat": 39.2776781,
+    "lng": -0.2810923,
+    "checked_at": "2026-12-30T20:57:27.224Z",
+    "display_name": "Carrerot de València, el Perelló, Sueca, la Ribera Baixa, València / Valencia, Comunitat Valenciana, España"
+  },
+  "ES|tortosa tarragona": {
+    "lat": 40.8138839,
+    "lng": 0.5161566,
+    "checked_at": "2026-12-30T20:57:05.247Z",
+    "display_name": "Carrer de Tarragona, Ferreries, Tortosa, Baix Ebre, Tarragona, Catalunya, 43500, España"
+  },
+  "ES|valencia": {
+    "lat": 39.4697065,
+    "lng": -0.3763353,
+    "checked_at": "2026-12-30T20:56:57.851Z",
+    "display_name": "València, Comarca de València, València / Valencia, Comunitat Valenciana, España"
+  },
+  "ES|villablanca huelva": {
+    "lat": 37.3345995,
+    "lng": -7.406768,
+    "checked_at": "2026-12-30T20:56:55.741Z",
+    "display_name": "Yacimiento megalítico de La Torre-La Janera, Camino del Rocín, Ayamonte, Costa Occidental, Huelva, Andalucía, 21590, España"
+  },
+  "ES|vitoria": {
+    "lat": 42.8505845,
+    "lng": -2.66145,
+    "checked_at": "2026-12-30T20:57:07.552Z",
+    "display_name": "Vitoria-Gasteiz, Gasteizko kuadrilla, Araba / Álava, Euskadi, España"
+  },
+  "ES|zahara de la sierra cadiz": {
+    "lat": 36.8405841,
+    "lng": -5.3905374,
+    "checked_at": "2026-12-30T20:57:28.761Z",
+    "display_name": "Zahara, Sierra de Cádiz, Cádiz, Andalucía, 11688, España"
+  },
+  "ES|zamora": {
+    "lat": 41.6857693,
+    "lng": -5.942315,
+    "checked_at": "2026-12-30T20:57:23.275Z",
+    "display_name": "Zamora, Castilla y León, España"
+  },
+  "ES|zaragoza": {
+    "lat": 41.6915847,
+    "lng": -0.9101268,
+    "checked_at": "2026-12-30T20:57:08.672Z",
+    "display_name": "Zaragoza, Aragón, España"
+  },
+  "FR|2a grosseto prugna": {
+    "lat": 41.8815941,
+    "lng": 8.8180557,
+    "checked_at": "2026-12-30T21:19:02.332Z",
+    "display_name": "Grosseto-Prugna, Ajaccio, Corse-du-Sud, Corse, France métropolitaine, France"
+  },
+  "FR|2b calvi": {
+    "lat": 42.5676644,
+    "lng": 8.7588704,
+    "checked_at": "2026-12-30T21:18:27.514Z",
+    "display_name": "Calvi, Haute-Corse, Corse, France métropolitaine, 20260, France"
+  },
+  "FR|9a l etang sale": {
+    "lat": -21.2485524,
+    "lng": 55.3645649,
+    "checked_at": "2026-12-30T21:18:46.182Z",
+    "display_name": "L'Étang-Salé les Hauts, L'Étang-Salé, Saint-Pierre, La Réunion, 97427, France"
+  },
+  "FR|9c petit bourg": {
+    "lat": 46.2231148,
+    "lng": 5.2497295,
+    "checked_at": "2026-12-30T21:18:33.153Z",
+    "display_name": "Petit Challes, Bourg-en-Bresse, Ain, Auvergne-Rhône-Alpes, France métropolitaine, 01000, France"
+  },
+  "FR|9d le robert": {
+    "miss": true,
+    "checked_at": "2026-12-30T21:18:25.127Z"
+  },
+  "FR|agneaux": {
+    "lat": 49.1165234,
+    "lng": -1.114372,
+    "checked_at": "2026-12-30T21:18:35.124Z",
+    "display_name": "Agneaux, Saint-Lô, Manche, Normandie, France métropolitaine, 50180, France"
+  },
+  "FR|aix les bains": {
+    "lat": 45.6886292,
+    "lng": 5.9146362,
+    "checked_at": "2026-12-30T21:18:21.620Z",
+    "display_name": "Aix-les-Bains, Chambéry, Savoie, Auvergne-Rhône-Alpes, France métropolitaine, 73100, France"
+  },
+  "FR|ajaccio": {
+    "lat": 41.9263991,
+    "lng": 8.7376029,
+    "checked_at": "2026-12-30T20:57:48.129Z",
+    "display_name": "Ajaccio, Corse-du-Sud, Corse, France métropolitaine, France"
+  },
+  "FR|albi": {
+    "lat": 43.9277552,
+    "lng": 2.147899,
+    "checked_at": "2026-12-30T20:58:27.803Z",
+    "display_name": "Albi, Tarn, Occitanie, France métropolitaine, 81000, France"
+  },
+  "FR|amboise": {
+    "lat": 47.4110351,
+    "lng": 0.983698,
+    "checked_at": "2026-12-30T21:18:44.629Z",
+    "display_name": "Amboise, Loches, Indre-et-Loire, Centre-Val de Loire, France métropolitaine, 37400, France"
+  },
+  "FR|angers": {
+    "lat": 47.4739884,
+    "lng": -0.5515588,
+    "checked_at": "2026-12-30T21:18:56.886Z",
+    "display_name": "Angers, Maine-et-Loire, Pays de la Loire, France métropolitaine, France"
+  },
+  "FR|aubagne": {
+    "lat": 43.2924385,
+    "lng": 5.5703031,
+    "checked_at": "2026-12-30T20:57:45.256Z",
+    "display_name": "Aubagne, Marseille, Bouches-du-Rhône, Provence-Alpes-Côte d'Azur, France métropolitaine, 13400, France"
+  },
+  "FR|avignon": {
+    "lat": 43.9492493,
+    "lng": 4.8059012,
+    "checked_at": "2026-12-30T21:18:36.254Z",
+    "display_name": "Avignon, Vaucluse, Provence-Alpes-Côte d'Azur, France métropolitaine, 84000, France"
+  },
+  "FR|barby": {
+    "lat": 49.5217295,
+    "lng": 4.3129272,
+    "checked_at": "2026-12-30T20:59:06.266Z",
+    "display_name": "Barby, Rethel, Ardennes, Grand Est, France métropolitaine, 08300, France"
+  },
+  "FR|belloy sur somme": {
+    "lat": 49.9668462,
+    "lng": 2.1354393,
+    "checked_at": "2026-12-30T20:58:35.522Z",
+    "display_name": "Belloy-sur-Somme, Amiens, Somme, Hauts-de-France, France métropolitaine, 80310, France"
+  },
+  "FR|bergerac": {
+    "lat": 44.8534568,
+    "lng": 0.487531,
+    "checked_at": "2026-12-30T20:57:49.677Z",
+    "display_name": "Bergerac, Dordogne, Nouvelle-Aquitaine, France métropolitaine, 24100, France"
+  },
+  "FR|besse et saint anastaise": {
+    "lat": 45.5115738,
+    "lng": 2.9329614,
+    "checked_at": "2026-12-30T21:19:04.549Z",
+    "display_name": "Besse-et-Saint-Anastaise, Issoire, Puy-de-Dôme, Auvergne-Rhône-Alpes, France métropolitaine, 63610, France"
+  },
+  "FR|beziers": {
+    "lat": 43.3426565,
+    "lng": 3.2131298,
+    "checked_at": "2026-12-30T21:18:53.588Z",
+    "display_name": "Béziers, Hérault, Occitanie, France métropolitaine, 34500, France"
+  },
+  "FR|bischwiller": {
+    "lat": 48.7682281,
+    "lng": 7.8597466,
+    "checked_at": "2026-12-30T21:19:01.139Z",
+    "display_name": "Bischwiller, Haguenau-Wissembourg, Bas-Rhin, Grand Est, France métropolitaine, 67240, France"
+  },
+  "FR|bonchamp les laval": {
+    "lat": 48.0746999,
+    "lng": -0.6992069,
+    "checked_at": "2026-12-30T20:58:57.467Z",
+    "display_name": "Bonchamp-lès-Laval, Laval, Mayenne, Pays de la Loire, France métropolitaine, 53960, France"
+  },
+  "FR|bonsecours": {
+    "lat": 49.4222278,
+    "lng": 1.1239654,
+    "checked_at": "2026-12-30T20:58:18.935Z",
+    "display_name": "Bonsecours, Rouen, Seine-Maritime, Normandie, France métropolitaine, 76240, France"
+  },
+  "FR|bordeaux": {
+    "lat": 44.841225,
+    "lng": -0.5800364,
+    "checked_at": "2026-12-30T20:58:14.594Z",
+    "display_name": "Bordeaux, Gironde, Nouvelle-Aquitaine, France métropolitaine, France"
+  },
+  "FR|bourg de peage": {
+    "lat": 45.0354375,
+    "lng": 5.0520015,
+    "checked_at": "2026-12-30T20:59:09.997Z",
+    "display_name": "Bourg-de-Péage, Valence, Drôme, Auvergne-Rhône-Alpes, France métropolitaine, 26300, France"
+  },
+  "FR|brassy": {
+    "lat": 49.72893,
+    "lng": 2.04218,
+    "checked_at": "2026-12-30T21:18:24.119Z",
+    "display_name": "Brassy, Amiens, Somme, Hauts-de-France, France métropolitaine, 80160, France"
+  },
+  "FR|brie": {
+    "lat": 49.6013889,
+    "lng": 3.4833333,
+    "checked_at": "2026-12-30T20:58:44.479Z",
+    "display_name": "Brie, Laon, Aisne, Hauts-de-France, France métropolitaine, 02870, France"
+  },
+  "FR|brignoles": {
+    "lat": 43.4056506,
+    "lng": 6.0619071,
+    "checked_at": "2026-12-30T20:57:42.682Z",
+    "display_name": "Brignoles, Var, Provence-Alpes-Côte d'Azur, France métropolitaine, 83170, France"
+  },
+  "FR|brive la gaillarde": {
+    "lat": 45.1584982,
+    "lng": 1.5332389,
+    "checked_at": "2026-12-30T20:58:47.995Z",
+    "display_name": "Brive-la-Gaillarde, Corrèze, Nouvelle-Aquitaine, France métropolitaine, 19100, France"
+  },
+  "FR|caissargues": {
+    "lat": 43.7961462,
+    "lng": 4.3783053,
+    "checked_at": "2026-12-30T20:58:29.261Z",
+    "display_name": "Caissargues, Nîmes, Gard, Occitanie, France métropolitaine, 30132, France"
+  },
+  "FR|calvi": {
+    "lat": 42.5676644,
+    "lng": 8.7588704,
+    "checked_at": "2026-12-30T20:58:12.755Z",
+    "display_name": "Calvi, Haute-Corse, Corse, France métropolitaine, 20260, France"
+  },
+  "FR|cambrai": {
+    "lat": 50.1756183,
+    "lng": 3.2344035,
+    "checked_at": "2026-12-30T21:18:39.238Z",
+    "display_name": "Cambrai, Nord, Hauts-de-France, France métropolitaine, 59400, France"
+  },
+  "FR|cannes": {
+    "lat": 43.5515198,
+    "lng": 7.0134418,
+    "checked_at": "2026-12-30T20:59:01.207Z",
+    "display_name": "Cannes, Grasse, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, France"
+  },
+  "FR|cappelle la grande": {
+    "lat": 50.9977218,
+    "lng": 2.3677943,
+    "checked_at": "2026-12-30T20:59:04.201Z",
+    "display_name": "Cappelle-la-Grande, Dunkerque, Nord, Hauts-de-France, France métropolitaine, 59180, France"
+  },
+  "FR|carcassonne": {
+    "lat": 43.2130358,
+    "lng": 2.3491069,
+    "checked_at": "2026-12-30T21:18:54.540Z",
+    "display_name": "Carcassonne, Aude, Occitanie, France métropolitaine, 11000, France"
+  },
+  "FR|chalons en champagne": {
+    "lat": 48.9566218,
+    "lng": 4.3628851,
+    "checked_at": "2026-12-30T21:18:25.967Z",
+    "display_name": "Châlons-en-Champagne, Marne, Grand Est, France métropolitaine, 51000, France"
+  },
+  "FR|chambray les tours": {
+    "lat": 47.3390872,
+    "lng": 0.714368,
+    "checked_at": "2026-12-30T20:58:43.295Z",
+    "display_name": "Chambray-lès-Tours, Tours, Indre-et-Loire, Centre-Val de Loire, France métropolitaine, 37170, France"
+  },
+  "FR|chasseneuil du poitou": {
+    "lat": 46.6505634,
+    "lng": 0.3748389,
+    "checked_at": "2026-12-30T20:59:13.988Z",
+    "display_name": "Chasseneuil-du-Poitou, Poitiers, Vienne, Nouvelle-Aquitaine, France métropolitaine, 86360, France"
+  },
+  "FR|chauffailles": {
+    "lat": 46.2077321,
+    "lng": 4.338189,
+    "checked_at": "2026-12-30T20:59:03.384Z",
+    "display_name": "Chauffailles, Charolles, Saône-et-Loire, Bourgogne-Franche-Comté, France métropolitaine, 71170, France"
+  },
+  "FR|chelles": {
+    "lat": 49.3549458,
+    "lng": 3.0344372,
+    "checked_at": "2026-12-30T20:59:05.244Z",
+    "display_name": "Chelles, Compiègne, Oise, Hauts-de-France, France métropolitaine, 60350, France"
+  },
+  "FR|cholet": {
+    "lat": 47.0617293,
+    "lng": -0.8801359,
+    "checked_at": "2026-12-30T20:59:11.103Z",
+    "display_name": "Cholet, Maine-et-Loire, Pays de la Loire, France métropolitaine, 49300, France"
+  },
+  "FR|clermont ferrand": {
+    "lat": 45.7774551,
+    "lng": 3.0819427,
+    "checked_at": "2026-12-30T20:58:51.973Z",
+    "display_name": "Clermont-Ferrand, Puy-de-Dôme, Auvergne-Rhône-Alpes, France métropolitaine, France"
+  },
+  "FR|clermont l herault": {
+    "lat": 43.6271486,
+    "lng": 3.430327,
+    "checked_at": "2026-12-30T20:57:57.044Z",
+    "display_name": "Clermont-l'Hérault, Lodève, Hérault, Occitanie, France métropolitaine, 34800, France"
+  },
+  "FR|colomiers": {
+    "lat": 43.6112476,
+    "lng": 1.3367443,
+    "checked_at": "2026-12-30T20:58:09.147Z",
+    "display_name": "Colomiers, Toulouse, Haute-Garonne, Occitanie, France métropolitaine, 31770, France"
+  },
+  "FR|corbas": {
+    "lat": 45.6662663,
+    "lng": 4.9015205,
+    "checked_at": "2026-12-30T21:18:50.249Z",
+    "display_name": "Corbas, Lyon, Métropole de Lyon, Rhône, Auvergne-Rhône-Alpes, France métropolitaine, 69960, France"
+  },
+  "FR|courthezon": {
+    "lat": 44.0867088,
+    "lng": 4.8835125,
+    "checked_at": "2026-12-30T21:18:30.407Z",
+    "display_name": "Courthézon, Carpentras, Vaucluse, Provence-Alpes-Côte d'Azur, France métropolitaine, 84350, France"
+  },
+  "FR|creteil": {
+    "lat": 48.7771486,
+    "lng": 2.4530731,
+    "checked_at": "2026-12-30T20:58:54.242Z",
+    "display_name": "Créteil, Val-de-Marne, Île-de-France, France métropolitaine, 94000, France"
+  },
+  "FR|dax": {
+    "lat": 43.7084065,
+    "lng": -1.0518771,
+    "checked_at": "2026-12-30T20:59:12.975Z",
+    "display_name": "Dax, Landes, Nouvelle-Aquitaine, France métropolitaine, 40100, France"
+  },
+  "FR|dijon": {
+    "lat": 47.3215806,
+    "lng": 5.0414701,
+    "checked_at": "2026-12-30T20:57:43.837Z",
+    "display_name": "Dijon, Côte-d'Or, Bourgogne-Franche-Comté, France métropolitaine, 21000, France"
+  },
+  "FR|esbly": {
+    "lat": 48.9009645,
+    "lng": 2.8130733,
+    "checked_at": "2026-12-30T20:58:39.926Z",
+    "display_name": "Esbly, Torcy, Seine-et-Marne, Île-de-France, France métropolitaine, 77450, France"
+  },
+  "FR|eschentzwiller": {
+    "lat": 47.713382,
+    "lng": 7.3986386,
+    "checked_at": "2026-12-30T20:58:07.991Z",
+    "display_name": "Eschentzwiller, Mulhouse, Haut-Rhin, Grand Est, France métropolitaine, 68440, France"
+  },
+  "FR|fabregues": {
+    "lat": 43.550677,
+    "lng": 3.7776283,
+    "checked_at": "2026-12-30T21:19:07.820Z",
+    "display_name": "Fabrègues, Montpellier, Hérault, Occitanie, France métropolitaine, 34690, France"
+  },
+  "FR|fenain": {
+    "lat": 50.367,
+    "lng": 3.29915,
+    "checked_at": "2026-12-30T21:18:38.014Z",
+    "display_name": "Fenain, Douai, Nord, Hauts-de-France, France métropolitaine, 59179, France"
+  },
+  "FR|ferney voltaire": {
+    "lat": 46.2567057,
+    "lng": 6.1096409,
+    "checked_at": "2026-12-30T21:18:22.676Z",
+    "display_name": "Ferney-Voltaire, Gex, Ain, Auvergne-Rhône-Alpes, France métropolitaine, 01210, France"
+  },
+  "FR|fismes": {
+    "lat": 49.3072444,
+    "lng": 3.6802766,
+    "checked_at": "2026-12-30T20:57:41.589Z",
+    "display_name": "Fismes, Reims, Marne, Grand Est, France métropolitaine, 51170, France"
+  },
+  "FR|fontenilles": {
+    "lat": 43.5527351,
+    "lng": 1.1911389,
+    "checked_at": "2026-12-30T21:18:28.166Z",
+    "display_name": "Fontenilles, Muret, Haute-Garonne, Occitanie, France métropolitaine, 31470, France"
+  },
+  "FR|fournes en weppes": {
+    "lat": 50.5847131,
+    "lng": 2.8889707,
+    "checked_at": "2026-12-30T21:18:58.990Z",
+    "display_name": "Fournes-en-Weppes, Lille, Nord, Hauts-de-France, France métropolitaine, 59134, France"
+  },
+  "FR|franconville": {
+    "lat": 48.5000906,
+    "lng": 6.4527267,
+    "checked_at": "2026-12-30T20:58:59.754Z",
+    "display_name": "Franconville, Lunéville, Meurthe-et-Moselle, Grand Est, France métropolitaine, 54830, France"
+  },
+  "FR|gerardmer": {
+    "lat": 48.0705772,
+    "lng": 6.8776965,
+    "checked_at": "2026-12-30T20:58:40.951Z",
+    "display_name": "Gérardmer, Saint-Dié-des-Vosges, Vosges, Grand Est, France métropolitaine, 88400, France"
+  },
+  "FR|gex": {
+    "lat": 46.333849,
+    "lng": 6.0577244,
+    "checked_at": "2026-12-30T21:18:43.601Z",
+    "display_name": "Gex, Ain, Auvergne-Rhône-Alpes, France métropolitaine, 01170, France"
+  },
+  "FR|giron": {
+    "lat": 46.2248289,
+    "lng": 5.7729124,
+    "checked_at": "2026-12-30T21:18:40.643Z",
+    "display_name": "Giron, Nantua, Ain, Auvergne-Rhône-Alpes, France métropolitaine, 01130, France"
+  },
+  "FR|givet": {
+    "lat": 50.1362582,
+    "lng": 4.8248698,
+    "checked_at": "2026-12-30T21:18:47.983Z",
+    "display_name": "Givet, Charleville-Mézières, Ardennes, Grand Est, France métropolitaine, 08600, France"
+  },
+  "FR|gonfreville l orcher": {
+    "lat": 49.5039262,
+    "lng": 0.2338372,
+    "checked_at": "2026-12-30T20:58:32.145Z",
+    "display_name": "Gonfreville-l'Orcher, Le Havre, Seine-Maritime, Normandie, France métropolitaine, 76700, France"
+  },
+  "FR|grande synthe": {
+    "lat": 51.0134813,
+    "lng": 2.3029972,
+    "checked_at": "2026-12-30T20:58:22.360Z",
+    "display_name": "Grande-Synthe, Dunkerque, Nord, Hauts-de-France, France métropolitaine, 59760, France"
+  },
+  "FR|grenoble": {
+    "lat": 45.1875602,
+    "lng": 5.7357819,
+    "checked_at": "2026-12-30T21:18:52.380Z",
+    "display_name": "Grenoble, Isère, Auvergne-Rhône-Alpes, France métropolitaine, France"
+  },
+  "FR|gueugnon": {
+    "lat": 46.6005232,
+    "lng": 4.0633825,
+    "checked_at": "2026-12-30T20:58:00.311Z",
+    "display_name": "Gueugnon, Charolles, Saône-et-Loire, Bourgogne-Franche-Comté, France métropolitaine, 71130, France"
+  },
+  "FR|haut moco": {
+    "miss": true,
+    "checked_at": "2026-12-30T20:59:11.834Z"
+  },
+  "FR|henin beaumont": {
+    "lat": 50.4191721,
+    "lng": 2.9469339,
+    "checked_at": "2026-12-30T20:58:45.362Z",
+    "display_name": "Hénin-Beaumont, Lens, Pas-de-Calais, Hauts-de-France, France métropolitaine, 62110, France"
+  },
+  "FR|hindisheim": {
+    "lat": 48.4690624,
+    "lng": 7.6383829,
+    "checked_at": "2026-12-30T20:57:56.223Z",
+    "display_name": "Hindisheim, Sélestat-Erstein, Bas-Rhin, Grand Est, France métropolitaine, 67150, France"
+  },
+  "FR|hyeres": {
+    "lat": 43.1202573,
+    "lng": 6.1301614,
+    "checked_at": "2026-12-30T20:58:48.740Z",
+    "display_name": "Hyères, Toulon, Var, Provence-Alpes-Côte d'Azur, France métropolitaine, 83400, France"
+  },
+  "FR|la plagne tarentaise": {
+    "lat": 45.5685467,
+    "lng": 6.6946573,
+    "checked_at": "2026-12-30T21:19:05.606Z",
+    "display_name": "La Plagne-Tarentaise, Albertville, Savoie, Auvergne-Rhône-Alpes, France métropolitaine, 73210, France"
+  },
+  "FR|laon": {
+    "lat": 49.564665,
+    "lng": 3.620686,
+    "checked_at": "2026-12-30T20:58:20.038Z",
+    "display_name": "Laon, Aisne, Hauts-de-France, France métropolitaine, 02000, France"
+  },
+  "FR|laverune": {
+    "lat": 43.5848366,
+    "lng": 3.8036308,
+    "checked_at": "2026-12-30T21:18:46.882Z",
+    "display_name": "Lavérune, Montpellier, Hérault, Occitanie, France métropolitaine, 34880, France"
+  },
+  "FR|le kremlin bicetre": {
+    "lat": 48.8125893,
+    "lng": 2.3570028,
+    "checked_at": "2026-12-30T20:57:59.201Z",
+    "display_name": "Le Kremlin-Bicêtre, L'Haÿ-les-Roses, Val-de-Marne, Île-de-France, France métropolitaine, 94270, France"
+  },
+  "FR|le mas d azil": {
+    "lat": 43.0794579,
+    "lng": 1.3613197,
+    "checked_at": "2026-12-30T20:58:27.069Z",
+    "display_name": "Le Mas-d'Azil, Saint-Girons, Ariège, Occitanie, France métropolitaine, 09290, France"
+  },
+  "FR|le robert": {
+    "lat": 14.6776144,
+    "lng": -60.939021,
+    "checked_at": "2026-12-30T20:58:10.557Z",
+    "display_name": "Le Robert, La Trinité, Martinique, 97231, France"
+  },
+  "FR|le touquet paris plage": {
+    "lat": 50.5200083,
+    "lng": 1.5864532,
+    "checked_at": "2026-12-30T21:18:29.288Z",
+    "display_name": "Le Touquet-Paris-Plage, Montreuil-sur-Mer, Pas-de-Calais, Hauts-de-France, France métropolitaine, 62520, France"
+  },
+  "FR|le vesinet": {
+    "lat": 48.894254,
+    "lng": 2.1347291,
+    "checked_at": "2026-12-30T20:58:23.396Z",
+    "display_name": "Le Vésinet, Saint-Germain-en-Laye, Yvelines, Île-de-France, France métropolitaine, 78110, France"
+  },
+  "FR|les angles": {
+    "lat": 43.0835762,
+    "lng": 0.0062129,
+    "checked_at": "2026-12-30T21:19:11.124Z",
+    "display_name": "Les Angles, Argelès-Gazost, Hautes-Pyrénées, Occitanie, France métropolitaine, 65100, France"
+  },
+  "FR|liffre": {
+    "lat": 48.2145992,
+    "lng": -1.5059748,
+    "checked_at": "2026-12-30T20:58:36.614Z",
+    "display_name": "Liffré, Rennes, Ille-et-Vilaine, Bretagne, France métropolitaine, 35340, France"
+  },
+  "FR|lille": {
+    "lat": 50.6365654,
+    "lng": 3.0635282,
+    "checked_at": "2026-12-30T20:58:13.518Z",
+    "display_name": "Lille, Nord, Hauts-de-France, France métropolitaine, France"
+  },
+  "FR|lisieux": {
+    "lat": 49.1460831,
+    "lng": 0.2255168,
+    "checked_at": "2026-12-30T20:58:24.452Z",
+    "display_name": "Lisieux, Calvados, Normandie, France métropolitaine, 14100, France"
+  },
+  "FR|lons le saunier": {
+    "lat": 46.6727037,
+    "lng": 5.5589973,
+    "checked_at": "2026-12-30T20:57:51.498Z",
+    "display_name": "Lons-le-Saunier, Jura, Bourgogne-Franche-Comté, France métropolitaine, 39000, France"
+  },
+  "FR|louviers": {
+    "lat": 49.2157245,
+    "lng": 1.1646335,
+    "checked_at": "2026-12-30T21:18:41.435Z",
+    "display_name": "Louviers, Les Andelys, Eure, Normandie, France métropolitaine, 27400, France"
+  },
+  "FR|lyon": {
+    "lat": 45.7578137,
+    "lng": 4.8320114,
+    "checked_at": "2026-12-30T20:58:01.465Z",
+    "display_name": "Lyon, Métropole de Lyon, Rhône, Auvergne-Rhône-Alpes, France métropolitaine, France"
+  },
+  "FR|maisons laffite": {
+    "lat": 48.80078,
+    "lng": 2.4451116,
+    "checked_at": "2026-12-30T20:57:47.145Z",
+    "display_name": "Rue de l'Aspirant Manceau Laffite, Les Juilliottes, Maisons-Alfort, Nogent-sur-Marne, Val-de-Marne, Île-de-France, France métropolitaine, 94700, France"
+  },
+  "FR|malakoff": {
+    "lat": 48.8211559,
+    "lng": 2.3019814,
+    "checked_at": "2026-12-30T21:18:51.342Z",
+    "display_name": "Malakoff, Antony, Hauts-de-Seine, Île-de-France, France métropolitaine, 92240, France"
+  },
+  "FR|marange silvange": {
+    "lat": 49.2160771,
+    "lng": 6.1164164,
+    "checked_at": "2026-12-30T20:58:11.643Z",
+    "display_name": "Marange-Silvange, Metz, Moselle, Grand Est, France métropolitaine, 57535, France"
+  },
+  "FR|marseille": {
+    "lat": 43.2963986,
+    "lng": 5.3777888,
+    "checked_at": "2026-12-30T20:58:30.056Z",
+    "display_name": "Marseille, Bouches-du-Rhône, Provence-Alpes-Côte d'Azur, France métropolitaine, France"
+  },
+  "FR|meaux": {
+    "lat": 48.9582708,
+    "lng": 2.8773541,
+    "checked_at": "2026-12-30T20:58:49.889Z",
+    "display_name": "Meaux, Seine-et-Marne, Île-de-France, France métropolitaine, 77100, France"
+  },
+  "FR|meyreuil": {
+    "lat": 43.4867359,
+    "lng": 5.4952155,
+    "checked_at": "2026-12-30T20:58:42.116Z",
+    "display_name": "Meyreuil, Aix-en-Provence, Bouches-du-Rhône, Provence-Alpes-Côte d'Azur, France métropolitaine, 13590, France"
+  },
+  "FR|meythet": {
+    "lat": 45.9191768,
+    "lng": 6.0959245,
+    "checked_at": "2026-12-30T20:58:06.897Z",
+    "display_name": "Meythet, Annecy, Haute-Savoie, Auvergne-Rhône-Alpes, France métropolitaine, 74960, France"
+  },
+  "FR|montendre": {
+    "lat": 45.285404,
+    "lng": -0.4095433,
+    "checked_at": "2026-12-30T20:58:55.336Z",
+    "display_name": "Montendre, Jonzac, Charente-Maritime, Nouvelle-Aquitaine, France métropolitaine, 17130, France"
+  },
+  "FR|montpellier": {
+    "lat": 43.6114738,
+    "lng": 3.8768598,
+    "checked_at": "2026-12-30T20:57:53.702Z",
+    "display_name": "Montpellier, Hérault, Occitanie, France métropolitaine, France"
+  },
+  "FR|mulhouse": {
+    "lat": 47.7467233,
+    "lng": 7.3389937,
+    "checked_at": "2026-12-30T20:57:50.736Z",
+    "display_name": "Mulhouse, Haut-Rhin, Grand Est, France métropolitaine, France"
+  },
+  "FR|nantes": {
+    "lat": 47.2186371,
+    "lng": -1.5541362,
+    "checked_at": "2026-12-30T20:59:01.901Z",
+    "display_name": "Nantes, Loire-Atlantique, Pays de la Loire, France métropolitaine, France"
+  },
+  "FR|narbonne": {
+    "lat": 43.1837757,
+    "lng": 3.0041906,
+    "checked_at": "2026-12-30T21:18:57.922Z",
+    "display_name": "Narbonne, Aude, Occitanie, France métropolitaine, 11100, France"
+  },
+  "FR|noisiel": {
+    "lat": 48.8457347,
+    "lng": 2.6200032,
+    "checked_at": "2026-12-30T20:57:40.415Z",
+    "display_name": "Noisiel, Torcy, Seine-et-Marne, Île-de-France, France métropolitaine, 77186, France"
+  },
+  "FR|outreau": {
+    "lat": 50.7036916,
+    "lng": 1.5845684,
+    "checked_at": "2026-12-30T20:57:46.332Z",
+    "display_name": "Outreau, Boulogne-sur-Mer, Pas-de-Calais, Hauts-de-France, France métropolitaine, 62230, France"
+  },
+  "FR|oyonnax": {
+    "lat": 46.2575174,
+    "lng": 5.6556181,
+    "checked_at": "2026-12-30T20:58:58.683Z",
+    "display_name": "Oyonnax, Nantua, Ain, Auvergne-Rhône-Alpes, France métropolitaine, 01100, France"
+  },
+  "FR|paris": {
+    "lat": 48.8534951,
+    "lng": 2.3483915,
+    "checked_at": "2026-12-30T20:58:31.446Z",
+    "display_name": "Paris, Île-de-France, France métropolitaine, France"
+  },
+  "FR|perpignan": {
+    "lat": 42.6985304,
+    "lng": 2.8953121,
+    "checked_at": "2026-12-30T20:58:03.601Z",
+    "display_name": "Perpignan, Pyrénées-Orientales, Occitanie, France métropolitaine, France"
+  },
+  "FR|poitiers": {
+    "lat": 46.5802596,
+    "lng": 0.340196,
+    "checked_at": "2026-12-30T20:59:08.492Z",
+    "display_name": "Poitiers, Vienne, Nouvelle-Aquitaine, France métropolitaine, 86000, France"
+  },
+  "FR|port la nouvelle": {
+    "lat": 43.0203536,
+    "lng": 3.046461,
+    "checked_at": "2026-12-30T21:18:36.971Z",
+    "display_name": "Port-la-Nouvelle, Narbonne, Aude, Occitanie, France métropolitaine, 11210, France"
+  },
+  "FR|puteaux": {
+    "lat": 48.8841522,
+    "lng": 2.2368863,
+    "checked_at": "2026-12-30T20:58:15.705Z",
+    "display_name": "Puteaux, Nanterre, Hauts-de-Seine, Île-de-France, France métropolitaine, 92800, France"
+  },
+  "FR|rebrechen": {
+    "miss": true,
+    "checked_at": "2026-12-30T20:58:05.021Z"
+  },
+  "FR|reims": {
+    "lat": 49.2577886,
+    "lng": 4.031926,
+    "checked_at": "2026-12-30T20:58:38.882Z",
+    "display_name": "Reims, Marne, Grand Est, France métropolitaine, 51100, France"
+  },
+  "FR|rochefort": {
+    "lat": 45.9366592,
+    "lng": -0.9616399,
+    "checked_at": "2026-12-30T20:58:51.295Z",
+    "display_name": "Rochefort, Charente-Maritime, Nouvelle-Aquitaine, France métropolitaine, 17300, France"
+  },
+  "FR|rodez": {
+    "lat": 44.3511408,
+    "lng": 2.5728493,
+    "checked_at": "2026-12-30T21:18:33.640Z",
+    "display_name": "Rodez, Aveyron, Occitanie, France métropolitaine, 12000, France"
+  },
+  "FR|romans sur isere": {
+    "lat": 45.0458886,
+    "lng": 5.0528681,
+    "checked_at": "2026-12-30T20:58:34.358Z",
+    "display_name": "Romans-sur-Isère, Valence, Drôme, Auvergne-Rhône-Alpes, France métropolitaine, 26100, France"
+  },
+  "FR|rosporden": {
+    "lat": 47.9592684,
+    "lng": -3.8278459,
+    "checked_at": "2026-12-30T20:58:16.820Z",
+    "display_name": "Rosporden, Quimper, Finistère, Bretagne, France métropolitaine, 29140, France"
+  },
+  "FR|saint agathon": {
+    "lat": 48.5597369,
+    "lng": -3.1163348,
+    "checked_at": "2026-12-30T20:58:53.135Z",
+    "display_name": "Saint-Agathon, Guingamp, Côtes-d'Armor, Bretagne, France métropolitaine, 22200, France"
+  },
+  "FR|saint cere": {
+    "lat": 44.8585959,
+    "lng": 1.8922131,
+    "checked_at": "2026-12-30T20:58:38.169Z",
+    "display_name": "Saint-Céré, Figeac, Lot, Occitanie, France métropolitaine, 46400, France"
+  },
+  "FR|saint die des vosges": {
+    "lat": 48.2872305,
+    "lng": 6.9474449,
+    "checked_at": "2026-12-30T20:59:07.506Z",
+    "display_name": "Saint-Dié-des-Vosges, Vosges, Grand Est, France métropolitaine, 88100, France"
+  },
+  "FR|saint dizier": {
+    "lat": 48.6371125,
+    "lng": 4.9473513,
+    "checked_at": "2026-12-30T20:57:52.641Z",
+    "display_name": "Saint-Dizier, Haute-Marne, Grand Est, France métropolitaine, 52100, France"
+  },
+  "FR|saint macaire": {
+    "lat": 44.565422,
+    "lng": -0.2264356,
+    "checked_at": "2026-12-30T20:58:21.141Z",
+    "display_name": "Saint-Macaire, Langon, Gironde, Nouvelle-Aquitaine, France métropolitaine, 33490, France"
+  },
+  "FR|saint martin de belleville": {
+    "lat": 45.379802,
+    "lng": 6.5046312,
+    "checked_at": "2026-12-30T21:19:10.025Z",
+    "display_name": "Saint-Martin-de-Belleville, Les Belleville, Albertville, Savoie, Auvergne-Rhône-Alpes, France métropolitaine, 73440, France"
+  },
+  "FR|saint michel sur orge": {
+    "lat": 48.6302735,
+    "lng": 2.3027478,
+    "checked_at": "2026-12-30T21:18:31.431Z",
+    "display_name": "Saint-Michel-sur-Orge, Palaiseau, Essonne, Île-de-France, France métropolitaine, 91240, France"
+  },
+  "FR|saint quentin": {
+    "lat": 49.8465253,
+    "lng": 3.2876843,
+    "checked_at": "2026-12-30T21:19:07.084Z",
+    "display_name": "Saint-Quentin, Aisne, Hauts-de-France, France métropolitaine, 02100, France"
+  },
+  "FR|sainte croix volvestre": {
+    "lat": 43.1263293,
+    "lng": 1.1738659,
+    "checked_at": "2026-12-30T20:58:06.134Z",
+    "display_name": "Sainte-Croix-Volvestre, Saint-Girons, Ariège, Occitanie, France métropolitaine, 09230, France"
+  },
+  "FR|sainte soulle": {
+    "lat": 46.188253,
+    "lng": -1.0157986,
+    "checked_at": "2026-12-30T21:19:00.033Z",
+    "display_name": "Sainte-Soulle, La Rochelle, Charente-Maritime, Nouvelle-Aquitaine, France métropolitaine, 17220, France"
+  },
+  "FR|sarreguemines": {
+    "lat": 49.1094836,
+    "lng": 7.0708865,
+    "checked_at": "2026-12-30T20:58:46.525Z",
+    "display_name": "Sarreguemines, Moselle, Grand Est, France métropolitaine, 57200, France"
+  },
+  "FR|selestat": {
+    "lat": 48.2594396,
+    "lng": 7.454217,
+    "checked_at": "2026-12-30T21:18:42.495Z",
+    "display_name": "Sélestat, Sélestat-Erstein, Bas-Rhin, Grand Est, France métropolitaine, 67600, France"
+  },
+  "FR|soueix rogalle": {
+    "lat": 42.8958423,
+    "lng": 1.1939823,
+    "checked_at": "2026-12-30T20:58:25.949Z",
+    "display_name": "Soueix-Rogalle, Saint-Girons, Ariège, Occitanie, France métropolitaine, 09140, France"
+  },
+  "FR|strasbourg": {
+    "lat": 48.584614,
+    "lng": 7.7507127,
+    "checked_at": "2026-12-30T20:58:33.262Z",
+    "display_name": "Strasbourg, Bas-Rhin, Grand Est, France métropolitaine, France"
+  },
+  "FR|suresnes": {
+    "lat": 48.8709053,
+    "lng": 2.2255727,
+    "checked_at": "2026-12-30T20:57:54.800Z",
+    "display_name": "Suresnes, Nanterre, Hauts-de-Seine, Île-de-France, France métropolitaine, 92150, France"
+  },
+  "FR|tarbes": {
+    "lat": 43.232858,
+    "lng": 0.0781021,
+    "checked_at": "2026-12-30T21:18:49.116Z",
+    "display_name": "Tarbes, Hautes-Pyrénées, Occitanie, France métropolitaine, 65000, France"
+  },
+  "FR|tressange": {
+    "lat": 49.4048112,
+    "lng": 5.9804845,
+    "checked_at": "2026-12-30T20:58:02.499Z",
+    "display_name": "Tressange, Thionville, Moselle, Grand Est, France métropolitaine, 57710, France"
+  },
+  "FR|vandoeuvre les nancy": {
+    "lat": 48.6599676,
+    "lng": 6.1724618,
+    "checked_at": "2026-12-30T20:57:58.022Z",
+    "display_name": "Vandœuvre-lès-Nancy, Nancy, Meurthe-et-Moselle, Grand Est, France métropolitaine, 54500, France"
+  },
+  "FR|vanves": {
+    "lat": 48.8212037,
+    "lng": 2.289259,
+    "checked_at": "2026-12-30T20:58:56.366Z",
+    "display_name": "Vanves, Boulogne-Billancourt, Hauts-de-Seine, Île-de-France, France métropolitaine, 92170, France"
+  },
+  "FR|vaujany": {
+    "lat": 45.1576422,
+    "lng": 6.078412,
+    "checked_at": "2026-12-30T21:19:08.857Z",
+    "display_name": "Vaujany, Grenoble, Isère, Auvergne-Rhône-Alpes, France métropolitaine, 38114, France"
+  },
+  "FR|versonnex": {
+    "lat": 46.3031461,
+    "lng": 6.096873,
+    "checked_at": "2026-12-30T21:18:55.633Z",
+    "display_name": "Versonnex, Gex, Ain, Auvergne-Rhône-Alpes, France métropolitaine, 01210, France"
+  },
+  "FR|villard de lans": {
+    "lat": 45.0706211,
+    "lng": 5.5512698,
+    "checked_at": "2026-12-30T21:19:03.349Z",
+    "display_name": "Villard-de-Lans, Grenoble, Isère, Auvergne-Rhône-Alpes, France métropolitaine, 38250, France"
+  },
+  "FR|villeurbanne": {
+    "lat": 45.7660581,
+    "lng": 4.8796267,
+    "checked_at": "2026-12-30T20:58:18.253Z",
+    "display_name": "Villeurbanne, Lyon, Métropole de Lyon, Rhône, Auvergne-Rhône-Alpes, France métropolitaine, 69100, France"
+  },
+  "GB|atherton": {
+    "lat": 53.5249679,
+    "lng": -2.4905799,
+    "checked_at": "2026-12-30T21:00:26.859Z",
+    "display_name": "Atherton, Wigan, Greater Manchester, England, M46 0DU, United Kingdom"
+  },
+  "GB|birmingham": {
+    "lat": 52.4948994,
+    "lng": -1.8518439,
+    "checked_at": "2026-12-30T21:00:21.466Z",
+    "display_name": "Birmingham, West Midlands, England, United Kingdom"
+  },
+  "GB|bristol": {
+    "lat": 51.4430141,
+    "lng": -2.5816622,
+    "checked_at": "2026-12-30T21:00:18.373Z",
+    "display_name": "City of Bristol, West of England, England, United Kingdom"
+  },
+  "GB|chatham": {
+    "lat": 51.3819167,
+    "lng": 0.526559,
+    "checked_at": "2026-12-30T21:00:28.378Z",
+    "display_name": "Chatham, Medway, England, United Kingdom"
+  },
+  "GB|hastings": {
+    "lat": 50.8550976,
+    "lng": 0.5821779,
+    "checked_at": "2026-12-30T21:00:17.049Z",
+    "display_name": "Hastings, East Sussex, England, United Kingdom"
+  },
+  "GB|hull": {
+    "lat": 53.7623863,
+    "lng": -0.3301214,
+    "checked_at": "2026-12-30T21:00:15.902Z",
+    "display_name": "Kingston upon Hull, Hull and East Yorkshire, England, United Kingdom"
+  },
+  "GB|lancaster": {
+    "lat": 54.0488219,
+    "lng": -2.8013499,
+    "checked_at": "2026-12-30T21:00:12.872Z",
+    "display_name": "Lancaster, Lancashire, England, LA1 1JQ, United Kingdom"
+  },
+  "GB|london": {
+    "lat": 51.5074456,
+    "lng": -0.1277653,
+    "checked_at": "2026-12-30T21:00:13.866Z",
+    "display_name": "Greater London, England, United Kingdom"
+  },
+  "GB|london nw6": {
+    "lat": 51.5549087,
+    "lng": -0.1931677,
+    "checked_at": "2026-12-30T21:00:14.653Z",
+    "display_name": "ESCP Business School - London campus, Parsifal Road, West Hampstead, London Borough of Camden, Greater London, England, NW6 1UH, United Kingdom"
+  },
+  "GB|manchester": {
+    "lat": 53.4424618,
+    "lng": -2.2324547,
+    "checked_at": "2026-12-30T21:00:24.015Z",
+    "display_name": "Manchester, Greater Manchester, England, United Kingdom"
+  },
+  "GB|nottingham": {
+    "lat": 52.9534193,
+    "lng": -1.1496461,
+    "checked_at": "2026-12-30T21:00:20.353Z",
+    "display_name": "City of Nottingham, Nottinghamshire, East Midlands, England, United Kingdom"
+  },
+  "GB|potters bar": {
+    "lat": 51.6958889,
+    "lng": -0.1848935,
+    "checked_at": "2026-12-30T21:00:19.159Z",
+    "display_name": "Potters Bar, Hertsmere, Hertfordshire, England, EN6 1QG, United Kingdom"
+  },
+  "GB|shanklin": {
+    "lat": 50.6288132,
+    "lng": -1.1779031,
+    "checked_at": "2026-12-30T21:00:26.037Z",
+    "display_name": "Shanklin, Isle of Wight, England, United Kingdom"
+  },
+  "GB|southall": {
+    "lat": 51.5111461,
+    "lng": -0.3755169,
+    "checked_at": "2026-12-30T21:00:22.779Z",
+    "display_name": "Southall, Greater London, England, UB1 1PS, United Kingdom"
+  },
+  "GB|torquay": {
+    "lat": 50.4652392,
+    "lng": -3.5211361,
+    "checked_at": "2026-12-30T21:00:24.956Z",
+    "display_name": "Torquay, Torbay, Devon and Torbay, England, TQ1 1TR, United Kingdom"
+  },
+  "IT|ancona": {
+    "lat": 43.4801189,
+    "lng": 13.2187279,
+    "checked_at": "2026-12-30T20:59:36.173Z",
+    "display_name": "Ancona, Marche, Italia"
+  },
+  "IT|anghiari": {
+    "lat": 43.5409662,
+    "lng": 12.0545815,
+    "checked_at": "2026-12-30T20:59:44.930Z",
+    "display_name": "Anghiari, Arezzo, Toscana, 52031, Italia"
+  },
+  "IT|bologna": {
+    "lat": 44.4938203,
+    "lng": 11.3426327,
+    "checked_at": "2026-12-30T20:59:35.072Z",
+    "display_name": "Bologna, Emilia-Romagna, Italia"
+  },
+  "IT|corigliano rossano": {
+    "lat": 39.6043339,
+    "lng": 16.6213859,
+    "checked_at": "2026-12-30T20:59:27.251Z",
+    "display_name": "Corigliano-Rossano, Cosenza, Calabria, 87064, Italia"
+  },
+  "IT|falconara marittima": {
+    "lat": 43.6207496,
+    "lng": 13.3844209,
+    "checked_at": "2026-12-30T20:59:42.730Z",
+    "display_name": "Falconara Marittima, Ancona, Marche, 60015, Italia"
+  },
+  "IT|ferrara": {
+    "lat": 44.7667642,
+    "lng": 11.827939,
+    "checked_at": "2026-12-30T20:59:46.083Z",
+    "display_name": "Ferrara, Emilia-Romagna, Italia"
+  },
+  "IT|firenze": {
+    "lat": 43.7697955,
+    "lng": 11.2556404,
+    "checked_at": "2026-12-30T20:59:44.287Z",
+    "display_name": "Firenze, Toscana, Italia"
+  },
+  "IT|forni di sopra": {
+    "lat": 46.4202272,
+    "lng": 12.5855959,
+    "checked_at": "2026-12-30T20:59:49.359Z",
+    "display_name": "Forni di Sopra, Udine, Friuli-Venezia Giulia, 33024, Italia"
+  },
+  "IT|gressoney saint jean": {
+    "lat": 45.7827926,
+    "lng": 7.8314544,
+    "checked_at": "2026-12-30T20:59:50.460Z",
+    "display_name": "Gressoney-Saint-Jean, Valle d'Aosta / Vallée d'Aoste, 11025, Italia"
+  },
+  "IT|gubbio": {
+    "lat": 43.3517605,
+    "lng": 12.5772959,
+    "checked_at": "2026-12-30T20:59:47.147Z",
+    "display_name": "Gubbio, Perugia, Umbria, 06024, Italia"
+  },
+  "IT|lecce": {
+    "lat": 40.1522173,
+    "lng": 18.2260628,
+    "checked_at": "2026-12-30T20:59:37.222Z",
+    "display_name": "Lecce, Puglia, Italia"
+  },
+  "IT|lignano sabbiadoro": {
+    "lat": 45.690161,
+    "lng": 13.1407655,
+    "checked_at": "2026-12-30T20:59:51.895Z",
+    "display_name": "Lignano Sabbiadoro, Udine, Friuli-Venezia Giulia, 33054, Italia"
+  },
+  "IT|lonate ceppino": {
+    "lat": 45.7045034,
+    "lng": 8.8742864,
+    "checked_at": "2026-12-30T20:59:40.588Z",
+    "display_name": "Lonate Ceppino, Varese, Lombardia, 21040, Italia"
+  },
+  "IT|milano": {
+    "lat": 45.4641943,
+    "lng": 9.1896346,
+    "checked_at": "2026-12-30T20:59:38.531Z",
+    "display_name": "Milano, Rodano, Milano, Lombardia, Italia"
+  },
+  "IT|napoli": {
+    "lat": 40.8358846,
+    "lng": 14.2487679,
+    "checked_at": "2026-12-30T20:59:31.609Z",
+    "display_name": "Napoli, Campania, Italia"
+  },
+  "IT|nereto": {
+    "lat": 42.8189452,
+    "lng": 13.8160547,
+    "checked_at": "2026-12-30T20:59:32.079Z",
+    "display_name": "Nereto, Unione dei Comuni della Val Vibrata, Teramo, Abruzzo, Italia"
+  },
+  "IT|parma": {
+    "lat": 44.6952006,
+    "lng": 10.0979869,
+    "checked_at": "2026-12-30T20:59:39.556Z",
+    "display_name": "Parma, Emilia-Romagna, Italia"
+  },
+  "IT|pescara": {
+    "lat": 42.3097631,
+    "lng": 13.9579989,
+    "checked_at": "2026-12-30T20:59:41.638Z",
+    "display_name": "Pescara, Abruzzo, Italia"
+  },
+  "IT|piacenza": {
+    "lat": 44.8476352,
+    "lng": 9.6665313,
+    "checked_at": "2026-12-30T20:59:33.886Z",
+    "display_name": "Piacenza, Emilia-Romagna, Italia"
+  },
+  "IT|robecchetto con induno": {
+    "lat": 45.5201113,
+    "lng": 8.7692822,
+    "checked_at": "2026-12-30T20:59:28.704Z",
+    "display_name": "Robecchetto con Induno, Milano, Lombardia, 20020, Italia"
+  },
+  "IT|roma": {
+    "lat": 41.8933203,
+    "lng": 12.4829321,
+    "checked_at": "2026-12-30T20:59:29.470Z",
+    "display_name": "Roma, Roma Capitale, Lazio, Italia"
+  },
+  "IT|san pietro in cariano": {
+    "lat": 45.5070909,
+    "lng": 10.8943997,
+    "checked_at": "2026-12-30T20:59:32.830Z",
+    "display_name": "San Pietro in Cariano, Verona, Veneto, 37029, Italia"
+  },
+  "IT|trieste": {
+    "lat": 45.6496485,
+    "lng": 13.7772781,
+    "checked_at": "2026-12-30T20:59:48.249Z",
+    "display_name": "Trieste, Friuli-Venezia Giulia, 34121-34151, Italia"
+  },
+  "LU|bertrange": {
+    "lat": 49.6106029,
+    "lng": 6.0501598,
+    "checked_at": "2026-12-30T20:59:52.577Z",
+    "display_name": "Bertrange, Canton Luxembourg, Lëtzebuerg"
+  },
+  "PT|porto": {
+    "lat": 41.1502195,
+    "lng": -8.6103497,
+    "checked_at": "2026-12-30T20:59:15.356Z",
+    "display_name": "Porto, Portugal"
+  },
+  "PT|sintra": {
+    "lat": 38.8355446,
+    "lng": -9.3522371,
+    "checked_at": "2026-12-30T20:59:16.276Z",
+    "display_name": "Sintra, Lisboa, Portugal"
+  }
+}

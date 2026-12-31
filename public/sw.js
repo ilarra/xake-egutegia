@@ -171,7 +171,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname === '/manifest.webmanifest' || url.pathname === '/tournaments.json') {
+  if (
+    url.pathname === '/manifest.webmanifest' ||
+    url.pathname === '/tournaments.json' ||
+    url.pathname === '/tournaments-extended.json'
+  ) {
     event.respondWith(
       fetch(request)
         .then((response) => {

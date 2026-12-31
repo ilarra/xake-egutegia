@@ -2,6 +2,7 @@ import townsData from '../data/towns.json';
 import { SITE_CONFIG } from './config';
 import type {
   ContestPhase,
+  CountryCode,
   DurationFilter,
   EligibleCategory,
   EloType,
@@ -13,6 +14,42 @@ import type {
 } from './types';
 
 export const TOWNS: Town[] = townsData as Town[];
+
+export const EXTENDED_COUNTRY_CODES: readonly CountryCode[] = [
+  'ES',
+  'FR',
+  'PT',
+  'AD',
+  'MC',
+  'CH',
+  'IT',
+  'LU',
+  'BE',
+  'GB',
+] as const;
+
+const VALID_COUNTRY_CODES = new Set<string>(EXTENDED_COUNTRY_CODES);
+
+export function resolveTournamentCountry(t: Pick<Tournament, 'country' | 'province'>): CountryCode {
+  if (t.country) return t.country;
+  if (t.province === 'Iparralde') return 'FR';
+  return 'ES';
+}
+
+export function isExtendedTournament(t: Pick<Tournament, 'scope'>): boolean {
+  return t.scope === 'extended';
+}
+
+export function formatDriveEstimate(km: number | null, driveMin: number | null): string {
+  if (km === null) return '';
+  if (km === 0) return '0 km';
+  if (driveMin === null) return `~${km} km`;
+  if (driveMin < 60) return `~${km} km · ~${driveMin} min`;
+  const hours = Math.floor(driveMin / 60);
+  const mins = driveMin % 60;
+  if (mins === 0) return `~${km} km · ~${hours}h`;
+  return `~${km} km · ~${hours}h ${mins}m`;
+}
 
 const VALID_CATEGORIES = new Set<EligibleCategory>([
   'sub-8',
@@ -39,6 +76,8 @@ export function defaultFilterState(): FilterState {
     customLng: null,
     customLabel: null,
     maxKm: null,
+    includeExtended: false,
+    country: null,
     audience: 'all',
     birthYear: null,
     includeOpen: true,
@@ -342,6 +381,7 @@ export function hasPendingRegistrationText(
 export function isUnconfirmedContest(
   t: Pick<
     Tournament,
+    | 'scope'
     | 'age_data_complete'
     | 'elo_rated'
     | 'location'
@@ -356,6 +396,8 @@ export function isUnconfirmedContest(
     | 'field_stats'
   >,
 ): boolean {
+  if (t.scope === 'extended') return false;
+
   const hasLiveEvidence = Boolean(
     (t.chess_results_url || '').trim() ||
       (t.live_url || '').trim() ||
@@ -397,6 +439,12 @@ export function filterTournaments(
   const filtered = tournaments
     .map((t) => enrichTournament(t, origin, resolvedToday, resolvedNowMinutes))
     .filter((t) => {
+      if (!state.includeExtended && isExtendedTournament(t)) return false;
+
+      if (state.country !== null && resolveTournamentCountry(t) !== state.country) {
+        return false;
+      }
+
       if (state.tab === 'upcoming' && t.is_past) return false;
       if (state.tab === 'past' && !t.is_past) return false;
 
@@ -490,9 +538,23 @@ export function parseFilterSearchParams(params: URLSearchParams): FilterState {
   const km = params.get('km');
   if (km !== null && km !== '') {
     const parsed = Number(km);
-    if (Number.isFinite(parsed) && parsed > 0 && parsed <= 500) {
+    if (Number.isFinite(parsed) && parsed > 0 && parsed <= 1500) {
       state.maxKm = Math.round(parsed);
     }
+  }
+
+  const ext = params.get('extended');
+  if (ext === '1' || ext === 'true') {
+    state.includeExtended = true;
+  }
+
+  const country = params.get('country')?.trim().toUpperCase();
+  if (country && VALID_COUNTRY_CODES.has(country)) {
+    state.country = country as CountryCode;
+  }
+
+  if ((state.maxKm !== null && state.maxKm > 120) || state.country !== null) {
+    state.includeExtended = true;
   }
 
   const aud = params.get('audience');
@@ -563,6 +625,8 @@ export function serializeFilterSearchParams(
   }
 
   if (state.maxKm !== null) params.set('km', String(state.maxKm));
+  if (state.includeExtended) params.set('extended', '1');
+  if (state.country !== null) params.set('country', state.country);
   if (state.audience !== 'all') params.set('audience', state.audience);
   if (state.birthYear !== null) params.set('birthYear', String(state.birthYear));
   if (!state.includeOpen) params.set('includeOpen', '0');

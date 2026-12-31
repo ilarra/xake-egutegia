@@ -6,6 +6,7 @@
   "scripts": {
     "validate-data": "node scripts/build-dataset.mjs",
     "sync-holidays": "node scripts/sync-holidays.mjs",
+    "sync-extended": "node scripts/sync-extended-fide.mjs",
     "predev": "node scripts/build-dataset.mjs",
     "dev": "astro dev",
     "prebuild": "node scripts/build-dataset.mjs",

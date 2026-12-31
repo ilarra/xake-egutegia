@@ -11,8 +11,23 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data', 'tournaments');
+const EXTENDED_DATA_PATH = path.join(ROOT, 'data', 'extended-fide.json');
 const GENERATED_DIR = path.join(ROOT, 'src', 'generated');
 const PUBLIC_DIR = path.join(ROOT, 'public');
+
+export const ONATI_LAT = 43.0342;
+export const ONATI_LNG = -2.4136;
+export const EXTENDED_RADIUS_KM = 1000;
+
+const LOCAL_LAT_MIN = 35;
+const LOCAL_LAT_MAX = 50;
+const LOCAL_LNG_MIN = -10;
+const LOCAL_LNG_MAX = 5;
+
+const EXTENDED_LAT_MIN = 34;
+const EXTENDED_LAT_MAX = 53;
+const EXTENDED_LNG_MIN = -10.5;
+const EXTENDED_LNG_MAX = 11;
 
 const ALLOWED_KEYS = new Set([
   'slug',
@@ -56,8 +71,17 @@ const ALLOWED_KEYS = new Set([
   'updated',
 ]);
 
-const OPTIONAL_KEYS = new Set(['live_url', 'location_precision', 'registration_url']);
+const OPTIONAL_KEYS = new Set([
+  'live_url',
+  'location_precision',
+  'registration_url',
+  'scope',
+  'country',
+  'fide_event_id',
+]);
 const VALID_LOCATION_PRECISIONS = new Set(['venue', 'town']);
+const VALID_SCOPES = new Set(['local', 'extended']);
+const VALID_EXTENDED_COUNTRIES = new Set(['ES', 'FR', 'PT', 'AD', 'MC', 'CH', 'IT', 'LU', 'BE', 'GB']);
 
 const FORBIDDEN_PRIVATE_KEYS = new Set([
   'status',
@@ -73,6 +97,7 @@ const VALID_AUDIENCES = new Set(['youth', 'open', 'both']);
 const VALID_CATEGORIES = new Set(['sub-8', 'sub-10', 'sub-12', 'sub-14', 'sub-16', 'sub-18', 'open']);
 const VALID_TIME_CONTROLS = new Set(['classical', 'rapid', 'blitz']);
 const VALID_ELO_TYPES = new Set(['fide-standard', 'fide-rapid', 'fide-blitz', 'feda']);
+const VALID_EXTENDED_ELO_TYPES = new Set(['fide-standard', 'fide-rapid', 'fide-blitz']);
 const VALID_PARTICIPANTS_UNITS = new Set(['players', 'teams']);
 const ALLOWED_FIELD_STATS_KEYS = new Set([
   'participants_count',
@@ -110,6 +135,18 @@ function assert(cond, msg, errors) {
 
 function isNullableString(v) {
   return v === null || typeof v === 'string';
+}
+
+function isValidHttpUrl(val) {
+  if (typeof val !== 'string') return false;
+  const trimmed = val.trim();
+  if (!trimmed || /\s/.test(trimmed)) return false;
+  try {
+    const u = new URL(trimmed);
+    return (u.protocol === 'http:' || u.protocol === 'https:') && Boolean(u.hostname);
+  } catch {
+    return false;
+  }
 }
 
 function isNullableInt(v) {
@@ -177,7 +214,42 @@ function validateTopFinishers(list, contextPath, errors) {
   }
 }
 
-function validateRecord(rec, filename) {
+export function haversineKm(lat1, lng1, lat2, lng2) {
+  const R = 6371;
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+function normalizeRecordUrls(parsed) {
+  for (const urlField of ['source_url', 'bases_url', 'chess_results_url']) {
+    if (typeof parsed[urlField] === 'string') {
+      parsed[urlField] = normalizeChessResultsUrl(parsed[urlField]);
+    }
+  }
+  if (parsed.field_stats && Array.isArray(parsed.field_stats.sections)) {
+    for (const sec of parsed.field_stats.sections) {
+      if (sec && typeof sec.chess_results_url === 'string') {
+        sec.chess_results_url = normalizeChessResultsUrl(sec.chess_results_url);
+      }
+    }
+  }
+  if (parsed.previous_edition && typeof parsed.previous_edition.chess_results_url === 'string') {
+    parsed.previous_edition.chess_results_url = normalizeChessResultsUrl(parsed.previous_edition.chess_results_url);
+  }
+}
+
+function containsDriveUrl(val) {
+  return val.toLowerCase().includes('drive.google.com');
+}
+
+export function validateRecord(rec, filename, opts = {}) {
+  const { publicDir = PUBLIC_DIR, isExtended = false } = opts;
   const errors = [];
   const prefix = `[${filename}]`;
 
@@ -199,8 +271,29 @@ function validateRecord(rec, filename) {
     }
   }
 
-  const expectedSlug = filename.replace(/\.json$/, '');
-  assert(rec.slug === expectedSlug, `${prefix} slug "${rec.slug}" must match filename "${expectedSlug}"`, errors);
+  if (isExtended) {
+    assert(typeof rec.slug === 'string' && rec.slug.trim().length > 0, `${prefix} slug must be non-empty string`, errors);
+  } else {
+    const expectedSlug = filename.replace(/\.json$/, '');
+    assert(rec.slug === expectedSlug, `${prefix} slug "${rec.slug}" must match filename "${expectedSlug}"`, errors);
+    if (rec.scope !== undefined) {
+      assert(rec.scope === 'local', `${prefix} local record scope must be "local" when present (got "${rec.scope}")`, errors);
+    }
+    if (rec.country !== undefined) {
+      assert(
+        typeof rec.country === 'string' && VALID_EXTENDED_COUNTRIES.has(rec.country),
+        `${prefix} invalid country "${rec.country}"`,
+        errors,
+      );
+    }
+  }
+  if (rec.fide_event_id !== undefined) {
+    assert(
+      rec.fide_event_id === null || (typeof rec.fide_event_id === 'string' && /^\d+$/.test(rec.fide_event_id)),
+      `${prefix} fide_event_id must be numeric string|null`,
+      errors,
+    );
+  }
   assert(typeof rec.title === 'string' && rec.title.trim().length > 0, `${prefix} title must be non-empty string`, errors);
   assert(typeof rec.date_start === 'string' && ISO_DATE_RE.test(rec.date_start), `${prefix} invalid date_start`, errors);
   assert(typeof rec.date_end === 'string' && ISO_DATE_RE.test(rec.date_end), `${prefix} invalid date_end`, errors);
@@ -211,8 +304,20 @@ function validateRecord(rec, filename) {
   assert(isNullableString(rec.location), `${prefix} location must be string|null`, errors);
   assert(typeof rec.town === 'string' && rec.town.trim().length > 0, `${prefix} town must be non-empty string`, errors);
   assert(typeof rec.province === 'string' && rec.province.trim().length > 0, `${prefix} province must be non-empty string`, errors);
-  assert(typeof rec.lat === 'number' && Number.isFinite(rec.lat) && rec.lat >= 35 && rec.lat <= 50, `${prefix} invalid lat`, errors);
-  assert(typeof rec.lng === 'number' && Number.isFinite(rec.lng) && rec.lng >= -10 && rec.lng <= 5, `${prefix} invalid lng`, errors);
+  const latMin = isExtended ? EXTENDED_LAT_MIN : LOCAL_LAT_MIN;
+  const latMax = isExtended ? EXTENDED_LAT_MAX : LOCAL_LAT_MAX;
+  const lngMin = isExtended ? EXTENDED_LNG_MIN : LOCAL_LNG_MIN;
+  const lngMax = isExtended ? EXTENDED_LNG_MAX : LOCAL_LNG_MAX;
+  assert(
+    typeof rec.lat === 'number' && Number.isFinite(rec.lat) && rec.lat >= latMin && rec.lat <= latMax,
+    `${prefix} invalid lat`,
+    errors,
+  );
+  assert(
+    typeof rec.lng === 'number' && Number.isFinite(rec.lng) && rec.lng >= lngMin && rec.lng <= lngMax,
+    `${prefix} invalid lng`,
+    errors,
+  );
   if (rec.location_precision !== undefined) {
     assert(
       VALID_LOCATION_PRECISIONS.has(rec.location_precision),
@@ -233,12 +338,14 @@ function validateRecord(rec, filename) {
   assert(typeof rec.age_data_complete === 'boolean', `${prefix} age_data_complete must be boolean`, errors);
   assert(rec.time_control === null || VALID_TIME_CONTROLS.has(rec.time_control), `${prefix} invalid time_control`, errors);
   assert(isNullableString(rec.format), `${prefix} format must be string|null`, errors);
-  assert(rec.elo_rated === null || typeof rec.elo_rated === 'boolean', `${prefix} elo_rated must be boolean|null`, errors);
-  assert(
-    Array.isArray(rec.elo_types) && rec.elo_types.every((x) => VALID_ELO_TYPES.has(x)),
-    `${prefix} elo_types contains invalid value`,
-    errors,
-  );
+  if (!isExtended) {
+    assert(rec.elo_rated === null || typeof rec.elo_rated === 'boolean', `${prefix} elo_rated must be boolean|null`, errors);
+    assert(
+      Array.isArray(rec.elo_types) && rec.elo_types.every((x) => VALID_ELO_TYPES.has(x)),
+      `${prefix} elo_types contains invalid value`,
+      errors,
+    );
+  }
   assert(isNullableString(rec.elo_detail), `${prefix} elo_detail must be string|null`, errors);
   assert(isNullableString(rec.fee), `${prefix} fee must be string|null`, errors);
   assert(isNullableInt(rec.capacity), `${prefix} capacity must be integer|null`, errors);
@@ -248,31 +355,32 @@ function validateRecord(rec, filename) {
   assert(isNullableString(rec.registration_info), `${prefix} registration_info must be string|null`, errors);
   assert(isNullableString(rec.registration_info_eu), `${prefix} registration_info_eu must be string|null`, errors);
 
-  for (const urlField of ['source_url', 'bases_url', 'chess_results_url']) {
+  const urlFields = isExtended ? ['bases_url', 'chess_results_url'] : ['source_url', 'bases_url', 'chess_results_url'];
+  for (const urlField of urlFields) {
     const val = rec[urlField];
     assert(isNullableString(val), `${prefix} ${urlField} must be string|null`, errors);
     if (typeof val === 'string') {
-      assert(!val.includes('drive.google.com'), `${prefix} ${urlField} must never expose private Google Drive links`, errors);
+      assert(!containsDriveUrl(val), `${prefix} ${urlField} must never expose private Google Drive links`, errors);
     }
   }
   if (rec.live_url !== undefined) {
     assert(isNullableString(rec.live_url), `${prefix} live_url must be string|null`, errors);
     if (typeof rec.live_url === 'string') {
-      assert(!rec.live_url.includes('drive.google.com'), `${prefix} live_url must never expose private Google Drive links`, errors);
+      assert(!containsDriveUrl(rec.live_url), `${prefix} live_url must never expose private Google Drive links`, errors);
     }
   }
   if (rec.registration_url !== undefined) {
     assert(isNullableString(rec.registration_url), `${prefix} registration_url must be string|null`, errors);
     if (typeof rec.registration_url === 'string') {
-      assert(!rec.registration_url.includes('drive.google.com'), `${prefix} registration_url must never expose private Google Drive links`, errors);
-      assert(/^https?:\/\//i.test(rec.registration_url), `${prefix} registration_url must start with http:// or https://`, errors);
+      assert(!containsDriveUrl(rec.registration_url), `${prefix} registration_url must never expose private Google Drive links`, errors);
+      assert(isValidHttpUrl(rec.registration_url), `${prefix} registration_url must be a valid http:// or https:// URL`, errors);
     }
   }
 
   assert(isNullableString(rec.poster_path), `${prefix} poster_path must be string|null`, errors);
   if (typeof rec.poster_path === 'string') {
     assert(rec.poster_path.startsWith('/posters/'), `${prefix} poster_path must start with /posters/`, errors);
-    const fullPoster = path.join(PUBLIC_DIR, rec.poster_path.replace(/^\//, ''));
+    const fullPoster = path.join(publicDir, rec.poster_path.replace(/^\//, ''));
     assert(fs.existsSync(fullPoster), `${prefix} referenced poster file does not exist: ${rec.poster_path}`, errors);
   }
 
@@ -316,7 +424,7 @@ function validateRecord(rec, filename) {
             assert(isNullableString(sec.chess_results_url), `${prefix} section chess_results_url must be string|null`, errors);
             if (typeof sec.chess_results_url === 'string') {
               assert(
-                !sec.chess_results_url.includes('drive.google.com'),
+                !containsDriveUrl(sec.chess_results_url),
                 `${prefix} section chess_results_url must never expose private Google Drive links`,
                 errors,
               );
@@ -394,7 +502,7 @@ function validateRecord(rec, filename) {
       assert(isNullableString(prevUrl), `${prefix} previous_edition.chess_results_url must be string|null`, errors);
       if (typeof prevUrl === 'string') {
         assert(
-          !prevUrl.includes('drive.google.com'),
+          !containsDriveUrl(prevUrl),
           `${prefix} previous_edition.chess_results_url must never expose private Google Drive links`,
           errors,
         );
@@ -408,60 +516,171 @@ function validateRecord(rec, filename) {
   return errors;
 }
 
-fs.mkdirSync(DATA_DIR, { recursive: true });
-fs.mkdirSync(GENERATED_DIR, { recursive: true });
-fs.mkdirSync(PUBLIC_DIR, { recursive: true });
+export function validateExtendedRecord(rec, contextLabel, opts = {}) {
+  const errors = validateRecord(rec, contextLabel, { ...opts, isExtended: true });
+  const prefix = `[${contextLabel}]`;
 
-const files = fs
-  .readdirSync(DATA_DIR)
-  .filter((f) => f.endsWith('.json'))
-  .sort();
-
-const allErrors = [];
-const records = [];
-
-for (const file of files) {
-  const fullPath = path.join(DATA_DIR, file);
-  let parsed;
-  try {
-    parsed = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
-  } catch (err) {
-    allErrors.push(`[${file}] Invalid JSON: ${err.message}`);
-    continue;
+  if (!rec || typeof rec !== 'object' || Array.isArray(rec)) {
+    return errors;
   }
-  const errs = validateRecord(parsed, file);
-  if (errs.length > 0) {
-    allErrors.push(...errs);
+
+  assert(rec.scope === 'extended', `${prefix} scope must be "extended"`, errors);
+  assert(
+    typeof rec.country === 'string' && VALID_EXTENDED_COUNTRIES.has(rec.country),
+    `${prefix} country must be one of ${Array.from(VALID_EXTENDED_COUNTRIES).join(', ')}`,
+    errors,
+  );
+  assert(rec.elo_rated === true, `${prefix} elo_rated must be true for extended records`, errors);
+  assert(
+    Array.isArray(rec.elo_types) &&
+      rec.elo_types.length > 0 &&
+      rec.elo_types.every((x) => VALID_EXTENDED_ELO_TYPES.has(x)),
+    `${prefix} elo_types must be a non-empty subset of ${Array.from(VALID_EXTENDED_ELO_TYPES).join(', ')}`,
+    errors,
+  );
+
+  const sourceUrl = typeof rec.source_url === 'string' ? rec.source_url.trim() : '';
+  if (!sourceUrl) {
+    errors.push(`${prefix} source_url must be a non-empty http(s) URL`);
   } else {
-    for (const urlField of ['source_url', 'bases_url', 'chess_results_url']) {
-      if (typeof parsed[urlField] === 'string') {
-        parsed[urlField] = normalizeChessResultsUrl(parsed[urlField]);
-      }
+    assert(!containsDriveUrl(sourceUrl), `${prefix} source_url must never expose private Google Drive links`, errors);
+    assert(isValidHttpUrl(sourceUrl), `${prefix} source_url must be a valid http:// or https:// URL`, errors);
+  }
+
+  if (
+    typeof rec.date_start === 'string' &&
+    ISO_DATE_RE.test(rec.date_start) &&
+    typeof rec.date_end === 'string' &&
+    ISO_DATE_RE.test(rec.date_end)
+  ) {
+    assert(rec.date_end >= rec.date_start, `${prefix} date_end (${rec.date_end}) must not precede date_start (${rec.date_start})`, errors);
+  }
+
+  if (typeof rec.lat === 'number' && Number.isFinite(rec.lat) && typeof rec.lng === 'number' && Number.isFinite(rec.lng)) {
+    const distKm = haversineKm(ONATI_LAT, ONATI_LNG, rec.lat, rec.lng);
+    assert(
+      distKm <= EXTENDED_RADIUS_KM,
+      `${prefix} coordinates exceed ${EXTENDED_RADIUS_KM} km straight-line radius from Oñati (${distKm.toFixed(1)} km)`,
+      errors,
+    );
+  }
+
+  return errors;
+}
+
+export function buildDatasets(opts = {}) {
+  const {
+    dataDir = DATA_DIR,
+    extendedPath = EXTENDED_DATA_PATH,
+    generatedDir = GENERATED_DIR,
+    publicDir = PUBLIC_DIR,
+    quiet = false,
+  } = opts;
+
+  fs.mkdirSync(dataDir, { recursive: true });
+  fs.mkdirSync(generatedDir, { recursive: true });
+  fs.mkdirSync(publicDir, { recursive: true });
+
+  const files = fs
+    .readdirSync(dataDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+
+  const allErrors = [];
+  const records = [];
+  const localSlugs = new Set();
+
+  for (const file of files) {
+    const fullPath = path.join(dataDir, file);
+    let parsed;
+    try {
+      parsed = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
+    } catch (err) {
+      allErrors.push(`[${file}] Invalid JSON: ${err.message}`);
+      continue;
     }
-    if (parsed.field_stats && Array.isArray(parsed.field_stats.sections)) {
-      for (const sec of parsed.field_stats.sections) {
-        if (sec && typeof sec.chess_results_url === 'string') {
-          sec.chess_results_url = normalizeChessResultsUrl(sec.chess_results_url);
+    const errs = validateRecord(parsed, file, { publicDir });
+    if (errs.length > 0) {
+      allErrors.push(...errs);
+    } else {
+      normalizeRecordUrls(parsed);
+      localSlugs.add(parsed.slug);
+      records.push(parsed);
+    }
+  }
+
+  const extendedRecords = [];
+  const seenExtendedSlugs = new Set();
+  if (fs.existsSync(extendedPath)) {
+    const extLabel = path.basename(extendedPath);
+    let parsedExtended;
+    try {
+      parsedExtended = JSON.parse(fs.readFileSync(extendedPath, 'utf-8'));
+    } catch (err) {
+      allErrors.push(`[${extLabel}] Invalid JSON: ${err.message}`);
+      parsedExtended = null;
+    }
+    if (parsedExtended !== null) {
+      if (!Array.isArray(parsedExtended)) {
+        allErrors.push(`[${extLabel}] Root value must be a JSON array`);
+      } else {
+        for (let i = 0; i < parsedExtended.length; i += 1) {
+          const item = parsedExtended[i];
+          const itemLabel = `${extLabel}[${i}]`;
+          const errs = validateExtendedRecord(item, itemLabel, { publicDir });
+          if (errs.length > 0) {
+            allErrors.push(...errs);
+            continue;
+          }
+          if (seenExtendedSlugs.has(item.slug)) {
+            allErrors.push(`[${itemLabel}] Duplicate extended slug: "${item.slug}"`);
+            continue;
+          }
+          if (localSlugs.has(item.slug)) {
+            allErrors.push(`[${itemLabel}] Extended slug collides with local tournament slug: "${item.slug}"`);
+            continue;
+          }
+          seenExtendedSlugs.add(item.slug);
+          normalizeRecordUrls(item);
+          extendedRecords.push(item);
         }
       }
     }
-    if (parsed.previous_edition && typeof parsed.previous_edition.chess_results_url === 'string') {
-      parsed.previous_edition.chess_results_url = normalizeChessResultsUrl(parsed.previous_edition.chess_results_url);
-    }
-    records.push(parsed);
+  }
+
+  if (allErrors.length > 0) {
+    const err = new Error(
+      `Schema validation failed (${allErrors.length} error(s)):\n${allErrors.map((e) => `  - ${e}`).join('\n')}`,
+    );
+    throw err;
+  }
+
+  records.sort((a, b) => a.date_start.localeCompare(b.date_start) || a.slug.localeCompare(b.slug));
+  extendedRecords.sort((a, b) => a.date_start.localeCompare(b.date_start) || a.slug.localeCompare(b.slug));
+
+  const payload = JSON.stringify(records, null, 2) + '\n';
+  fs.writeFileSync(path.join(generatedDir, 'tournaments.json'), payload, 'utf-8');
+  fs.writeFileSync(path.join(publicDir, 'tournaments.json'), payload, 'utf-8');
+
+  const extendedPayload = JSON.stringify(extendedRecords);
+  fs.writeFileSync(path.join(generatedDir, 'tournaments-extended.json'), extendedPayload, 'utf-8');
+  fs.writeFileSync(path.join(publicDir, 'tournaments-extended.json'), extendedPayload, 'utf-8');
+
+  if (!quiet) {
+    console.log(
+      `Validated ${records.length} tournament file(s) -> src/generated/tournaments.json; ${extendedRecords.length} extended record(s) -> public/tournaments-extended.json`,
+    );
+  }
+
+  return { localCount: records.length, extendedCount: extendedRecords.length };
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  try {
+    buildDatasets();
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : String(err));
+    process.exit(1);
   }
 }
-
-if (allErrors.length > 0) {
-  console.error(`Schema validation failed (${allErrors.length} error(s)):`);
-  for (const e of allErrors) console.error('  -', e);
-  process.exit(1);
-}
-
-records.sort((a, b) => a.date_start.localeCompare(b.date_start) || a.slug.localeCompare(b.slug));
-
-const payload = JSON.stringify(records, null, 2) + '\n';
-fs.writeFileSync(path.join(GENERATED_DIR, 'tournaments.json'), payload, 'utf-8');
-fs.writeFileSync(path.join(PUBLIC_DIR, 'tournaments.json'), payload, 'utf-8');
-
-console.log(`Validated ${records.length} tournament file(s) -> src/generated/tournaments.json`);

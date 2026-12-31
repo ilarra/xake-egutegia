@@ -5,11 +5,14 @@ import {
   enrichTournament,
   estimateContestEndMinutes,
   filterTournaments,
+  formatDriveEstimate,
   getContestPhase,
   getMadridNow,
+  isExtendedTournament,
   isPlaceholderLocation,
   isUnconfirmedContest,
   parseFilterSearchParams,
+  resolveTournamentCountry,
   serializeFilterSearchParams,
 } from '../src/lib/filter';
 import { onRequestGet } from '../functions/calendar.ics';
@@ -292,6 +295,157 @@ describe('xake-egutegia ICS generator', () => {
     expect(wwwRes.status).toBe(301);
     expect(wwwRes.headers.get('Location')).toBe('https://xake.app/t/test?lang=es');
   });
+
+  it('uses validated external source_url for extended events and never emits /t/<slug>', () => {
+    const base = TOURNAMENTS[0];
+    const extendedEvent: Tournament = {
+      ...base,
+      slug: '2026-12-26-open-paris-extended',
+      title: 'Open de Paris FIDE',
+      date_start: '2026-12-26',
+      date_end: '2026-12-30',
+      reg_deadline: '2026-12-24',
+      town: 'Paris',
+      province: 'Île-de-France',
+      lat: 48.8566,
+      lng: 2.3522,
+      scope: 'extended',
+      country: 'FR',
+      fide_event_id: '518035',
+      source_url: 'https://example.org/open-paris',
+      chess_results_url: null,
+    };
+
+    const unfold = (s: string) => s.replace(/\r\n /g, '');
+    const enriched = enrichTournament(extendedEvent, null, FIXED_TODAY);
+
+    const icsEu = unfold(generateIcs([enriched], { includeDeadlines: true, lang: 'eu' }));
+    expect(icsEu).toContain('URL:https://example.org/open-paris');
+    expect(icsEu).toContain('Webgunea: https://example.org/open-paris');
+    expect(icsEu).not.toContain('/t/2026-12-26-open-paris-extended');
+    const urlLinesEu = icsEu.split('\r\n').filter((line) => line.startsWith('URL:'));
+    expect(urlLinesEu).toEqual([
+      'URL:https://example.org/open-paris',
+      'URL:https://example.org/open-paris',
+    ]);
+
+    const icsEs = unfold(generateIcs([enriched], { includeDeadlines: false, lang: 'es' }));
+    expect(icsEs).toContain('Web oficial: https://example.org/open-paris');
+    expect(icsEs).not.toContain('/t/2026-12-26-open-paris-extended');
+  });
+
+  it('omits URL and description link when an extended event has an unsafe or missing source_url', () => {
+    const base = TOURNAMENTS[0];
+    for (const badUrl of [
+      'javascript:alert(1)',
+      'https://drive.google.com/file/d/secret/view',
+      'ftp://example.org/open',
+      null,
+    ]) {
+      const badExtended: Tournament = {
+        ...base,
+        slug: '2026-12-27-unsafe-extended',
+        title: 'Unsafe Extended Open',
+        date_start: '2026-12-27',
+        date_end: '2026-12-28',
+        reg_deadline: '2026-12-25',
+        scope: 'extended',
+        country: 'FR',
+        source_url: badUrl,
+        chess_results_url: null,
+      };
+      const enriched = enrichTournament(badExtended, null, FIXED_TODAY);
+      const ics = generateIcs([enriched], { includeDeadlines: true, lang: 'eu' }).replace(/\r\n /g, '');
+      expect(ics).not.toContain('URL:');
+      expect(ics).not.toContain('/t/2026-12-27-unsafe-extended');
+      expect(ics).not.toContain('Webgunea:');
+      expect(ics).not.toContain('Fitxa osoa:');
+      if (badUrl) {
+        expect(ics).not.toContain(badUrl);
+      }
+    }
+  });
+
+  it('keeps /calendar.ics local-only by default and merges extended events on opt-in', async () => {
+    const base = TOURNAMENTS[0];
+    const mockExtended: Tournament[] = [
+      {
+        ...base,
+        slug: '2026-12-26-mock-paris-open',
+        title: 'Mock Paris FIDE Open',
+        date_start: '2026-12-26',
+        date_end: '2026-12-30',
+        town: 'Paris',
+        province: 'Île-de-France',
+        lat: 48.8566,
+        lng: 2.3522,
+        scope: 'extended',
+        country: 'FR',
+        fide_event_id: '518035',
+        elo_rated: true,
+        elo_types: ['fide-standard'],
+        source_url: 'https://example.org/mock-paris',
+        chess_results_url: null,
+      },
+      {
+        ...base,
+        slug: '2026-12-28-mock-lisbon-open',
+        title: 'Mock Lisbon FIDE Open',
+        date_start: '2026-12-28',
+        date_end: '2026-12-31',
+        town: 'Lisboa',
+        province: 'Lisboa',
+        lat: 38.7223,
+        lng: -9.1393,
+        scope: 'extended',
+        country: 'PT',
+        fide_event_id: '518036',
+        elo_rated: true,
+        elo_types: ['fide-standard'],
+        source_url: 'https://example.org/mock-lisbon',
+        chess_results_url: null,
+      },
+    ];
+
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(`${FIXED_TODAY}T09:00:00Z`));
+    vi.resetModules();
+    vi.doMock('../src/generated/tournaments-extended.json', () => ({ default: mockExtended }));
+    try {
+      const { onRequestGet: mockedGet } = await import('../functions/calendar.ics');
+      const unfold = (s: string) => s.replace(/\r\n /g, '');
+
+      const defaultRes = await mockedGet({
+        request: new Request('https://xake.app/calendar.ics'),
+      });
+      const defaultBody = unfold(await defaultRes.text());
+      expect(defaultBody).toContain('2026-12-12-onatiko-gaztelekuko-xxxii-xake-txapelketa@xake-egutegia');
+      expect(defaultBody).not.toContain('2026-12-26-mock-paris-open@xake-egutegia');
+      expect(defaultBody).not.toContain('2026-12-28-mock-lisbon-open@xake-egutegia');
+
+      const optInRes = await mockedGet({
+        request: new Request('https://xake.app/calendar.ics?extended=1&country=FR'),
+      });
+      const optInBody = unfold(await optInRes.text());
+      expect(optInBody).toContain('X-WR-CALNAME:xake.app · FR');
+      expect(optInBody).toContain('2026-12-26-mock-paris-open@xake-egutegia');
+      expect(optInBody).toContain('URL:https://example.org/mock-paris');
+      expect(optInBody).not.toContain('/t/2026-12-26-mock-paris-open');
+      expect(optInBody).not.toContain('2026-12-28-mock-lisbon-open@xake-egutegia');
+
+      const countryOnlyRes = await mockedGet({
+        request: new Request('https://xake.app/calendar.ics?country=FR'),
+      });
+      const countryOnlyBody = unfold(await countryOnlyRes.text());
+      expect(countryOnlyBody).toContain('X-WR-CALNAME:xake.app · FR');
+      expect(countryOnlyBody).toContain('2026-12-26-mock-paris-open@xake-egutegia');
+      expect(countryOnlyBody).not.toContain('2026-12-28-mock-lisbon-open@xake-egutegia');
+    } finally {
+      vi.doUnmock('../src/generated/tournaments-extended.json');
+      vi.resetModules();
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe('text linkification and localization', () => {
@@ -384,5 +538,263 @@ describe('contest confirmation status', () => {
         location: 'Polideportivo Labegaraieta, Bergara',
       }),
     ).toBe(false);
+  });
+});
+
+describe('extended FIDE scope filtering, URLs, and formatting', () => {
+  const base = TOURNAMENTS[0];
+  const makeLocalNonFide = (): Tournament => ({
+    ...base,
+    slug: 'local-non-fide-test',
+    title: 'Local Rapid Friendly',
+    date_start: '2026-12-20',
+    date_end: '2026-12-20',
+    town: 'Oñati',
+    province: 'Gipuzkoa',
+    lat: 43.0342,
+    lng: -2.4136,
+    scope: undefined,
+    country: undefined,
+    elo_rated: false,
+    elo_types: [],
+    audience: 'open',
+    eligible_categories: ['open'],
+    min_birth_year: null,
+    max_birth_year: null,
+    age_data_complete: true,
+  });
+
+  const makeLocalFide = (): Tournament => ({
+    ...base,
+    slug: 'local-fide-test',
+    title: 'Local FIDE Open',
+    date_start: '2026-12-21',
+    date_end: '2026-12-24',
+    town: 'Donostia',
+    province: 'Gipuzkoa',
+    lat: 43.3183,
+    lng: -1.9812,
+    scope: undefined,
+    country: undefined,
+    elo_rated: true,
+    elo_types: ['fide-standard'],
+    audience: 'open',
+    eligible_categories: ['open'],
+    min_birth_year: null,
+    max_birth_year: null,
+    age_data_complete: true,
+  });
+
+  const makeLocalIparralde = (): Tournament => ({
+    ...base,
+    slug: 'local-iparralde-test',
+    title: 'Tournoi Rapide Bayonne',
+    date_start: '2026-12-22',
+    date_end: '2026-12-22',
+    town: 'Bayonne',
+    province: 'Iparralde',
+    lat: 43.4929,
+    lng: -1.4748,
+    scope: undefined,
+    country: undefined,
+    elo_rated: false,
+    elo_types: [],
+    audience: 'open',
+    eligible_categories: ['open'],
+    min_birth_year: null,
+    max_birth_year: null,
+    age_data_complete: true,
+  });
+
+  const makeExtendedOpen = (overrides: Partial<Tournament> = {}): Tournament => ({
+    ...base,
+    slug: 'extended-fr-open-test',
+    title: 'Open FIDE Bordeaux',
+    date_start: '2026-12-26',
+    date_end: '2026-12-30',
+    town: 'Bordeaux',
+    province: 'Gironde',
+    lat: 44.8378,
+    lng: -0.5792,
+    scope: 'extended',
+    country: 'FR',
+    fide_event_id: '518035',
+    elo_rated: true,
+    elo_types: ['fide-standard'],
+    audience: 'open',
+    eligible_categories: ['open'],
+    min_birth_year: null,
+    max_birth_year: null,
+    age_data_complete: true,
+    location: null,
+    bases_url: null,
+    poster_path: null,
+    time_start: null,
+    registration_url: null,
+    chess_results_url: null,
+    live_url: null,
+    field_stats: null,
+    ...overrides,
+  });
+
+  const londonExtended = () =>
+    makeExtendedOpen({
+      slug: 'extended-gb-london-test',
+      title: 'London FIDE Open',
+      town: 'London',
+      province: 'England',
+      lat: 51.5074,
+      lng: -0.1278,
+      country: 'GB',
+      fide_event_id: '999001',
+    });
+
+  it('excludes extended tournaments by default and keeps eloOnly independent (Option A)', () => {
+    const mixed = [makeLocalNonFide(), makeLocalFide(), makeExtendedOpen()];
+
+    const defaultRes = filterTournaments(mixed, defaultFilterState(), FIXED_TODAY);
+    expect(defaultRes.map((t) => t.slug)).toEqual(['local-non-fide-test', 'local-fide-test']);
+
+    const extendedAnyElo = filterTournaments(
+      mixed,
+      { ...defaultFilterState(), includeExtended: true, eloOnly: false },
+      FIXED_TODAY,
+    );
+    expect(extendedAnyElo.map((t) => t.slug)).toEqual([
+      'local-non-fide-test',
+      'local-fide-test',
+      'extended-fr-open-test',
+    ]);
+
+    const extendedFideOnly = filterTournaments(
+      mixed,
+      { ...defaultFilterState(), includeExtended: true, eloOnly: true },
+      FIXED_TODAY,
+    );
+    expect(extendedFideOnly.map((t) => t.slug)).toEqual([
+      'local-fide-test',
+      'extended-fr-open-test',
+    ]);
+  });
+
+  it('resolves country codes including local Iparralde and filters by country', () => {
+    const localEs = makeLocalFide();
+    const localFr = makeLocalIparralde();
+    const extFr = makeExtendedOpen();
+    const extGb = londonExtended();
+
+    expect(resolveTournamentCountry(localEs)).toBe('ES');
+    expect(resolveTournamentCountry(localFr)).toBe('FR');
+    expect(resolveTournamentCountry(extFr)).toBe('FR');
+    expect(resolveTournamentCountry(extGb)).toBe('GB');
+
+    expect(isExtendedTournament(localEs)).toBe(false);
+    expect(isExtendedTournament(extFr)).toBe(true);
+
+    const french = filterTournaments(
+      [localEs, localFr, extFr, extGb],
+      { ...defaultFilterState(), includeExtended: true, country: 'FR' },
+      FIXED_TODAY,
+    );
+    expect(french.map((t) => t.slug)).toEqual(['local-iparralde-test', 'extended-fr-open-test']);
+  });
+
+  it('isolates extended adult opens from youth-only birth year searches', () => {
+    const extOpen = makeExtendedOpen();
+    const youthOnly = filterTournaments(
+      [extOpen],
+      { ...defaultFilterState(), includeExtended: true, birthYear: 2016, includeOpen: false },
+      FIXED_TODAY,
+    );
+    expect(youthOnly).toHaveLength(0);
+
+    const withOpen = filterTournaments(
+      [extOpen],
+      { ...defaultFilterState(), includeExtended: true, birthYear: 2016, includeOpen: true },
+      FIXED_TODAY,
+    );
+    expect(withOpen.map((t) => t.slug)).toEqual(['extended-fr-open-test']);
+  });
+
+  it('exempts extended tournaments from isUnconfirmedContest', () => {
+    const sparseExtended = makeExtendedOpen({
+      location: null,
+      bases_url: null,
+      poster_path: null,
+      time_start: null,
+      registration_url: null,
+      chess_results_url: null,
+      live_url: null,
+      field_stats: null,
+    });
+    expect(isUnconfirmedContest(sparseExtended)).toBe(false);
+    expect(isUnconfirmedContest({ ...sparseExtended, scope: undefined })).toBe(true);
+  });
+
+  it('parses and serializes extended URL params, km cap 1500, and auto-enables includeExtended', () => {
+    expect(parseFilterSearchParams(new URLSearchParams('km=1000')).maxKm).toBe(1000);
+    expect(parseFilterSearchParams(new URLSearchParams('km=1500')).maxKm).toBe(1500);
+    expect(parseFilterSearchParams(new URLSearchParams('km=1501')).maxKm).toBeNull();
+
+    const km120 = parseFilterSearchParams(new URLSearchParams('km=120'));
+    expect(km120.maxKm).toBe(120);
+    expect(km120.includeExtended).toBe(false);
+
+    const km250 = parseFilterSearchParams(new URLSearchParams('km=250'));
+    expect(km250.maxKm).toBe(250);
+    expect(km250.includeExtended).toBe(true);
+
+    expect(parseFilterSearchParams(new URLSearchParams('extended=1')).includeExtended).toBe(true);
+    expect(parseFilterSearchParams(new URLSearchParams('extended=true')).includeExtended).toBe(true);
+
+    const countryFr = parseFilterSearchParams(new URLSearchParams('country=fr'));
+    expect(countryFr.country).toBe('FR');
+    expect(countryFr.includeExtended).toBe(true);
+
+    const invalidCountry = parseFilterSearchParams(new URLSearchParams('country=zz'));
+    expect(invalidCountry.country).toBeNull();
+    expect(invalidCountry.includeExtended).toBe(false);
+
+    const defaultQs = serializeFilterSearchParams(defaultFilterState());
+    expect(defaultQs.has('extended')).toBe(false);
+    expect(defaultQs.has('country')).toBe(false);
+
+    const extendedState = {
+      ...defaultFilterState(),
+      includeExtended: true,
+      country: 'FR' as const,
+      maxKm: 1000,
+    };
+    const qs = serializeFilterSearchParams(extendedState);
+    expect(qs.get('extended')).toBe('1');
+    expect(qs.get('country')).toBe('FR');
+    expect(qs.get('km')).toBe('1000');
+    expect(parseFilterSearchParams(qs)).toEqual(extendedState);
+  });
+
+  it('handles London straight-line vs estimated road distance boundary', () => {
+    const london = londonExtended();
+    const extendedAll = filterTournaments(
+      [london],
+      { ...defaultFilterState(), originId: 'onati', includeExtended: true, maxKm: null },
+      FIXED_TODAY,
+    );
+    expect(extendedAll.map((t) => t.slug)).toEqual(['extended-gb-london-test']);
+
+    const capped1000 = filterTournaments(
+      [london],
+      { ...defaultFilterState(), originId: 'onati', includeExtended: true, maxKm: 1000 },
+      FIXED_TODAY,
+    );
+    expect(capped1000).toHaveLength(0);
+  });
+
+  it('formats drive estimates cleanly across null, zero, minutes, and hours', () => {
+    expect(formatDriveEstimate(0, 0)).toBe('0 km');
+    expect(formatDriveEstimate(45, 42)).toBe('~45 km · ~42 min');
+    expect(formatDriveEstimate(460, 385)).toBe('~460 km · ~6h 25m');
+    expect(formatDriveEstimate(504, 420)).toBe('~504 km · ~7h');
+    expect(formatDriveEstimate(120, null)).toBe('~120 km');
+    expect(formatDriveEstimate(null, null)).toBe('');
   });
 });
