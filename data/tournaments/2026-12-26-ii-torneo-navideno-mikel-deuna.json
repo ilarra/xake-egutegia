@@ -24,7 +24,41 @@
     "elo_avg": 1664,
     "elo_min": 1414,
     "elo_max": 2182,
-    "checked_at": "2026-12-26",
+    "checked_at": "2026-12-31",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Pedchenko Bondar, Alexandr",
+        "points": "5.5",
+        "title": "CM",
+        "elo": 2174
+      },
+      {
+        "rank": 2,
+        "name": "Goni Sierro, Jon",
+        "points": "5.5",
+        "title": "CM",
+        "elo": 2133
+      },
+      {
+        "rank": 3,
+        "name": "Echegoyen Sadyan, Mateo",
+        "points": "5",
+        "elo": 2105
+      },
+      {
+        "rank": 4,
+        "name": "Diaz Mollenedo, Wladislau Henry",
+        "points": "4",
+        "elo": 1947
+      },
+      {
+        "rank": 5,
+        "name": "Gonzalez Alonso, Gorka",
+        "points": "4",
+        "elo": 1852
+      }
+    ],
     "birth_years": {
       "1952": 1,
       "1957": 2,
@@ -78,5 +112,5 @@
   "time_start": "17:30",
   "title": "III Torneo Navideño Mikel Deuna",
   "town": "Burlada",
-  "updated": "2026-12-26"
+  "updated": "2026-12-31"
 }

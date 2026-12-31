@@ -8,7 +8,7 @@
     "Superveteranos (≤1962)",
     "Federados Navarra"
   ],
-  "chess_results_url": null,
+  "chess_results_url": "https://info64.org/cto-navarro-de-veteranos",
   "created": "2026-12-15",
   "date_end": "2027-01-10",
   "date_start": "2027-01-02",
@@ -20,30 +20,23 @@
   "elo_types": [],
   "fee": "30 €",
   "field_stats": {
-    "participants_count": 26,
+    "participants_count": 14,
     "fide_federated_pct": 100.0,
-    "fide_elo_pct": 73.1,
-    "elo_avg": 1786,
-    "elo_min": 1466,
+    "fide_elo_pct": 92.9,
+    "elo_avg": 1774,
+    "elo_min": 1451,
     "elo_max": 2172,
-    "checked_at": "2026-12-28",
+    "checked_at": "2026-12-31",
     "birth_years": {
-      "1947": 1,
-      "1949": 3,
-      "1951": 1,
-      "1952": 1,
-      "1953": 1,
-      "1957": 2,
-      "1958": 1,
-      "1961": 2,
       "1963": 1,
       "1965": 1,
       "1967": 2,
+      "1968": 2,
       "1970": 2,
-      "1971": 3,
+      "1971": 1,
       "1972": 1,
       "1974": 1,
-      "1975": 2,
+      "1975": 1,
       "1976": 1
     }
   },
@@ -72,5 +65,5 @@
   "time_start": "10:00",
   "title": "Campeonato Navarro de Ajedrez Veterano y Superveterano 2027",
   "town": "Pamplona",
-  "updated": "2026-12-28"
+  "updated": "2026-12-31"
 }

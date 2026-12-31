@@ -26,13 +26,50 @@
   ],
   "fee": "Gratuita (licencia federativa en vigor de Gipuzkoa, Araba, Bizkaia o Nafarroa)",
   "field_stats": {
-    "participants_count": 27,
-    "fide_federated_pct": 92.6,
-    "fide_elo_pct": 48.1,
-    "elo_avg": 1660,
+    "participants_count": 28,
+    "fide_federated_pct": 100.0,
+    "fide_elo_pct": 50.0,
+    "elo_avg": 1675,
     "elo_min": 1448,
     "elo_max": 2037,
-    "checked_at": "2026-12-28",
+    "checked_at": "2026-12-31",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Odriozola Coscolin, Dani",
+        "points": "9",
+        "elo": 2037,
+        "club": "Gros"
+      },
+      {
+        "rank": 2,
+        "name": "Rodriguez Alvarez, Hugo",
+        "points": "7.5",
+        "elo": 1974,
+        "club": "Gros"
+      },
+      {
+        "rank": 3,
+        "name": "Used Zabalegui, Iosu",
+        "points": "6.5",
+        "elo": 1723,
+        "club": "Gros"
+      },
+      {
+        "rank": 4,
+        "name": "Rodriguez Alvarez, Aian",
+        "points": "6",
+        "elo": 1621,
+        "club": "Oberena"
+      },
+      {
+        "rank": 5,
+        "name": "Iturbe Tejedor, Joseba",
+        "points": "5.5",
+        "elo": 1678,
+        "club": "Gros"
+      }
+    ],
     "birth_years": {
       "2008": 3,
       "2009": 2,
@@ -72,5 +109,5 @@
   "time_start": "17:00",
   "title": "I Donostiako Gazte Sub-18 Txapelketa",
   "town": "Donostia",
-  "updated": "2026-12-28"
+  "updated": "2026-12-31"
 }
