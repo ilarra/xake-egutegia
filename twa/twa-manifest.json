@@ -52,6 +52,10 @@
     {
       "name": "upload-key",
       "value": "D5:24:05:0F:AE:0B:6A:00:42:52:64:A2:C8:C2:D6:DD:B5:FD:0E:D7:6D:E5:FC:D7:77:F2:76:00:8E:74:28:50"
+    },
+    {
+      "name": "play-app-signing",
+      "value": "80:E1:FA:35:33:9B:8B:91:8D:8B:FE:AC:FE:2D:CD:42:47:12:C3:03:F4:A7:85:D2:3F:4F:7A:F2:32:0E:2D:41"
     }
   ],
   "additionalTrustedOrigins": [],
