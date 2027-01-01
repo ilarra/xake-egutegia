@@ -15,6 +15,21 @@ import type {
 
 export const TOWNS: Town[] = townsData as Town[];
 
+export const MIN_BIRTH_YEAR = 1930;
+export const MAX_BIRTH_YEAR = 2025;
+
+const FOUR_DIGIT_YEAR_RE = /^\d{4}$/;
+
+export function parseBirthYearInput(raw: string | null | undefined): number | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!FOUR_DIGIT_YEAR_RE.test(trimmed)) return null;
+  const parsed = Number(trimmed);
+  return Number.isInteger(parsed) && parsed >= MIN_BIRTH_YEAR && parsed <= MAX_BIRTH_YEAR
+    ? parsed
+    : null;
+}
+
 export const EXTENDED_COUNTRY_CODES: readonly CountryCode[] = [
   'ES',
   'FR',
@@ -562,13 +577,7 @@ export function parseFilterSearchParams(params: URLSearchParams): FilterState {
     state.audience = aud;
   }
 
-  const by = params.get('birthYear');
-  if (by !== null && by !== '') {
-    const parsed = Number(by);
-    if (Number.isInteger(parsed) && parsed >= 1930 && parsed <= 2025) {
-      state.birthYear = parsed;
-    }
-  }
+  state.birthYear = parseBirthYearInput(params.get('birthYear'));
 
   const incOpen = params.get('includeOpen');
   if (incOpen === '0' || incOpen === 'false') {

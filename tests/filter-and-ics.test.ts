@@ -11,6 +11,7 @@ import {
   isExtendedTournament,
   isPlaceholderLocation,
   isUnconfirmedContest,
+  parseBirthYearInput,
   parseFilterSearchParams,
   resolveTournamentCountry,
   serializeFilterSearchParams,
@@ -787,6 +788,24 @@ describe('extended FIDE scope filtering, URLs, and formatting', () => {
       FIXED_TODAY,
     );
     expect(capped1000).toHaveLength(0);
+  });
+
+  it('parses valid 4-digit birth years and rejects partial, non-digit, or out-of-range input', () => {
+    expect(parseBirthYearInput('')).toBeNull();
+    expect(parseBirthYearInput('2')).toBeNull();
+    expect(parseBirthYearInput('20')).toBeNull();
+    expect(parseBirthYearInput('201')).toBeNull();
+    expect(parseBirthYearInput(null)).toBeNull();
+    expect(parseBirthYearInput(undefined)).toBeNull();
+    expect(parseBirthYearInput('1929')).toBeNull();
+    expect(parseBirthYearInput('2026')).toBeNull();
+    expect(parseBirthYearInput('2e3')).toBeNull();
+    expect(parseBirthYearInput('2016.5')).toBeNull();
+    expect(parseBirthYearInput('abcd')).toBeNull();
+    expect(parseBirthYearInput('1930')).toBe(1930);
+    expect(parseBirthYearInput('2016')).toBe(2016);
+    expect(parseBirthYearInput(' 2016 ')).toBe(2016);
+    expect(parseBirthYearInput('2025')).toBe(2025);
   });
 
   it('formats drive estimates cleanly across null, zero, minutes, and hours', () => {

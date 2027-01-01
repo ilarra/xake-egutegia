@@ -360,6 +360,7 @@ const townsByProvince = Array.from(
       filterTournaments,
       formatDriveEstimate,
       getOriginCoords,
+      parseBirthYearInput,
       parseFilterSearchParams,
       resolveTournamentCountry,
       serializeFilterSearchParams,
@@ -582,12 +583,16 @@ const townsByProvince = Array.from(
       el.extendedErrorBanner.classList.toggle('hidden', !showExtError);
       el.extendedErrorBanner.textContent = showExtError ? c.extendedLoadError : '';
 
-      el.birthYearInput.value = state.birthYear ? String(state.birthYear) : '';
+      if (document.activeElement !== el.birthYearInput) {
+        el.birthYearInput.value = state.birthYear ? String(state.birthYear) : '';
+      }
       el.birthYearInput.placeholder = c.birthYearPlaceholder;
       el.birthYearControl.classList.toggle('has-value', state.birthYear !== null);
 
       el.includeOpenCheck.checked = state.includeOpen;
-      el.searchInput.value = state.query;
+      if (el.searchInput.value !== state.query) {
+        el.searchInput.value = state.query;
+      }
       el.searchInput.placeholder = c.searchPlaceholder;
 
       el.eloOnlyBtn.setAttribute('aria-pressed', state.eloOnly ? 'true' : 'false');
@@ -1069,6 +1074,8 @@ const townsByProvince = Array.from(
       lastTrackedBirthYear = null;
       clearTimeout(birthYearTrackTimer);
       clearTimeout(searchTrackTimer);
+      el.birthYearInput.value = '';
+      el.searchInput.value = '';
       render();
       trackFilterApply('reset', 'clear');
     }
@@ -1241,10 +1248,11 @@ const townsByProvince = Array.from(
     });
 
     el.birthYearInput.addEventListener('input', () => {
-      const v = el.birthYearInput.value.trim();
-      const num = Number(v);
-      state.birthYear = v.length === 4 && Number.isInteger(num) && num >= 1930 && num <= 2024 ? num : null;
-      render();
+      const nextBirthYear = parseBirthYearInput(el.birthYearInput.value);
+      if (nextBirthYear !== state.birthYear) {
+        state.birthYear = nextBirthYear;
+        render();
+      }
       clearTimeout(birthYearTrackTimer);
       birthYearTrackTimer = setTimeout(() => {
         if (state.birthYear !== lastTrackedBirthYear) {
@@ -1252,6 +1260,10 @@ const townsByProvince = Array.from(
           trackFilterApply('birth_year', state.birthYear ?? 'cleared');
         }
       }, 600);
+    });
+
+    el.birthYearInput.addEventListener('blur', () => {
+      el.birthYearInput.value = state.birthYear ? String(state.birthYear) : '';
     });
 
     el.includeOpenCheck.addEventListener('change', () => {
