@@ -1,0 +1,62 @@
+{
+  "age_data_complete": true,
+  "audience": "youth",
+  "bases_url": "https://www.fgajedrez.org/wp-content/uploads/2026/12/Bases-Juvenil-2027-castellano-1.pdf",
+  "capacity": null,
+  "categories_raw": [
+    "Sub-18",
+    "Juvenil (nacidos 2009 y posteriores)",
+    "Federados Gipuzkoa"
+  ],
+  "chess_results_url": "https://chess-results.com/tnr1575866.aspx?lan=2",
+  "created": "2027-01-01",
+  "date_end": "2027-03-07",
+  "date_start": "2027-01-17",
+  "eligible_categories": [
+    "sub-18"
+  ],
+  "elo_detail": "FIDE Standard",
+  "elo_rated": true,
+  "elo_types": [
+    "fide-standard"
+  ],
+  "fee": null,
+  "field_stats": {
+    "participants_count": 1,
+    "fide_federated_pct": 100.0,
+    "fide_elo_pct": 100.0,
+    "elo_avg": 1835,
+    "elo_min": 1835,
+    "elo_max": 1835,
+    "checked_at": "2027-01-01",
+    "birth_years": {
+      "2014": 1
+    }
+  },
+  "format": "Clásico 90'+30\", liga (<9), suizo 5 rondas (9–15) o suizo 7 rondas (>15); domingos 17, 24 y 31 ene, 14, 21 y 28 feb y 7 mar (10:00)",
+  "lat": 43.27905,
+  "lng": -1.95242,
+  "location": "Club Astigarraga Xake, Kontxa Etxeberria plaza, 1 – Kultur Etxea, Astigarraga",
+  "location_precision": "venue",
+  "max_birth_year": null,
+  "min_birth_year": null,
+  "organizer": "Gipuzkoako Xake Federazioa (FGA/GXF) / Astigarraga Xake Kluba",
+  "poster_path": null,
+  "previous_edition": null,
+  "province": "Gipuzkoa",
+  "public_summary": "Campeonato Juvenil de Gipuzkoa 2027 en el Club Astigarraga Xake (Kultur Etxea, Astigarraga), del 17 de enero al 7 de marzo de 2027 (domingos a las 10:00). Ritmo clásico 90'+30\" válido para Elo FIDE Standard, abierto a jugadores federados en Gipuzkoa nacidos en 2009 y posteriores.",
+  "public_summary_eu": "2027ko Gipuzkoako Gazte Mailako Txapelketa Astigarraga Xake Klubean (Kultur Etxea, Astigarraga), 2027ko urtarrilaren 17tik martxoaren 7ra (igandetan 10:00etan). 90'+30\" erritmo klasikoa, FIDE Standard Elorako baliagarria, 2009an eta ondoren jaiotako Gipuzkoako federatuentzat.",
+  "reg_deadline": null,
+  "reg_open": null,
+  "registration_info": "Inscripción online mediante formulario oficial de la FGA: https://forms.cloud.microsoft/r/AJSFGWtNEM (solo jugadores con licencia federativa en vigor en la FGA nacidos en 2009 y posteriores).",
+  "registration_info_eu": "Izen-ematea online Gipuzkoako Xake Federazioaren inprimaki ofizialaren bidez: https://forms.cloud.microsoft/r/AJSFGWtNEM (2009an eta ondoren jaiotako FGA lizentzia indarrean duten jokalarientzat).",
+  "registration_url": "https://forms.cloud.microsoft/r/AJSFGWtNEM",
+  "slug": "2027-01-17-campeonato-juvenil-de-gipuzkoa-2027",
+  "source_url": "https://www.fgajedrez.org/campenato-de-gipuzkoa-juvenil/",
+  "time_control": "classical",
+  "time_end": null,
+  "time_start": "10:00",
+  "title": "Campeonato Juvenil de Gipuzkoa 2027",
+  "town": "Astigarraga",
+  "updated": "2027-01-01"
+}

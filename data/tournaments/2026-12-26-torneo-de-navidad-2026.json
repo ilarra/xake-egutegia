@@ -33,12 +33,48 @@
   "fee": "25 € senior / 20 € Sub-18–Sub-12 (2010–2016) / 15 € Sub-10–Sub-8 (≥2017)",
   "field_stats": {
     "participants_count": 65,
-    "fide_federated_pct": 87.7,
+    "fide_federated_pct": 100.0,
     "fide_elo_pct": 64.6,
     "elo_avg": 1628,
     "elo_min": 1401,
     "elo_max": 2011,
-    "checked_at": "2026-12-26",
+    "checked_at": "2027-01-01",
+    "top_finishers": [
+      {
+        "rank": 1,
+        "name": "Sancinena Arpide, Juan",
+        "points": "5.5",
+        "elo": 1829,
+        "club": "Orvina"
+      },
+      {
+        "rank": 2,
+        "name": "Ayucar Nunez, Inigo",
+        "points": "5.5",
+        "elo": 1926,
+        "club": "Oberena"
+      },
+      {
+        "rank": 3,
+        "name": "Montoya Ayesa, Daniel",
+        "points": "5",
+        "club": "Noain"
+      },
+      {
+        "rank": 4,
+        "name": "Santos Reyes, Rodrigo",
+        "points": "4.5",
+        "elo": 1716,
+        "club": "San Juan"
+      },
+      {
+        "rank": 5,
+        "name": "Sanchez Obregon, Diego",
+        "points": "4.5",
+        "elo": 2011,
+        "club": "Mikel Gurea"
+      }
+    ],
     "birth_years": {
       "1949": 1,
       "1960": 1,
@@ -49,6 +85,7 @@
       "1974": 1,
       "1975": 1,
       "1976": 2,
+      "1977": 1,
       "1979": 1,
       "1982": 2,
       "1988": 2,
@@ -56,13 +93,13 @@
       "2005": 1,
       "2009": 2,
       "2011": 1,
-      "2012": 7,
-      "2013": 6,
-      "2014": 4,
-      "2015": 7,
-      "2016": 5,
+      "2012": 9,
+      "2013": 7,
+      "2014": 5,
+      "2015": 8,
+      "2016": 6,
       "2017": 4,
-      "2018": 2,
+      "2018": 3,
       "2019": 1,
       "2020": 1
     }
@@ -92,5 +129,5 @@
   "time_start": null,
   "title": "Torneo de Navidad 2026",
   "town": "Pamplona",
-  "updated": "2026-12-26"
+  "updated": "2027-01-01"
 }
