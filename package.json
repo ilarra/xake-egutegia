@@ -18,14 +18,21 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "astro": "^5.7.12",
+    "astro": "^7.5.8",
     "web-push": "^4.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "@types/web-push": "^3.6.4",
+    "esbuild": "^0.28.2",
     "typescript": "^5.8.3",
     "vitest": "^5.1.2",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "domutils": "^4.1.2",
+    "js-yaml": "^4.3.3",
+    "sharp": "^0.35.6",
+    "ws": "^8.23.4"
   }
 }
