@@ -217,6 +217,41 @@ export function parseTournamentOffer(t: Pick<Tournament, 'fee' | 'registration_i
   return null;
 }
 
+export function buildTournamentDescription(t: Tournament): string {
+  const explicit = (t.public_summary || '').trim() || (t.public_summary_eu || '').trim();
+  if (explicit) return explicit;
+
+  const dateDisplay =
+    t.date_end && t.date_end !== t.date_start ? `${t.date_start} – ${t.date_end}` : t.date_start;
+  const place = t.province ? `${t.town} (${t.province})` : t.town;
+  const parts: string[] = [`${t.title} — ${place}, ${dateDisplay}`];
+
+  const format = (t.format || '').trim().replace(/\.+$/, '');
+  if (format) {
+    parts.push(format);
+  }
+
+  const cats = t.categories_raw
+    .map((c) => c.trim())
+    .filter(Boolean)
+    .join(', ')
+    .replace(/\.+$/, '');
+  if (cats && !format.toLowerCase().includes(cats.toLowerCase())) {
+    parts.push(cats);
+  }
+
+  if (t.elo_rated === true) {
+    parts.push(`ELO: ${(t.elo_detail || 'FIDE').trim().replace(/\.+$/, '')}`);
+  }
+
+  const organizer = (t.organizer || '').trim().replace(/\.+$/, '');
+  if (organizer) {
+    parts.push(`Organiza: ${organizer}`);
+  }
+
+  return `${parts.join('. ')}.`;
+}
+
 export function buildTournamentJsonLd(t: Tournament, siteUrl: string): Record<string, unknown> {
   const startDate = t.time_start ? `${t.date_start}T${t.time_start}:00` : t.date_start;
   const endDate = t.time_end ? `${t.date_end}T${t.time_end}:00` : t.date_end;
@@ -257,10 +292,7 @@ export function buildTournamentJsonLd(t: Tournament, siteUrl: string): Record<st
     },
   };
 
-  const desc = t.public_summary || t.public_summary_eu;
-  if (desc) {
-    event.description = desc;
-  }
+  event.description = buildTournamentDescription(t);
   if (t.organizer) {
     event.organizer = {
       '@type': 'Organization',

@@ -4,6 +4,7 @@ import {
   LANDING_HUBS,
   buildBreadcrumbJsonLd,
   buildCollectionJsonLd,
+  buildTournamentDescription,
   buildTournamentJsonLd,
   buildWebsiteJsonLd,
   parseTournamentOffer,
@@ -45,9 +46,11 @@ describe('SEO helpers and structured data', () => {
     expect(ld.performer).toEqual({ '@type': 'PerformingGroup', name: sample.organizer });
   });
 
-  it('populates organizer.url and performer on every tournament in the dataset', () => {
+  it('populates organizer.url, performer, and non-empty description on every tournament in the dataset', () => {
     for (const t of tournaments) {
       const ld = buildTournamentJsonLd(t, 'https://xake.app') as Record<string, any>;
+      expect(typeof ld.description, `missing description on ${t.slug}`).toBe('string');
+      expect(ld.description.trim().length, `empty description on ${t.slug}`).toBeGreaterThan(0);
       if (t.organizer) {
         expect(ld.organizer?.url, `missing organizer.url on ${t.slug}`).toMatch(/^https?:\/\//);
         expect(ld.performer, `missing performer on ${t.slug}`).toEqual({
@@ -128,13 +131,60 @@ describe('SEO helpers and structured data', () => {
       price: 0,
       isFree: true,
     });
+    expect(parseTournamentOffer({
+      fee: null,
+      registration_info: 'Consultar bases oficiales.',
+      registration_info_eu: null,
+    })).toBeNull();
+  });
+
+  it('returns explicit summary or synthesizes a clean fallback description without duplication', () => {
+    const base = tournaments.find(
+      (t) => t.slug === '2026-12-12-xxxv-torneo-santo-tomas-santamasetako-txapelketa',
+    )!;
+    expect(base).toBeTruthy();
+
+    const fallback = buildTournamentDescription({
+      ...base,
+      public_summary: '   ',
+      public_summary_eu: '\n',
+    });
+    expect(fallback).toBe(
+      'XXXV Torneo Santo Tomás - Santamasetako Txapelketa — Arrasate (Gipuzkoa), 2026-12-12. Rápidas por equipos (Circuito de la Amistad / CVR). Organiza: Arrasate-San Andrés Xake Elkartea.',
+    );
     expect(
-      parseTournamentOffer({
-        fee: null,
-        registration_info: 'Consultar bases oficiales.',
-        registration_info_eu: null,
+      (buildTournamentJsonLd({ ...base, public_summary: null, public_summary_eu: null }, 'https://xake.app') as Record<string, any>).description,
+    ).toBe(fallback);
+
+    expect(
+      buildTournamentDescription({
+        ...base,
+        public_summary: 'Resumen oficial.',
+        public_summary_eu: 'Laburpen ofiziala.',
       }),
-    ).toBeNull();
+    ).toBe('Resumen oficial.');
+
+    expect(
+      buildTournamentDescription({
+        ...base,
+        public_summary: '   ',
+        public_summary_eu: 'Laburpen ofiziala.',
+      }),
+    ).toBe('Laburpen ofiziala.');
+
+    const withExtras = buildTournamentDescription({
+      ...base,
+      date_end: '2026-12-13',
+      format: 'Suizo 6 rondas.',
+      categories_raw: ['Sub-12', 'Open'],
+      elo_rated: true,
+      elo_detail: 'FIDE Rapid',
+      public_summary: null,
+      public_summary_eu: null,
+    });
+    expect(withExtras).toBe(
+      'XXXV Torneo Santo Tomás - Santamasetako Txapelketa — Arrasate (Gipuzkoa), 2026-12-12 – 2026-12-13. Suizo 6 rondas. Sub-12, Open. ELO: FIDE Rapid. Organiza: Arrasate-San Andrés Xake Elkartea.',
+    );
   });
 
   it('builds WebSite, CollectionPage, and BreadcrumbList JSON-LD', () => {
