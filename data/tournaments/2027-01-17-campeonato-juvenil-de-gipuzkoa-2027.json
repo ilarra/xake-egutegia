@@ -28,7 +28,7 @@
     "elo_avg": 1835,
     "elo_min": 1835,
     "elo_max": 1835,
-    "checked_at": "2027-01-01",
+    "checked_at": "2027-01-02",
     "birth_years": {
       "2014": 1
     }
@@ -58,5 +58,5 @@
   "time_start": "10:00",
   "title": "Campeonato Juvenil de Gipuzkoa 2027",
   "town": "Astigarraga",
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }

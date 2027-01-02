@@ -23,10 +23,10 @@
     "participants_count": 14,
     "fide_federated_pct": 100.0,
     "fide_elo_pct": 92.9,
-    "elo_avg": 1774,
+    "elo_avg": 1773,
     "elo_min": 1451,
     "elo_max": 2172,
-    "checked_at": "2027-01-01",
+    "checked_at": "2027-01-02",
     "birth_years": {
       "1963": 1,
       "1965": 1,
@@ -65,5 +65,5 @@
   "time_start": "10:00",
   "title": "Campeonato Navarro de Ajedrez Veterano y Superveterano 2027",
   "town": "Pamplona",
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }

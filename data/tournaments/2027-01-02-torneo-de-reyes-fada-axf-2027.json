@@ -22,11 +22,11 @@
   "field_stats": {
     "participants_count": 70,
     "fide_federated_pct": 97.1,
-    "fide_elo_pct": 85.7,
-    "elo_avg": 1746,
-    "elo_min": 1419,
-    "elo_max": 2383,
-    "checked_at": "2027-01-01",
+    "fide_elo_pct": 90.0,
+    "elo_avg": 1743,
+    "elo_min": 1409,
+    "elo_max": 2389,
+    "checked_at": "2027-01-02",
     "birth_years": {
       "1960": 1,
       "1961": 2,
@@ -95,5 +95,5 @@
   "time_start": "17:30",
   "title": "Torneo de Reyes FADA/AXF 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }

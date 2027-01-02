@@ -19,16 +19,16 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 42,
+    "participants_count": 56,
     "fide_federated_pct": 0.0,
     "fide_elo_pct": 0.0,
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2027-01-01",
+    "checked_at": "2027-01-02",
     "birth_years": {
-      "2015": 16,
-      "2016": 26
+      "2015": 26,
+      "2016": 30
     }
   },
   "format": "Rápido 20', 9–10 rondas (días 24 y 31 ene)",
@@ -56,5 +56,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Alevín Individual 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }

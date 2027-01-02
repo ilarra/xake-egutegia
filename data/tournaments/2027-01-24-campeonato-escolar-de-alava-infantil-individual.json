@@ -21,11 +21,11 @@
   "field_stats": {
     "participants_count": 26,
     "fide_federated_pct": 0.0,
-    "fide_elo_pct": 19.2,
-    "elo_avg": 1615,
-    "elo_min": 1506,
-    "elo_max": 1832,
-    "checked_at": "2027-01-01",
+    "fide_elo_pct": 26.9,
+    "elo_avg": 1596,
+    "elo_min": 1423,
+    "elo_max": 1853,
+    "checked_at": "2027-01-02",
     "birth_years": {
       "2013": 13,
       "2014": 12
@@ -60,5 +60,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Infantil Individual 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }

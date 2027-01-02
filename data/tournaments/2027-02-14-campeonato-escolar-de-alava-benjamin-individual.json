@@ -19,15 +19,15 @@
   "elo_types": [],
   "fee": null,
   "field_stats": {
-    "participants_count": 39,
+    "participants_count": 53,
     "fide_federated_pct": 0.0,
     "fide_elo_pct": 0.0,
     "elo_avg": null,
     "elo_min": null,
     "elo_max": null,
-    "checked_at": "2027-01-01",
+    "checked_at": "2027-01-02",
     "birth_years": {
-      "2017": 12,
+      "2017": 13,
       "2018": 8
     }
   },
@@ -56,5 +56,5 @@
   "time_start": "10:00",
   "title": "Campeonato Escolar de Álava Benjamín Individual 2027",
   "town": "Vitoria-Gasteiz",
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }
