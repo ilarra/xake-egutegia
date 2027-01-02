@@ -805,12 +805,7 @@ const townsByProvince = Array.from(
 
       const summaryText = localizedSummary(t, lang);
 
-      const phaseClass =
-        isConfirmedLive
-          ? ' is-live'
-          : !isExtended && t.contest_phase === 'likely_finished'
-            ? ' is-finished-today'
-            : '';
+      const phaseClass = isConfirmedLive ? ' is-live' : '';
 
       return `
         <article class="fixture-card ${!isExtended && t.poster_path ? '' : 'no-poster'}${phaseClass}">
@@ -898,9 +893,6 @@ const townsByProvince = Array.from(
         const unconfirmedToday = matched.filter(
           (t) => t.is_today && t.is_unconfirmed && t.contest_phase !== 'likely_finished',
         );
-        const finishedToday = matched.filter(
-          (t) => t.scope !== 'extended' && t.contest_phase === 'likely_finished',
-        );
         monthSource = matched.filter(
           (t) =>
             t.scope === 'extended' ||
@@ -943,24 +935,6 @@ const townsByProvince = Array.from(
               </summary>
               <div class="fixture-list finished-today-list">
                 ${unconfirmedToday.map(renderCard).join('')}
-              </div>
-            </details>
-          `);
-        }
-
-        if (finishedToday.length > 0) {
-          const teaserParts = finishedToday.slice(0, 3).map((t) => t.town);
-          if (finishedToday.length > 3) {
-            teaserParts.push(`+${finishedToday.length - 3}`);
-          }
-          sectionsHtml.push(`
-            <details class="finished-today-drawer">
-              <summary class="finished-today-summary">
-                <span class="finished-today-title">${escapeHtml(c.finishedTodaySummary(finishedToday.length))}</span>
-                <span class="finished-today-teaser">${escapeHtml(teaserParts.join(' · '))}</span>
-              </summary>
-              <div class="fixture-list finished-today-list">
-                ${finishedToday.map(renderCard).join('')}
               </div>
             </details>
           `);

@@ -321,7 +321,8 @@ export function enrichTournament(
   const durationDays = computeDurationDays(t.date_start, t.date_end);
   const endDate = t.date_end || t.date_start;
   const contestPhase = getContestPhase(t, todayISO, nowMinutes);
-  const isPast = contestPhase === 'past';
+  const isPast =
+    contestPhase === 'past' || (!isExtendedTournament(t) && contestPhase === 'likely_finished');
   const isLive = contestPhase === 'live';
   const isToday = t.date_start <= todayISO && todayISO <= endDate;
   const needsBasesCheck = !t.age_data_complete || t.elo_rated === null;

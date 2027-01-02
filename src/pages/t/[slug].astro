@@ -105,12 +105,12 @@ const detailNewsletterHref = provinceHub?.filterHref.startsWith('/?')
 
 const nowAtBuild = getMadridNow();
 const todayIso = nowAtBuild.dateISO;
-const isPast = t.date_end < todayIso;
 const phaseAtBuild = getContestPhase(
   { ...t, has_top_finishers: hasTopFinishers(t) },
   todayIso,
   nowAtBuild.minutesOfDay,
 );
+const isPast = phaseAtBuild === 'past' || phaseAtBuild === 'likely_finished';
 const isLiveAtBuild = phaseAtBuild === 'live';
 const isFinishedTodayAtBuild = phaseAtBuild === 'likely_finished';
 const liveLinks = getLiveTrackingLinks(t);

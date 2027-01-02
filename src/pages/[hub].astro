@@ -52,11 +52,27 @@ const nowAtBuild = getMadridNow();
 const todayIso = nowAtBuild.dateISO;
 
 const matched = tournaments.filter(hub.match);
+const phasesBySlug = new Map(
+  matched.map((t) => [
+    t.slug,
+    getContestPhase(
+      { ...t, has_top_finishers: hasTopFinishers(t) },
+      todayIso,
+      nowAtBuild.minutesOfDay,
+    ),
+  ]),
+);
 const upcoming = matched
-  .filter((t) => t.date_end >= todayIso)
+  .filter((t) => {
+    const phase = phasesBySlug.get(t.slug);
+    return phase !== 'past' && phase !== 'likely_finished';
+  })
   .sort((a, b) => a.date_start.localeCompare(b.date_start));
 const past = matched
-  .filter((t) => t.date_end < todayIso)
+  .filter((t) => {
+    const phase = phasesBySlug.get(t.slug);
+    return phase === 'past' || phase === 'likely_finished';
+  })
   .sort((a, b) => b.date_start.localeCompare(a.date_start));
 
 const siteUrl = normalizeSiteUrl(Astro.site);
@@ -132,6 +148,7 @@ function formatDateRange(t: Tournament): string {
 
     <section class="hub-section">
       <h2
+        id="hub-upcoming-title"
         class="hub-section-title"
         data-hub-eu={`Datozen txapelketak (${upcoming.length})`}
         data-hub-es={`Próximos torneos (${upcoming.length})`}
@@ -139,17 +156,16 @@ function formatDateRange(t: Tournament): string {
         Datozen txapelketak ({upcoming.length})
       </h2>
 
-      {upcoming.length === 0 ? (
-        <p
-          class="hub-empty"
-          data-hub-eu="Une honetan ez dago txapelketa berririk argitaratuta. Egunero eguneratzen dugu egutegia."
-          data-hub-es="No hay torneos próximos publicados ahora mismo. Actualizamos el calendario a diario."
-        >
-          Une honetan ez dago txapelketa berririk argitaratuta. Egunero eguneratzen dugu egutegia.
-        </p>
-      ) : (
-        <div class="fixture-list" id="hub-upcoming-list">
-          {upcoming.map((t) => {
+      <p
+        id="hub-upcoming-empty"
+        class={upcoming.length === 0 ? 'hub-empty' : 'hub-empty hidden'}
+        data-hub-eu="Une honetan ez dago txapelketa berririk argitaratuta. Egunero eguneratzen dugu egutegia."
+        data-hub-es="No hay torneos próximos publicados ahora mismo. Actualizamos el calendario a diario."
+      >
+        Une honetan ez dago txapelketa berririk argitaratuta. Egunero eguneratzen dugu egutegia.
+      </p>
+      <div class={`fixture-list${upcoming.length === 0 ? ' hidden' : ''}`} id="hub-upcoming-list">
+        {upcoming.map((t) => {
             const dur = computeDurationDays(t.date_start, t.date_end);
             const sumEu = localizedSummary(t, 'eu');
             const sumEs = localizedSummary(t, 'es');
@@ -159,11 +175,7 @@ function formatDateRange(t: Tournament): string {
             const liveLinks = getLiveTrackingLinks(t);
             const cardHasTop = hasTopFinishers(t);
             const cats = categoryLabels(t);
-            const phaseAtBuild = getContestPhase(
-              { ...t, has_top_finishers: cardHasTop },
-              todayIso,
-              nowAtBuild.minutesOfDay,
-            );
+            const phaseAtBuild = phasesBySlug.get(t.slug) || 'upcoming';
             const isUnconfirmedAtBuild = isUnconfirmedContest(t);
             const isLiveAtBuild = phaseAtBuild === 'live' && !isUnconfirmedAtBuild;
             const isFinishedAtBuild = phaseAtBuild === 'likely_finished';
@@ -312,58 +324,88 @@ function formatDateRange(t: Tournament): string {
               </article>
             );
           })}
-        </div>
-      )}
+      </div>
     </section>
 
-    {past.length > 0 && (
-      <section class="hub-section hub-section-past">
-        <h2
-          class="hub-section-title"
-          data-hub-eu={`Amaitutako txapelketak (${past.length})`}
-          data-hub-es={`Torneos finalizados (${past.length})`}
-        >
-          Amaitutako txapelketak ({past.length})
-        </h2>
-        <div class="fixture-list">
-          {past.map((t) => {
-            const cats = categoryLabels(t);
-            return (
-            <article class="fixture-card no-poster">
-              <div class="date-block">
-                <span class="date-day">{t.date_start.slice(8, 10)}</span>
-                <span class="date-month">{t.date_start.slice(0, 7)}</span>
-                {t.time_start && <span class="date-time">{t.time_start}</span>}
-              </div>
-              <div class="fixture-body">
-                <h3 class="fixture-title">
-                  <a href={`/t/${t.slug}`}>{t.title}</a>
-                </h3>
-                <div class="fixture-meta">
-                  {t.time_start && (
-                    <span class="meta-time" title={t.time_end ? `${t.time_start}–${t.time_end}` : t.time_start}>
-                      <svg class="meta-time-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-                      <span>{t.time_start}</span>
-                    </span>
-                  )}
-                  <span>{t.town} ({t.province})</span>
-                  <span>{formatDateRange(t)}</span>
-                  {cats && (
-                    <span data-hub-eu={cats.eu} data-hub-es={cats.es}>
-                      {cats.eu}
-                    </span>
-                  )}
-                </div>
-                {hasTopFinishers(t) && (
-                  <Fragment set:html={renderTopFinishersHtml(t, 'eu', { variant: 'card', bilingualHubAttrs: true })} />
+    <section class={`hub-section hub-section-past${past.length === 0 ? ' hidden' : ''}`} id="hub-past-section">
+      <h2
+        id="hub-past-title"
+        class="hub-section-title"
+        data-hub-eu={`Amaitutako txapelketak (${past.length})`}
+        data-hub-es={`Torneos finalizados (${past.length})`}
+      >
+        Amaitutako txapelketak ({past.length})
+      </h2>
+      <div class="fixture-list" id="hub-past-list">
+        {past.map((t) => {
+          const cats = categoryLabels(t);
+          const cardHasTop = hasTopFinishers(t);
+          const liveLinks = getLiveTrackingLinks(t);
+          const isFinishedAtBuild = phasesBySlug.get(t.slug) === 'likely_finished';
+          return (
+          <article
+            class="fixture-card no-poster"
+            data-contest-start={t.date_start}
+            data-contest-end={t.date_end}
+            data-contest-time-start={t.time_start || ''}
+            data-contest-time-end={t.time_end || ''}
+            data-contest-tc={t.time_control || ''}
+            data-contest-format={t.format || ''}
+            data-contest-has-top={cardHasTop ? '1' : '0'}
+          >
+            <div class="date-block">
+              <span class="date-day">{t.date_start.slice(8, 10)}</span>
+              <span class="date-month">{t.date_start.slice(0, 7)}</span>
+              {t.time_start && <span class="date-time">{t.time_start}</span>}
+            </div>
+            <div class="fixture-body">
+              <h3 class="fixture-title">
+                <a href={`/t/${t.slug}`}>{t.title}</a>
+              </h3>
+              <div class="fixture-meta">
+                <span class={`tag tag-finished${isFinishedAtBuild ? '' : ' hidden'}`} data-i18n="badgeFinishedToday">
+                  Gaur amaituta
+                </span>
+                {t.time_start && (
+                  <span class="meta-time" title={t.time_end ? `${t.time_start}–${t.time_end}` : t.time_start}>
+                    <svg class="meta-time-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                    <span>{t.time_start}</span>
+                  </span>
+                )}
+                <span>{t.town} ({t.province})</span>
+                <span>{formatDateRange(t)}</span>
+                {cats && (
+                  <span data-hub-eu={cats.eu} data-hub-es={cats.es}>
+                    {cats.eu}
+                  </span>
                 )}
               </div>
-            </article>
-            );
-          })}
-        </div>
-      </section>
-    )}
+              {cardHasTop && (
+                <Fragment set:html={renderTopFinishersHtml(t, 'eu', { variant: 'card', bilingualHubAttrs: true })} />
+              )}
+              {liveLinks.standingsUrl && (
+                <div class={`fixture-links${isFinishedAtBuild ? '' : ' hidden'}`}>
+                  <a
+                    class={`fixture-link fixture-link-results${isFinishedAtBuild ? '' : ' hidden'}`}
+                    data-track-link-type="results"
+                    data-track-slug={t.slug}
+                    data-track-town={t.town}
+                    data-track-province={t.province}
+                    href={liveLinks.standingsUrl}
+                    target="_blank"
+                    rel="noopener"
+                    data-i18n="resultsBtn"
+                  >
+                    Sailkapena ikusi →
+                  </a>
+                </div>
+              )}
+            </div>
+          </article>
+          );
+        })}
+      </div>
+    </section>
   </section>
 
   <script>
@@ -395,24 +437,66 @@ function formatDateRange(t: Tournament): string {
 
     const mNow = getMadridNow();
     const upcomingList = document.getElementById('hub-upcoming-list');
+    const upcomingEmpty = document.getElementById('hub-upcoming-empty');
+    const upcomingTitle = document.getElementById('hub-upcoming-title');
+    const pastSection = document.getElementById('hub-past-section');
+    const pastTitle = document.getElementById('hub-past-title');
+    const pastList = document.getElementById('hub-past-list');
     const liveCards: HTMLElement[] = [];
     const unconfirmedTodayCards: HTMLElement[] = [];
-    const finishedCards: HTMLElement[] = [];
+    const movedToPastCards: HTMLElement[] = [];
+
+    const updateCountTitle = (titleEl: HTMLElement | null, euText: string, esText: string) => {
+      if (!titleEl) return;
+      titleEl.dataset.hubEu = euText;
+      titleEl.dataset.hubEs = esText;
+      titleEl.textContent = getLang() === 'es' ? esText : euText;
+    };
+
+    hubShell?.addEventListener('click', (ev) => {
+      const a = (ev.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-track-link-type]');
+      if (!a) return;
+      trackEvent(UMAMI_EVENTS.OUTBOUND_TOURNAMENT_LINK, {
+        link_type: a.dataset.trackLinkType,
+        slug: a.dataset.trackSlug,
+        town: a.dataset.trackTown,
+        province: a.dataset.trackProvince,
+        surface: 'hub',
+        context: hubSlug,
+        lang: getLang(),
+      });
+    });
+
+    if (pastList) {
+      const existingPastCards = Array.from(pastList.querySelectorAll<HTMLElement>('[data-contest-start]'));
+      for (const card of existingPastCards) {
+        const start = card.dataset.contestStart || '';
+        const end = card.dataset.contestEnd || start;
+        const tcRaw = card.dataset.contestTc || '';
+        const phase = getContestPhase(
+          {
+            date_start: start,
+            date_end: end,
+            time_start: card.dataset.contestTimeStart || null,
+            time_end: card.dataset.contestTimeEnd || null,
+            time_control: (tcRaw || null) as TimeControl | null,
+            format: card.dataset.contestFormat || null,
+            has_top_finishers: card.dataset.contestHasTop === '1',
+          },
+          mNow.dateISO,
+          mNow.minutesOfDay,
+        );
+        const isFinished = phase === 'likely_finished';
+        card.querySelector('.tag-finished')?.classList.toggle('hidden', !isFinished);
+        card.querySelector('.fixture-link-results')?.classList.toggle('hidden', !isFinished);
+        const pastLinks = card.querySelector('.fixture-links');
+        if (pastLinks) {
+          pastLinks.classList.toggle('hidden', !pastLinks.querySelector('a:not(.hidden)'));
+        }
+      }
+    }
 
     if (upcomingList) {
-      upcomingList.addEventListener('click', (ev) => {
-        const a = (ev.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-track-link-type]');
-        if (!a) return;
-        trackEvent(UMAMI_EVENTS.OUTBOUND_TOURNAMENT_LINK, {
-          link_type: a.dataset.trackLinkType,
-          slug: a.dataset.trackSlug,
-          town: a.dataset.trackTown,
-          province: a.dataset.trackProvince,
-          surface: 'hub',
-          context: hubSlug,
-          lang: getLang(),
-        });
-      });
       const cards = Array.from(upcomingList.querySelectorAll<HTMLElement>('[data-contest-start]'));
       for (const card of cards) {
         const start = card.dataset.contestStart || '';
@@ -435,9 +519,10 @@ function formatDateRange(t: Tournament): string {
         const isToday = start <= mNow.dateISO && mNow.dateISO <= end;
         const isLive = phase === 'live' && !isUnconfirmed;
         const isFinished = phase === 'likely_finished';
-        const isUnconfirmedToday = isToday && isUnconfirmed && !isFinished;
+        const isMovedPast = phase === 'past' || isFinished;
+        const isUnconfirmedToday = isToday && isUnconfirmed && !isMovedPast;
         card.classList.toggle('is-live', isLive);
-        card.classList.toggle('is-finished-today', isFinished);
+        card.classList.remove('is-finished-today');
         card.querySelector('.tag-live')?.classList.toggle('hidden', !isLive);
         card.querySelector('.tag-finished')?.classList.toggle('hidden', !isFinished);
         card.querySelectorAll<HTMLElement>('.fixture-link-live').forEach((el) => {
@@ -445,12 +530,12 @@ function formatDateRange(t: Tournament): string {
         });
         card.querySelector('.fixture-link-results')?.classList.toggle('hidden', !isFinished);
 
-        if (isLive) {
+        if (isMovedPast) {
+          movedToPastCards.push(card);
+        } else if (isLive) {
           liveCards.push(card);
         } else if (isUnconfirmedToday) {
           unconfirmedTodayCards.push(card);
-        } else if (isFinished) {
-          finishedCards.push(card);
         }
       }
 
@@ -493,19 +578,28 @@ function formatDateRange(t: Tournament): string {
         return drawer;
       }
 
-      if (finishedCards.length > 0) {
-        const towns = finishedCards
-          .slice(0, 3)
-          .map((c) => c.dataset.contestTown || '')
-          .filter(Boolean);
-        if (finishedCards.length > 3) towns.push(`+${finishedCards.length - 3}`);
-        const finishedDrawer = buildCompactDrawer(
-          'finished-today-drawer',
-          (l, n) => COPY[l].finishedTodaySummary(n),
-          towns.join(' · '),
-          finishedCards,
+      if (movedToPastCards.length > 0 && pastList) {
+        for (let i = movedToPastCards.length - 1; i >= 0; i -= 1) {
+          pastList.prepend(movedToPastCards[i]);
+        }
+        pastSection?.classList.remove('hidden');
+
+        const remainingUpcoming = upcomingList.querySelectorAll('[data-contest-start]').length;
+        const totalPast = pastList.querySelectorAll('[data-contest-start]').length;
+        updateCountTitle(
+          upcomingTitle,
+          `Datozen txapelketak (${remainingUpcoming})`,
+          `Próximos torneos (${remainingUpcoming})`,
         );
-        upcomingList.prepend(finishedDrawer);
+        updateCountTitle(
+          pastTitle,
+          `Amaitutako txapelketak (${totalPast})`,
+          `Torneos finalizados (${totalPast})`,
+        );
+        if (remainingUpcoming === 0) {
+          upcomingList.classList.add('hidden');
+          upcomingEmpty?.classList.remove('hidden');
+        }
       }
 
       if (unconfirmedTodayCards.length > 0) {

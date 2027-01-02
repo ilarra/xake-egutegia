@@ -228,6 +228,68 @@ describe('xake-egutegia filtering', () => {
       'likely_finished',
     );
   });
+
+  it('places finished same-day local contests exclusively in the past tab while keeping extended contests date-based', () => {
+    const beraun = TOURNAMENTS.find((t) => t.slug === '2027-01-02-v-open-activo-reyes-2027-beraun-bera')!;
+    expect(beraun).toBeTruthy();
+
+    const checkTab = (minutes: number) => ({
+      enriched: enrichTournament(beraun, null, '2027-01-02', minutes),
+      upcoming: filterTournaments(TOURNAMENTS, { ...defaultFilterState(), tab: 'upcoming' }, '2027-01-02', minutes),
+      past: filterTournaments(TOURNAMENTS, { ...defaultFilterState(), tab: 'past' }, '2027-01-02', minutes),
+    });
+
+    const morning = checkTab(9 * 60);
+    expect(morning.enriched.contest_phase).toBe('upcoming');
+    expect(morning.enriched.is_past).toBe(false);
+    expect(morning.upcoming.some((t) => t.slug === beraun.slug)).toBe(true);
+    expect(morning.past.some((t) => t.slug === beraun.slug)).toBe(false);
+
+    const midday = checkTab(12 * 60);
+    expect(midday.enriched.contest_phase).toBe('live');
+    expect(midday.enriched.is_past).toBe(false);
+    expect(midday.upcoming.some((t) => t.slug === beraun.slug)).toBe(true);
+    expect(midday.past.some((t) => t.slug === beraun.slug)).toBe(false);
+
+    const evening = checkTab(17 * 60 + 54);
+    expect(evening.enriched.contest_phase).toBe('likely_finished');
+    expect(evening.enriched.is_past).toBe(true);
+    expect(evening.upcoming.some((t) => t.slug === beraun.slug)).toBe(false);
+    expect(evening.past[0]?.slug).toBe(beraun.slug);
+
+    // Exact partition invariant across the full local dataset
+    const upSlugs = new Set(evening.upcoming.map((t) => t.slug));
+    const pastSlugs = new Set(evening.past.map((t) => t.slug));
+    expect(upSlugs.size + pastSlugs.size).toBe(TOURNAMENTS.length);
+    for (const slug of upSlugs) {
+      expect(pastSlugs.has(slug)).toBe(false);
+    }
+
+    // Extended tournaments stay date-based until date_end < todayISO
+    const extSameDay: Tournament = {
+      ...beraun,
+      slug: 'extended-same-day-test',
+      scope: 'extended',
+      country: 'FR',
+    };
+    const extEnriched = enrichTournament(extSameDay, null, '2027-01-02', 21 * 60);
+    expect(extEnriched.contest_phase).toBe('likely_finished');
+    expect(extEnriched.is_past).toBe(false);
+    const extUpcoming = filterTournaments(
+      [extSameDay],
+      { ...defaultFilterState(), tab: 'upcoming', includeExtended: true },
+      '2027-01-02',
+      21 * 60,
+    );
+    const extPast = filterTournaments(
+      [extSameDay],
+      { ...defaultFilterState(), tab: 'past', includeExtended: true },
+      '2027-01-02',
+      21 * 60,
+    );
+    expect(extUpcoming.map((t) => t.slug)).toEqual(['extended-same-day-test']);
+    expect(extPast).toHaveLength(0);
+  });
 });
 
 describe('xake-egutegia ICS generator', () => {
